@@ -1386,8 +1386,8 @@
      "r": ""
     },
     {
-     "id": "nightcrawler-2014",
-     "t": "Nightcrawler",
+     "id": "night-call-2014",
+     "t": "Night Call",
      "y": 2014,
      "d": "Dan Gilroy",
      "r": "Un cameraman de faits divers prêt à tout pour une image, et un sourire qui ne bouge jamais."
@@ -1464,7 +1464,7 @@
       "les-frissons-de-l-angoisse-1975",
       "funny-games-1997",
       "seul-contre-tous-1998",
-      "nightcrawler-2014"
+      "night-call-2014"
      ]
     },
     {
@@ -12580,13 +12580,6 @@
      "y": 1966,
      "d": "Philippe de Broca",
      "r": "Les pensionnaires d'un asile sortent dans une ville vide et y vivent leurs rôles, plus sages que les soldats qui s'entretuent."
-    },
-    {
-     "id": "nightcrawler-2014",
-     "t": "Nightcrawler",
-     "y": 2014,
-     "d": "Dan Gilroy",
-     "r": "Lou Bloom, aucune empathie, un discours de manuel de vente : un portrait de psychopathe ambitieux."
     }
    ],
    "parties": [
@@ -12787,8 +12780,7 @@
       "blue-velvet-1986",
       "the-master-2012",
       "the-love-witch-2016",
-      "tar-2022",
-      "nightcrawler-2014"
+      "tar-2022"
      ]
     },
     {
@@ -15312,19 +15304,20 @@
     }
    ]
   },
-  "s58-sourire-sans-les-yeux": {
+  "s58-sourire-non-duchenne": {
    "famille": "themes",
    "ordre": 1.3701,
-   "titre": "Le sourire sans les yeux",
-   "sous_titre": "La bouche sourit, le regard reste vide : ce sourire qui n'atteint pas les yeux trahit au cinéma un personnage qui cache quelque chose ou qui perd pied.",
+   "titre": "Le sourire non-Duchenne",
+   "sous_titre": "Le sourire non-Duchenne, du nom du neurologue Guillaume Duchenne de Boulogne : la bouche sourit, mais les muscles autour des yeux ne bougent pas. Au cinéma, le signe d'un personnage qui cache quelque chose ou qui perd pied.",
    "parties": [
     {
      "titre": "Manipulateurs et tueurs au sourire aimable",
      "aide": "Un sourire de vendeur, de gendre idéal ou de bon docteur, sur un regard qui calcule",
      "ids": [
-      "nightcrawler-2014",
+      "night-call-2014",
       "american-psycho-2000",
       "le-talentueux-mr-ripley-1999",
+      "plein-soleil-1960",
       "la-nuit-du-chasseur-1955",
       "le-silence-des-agneaux-1991",
       "stoker-2013",
@@ -15334,7 +15327,10 @@
       "gone-girl-2014",
       "orange-mecanique-1971",
       "the-dark-knight-2008",
-      "lady-vengeance-2005"
+      "lady-vengeance-2005",
+      "creep-2014",
+      "ratched-serie-2020",
+      "run-2020"
      ]
     },
     {
@@ -15348,7 +15344,10 @@
       "misery-1990",
       "qu-est-il-arrive-a-baby-jane-1962",
       "full-metal-jacket-1987",
-      "twin-peaks-serie-1990"
+      "twin-peaks-serie-1990",
+      "swallow-2019",
+      "american-beauty-1999",
+      "the-voices-2014"
      ]
     },
     {
@@ -15359,9 +15358,11 @@
       "midsommar-2019",
       "the-wicker-man-1973",
       "heredite-2018",
+      "rosemary-s-baby-1968",
       "les-femmes-de-stepford-1975",
       "speak-no-evil-2022",
-      "the-visit-2015"
+      "the-visit-2015",
+      "the-truman-show-1998"
      ]
     },
     {
@@ -15369,6 +15370,7 @@
      "aide": "Quelque chose a pris la forme d'un visage humain",
      "ids": [
       "us-2019",
+      "vivarium-2019",
       "smile-2022",
       "coraline-2009",
       "perfect-blue-1997",
@@ -15380,8 +15382,8 @@
    ],
    "films": [
     {
-     "id": "nightcrawler-2014",
-     "t": "Nightcrawler",
+     "id": "night-call-2014",
+     "t": "Night Call",
      "y": 2014,
      "d": "Dan Gilroy",
      "r": "Lou Bloom sourit comme un manuel de vente pendant qu'il laisse mourir les autres pour une meilleure image."
@@ -15399,6 +15401,13 @@
      "y": 1999,
      "d": "Anthony Minghella",
      "r": "Le sourire timide et serviable de Tom Ripley, qui prend peu à peu la vie de l'homme qu'il a tué."
+    },
+    {
+     "id": "plein-soleil-1960",
+     "t": "Plein soleil",
+     "y": 1960,
+     "d": "René Clément",
+     "r": "Alain Delon, premier Tom Ripley : un sourire solaire, un regard qui calcule, et un meurtre en pleine mer."
     },
     {
      "id": "la-nuit-du-chasseur-1955",
@@ -15471,6 +15480,27 @@
      "r": "Geum-ja, surnommée la « gentille » en prison, garde un sourire d'ange pendant qu'elle prépare sa vengeance."
     },
     {
+     "id": "creep-2014",
+     "t": "Creep",
+     "y": 2014,
+     "d": "Patrick Brice",
+     "r": "Josef, rencontré par petite annonce, sourit beaucoup trop et serre trop fort dans ses bras ; il filme tout, jusqu'au coup de hache."
+    },
+    {
+     "id": "ratched-serie-2020",
+     "t": "Ratched (série)",
+     "y": 2020,
+     "d": "Evan Romansky et Ryan Murphy",
+     "r": "L'infirmière Mildred Ratched, sourire impeccable et voix douce, manipule tout un hôpital psychiatrique."
+    },
+    {
+     "id": "run-2020",
+     "t": "Run",
+     "y": 2020,
+     "d": "Aneesh Chaganty",
+     "r": "Une mère dévouée et souriante, et sa fille en fauteuil qui découvre que les pilules qu'on lui donne la rendent malade."
+    },
+    {
      "id": "pearl-2022",
      "t": "Pearl",
      "y": 2022,
@@ -15527,6 +15557,27 @@
      "r": "Leland Palmer, père en deuil, chante et danse avec un sourire trop grand : c'est BOB qui l'habite."
     },
     {
+     "id": "swallow-2019",
+     "t": "Swallow",
+     "y": 2019,
+     "d": "Carlo Mirabella-Davis",
+     "r": "Hunter, épouse modèle au sourire figé dans une maison de verre, avale des objets en cachette."
+    },
+    {
+     "id": "american-beauty-1999",
+     "t": "American Beauty",
+     "y": 1999,
+     "d": "Sam Mendes",
+     "r": "Carolyn se répète « je vendrai cette maison aujourd'hui » avec un sourire de vendeuse, puis se gifle quand elle échoue."
+    },
+    {
+     "id": "the-voices-2014",
+     "t": "The Voices",
+     "y": 2014,
+     "d": "Marjane Satrapi",
+     "r": "Jerry, employé jovial au sourire d'enfant, écoute son chat qui lui conseille de tuer."
+    },
+    {
      "id": "get-out-2017",
      "t": "Get Out",
      "y": 2017,
@@ -15555,6 +15606,13 @@
      "r": "Joan, la gentille dame du groupe de deuil au sourire chaleureux : la secte était là depuis le début."
     },
     {
+     "id": "rosemary-s-baby-1968",
+     "t": "Rosemary's Baby",
+     "y": 1968,
+     "d": "Roman Polanski",
+     "r": "Minnie et Roman, les vieux voisins si gentils et souriants, forment une secte qui attend le bébé de Rosemary."
+    },
+    {
      "id": "les-femmes-de-stepford-1975",
      "t": "Les Femmes de Stepford",
      "y": 1975,
@@ -15576,11 +15634,25 @@
      "r": "Deux enfants chez des grands-parents qu'ils n'ont jamais vus ; la grand-mère sourit beaucoup trop. Ce ne sont pas eux."
     },
     {
+     "id": "the-truman-show-1998",
+     "t": "The Truman Show",
+     "y": 1998,
+     "d": "Peter Weir",
+     "r": "Toute une ville sourit à Truman, et sa femme vante des produits avec un sourire de publicité : tout est un décor."
+    },
+    {
      "id": "us-2019",
      "t": "Us",
      "y": 2019,
      "d": "Jordan Peele",
      "r": "Les doubles en combinaison rouge sourient, les yeux écarquillés, avant de sortir les ciseaux."
+    },
+    {
+     "id": "vivarium-2019",
+     "t": "Vivarium",
+     "y": 2019,
+     "d": "Lorcan Finnegan",
+     "r": "Martin, l'agent immobilier au sourire figé et au regard fixe, enferme un couple dans un lotissement de maisons identiques ; l'enfant qu'on leur confie imite ce sourire."
     },
     {
      "id": "smile-2022",
@@ -31784,29 +31856,6 @@
    ],
    "fiab": "à vérifier"
   },
-  "nightcrawler-2014": {
-   "p": "Los Angeles, la nuit. Lou Bloom (Jake Gyllenhaal), petit voleur au sourire commercial et au discours de manuel de management, découvre le métier de ceux qui filment accidents et crimes pour les journaux télévisés du matin. Il apprend vite, puis arrange les scènes, puis laisse mourir son concurrent et son propre assistant pour avoir de meilleures images. Il finit patron d'une petite entreprise florissante.",
-   "c": "États-Unis",
-   "k": [
-    "neons",
-    "malaise",
-    "obsession",
-    "societe"
-   ],
-   "mv": "hollywood-contemporain",
-   "e": 8,
-   "duree": 117,
-   "av": [
-    "violence explicite",
-    "images choquantes"
-   ],
-   "th": [
-    "ambition",
-    "médias",
-    "psychopathie"
-   ],
-   "fiab": "à vérifier"
-  },
   "full-metal-jacket-1987": {
    "p": "Dans un camp d'entraînement des Marines, le sergent instructeur Hartman (R. Lee Ermey) humilie les recrues, surtout le maladroit Leonard, surnommé « Grosse Baleine » (Vincent D'Onofrio), qui se met peu à peu à sourire en fixant le vide. La nuit de la fin de l'instruction, il tue le sergent puis se tue. La seconde partie suit Joker (Matthew Modine) au Vietnam, jusqu'à Hué en ruines et une jeune tireuse embusquée.",
    "c": "Royaume-Uni, États-Unis",
@@ -33002,7 +33051,6 @@
   "stories-we-tell-2012": "20152",
   "man-on-the-moon-1999": "20251",
   "faust-une-legende-allemande-1926": "52120",
-  "nightcrawler-2014": "24220",
   "full-metal-jacket-1987": "23230",
   "les-femmes-de-stepford-1975": "13231",
   "speak-no-evil-2022": "14212"
