@@ -374,3 +374,25 @@ du catalogue qui racontent une vie vraie y sont ; 15 ajoutés, vérifiés sur TM
 Ed Wood, I'm Not There, Control, Séraphine, Mr. Turner, Grizzly Man, Amy, Sugar Man, Truman Capote, Barbara (Amalric),
 Gainsbourg (Vie héroïque), Stories We Tell, Man on the Moon. Ceux qui se passent dans le passé sont aussi rangés dans
 « Films historiques ».
+
+## 1er décembre 2026 : thème « Le sourire non-Duchenne »
+
+Idée de Licia : le sourire non-Duchenne (du nom du neurologue Guillaume Duchenne de Boulogne), où la bouche sourit
+mais pas les yeux, joué par un personnage principal ou important. Nouveau thème `s58-sourire-non-duchenne`
+(famille Thèmes), 45 films en quatre sous-catégories : Manipulateurs et tueurs au sourire aimable (17), Sourires
+forcés, esprits qui craquent (11), Communautés trop accueillantes (9), Doubles, poupées et créatures (8).
+42 films étaient déjà au catalogue (dont Vivarium, signalé par Licia) ; 3 ajoutés, cinéastes et durées vérifiés
+en ligne le 1er décembre 2026 (American Film Institute, Danish Film Institute, LaCinetek) :
+
+| Film | Année | Cinéaste | Durée |
+|---|---|---|---|
+| Les Femmes de Stepford | 1975 | Bryan Forbes | 115 min |
+| Full Metal Jacket | 1987 | Stanley Kubrick | 116 min |
+| Speak No Evil | 2022 | Christian Tafdrup | 97 min |
+
+Nightcrawler n'est pas ajouté : il est déjà au catalogue sous son titre français, Night Call (`night-call-2014`).
+
+Rangés aussi ailleurs : Night Call dans « Malaise et folie › Tueurs et regards froids » ; Full Metal Jacket dans
+« Films historiques › Décolonisation, droits civiques et Vietnam » ; Les Femmes de Stepford dans « Théories du
+complot › Sociétés secrètes et sectes » ; Speak No Evil dans « Malaise et folie › Familles et maisons closes » et
+« Sous la menace › Malaise et rire nerveux ».
