@@ -409,6 +409,13 @@
      "y": 1956,
      "d": "Alfred Hitchcock",
      "r": "Un musicien pris pour un braqueur : l'injustice vécue de l'intérieur, d'après une histoire vraie."
+    },
+    {
+     "id": "speak-no-evil-2022",
+     "t": "Speak No Evil",
+     "y": 2022,
+     "d": "Christian Tafdrup",
+     "r": "Des hôtes qui poussent un peu plus loin à chaque repas, et des invités qui n'osent rien dire."
     }
    ],
    "parties": [
@@ -454,7 +461,8 @@
       "petits-meurtres-entre-amis-1994",
       "un-plan-simple-1998",
       "fargo-1996",
-      "parasite-2019"
+      "parasite-2019",
+      "speak-no-evil-2022"
      ]
     }
    ]
@@ -1376,6 +1384,20 @@
      "y": 1998,
      "d": "Gaspar Noé",
      "r": ""
+    },
+    {
+     "id": "nightcrawler-2014",
+     "t": "Nightcrawler",
+     "y": 2014,
+     "d": "Dan Gilroy",
+     "r": "Un cameraman de faits divers prêt à tout pour une image, et un sourire qui ne bouge jamais."
+    },
+    {
+     "id": "speak-no-evil-2022",
+     "t": "Speak No Evil",
+     "y": 2022,
+     "d": "Christian Tafdrup",
+     "r": "Un week-end chez des amis de vacances, et la politesse qui empêche de partir."
     }
    ],
    "parties": [
@@ -1427,7 +1449,8 @@
       "la-servante-1960",
       "les-blessures-assassines-2000",
       "antichrist-2009",
-      "la-femme-des-sables-1964"
+      "la-femme-des-sables-1964",
+      "speak-no-evil-2022"
      ]
     },
     {
@@ -1440,7 +1463,8 @@
       "les-chambres-rouges-2023",
       "les-frissons-de-l-angoisse-1975",
       "funny-games-1997",
-      "seul-contre-tous-1998"
+      "seul-contre-tous-1998",
+      "nightcrawler-2014"
      ]
     },
     {
@@ -12556,6 +12580,13 @@
      "y": 1966,
      "d": "Philippe de Broca",
      "r": "Les pensionnaires d'un asile sortent dans une ville vide et y vivent leurs rôles, plus sages que les soldats qui s'entretuent."
+    },
+    {
+     "id": "nightcrawler-2014",
+     "t": "Nightcrawler",
+     "y": 2014,
+     "d": "Dan Gilroy",
+     "r": "Lou Bloom, aucune empathie, un discours de manuel de vente : un portrait de psychopathe ambitieux."
     }
    ],
    "parties": [
@@ -12756,7 +12787,8 @@
       "blue-velvet-1986",
       "the-master-2012",
       "the-love-witch-2016",
-      "tar-2022"
+      "tar-2022",
+      "nightcrawler-2014"
      ]
     },
     {
@@ -12938,7 +12970,8 @@
       "the-wicker-man-1973",
       "kill-list-2011",
       "la-neuvieme-porte-1999",
-      "the-master-2012"
+      "the-master-2012",
+      "les-femmes-de-stepford-1975"
      ]
     },
     {
@@ -13247,6 +13280,13 @@
      "y": 2001,
      "d": "Ron Howard",
      "r": "Le mathématicien John Nash croit décoder des messages soviétiques secrets dans les journaux."
+    },
+    {
+     "id": "les-femmes-de-stepford-1975",
+     "t": "Les Femmes de Stepford",
+     "y": 1975,
+     "d": "Bryan Forbes",
+     "r": "L'Association des hommes d'une banlieue chic remplace les épouses par des copies dociles."
     }
    ]
   },
@@ -13466,7 +13506,8 @@
       "forrest-gump-1994",
       "voyage-au-bout-de-l-enfer-1978",
       "apocalypse-now-1979",
-      "des-hommes-et-des-dieux-2010"
+      "des-hommes-et-des-dieux-2010",
+      "full-metal-jacket-1987"
      ]
     }
    ],
@@ -14513,6 +14554,13 @@
      "y": 1962,
      "d": "David Lean",
      "r": "Un officier excentrique unit les tribus arabes ; le désert filmé comme jamais."
+    },
+    {
+     "id": "full-metal-jacket-1987",
+     "t": "Full Metal Jacket",
+     "y": 1987,
+     "d": "Stanley Kubrick",
+     "r": "L'entraînement inhumain des Marines, puis la bataille de Hué en 1968."
     }
    ]
   },
@@ -15261,6 +15309,320 @@
      "y": 2012,
      "d": "Sarah Polley",
      "r": "Une cinéaste découvre un secret de famille, et chacun raconte sa version."
+    }
+   ]
+  },
+  "s58-sourire-sans-les-yeux": {
+   "famille": "themes",
+   "ordre": 1.3701,
+   "titre": "Le sourire sans les yeux",
+   "sous_titre": "La bouche sourit, le regard reste vide : ce sourire qui n'atteint pas les yeux trahit au cinéma un personnage qui cache quelque chose ou qui perd pied.",
+   "parties": [
+    {
+     "titre": "Manipulateurs et tueurs au sourire aimable",
+     "aide": "Un sourire de vendeur, de gendre idéal ou de bon docteur, sur un regard qui calcule",
+     "ids": [
+      "nightcrawler-2014",
+      "american-psycho-2000",
+      "le-talentueux-mr-ripley-1999",
+      "la-nuit-du-chasseur-1955",
+      "le-silence-des-agneaux-1991",
+      "stoker-2013",
+      "barton-fink-1991",
+      "funny-games-1997",
+      "audition-1999",
+      "gone-girl-2014",
+      "orange-mecanique-1971",
+      "the-dark-knight-2008",
+      "lady-vengeance-2005"
+     ]
+    },
+    {
+     "titre": "Sourires forcés, esprits qui craquent",
+     "aide": "Le sourire tient encore quand tout le reste lâche",
+     "ids": [
+      "pearl-2022",
+      "joker-2019",
+      "shining-1980",
+      "psychose-1960",
+      "misery-1990",
+      "qu-est-il-arrive-a-baby-jane-1962",
+      "full-metal-jacket-1987",
+      "twin-peaks-serie-1990"
+     ]
+    },
+    {
+     "titre": "Communautés trop accueillantes",
+     "aide": "Tout le monde sourit, personne ne dit la vérité",
+     "ids": [
+      "get-out-2017",
+      "midsommar-2019",
+      "the-wicker-man-1973",
+      "heredite-2018",
+      "les-femmes-de-stepford-1975",
+      "speak-no-evil-2022",
+      "the-visit-2015"
+     ]
+    },
+    {
+     "titre": "Doubles, poupées et créatures",
+     "aide": "Quelque chose a pris la forme d'un visage humain",
+     "ids": [
+      "us-2019",
+      "smile-2022",
+      "coraline-2009",
+      "perfect-blue-1997",
+      "under-the-skin-2013",
+      "mulholland-drive-2001",
+      "lost-highway-1997"
+     ]
+    }
+   ],
+   "films": [
+    {
+     "id": "nightcrawler-2014",
+     "t": "Nightcrawler",
+     "y": 2014,
+     "d": "Dan Gilroy",
+     "r": "Lou Bloom sourit comme un manuel de vente pendant qu'il laisse mourir les autres pour une meilleure image."
+    },
+    {
+     "id": "american-psycho-2000",
+     "t": "American Psycho",
+     "y": 2000,
+     "d": "Mary Harron",
+     "r": "Patrick Bateman entretient son sourire de cadre parfait devant le miroir ; derrière, il n'y a rien."
+    },
+    {
+     "id": "le-talentueux-mr-ripley-1999",
+     "t": "Le Talentueux Mr. Ripley",
+     "y": 1999,
+     "d": "Anthony Minghella",
+     "r": "Le sourire timide et serviable de Tom Ripley, qui prend peu à peu la vie de l'homme qu'il a tué."
+    },
+    {
+     "id": "la-nuit-du-chasseur-1955",
+     "t": "La Nuit du chasseur",
+     "y": 1955,
+     "d": "Charles Laughton",
+     "r": "Le prêcheur Harry Powell sourit et chante des cantiques en poursuivant deux enfants, un couteau dans la poche."
+    },
+    {
+     "id": "le-silence-des-agneaux-1991",
+     "t": "Le Silence des agneaux",
+     "y": 1991,
+     "d": "Jonathan Demme",
+     "r": "Hannibal Lecter, poli et souriant derrière sa vitre, ne cligne jamais des yeux."
+    },
+    {
+     "id": "stoker-2013",
+     "t": "Stoker",
+     "y": 2013,
+     "d": "Park Chan-wook",
+     "r": "L'oncle Charlie arrive après l'enterrement avec un sourire figé de gendre idéal ; Park Chan-wook filme le vide derrière."
+    },
+    {
+     "id": "barton-fink-1991",
+     "t": "Barton Fink",
+     "y": 1991,
+     "d": "Joel et Ethan Coen",
+     "r": "Le voisin jovial joué par John Goodman, gros rire et tape dans le dos, jusqu'au couloir en flammes."
+    },
+    {
+     "id": "funny-games-1997",
+     "t": "Funny Games",
+     "y": 1997,
+     "d": "Michael Haneke",
+     "r": "Deux jeunes gens polis en gants blancs sourient en torturant une famille ; l'un d'eux sourit même au spectateur."
+    },
+    {
+     "id": "audition-1999",
+     "t": "Audition",
+     "y": 1999,
+     "d": "Takashi Miike",
+     "r": "Asami, douce et timide, sourit en répétant « kiri kiri kiri », ses aiguilles à la main."
+    },
+    {
+     "id": "gone-girl-2014",
+     "t": "Gone Girl",
+     "y": 2014,
+     "d": "David Fincher",
+     "r": "Le sourire d'épouse parfaite d'Amy Dunne, jusqu'au dernier plan où elle tourne la tête vers nous."
+    },
+    {
+     "id": "orange-mecanique-1971",
+     "t": "Orange mécanique",
+     "y": 1971,
+     "d": "Stanley Kubrick",
+     "r": "Le sourire d'Alex, faux cils et regard fixe par en dessous, dès le premier plan."
+    },
+    {
+     "id": "the-dark-knight-2008",
+     "t": "The Dark Knight",
+     "y": 2008,
+     "d": "Christopher Nolan",
+     "r": "Le Joker de Heath Ledger : un sourire de cicatrices et de maquillage sur un regard qui ne rit jamais."
+    },
+    {
+     "id": "lady-vengeance-2005",
+     "t": "Lady Vengeance",
+     "y": 2005,
+     "d": "Park Chan-wook",
+     "r": "Geum-ja, surnommée la « gentille » en prison, garde un sourire d'ange pendant qu'elle prépare sa vengeance."
+    },
+    {
+     "id": "pearl-2022",
+     "t": "Pearl",
+     "y": 2022,
+     "d": "Ti West",
+     "r": "Le générique de fin : Pearl tient un sourire immense pendant de longues minutes, les larmes aux yeux."
+    },
+    {
+     "id": "joker-2019",
+     "t": "Joker",
+     "y": 2019,
+     "d": "Todd Phillips",
+     "r": "Arthur Fleck tire les coins de sa bouche avec ses doigts devant le miroir ; même son rire est une maladie."
+    },
+    {
+     "id": "shining-1980",
+     "t": "Shining",
+     "y": 1980,
+     "d": "Stanley Kubrick",
+     "r": "Jack Torrance, sourire de plus en plus large et sourcils relevés, glisse vers la folie dans l'hôtel vide."
+    },
+    {
+     "id": "psychose-1960",
+     "t": "Psychose",
+     "y": 1960,
+     "d": "Alfred Hitchcock",
+     "r": "Dernier plan : Norman Bates sourit seul dans sa cellule, et c'est la voix de sa mère qui parle."
+    },
+    {
+     "id": "misery-1990",
+     "t": "Misery",
+     "y": 1990,
+     "d": "Rob Reiner",
+     "r": "Annie Wilkes, infirmière dévouée au grand sourire, bascule dans la rage en une seconde."
+    },
+    {
+     "id": "qu-est-il-arrive-a-baby-jane-1962",
+     "t": "Qu'est-il arrivé à Baby Jane ?",
+     "y": 1962,
+     "d": "Robert Aldrich",
+     "r": "Bette Davis, maquillée en enfant star vieillie, sourit comme une poupée en torturant sa sœur."
+    },
+    {
+     "id": "full-metal-jacket-1987",
+     "t": "Full Metal Jacket",
+     "y": 1987,
+     "d": "Stanley Kubrick",
+     "r": "La recrue surnommée « Grosse Baleine » fixe le vide avec un demi-sourire, la nuit, dans les toilettes du camp."
+    },
+    {
+     "id": "twin-peaks-serie-1990",
+     "t": "Twin Peaks (série)",
+     "y": 1990,
+     "d": "David Lynch et Mark Frost",
+     "r": "Leland Palmer, père en deuil, chante et danse avec un sourire trop grand : c'est BOB qui l'habite."
+    },
+    {
+     "id": "get-out-2017",
+     "t": "Get Out",
+     "y": 2017,
+     "d": "Jordan Peele",
+     "r": "Georgina sourit en disant « non, non, non » pendant qu'une larme coule : quelqu'un d'autre habite son corps."
+    },
+    {
+     "id": "midsommar-2019",
+     "t": "Midsommar",
+     "y": 2019,
+     "d": "Ari Aster",
+     "r": "Une communauté suédoise tout en blanc, souriante et attentionnée, jusqu'au temple qui brûle."
+    },
+    {
+     "id": "the-wicker-man-1973",
+     "t": "The Wicker Man",
+     "y": 1973,
+     "d": "Robin Hardy",
+     "r": "Lord Summerisle et tout le village mentent avec le sourire au policier qu'ils préparent au sacrifice."
+    },
+    {
+     "id": "heredite-2018",
+     "t": "Hérédité",
+     "y": 2018,
+     "d": "Ari Aster",
+     "r": "Joan, la gentille dame du groupe de deuil au sourire chaleureux : la secte était là depuis le début."
+    },
+    {
+     "id": "les-femmes-de-stepford-1975",
+     "t": "Les Femmes de Stepford",
+     "y": 1975,
+     "d": "Bryan Forbes",
+     "r": "Des épouses toujours souriantes et parfaites… parce qu'elles ont été remplacées par des copies."
+    },
+    {
+     "id": "speak-no-evil-2022",
+     "t": "Speak No Evil",
+     "y": 2022,
+     "d": "Christian Tafdrup",
+     "r": "Des hôtes chaleureux et souriants, et des invités trop polis pour partir à temps."
+    },
+    {
+     "id": "the-visit-2015",
+     "t": "The Visit",
+     "y": 2015,
+     "d": "M. Night Shyamalan",
+     "r": "Deux enfants chez des grands-parents qu'ils n'ont jamais vus ; la grand-mère sourit beaucoup trop. Ce ne sont pas eux."
+    },
+    {
+     "id": "us-2019",
+     "t": "Us",
+     "y": 2019,
+     "d": "Jordan Peele",
+     "r": "Les doubles en combinaison rouge sourient, les yeux écarquillés, avant de sortir les ciseaux."
+    },
+    {
+     "id": "smile-2022",
+     "t": "Smile",
+     "y": 2022,
+     "d": "Parker Finn",
+     "r": "Une entité passe de personne en personne et s'annonce toujours par un grand sourire."
+    },
+    {
+     "id": "coraline-2009",
+     "t": "Coraline",
+     "y": 2009,
+     "d": "Henry Selick",
+     "r": "L'Autre Mère sourit tendrement, avec des boutons cousus à la place des yeux."
+    },
+    {
+     "id": "perfect-blue-1997",
+     "t": "Perfect Blue",
+     "y": 1997,
+     "d": "Satoshi Kon",
+     "r": "La fausse Mima, idole parfaite, sourit et sautille sur les toits pendant que la vraie s'effondre."
+    },
+    {
+     "id": "under-the-skin-2013",
+     "t": "Under the Skin",
+     "y": 2013,
+     "d": "Jonathan Glazer",
+     "r": "Une créature venue d'ailleurs sourit aux hommes pour les attirer ; ses yeux, eux, observent comme ceux d'un insecte."
+    },
+    {
+     "id": "mulholland-drive-2001",
+     "t": "Mulholland Drive",
+     "y": 2001,
+     "d": "David Lynch",
+     "r": "Le vieux couple de l'aéroport, sourire figé, qui revient minuscule et hilare sous la porte."
+    },
+    {
+     "id": "lost-highway-1997",
+     "t": "Lost Highway",
+     "y": 1997,
+     "d": "David Lynch",
+     "r": "L'Homme mystère, visage blanc et sourire immobile, qui est aussi chez vous en ce moment."
     }
    ]
   }
@@ -31421,6 +31783,95 @@
     "damnation"
    ],
    "fiab": "à vérifier"
+  },
+  "nightcrawler-2014": {
+   "p": "Los Angeles, la nuit. Lou Bloom (Jake Gyllenhaal), petit voleur au sourire commercial et au discours de manuel de management, découvre le métier de ceux qui filment accidents et crimes pour les journaux télévisés du matin. Il apprend vite, puis arrange les scènes, puis laisse mourir son concurrent et son propre assistant pour avoir de meilleures images. Il finit patron d'une petite entreprise florissante.",
+   "c": "États-Unis",
+   "k": [
+    "neons",
+    "malaise",
+    "obsession",
+    "societe"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 8,
+   "duree": 117,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "ambition",
+    "médias",
+    "psychopathie"
+   ],
+   "fiab": "à vérifier"
+  },
+  "full-metal-jacket-1987": {
+   "p": "Dans un camp d'entraînement des Marines, le sergent instructeur Hartman (R. Lee Ermey) humilie les recrues, surtout le maladroit Leonard, surnommé « Grosse Baleine » (Vincent D'Onofrio), qui se met peu à peu à sourire en fixant le vide. La nuit de la fin de l'instruction, il tue le sergent puis se tue. La seconde partie suit Joker (Matthew Modine) au Vietnam, jusqu'à Hué en ruines et une jeune tireuse embusquée.",
+   "c": "Royaume-Uni, États-Unis",
+   "k": [
+    "violence",
+    "histoire",
+    "malaise"
+   ],
+   "mv": "nouvel-hollywood",
+   "e": 8,
+   "duree": 116,
+   "av": [
+    "violence explicite",
+    "suicide",
+    "maltraitance"
+   ],
+   "th": [
+    "Vietnam",
+    "déshumanisation",
+    "armée"
+   ],
+   "fiab": "à vérifier"
+  },
+  "les-femmes-de-stepford-1975": {
+   "p": "Joanna (Katharine Ross), photographe new-yorkaise, s'installe avec son mari et ses enfants à Stepford, banlieue cossue du Connecticut. Les épouses du quartier, toujours souriantes, ne parlent que de cuisine et de ménage. Avec son amie Bobbie, elle s'intéresse à l'Association des hommes où se retrouvent les maris, et comprend trop tard que les femmes sont remplacées par des copies parfaites. Dernière scène : sa copie, sourire aux lèvres, pousse son caddie au supermarché. D'après Ira Levin.",
+   "c": "États-Unis",
+   "k": [
+    "paranoia",
+    "societe",
+    "malaise",
+    "sf"
+   ],
+   "mv": "nouvel-hollywood",
+   "e": 7,
+   "duree": 115,
+   "av": [],
+   "th": [
+    "condition féminine",
+    "conformisme",
+    "banlieue"
+   ],
+   "fiab": "à vérifier"
+  },
+  "speak-no-evil-2022": {
+   "p": "En vacances en Toscane, un couple danois, Bjørn et Louise, sympathise avec un couple néerlandais très chaleureux, Patrick et Karin. Invités chez eux à la campagne, ils supportent par politesse des remarques et des gestes de plus en plus déplacés, toujours accompagnés d'un grand sourire, et n'osent pas partir à temps. La fin, au fond d'une carrière, est l'une des plus cruelles du cinéma récent.",
+   "c": "Danemark, Pays-Bas",
+   "k": [
+    "malaise",
+    "huis-clos",
+    "famille",
+    "horreur"
+   ],
+   "mv": "nouvelle-horreur",
+   "e": 7,
+   "duree": 97,
+   "av": [
+    "violence explicite",
+    "maltraitance"
+   ],
+   "th": [
+    "politesse",
+    "emprise",
+    "hospitalité"
+   ],
+   "fiab": "à vérifier"
   }
  },
  "familles": {
@@ -32550,7 +33001,11 @@
   "gainsbourg-vie-heroique-2010": "40132",
   "stories-we-tell-2012": "20152",
   "man-on-the-moon-1999": "20251",
-  "faust-une-legende-allemande-1926": "52120"
+  "faust-une-legende-allemande-1926": "52120",
+  "nightcrawler-2014": "24220",
+  "full-metal-jacket-1987": "23230",
+  "les-femmes-de-stepford-1975": "13231",
+  "speak-no-evil-2022": "14212"
  },
  "familles_ordre": "esthetique,sombre,frisson,reflexion,relations (dixièmes, total 10)"
 }
