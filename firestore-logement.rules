@@ -1,0 +1,22 @@
+// À coller dans la console Firebase DU PROJET CAP LOGEMENT (pas celui du Ciné-club) :
+// Firestore Database > Règles > Publier.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    // Même administratrice que le Ciné-club (même adresse e-mail, comparée par empreinte pour ne pas
+    // l'écrire en clair ici). Si ce n'est pas la bonne adresse pour Cap Logement, recalculer l'empreinte
+    // (SHA-256 de l'adresse en minuscules, encodée en base64) et remplacer la valeur ci-dessous.
+    function isAdmin() {
+      return signedIn() && request.auth.token.get('email_verified', false) == true
+        && hashing.sha256(request.auth.token.get('email', '').lower()).toBase64() == 'ZceI5qzxvNBqyoj9L/XQV9safr6QBBnC2uw+Ncd2c6I=';
+    }
+
+    // Un compte créé tout seul à la première connexion (Google ou lien par e-mail) : ses critères
+    // (foyer, zone, revenus, budget) et les logements qu'il suit. Lu et écrit seulement par son
+    // propriétaire, ou par l'administratrice pour aider en cas de souci.
+    match /recherches/{uid} {
+      allow read, write: if signedIn() && (request.auth.uid == uid || isAdmin());
+    }
+  }
+}
