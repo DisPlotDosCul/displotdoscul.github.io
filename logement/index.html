@@ -17,6 +17,7 @@ label.r{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9r
 <input id="c" type="text" placeholder="Code d'accès" aria-label="Code d'accès" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required autofocus>
 <label class="r"><input id="m" type="checkbox" checked> Rester connecté sur cet appareil</label>
 <button type="submit">Entrer</button><p id="err"></p></form>
+<p style="margin-top:-6px;font-size:13.5px;color:var(--muted);text-align:center;max-width:340px">Pas de code ? <a href="compte.html">Crée un compte gratuit</a> pour calculer ton éligibilité au logement social et suivre tes propres logements.</p>
 <script>
 const PWA_HEAD='<link rel="manifest" href="/logement/manifest.webmanifest"><link rel="apple-touch-icon" href="/logement/icons/icon-180.png"><link rel="icon" href="/logement/icons/icon-32.png"><meta name="theme-color" content="#2F6B62"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cap Logement">';
 let bip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();bip=e});addEventListener("appinstalled",()=>{const b=document.getElementById("pwaB");if(b)b.remove()});
