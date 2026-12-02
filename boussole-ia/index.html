@@ -2205,6 +2205,35 @@ compareCriteria('duo');
 compareCriteria('trio');
 
 })();
+function notesUiIA(){
+  if(window.top!==window||!document.body||document.getElementById("iaNtTab"))return;
+  const K="iaboussole-notes";
+  const get=()=>{try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return []}};
+  const put=a=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}};
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  document.body.insertAdjacentHTML("beforeend",
+    '<button id="iaNtTab" type="button" aria-label="Noter une amélioration" title="Noter une amélioration" style="position:fixed;right:0;top:45%;z-index:100;border:0;border-radius:7px 0 0 7px;padding:9px 6px;background:#2F6B62;color:#fff;font:17px system-ui;box-shadow:0 2px 0 rgba(0,0,0,.35);cursor:pointer">✏️<span id="iaNtN" style="display:block;font:700 11px system-ui;margin-top:2px"></span></button>'+
+    '<div id="iaNtP" role="dialog" aria-label="Notes d’amélioration" style="position:fixed;right:8px;top:12px;bottom:12px;z-index:101;width:min(360px,calc(100vw - 16px));display:none;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:#F8FAF9;color:#1F2B29;border:1px solid #D3DCD8;box-shadow:0 8px 30px rgba(0,0,0,.3);font:14px/1.4 system-ui,sans-serif">'+
+    '<div style="display:flex;align-items:center;gap:8px"><b style="flex:1">✏️ Améliorations à faire</b><button type="button" id="iaNtX" aria-label="Fermer" style="border:0;background:none;font-size:20px;cursor:pointer;color:inherit">✕</button></div>'+
+    '<textarea id="iaNtT" rows="3" maxlength="1000" placeholder="Ce qui ne va pas, ce qui manque, une idée…" style="font:inherit;font-size:16px;padding:8px;border:1px solid #D3DCD8;border-radius:9px;resize:vertical"></textarea>'+
+    '<div style="display:flex;gap:8px"><button type="button" id="iaNtAdd" style="flex:1;padding:9px;border:0;border-radius:9px;background:#2F6B62;color:#fff;font:700 14px inherit;cursor:pointer">Noter</button>'+
+    '<a id="iaNtMail" href="#" style="padding:9px 12px;border:1px solid #D3DCD8;border-radius:9px;color:inherit;text-decoration:none;font-size:13px">✉️ Envoyer</a>'+
+    '<button type="button" id="iaNtCp" style="padding:9px 12px;border:1px solid #D3DCD8;border-radius:9px;background:none;color:inherit;font-size:13px;cursor:pointer">Copier</button></div>'+
+    '<p id="iaNtM" style="margin:0;font-size:12.5px;color:#66746F"></p><ol id="iaNtL" style="margin:0;padding:0 0 0 18px;overflow:auto;flex:1;display:grid;gap:6px;align-content:start"></ol></div>');
+  const T=document.getElementById("iaNtTab"),P=document.getElementById("iaNtP"),A=document.getElementById("iaNtT"),L=document.getElementById("iaNtL"),M=document.getElementById("iaNtM");
+  function txt(){return get().map((n,i)=>(i+1)+". ["+new Date(n.at).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+"] "+n.t).join("\n")}
+  function draw(){const a=get();document.getElementById("iaNtN").textContent=a.length||"";
+    L.innerHTML=a.map((n,i)=>'<li><span style="color:#66746F;font-size:12px">'+esc(new Date(n.at).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+'</span> <button type="button" data-d="'+i+'" aria-label="Supprimer" style="border:0;background:none;color:#9C4A36;cursor:pointer;float:right">✕</button><br>'+esc(n.t)+'</li>').join("")||'<li style="list-style:none;color:#66746F">Aucune note pour l’instant.</li>';
+    L.querySelectorAll("[data-d]").forEach(b=>b.addEventListener("click",()=>{const a=get();a.splice(+b.dataset.d,1);put(a);draw()}));
+    document.getElementById("iaNtMail").href="mailto:?subject="+encodeURIComponent("Boussole des IA · améliorations à faire")+"&body="+encodeURIComponent(txt())}
+  T.addEventListener("click",()=>{const on=P.style.display!=="flex";P.style.display=on?"flex":"none";if(on){draw();A.focus()}});
+  document.getElementById("iaNtX").addEventListener("click",()=>{P.style.display="none"});
+  document.getElementById("iaNtAdd").addEventListener("click",()=>{const v=A.value.trim();if(!v)return;const a=get();a.push({t:v,at:new Date().toISOString()});put(a);A.value="";M.textContent="Noté.";draw()});
+  A.addEventListener("keydown",ev=>{if(ev.key==="Enter"&&(ev.ctrlKey||ev.metaKey))document.getElementById("iaNtAdd").click()});
+  document.getElementById("iaNtCp").addEventListener("click",()=>{const t=txt();if(!t){M.textContent="Rien à copier.";return}try{navigator.clipboard.writeText(t).then(()=>{M.textContent="Copié."},()=>{M.textContent="Copie impossible ici."})}catch(x){M.textContent="Copie impossible ici."}});
+  draw()
+}
+if(document.readyState==="loading")addEventListener("DOMContentLoaded",notesUiIA);else notesUiIA();
 </script>
 
 </body>
