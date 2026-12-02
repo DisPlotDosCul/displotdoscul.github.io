@@ -85,6 +85,13 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Boîte à idées : lecture ouverte à tous, sans compte, pour qu'une vérification automatisée
+    // (ou un ami non connecté) puisse voir les nouvelles idées. L'écriture reste réservée aux
+    // membres connectés (règle « perso » ci-dessous) : aucun changement côté sécurité pour écrire.
+    match /idees/{id} {
+      allow read: if true;
+    }
+
     // Commentaires publics, idées, propositions : créés avec le bon identifiant d'auteur,
     // modifiés ou supprimés par leur auteur ou par l'administratrice.
     match /{col}/{id} {
