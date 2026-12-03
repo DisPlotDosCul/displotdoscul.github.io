@@ -53,7 +53,7 @@ h1{font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:700;letter-spacin
 .ch button[data-v="1"][aria-pressed=true]{background:var(--todo);border-color:var(--todo)}
 :root[data-theme=dark] .ch button[aria-pressed=true]{color:#10141a}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ch button[aria-pressed=true]{color:#10141a}}
-.go{display:flex;justify-content:center;margin:34px 0 10px}
+.go{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:34px 0 10px}
 .go .btn{min-height:52px;padding:0 28px;font-size:17px}
 #bilan{display:none;margin:30px 0 60px;padding-top:10px;border-top:1px solid var(--line)}
 #bilan.on{display:block}
@@ -104,7 +104,7 @@ h1{font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:700;letter-spacin
 </div></div>
 <main class="wrap">
   <div id="test"></div>
-  <div class="go"><button class="btn main" id="see" type="button" disabled>Voir mon bilan</button></div>
+  <div class="go"><button class="btn" id="see" type="button" disabled>Voir mon bilan</button><button class="btn main" id="pdf2" type="button" disabled>Télécharger le bilan en PDF</button></div>
   <section id="bilan" aria-live="polite">
     <h2 class="t" id="bt"></h2>
     <div class="leg" id="leg"></div>
@@ -158,8 +158,8 @@ function render(){
  document.querySelectorAll(".q").forEach(el=>{const v=st.a[el.dataset.i];el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.v===v)))});
  const n=done();$("pi").style.width=(n/12*100)+"%";$("cnt").textContent=n+" / 12";
  document.querySelector(".prog").setAttribute("aria-valuenow",n);
- $("see").disabled=n<12;$("see").textContent=n<12?`Voir mon bilan (${n}/12)`:"Voir mon bilan";
- if(n<12)shown=false;
+ $("see").disabled=n<1;$("pdf2").disabled=n<1;$("see").textContent=n<12?`Voir mon bilan (${n}/12)`:"Voir mon bilan";
+ shown=n>0;
  $("bilan").classList.toggle("on",shown);
  if(!shown)return;
  const{w,g}=lists();$("bt").textContent=title();
@@ -206,11 +206,11 @@ function buildPdf(){
  col(A,M,"Points à travailler",w.length,[176,97,43],false);
  col(B,M+cw+gap,"Points acquis",g.length,[31,107,79],true);
  d.setFont("helvetica","normal");d.setFontSize(7);d.setTextColor(150,156,166);
- d.text("Auto-évaluation Lâcher-prise · "+new Date().toLocaleDateString("fr-FR"),M,H-M+3);
+ const nr=12-done();d.text("Auto-évaluation Lâcher-prise · "+new Date().toLocaleDateString("fr-FR")+(nr?` · ${nr} concept${nr>1?"s":""} sans réponse`:""),M,H-M+3);
  return d}
 let dl=null;
 if(window.claude&&claude.use)claude.use("downloads").then(x=>{dl=x}).catch(()=>{});
-$("pdf").addEventListener("click",async()=>{
+async function getPdf(){
  const msg=$("msg");msg.textContent="";
  if(!window.jspdf){try{window.print()}catch(e){}msg.textContent="Utilise « Imprimer › Enregistrer en PDF » de ton navigateur.";return}
  const d=buildPdf();const n=(st.name||"").trim().replace(/[^\p{L}\p{N} _-]/gu,"");
@@ -219,7 +219,9 @@ $("pdf").addEventListener("click",async()=>{
   catch(e){if(e&&e.code==="declined")return;if(e&&e.code==="host_unavailable"){msg.textContent="Ouvre la page dans un navigateur pour enregistrer le PDF.";return}}}
  try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);msg.textContent="Si rien ne se télécharge, ouvre le lien dans ton navigateur (Chrome, Safari…)."}
  catch(e){try{window.print()}catch(_){}}
-});
+}
+$("pdf").addEventListener("click",getPdf);
+$("pdf2").addEventListener("click",()=>{$("bilan").scrollIntoView({behavior:"smooth"});getPdf()});
 render();
 }
 </script>
