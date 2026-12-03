@@ -1,4 +1,4 @@
-// Vérifie firestore.rules dans l'émulateur Firestore (12 novembre) : 59 cas (profils, carnets privés, amis,
+// Vérifie firestore.rules dans l'émulateur Firestore (12 novembre) : 72 cas (profils, carnets privés, amis,
 // commentaires privés, playlists, films ajoutés, messages, catalogue).
 // Lancer : npm i firebase-tools @firebase/rules-unit-testing firebase
 //          npx firebase emulators:exec --project demo-cineclub --only firestore "node tests/regles_firestore.mjs"
@@ -66,9 +66,22 @@ await t("mise à jour d'une note", assertSucceeds(updateDoc(doc(A, "carnets/alic
 await t("changer ses lecteurs", assertSucceeds(setDoc(doc(A, "carnets/alice__rep"), { uid: "alice", part: "rep", vis: "amis", lect: ["bob"] }, { merge: true })));
 await t("le public ne voit plus", assertFails(getDoc(doc(C, "carnets/alice__rep"))));
 await t("bob voit", assertSucceeds(getDoc(doc(B, "carnets/alice__rep"))));
+// Sauvegarde : l'administratrice lit tout, sans rien pouvoir écrire dans les carnets des autres
+await t("admin lit un carnet réservé aux amis", assertSucceeds(getDoc(doc(admin, "carnets/bob__rep"))));
+await t("admin lit des réglages (personne d'autre)", assertSucceeds(getDoc(doc(admin, "carnets/bob__reglages"))));
+await t("admin lit tous les carnets d'un coup", assertSucceeds(getDocs(collection(admin, "carnets"))));
+await t("admin n'écrit pas dans le carnet d'un autre", assertFails(setDoc(doc(admin, "carnets/bob__rep"), { uid: "bob", part: "rep", vis: "tous", lect: [] })));
+await t("admin ne modifie pas le carnet d'un autre", assertFails(updateDoc(doc(admin, "carnets/bob__rep"), { vis: "tous" })));
+await t("admin ne supprime pas le carnet d'un autre", assertFails(deleteDoc(doc(admin, "carnets/bob__rep"))));
+await t("un membre ne lit pas tous les carnets d'un coup", assertFails(getDocs(collection(C, "carnets"))));
+await t("sans compte : pas tous les carnets", assertFails(getDocs(collection(Z, "carnets"))));
 // Commentaires privés
 await t("commentaire privé lu par l'ami", assertSucceeds(getDoc(doc(A, "commentairesPrives/c1"))));
 await t("commentaire privé caché aux autres", assertFails(getDoc(doc(C, "commentairesPrives/c1"))));
+await t("admin lit un commentaire réservé", assertSucceeds(getDoc(doc(admin, "commentairesPrives/c1"))));
+await t("admin lit tous les commentaires réservés", assertSucceeds(getDocs(collection(admin, "commentairesPrives"))));
+await t("admin ne modifie pas le commentaire d'un autre", assertFails(updateDoc(doc(admin, "commentairesPrives/c1"), { texte: "x" })));
+await t("un membre ne lit pas tous les commentaires réservés", assertFails(getDocs(collection(C, "commentairesPrives"))));
 await t("requête commentaires privés", assertSucceeds(getDocs(query(collection(A, "commentairesPrives"), where("lect", "array-contains", "alice")))));
 await t("créer un commentaire privé", assertSucceeds(setDoc(doc(A, "commentairesPrives/c2"), { uid: "alice", film: "x", texte: "t", vis: "proches", lect: ["bob"] })));
 await t("commentaire privé au nom d'un autre", assertFails(setDoc(doc(A, "commentairesPrives/c3"), { uid: "bob", film: "x", texte: "t", vis: "amis", lect: [] })));

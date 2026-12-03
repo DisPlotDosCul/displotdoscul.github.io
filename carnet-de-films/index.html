@@ -993,6 +993,7 @@ html.aff-grand .rime-grid{grid-template-columns:1fr;}
 /* Confidentialité et amis (12 novembre) */
 .ccpriv{display:grid;gap:8px;border-top:1px dashed var(--line);padding-top:10px;margin-top:6px;font-size:14px;}
 .cpv-h{font-size:15px;}
+.cpv-bk{font-size:11px;opacity:.75;margin-top:14px;}
 .cpv-m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}
 .cpv-m .chip{justify-content:center;min-height:40px;}
 .cpv-m .chip[aria-checked="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);}
@@ -2159,7 +2160,7 @@ header.top .nuitb.aab{top:4px;}
         '<div class="plf-b">' + (CC.admin ? "" : '<button type="button" class="plf-no" data-myplay="1">🎁 Voir ma playlist</button>') + '<button type="button" class="plf-no" data-ccimport="1">📥 Importer mes films (Letterboxd, IMDb)</button></div>' +
         '<div id="ccPriv" class="ccpriv">' + privHtml() + '</div>' +
         (CC.admin ? modHtml() : "") +
-        (CC.admin ? '<div class="ccadm"><b>Sauvegarde complète</b><span class="sh-note">Tout le Ciné-club dans un fichier : films, profils, carnets, conseils, commentaires, idées, messages. <span id="ccFullLast">' + (ls("ccFullBackup") ? "Dernière : " + esc(new Date(ls("ccFullBackup")).toLocaleDateString("fr-FR")) + "." : "Jamais faite sur cet appareil.") + '</span></span><div class="plf-b"><button type="button" class="plf-ok" id="ccFull">💾 Tout sauvegarder</button></div></div>' : "") +
+        (CC.admin ? '<div class="ccadm"><b>Sauvegarde complète</b><span class="sh-note">Tout le Ciné-club dans un fichier : films, profils, carnets (privés compris), conseils, commentaires, idées, messages. <span id="ccFullLast">' + (ls("ccFullBackup") ? "Dernière complète : " + esc(new Date(ls("ccFullBackup")).toLocaleDateString("fr-FR")) + "." : "Aucune complète sur cet appareil.") + '</span></span><div class="plf-b"><button type="button" class="plf-ok" id="ccFull">💾 Tout sauvegarder</button></div></div>' : "") +
         (CC.admin ? '<div class="ccadm"><b>Importer des données</b><span class="sh-note">Un fichier préparé par Claude (films, réponses, liste, playlists). Tu verras ce qui sera ajouté ou remplacé avant toute écriture.</span><input type="file" id="ccFile" accept=".json,application/json"><div id="ccImp"></div></div>' : "");
     }
     $("lsheetBody").innerHTML = h + '<p class="sh-note" id="ccNote"></p><div class="plf-b"><button type="button" class="plf-no" data-ccclose="1">Fermer</button></div>';
@@ -2195,6 +2196,7 @@ header.top .nuitb.aab{top:4px;}
     h += '<div class="mh">Mes amis' + (am.length ? " · " + am.length : "") + '</div>' + (am.length ? '<div class="mlist">' + am.map(function(u){
         return '<button type="button" class="mrow" data-amiview="' + esc(u) + '"><b>' + esc((P[u] || {}).pseudo || "Un membre") + '</b><span>' + (CC.isAmi(u) ? "👫 ami" : "⏳ en attente") + '</span></button>'; }).join("") + '</div>'
       : '<p class="sh-note">Pour avoir des amis : Communauté › Membres, touche un membre, puis « ➕ Demander en ami ». Ton ami accepte, et c\'est fait.</p>');
+    h += '<p class="sh-note cpv-bk">Pour tout pouvoir remettre en cas de panne, Licia garde une copie de sauvegarde de la base, y compris les carnets et commentaires réservés. Elle ne s\'en sert que pour ça.</p>';
     return h;
   }
   // Enregistrer un changement de mode ou de réglage : le profil garde le mode (et ce que les règles doivent savoir),
@@ -2347,27 +2349,45 @@ header.top .nuitb.aab{top:4px;}
   }
   function hashStr(s){ var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + "-" + s.length; }
   // Sauvegarde complète de la base (hors GitHub), à ranger dans le dossier Google Drive « Sauvegardes displotdoscul ».
-  // Carnets et commentaires privés : seulement ceux que les règles laissent lire (les miens, les publics, ceux qu'on m'ouvre).
+  // Depuis les règles du 3 décembre, l'administratrice lit (sans rien pouvoir modifier) tous les carnets et commentaires réservés.
+  // Tant qu'elles ne sont pas publiées, on se rabat sur ce qu'elle a le droit de lire (les siens, les publics, ceux qu'on lui ouvre)
+  // et le message le dit en rouge : la sauvegarde n'est alors pas complète.
   function fullBackup(){
     if (!CC.admin) return;
-    var out = { date:new Date().toISOString(), collections:{} }, err = [];
+    var out = { date:new Date().toISOString(), collections:{} }, err = [], partiel = [];
     var cols = ["films", "ajouts", "profils", "conseils", "commentaires", "idees", "propositions", "messages", "signalements", "masques"];
-    function grab(name, qs){
-      return Promise.all(qs.map(function(q){ return q.get().then(function(s){ return s.docs; }, function(){ err.push(name); return []; }); })).then(function(all){
-        var o = {}; all.forEach(function(docs){ docs.forEach(function(d){ o[d.id] = d.data(); }); }); out.collections[name] = o;
+    function lire(qs){
+      return Promise.all(qs.map(function(q){ return q.get(); })).then(function(all){
+        var o = {}; all.forEach(function(s){ s.docs.forEach(function(d){ o[d.id] = d.data(); }); }); return o;
       });
+    }
+    // plans : du plus complet au plus limité ; on garde le premier que les règles acceptent.
+    function grab(name, plans){
+      var i = 0;
+      function suite(){
+        if (i >= plans.length) { err.push(name); out.collections[name] = {}; return Promise.resolve(); }
+        var k = i++;
+        return lire(plans[k]).then(function(o){ out.collections[name] = o; if (k > 0) partiel.push(name); }, suite);
+      }
+      return suite();
     }
     var car = fs.collection("carnets"), prv = fs.collection("commentairesPrives");
     note("Sauvegarde en cours…");
-    Promise.all(cols.map(function(c){ return grab(c, [fs.collection(c)]); }).concat([
-      grab("carnets", [car.where("uid", "==", CC.uid), car.where("vis", "==", "tous"), car.where("lect", "array-contains", CC.uid)]),
-      grab("commentairesPrives", [prv.where("uid", "==", CC.uid), prv.where("lect", "array-contains", CC.uid)])
+    Promise.all(cols.map(function(c){ return grab(c, [[fs.collection(c)]]); }).concat([
+      grab("carnets", [[car], [car.where("uid", "==", CC.uid), car.where("vis", "==", "tous"), car.where("lect", "array-contains", CC.uid)]]),
+      grab("commentairesPrives", [[prv], [prv.where("uid", "==", CC.uid), prv.where("lect", "array-contains", CC.uid)]])
     ])).then(function(){
-      download("cineclub-complet-" + out.date.slice(0, 10) + ".json", out);
-      ls("ccFullBackup", out.date);
+      var complet = !partiel.length && !err.length;
+      out.complet = complet; out.partiel = partiel; out.erreurs = err;
+      download("cineclub-complet-" + out.date.slice(0, 10) + (complet ? "" : "-INCOMPLET") + ".json", out);
       var n = Object.keys(out.collections).reduce(function(t, c){ return t + Object.keys(out.collections[c]).length; }, 0);
-      note("Sauvegarde téléchargée : " + n + " éléments. Glisse le fichier dans ton dossier Google Drive « Sauvegardes displotdoscul »." + (err.length ? " Non lu : " + err.filter(function(x, i){ return err.indexOf(x) === i; }).join(", ") + "." : ""), !!err.length);
-      var sp = $("ccFullLast"); if (sp) sp.textContent = "Dernière : " + new Date().toLocaleDateString("fr-FR") + ".";
+      var msg = "Sauvegarde téléchargée : " + n + " éléments.";
+      if (complet) { ls("ccFullBackup", out.date); msg += " Carnets privés et commentaires réservés compris."; var sp = $("ccFullLast"); if (sp) sp.textContent = "Dernière complète : " + new Date().toLocaleDateString("fr-FR") + "."; }
+      else {
+        if (partiel.length) msg += " Incomplète : les carnets privés et commentaires réservés des autres membres n'y sont pas, car les nouvelles règles de la base ne sont pas encore publiées (fichier « firestore.rules »).";
+        if (err.length) msg += " Non lu : " + err.join(", ") + ".";
+      }
+      note(msg + " Glisse le fichier dans ton dossier Google Drive « Sauvegardes displotdoscul ».", !complet);
     });
   }
   function download(name, obj){

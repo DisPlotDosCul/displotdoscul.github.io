@@ -171,6 +171,14 @@ le réglage change. Le fil, la Soirée ciné et « qui peut m'envoyer des consei
 est vérifié par les règles). Le déplacement se fait tout seul, au premier passage de chacun après la publication des
 règles ; avant, rien ne change et le réglage est grisé avec une explication.
 
+**Exception, pour la sauvegarde** (3 décembre 2026) : les règles laissent l'administratrice *lire* (jamais écrire ni
+supprimer) tous les carnets et tous les commentaires réservés, pour que le bouton « 💾 Tout sauvegarder » (Mon compte,
+réservé à l'administratrice) produise une sauvegarde complète, `cineclub-complet-AAAA-MM-JJ.json`, à ranger dans le
+dossier Google Drive « Sauvegardes displotdoscul ». Tant que ces règles ne sont pas publiées, le bouton se rabat sur ce
+qu'elle peut lire, le dit en rouge et nomme le fichier `…-INCOMPLET.json`. Une phrase discrète en bas de la section
+« Qui peut voir mon carnet ? » le dit aux membres. Remettre des données dans un compte se fait avec l'accès
+administrateur de Firebase (qui ne passe pas par les règles), jamais depuis le site.
+
 **Amis** : Communauté › Membres › un membre › « ➕ Demander en ami ». La demande arrive dans « Pour moi »
 (Accepter, Refuser, Voir son profil) ; une fois acceptée, chacun ajoute l'autre à sa liste (deux demandes croisées
 valent acceptation). « Retirer de mes amis » prévient l'autre. Chaque membre écrit seulement sa propre liste. Les
@@ -189,7 +197,7 @@ Licia ouvre le site (un compte dont le pseudo commence par ce prénom, s'il n'y 
 Sinon : Communauté › Membres › le membre › « Relier ».
 
 Vérifié par `tests/cineclub_confidentialite.py` (faux Firestore qui suit les filtres des requêtes) et par
-`tests/regles_firestore.mjs` (60 cas dans l'émulateur Firestore, avec le vrai fichier `firestore.rules`).
+`tests/regles_firestore.mjs` (72 cas dans l'émulateur Firestore, avec le vrai fichier `firestore.rules`).
 
 
 ## Envies = humeur, Thèmes = sujet (14 novembre 2026)

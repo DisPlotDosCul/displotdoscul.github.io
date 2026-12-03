@@ -3,6 +3,8 @@ rules_version = '2';
 // Version du 12 novembre 2026 : carnets privés (public, privé, personnalisé, bulle), amis, films ajoutés par les membres,
 // chacun modifie sa propre playlist et seulement la sienne. Pas de limite de longueur ajoutée aux textes.
 // L'administratrice est reconnue par l'empreinte SHA-256 de son adresse e-mail vérifiée : l'adresse n'est pas écrite ici.
+// Mise à jour du 3 décembre 2026 : l'administratrice peut LIRE (jamais modifier) tous les carnets et tous les commentaires
+// réservés, pour la sauvegarde complète du Ciné-club (bouton « 💾 Tout sauvegarder ») : sans cela, une panne ferait perdre les carnets privés.
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -45,8 +47,10 @@ service cloud.firestore {
     // Carnets : notes (rep), liste, questionnaire (quiz), phrase de goûts (gouts), chiffres (stats) et réglages de chacun,
     // un document par partie : « compte__partie ». Lu par son propriétaire, par tout membre si « vis » vaut « tous »,
     // sinon seulement par les comptes de « lect » (ses amis ou ses proches). Écrit par son seul propriétaire.
+    // Sauvegarde : l'administratrice les lit tous (lecture seule, elle ne peut rien y écrire ni y supprimer).
     match /carnets/{id} {
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || resource.data.vis == 'tous' || request.auth.uid in resource.data.get('lect', []));
+      allow read: if isAdmin();
       allow create, update: if signedIn() && request.resource.data.uid == request.auth.uid
         && request.resource.data.part in ['rep', 'liste', 'quiz', 'gouts', 'stats', 'reglages']
         && id == request.auth.uid + '__' + request.resource.data.part
@@ -55,9 +59,11 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
-    // Commentaires réservés à des amis ou des proches : lus par leur auteur et les comptes de « lect ».
+    // Commentaires réservés à des amis ou des proches : lus par leur auteur et les comptes de « lect »,
+    // et par l'administratrice pour la sauvegarde (lecture seule).
     match /commentairesPrives/{id} {
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || request.auth.uid in resource.data.get('lect', []));
+      allow read: if isAdmin();
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid && audience(request.resource.data.vis) && request.resource.data.lect is list;
       allow update: if signedIn() && resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid
         && audience(request.resource.data.vis) && request.resource.data.lect is list;
