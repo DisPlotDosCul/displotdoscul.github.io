@@ -2159,6 +2159,7 @@ header.top .nuitb.aab{top:4px;}
         '<div class="plf-b">' + (CC.admin ? "" : '<button type="button" class="plf-no" data-myplay="1">🎁 Voir ma playlist</button>') + '<button type="button" class="plf-no" data-ccimport="1">📥 Importer mes films (Letterboxd, IMDb)</button></div>' +
         '<div id="ccPriv" class="ccpriv">' + privHtml() + '</div>' +
         (CC.admin ? modHtml() : "") +
+        (CC.admin ? '<div class="ccadm"><b>Sauvegarde complète</b><span class="sh-note">Tout le Ciné-club dans un fichier : films, profils, carnets, conseils, commentaires, idées, messages. <span id="ccFullLast">' + (ls("ccFullBackup") ? "Dernière : " + esc(new Date(ls("ccFullBackup")).toLocaleDateString("fr-FR")) + "." : "Jamais faite sur cet appareil.") + '</span></span><div class="plf-b"><button type="button" class="plf-ok" id="ccFull">💾 Tout sauvegarder</button></div></div>' : "") +
         (CC.admin ? '<div class="ccadm"><b>Importer des données</b><span class="sh-note">Un fichier préparé par Claude (films, réponses, liste, playlists). Tu verras ce qui sera ajouté ou remplacé avant toute écriture.</span><input type="file" id="ccFile" accept=".json,application/json"><div id="ccImp"></div></div>' : "");
     }
     $("lsheetBody").innerHTML = h + '<p class="sh-note" id="ccNote"></p><div class="plf-b"><button type="button" class="plf-no" data-ccclose="1">Fermer</button></div>';
@@ -2345,6 +2346,30 @@ header.top .nuitb.aab{top:4px;}
     return errs.slice(0, 12);
   }
   function hashStr(s){ var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + "-" + s.length; }
+  // Sauvegarde complète de la base (hors GitHub), à ranger dans le dossier Google Drive « Sauvegardes displotdoscul ».
+  // Carnets et commentaires privés : seulement ceux que les règles laissent lire (les miens, les publics, ceux qu'on m'ouvre).
+  function fullBackup(){
+    if (!CC.admin) return;
+    var out = { date:new Date().toISOString(), collections:{} }, err = [];
+    var cols = ["films", "ajouts", "profils", "conseils", "commentaires", "idees", "propositions", "messages", "signalements", "masques"];
+    function grab(name, qs){
+      return Promise.all(qs.map(function(q){ return q.get().then(function(s){ return s.docs; }, function(){ err.push(name); return []; }); })).then(function(all){
+        var o = {}; all.forEach(function(docs){ docs.forEach(function(d){ o[d.id] = d.data(); }); }); out.collections[name] = o;
+      });
+    }
+    var car = fs.collection("carnets"), prv = fs.collection("commentairesPrives");
+    note("Sauvegarde en cours…");
+    Promise.all(cols.map(function(c){ return grab(c, [fs.collection(c)]); }).concat([
+      grab("carnets", [car.where("uid", "==", CC.uid), car.where("vis", "==", "tous"), car.where("lect", "array-contains", CC.uid)]),
+      grab("commentairesPrives", [prv.where("uid", "==", CC.uid), prv.where("lect", "array-contains", CC.uid)])
+    ])).then(function(){
+      download("cineclub-complet-" + out.date.slice(0, 10) + ".json", out);
+      ls("ccFullBackup", out.date);
+      var n = Object.keys(out.collections).reduce(function(t, c){ return t + Object.keys(out.collections[c]).length; }, 0);
+      note("Sauvegarde téléchargée : " + n + " éléments. Glisse le fichier dans ton dossier Google Drive « Sauvegardes displotdoscul »." + (err.length ? " Non lu : " + err.filter(function(x, i){ return err.indexOf(x) === i; }).join(", ") + "." : ""), !!err.length);
+      var sp = $("ccFullLast"); if (sp) sp.textContent = "Dernière : " + new Date().toLocaleDateString("fr-FR") + ".";
+    });
+  }
   function download(name, obj){
     var a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 1)], { type:"application/json" }));
@@ -2847,6 +2872,7 @@ header.top .nuitb.aab{top:4px;}
     if (amiA("data-amicx", CC.amiCancel, function(){ return "Demande annulée."; })) return;
     if (amiA("data-amifin", CC.amiRemove, function(n){ return n + " n'est plus dans tes amis."; })) return;
     if (t.closest("#ccOut")) { auth.signOut(); return; }
+    if (t.closest("#ccFull")) { fullBackup(); return; }
     if (t.closest("#ccBackup")) { if (IMP) { download("cineclub-sauvegarde-" + new Date().toISOString().slice(0, 10) + ".json", IMP.prev); note("Sauvegarde téléchargée. Tu peux maintenant importer."); } return; }
     if (t.closest("#ccImpGo")) { runImport(); return; }
     if (t.closest("#ccImpNo")) { IMP = null; $("ccImp").innerHTML = ""; note("Import annulé, rien n'a été écrit."); return; }
