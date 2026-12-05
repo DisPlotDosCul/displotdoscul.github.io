@@ -1175,6 +1175,16 @@ html.xp-on body{overflow:hidden;}
 .lot-c,.lot-d{display:flex;flex-wrap:wrap;gap:6px;}
 .lot-pend summary{cursor:pointer;color:var(--muted);font-size:13.5px;padding:4px 0;}
 .lot-foot{position:sticky;bottom:-12px;background:var(--paper);padding:8px 0 2px;display:grid;gap:6px;}
+.duel-panel{max-height:82vh;max-height:82svh;z-index:60;}
+.du-q{margin:0;font:600 17px/1.25 var(--font);}
+.du-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.du-c{display:grid;gap:5px;justify-items:center;align-content:start;text-align:center;padding:8px 8px 10px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;min-height:44px;}
+.du-c:hover,.du-c:focus-visible{border-color:var(--ink);}
+.du-c b{font:600 15px/1.2 var(--font);overflow-wrap:anywhere;}
+.du-c small{color:var(--muted);font-size:12.5px;line-height:1.25;}
+.du-p{width:100%;max-width:140px;aspect-ratio:2/3;border-radius:10px;background:linear-gradient(160deg,var(--paper),var(--line)) center/cover no-repeat;}
+.du-acts{display:flex;flex-wrap:wrap;gap:8px;}
+.du-sum{min-height:1.4em;}
 .xp-imp+.xp-imp{margin-top:-6px;}
 .st-tile.wide{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 
@@ -4867,7 +4877,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // LAY_X : pour chaque page, le bouton « Fermer » qui sait la refermer proprement ("" : on la cache simplement).
   var LAY = { stack:[], skip:0 };
   var LAY_X = { lsheet:"[data-ccclose]", sheet:"#envClose", rsheet:"#rsClose", ssheet:"#shClose", vsheet:"#vClose", xp:"[data-xpclose]", sky:"#skyClose", drift:"#drClose",
-    qzPanel:"[data-qzclose]", impPanel:"[data-impclose]", lotPanel:"[data-lotclose]", appPanel:"[data-appx]", ntPanel:"" };
+    qzPanel:"[data-qzclose]", impPanel:"[data-impclose]", lotPanel:"[data-lotclose]", duelPanel:"[data-duelclose]", appPanel:"[data-appx]", ntPanel:"" };
   function layOpenNow(id){ var e = $(id); return !!e && !e.hidden; }
   function layClose(id){
     var e = $(id); if (!e || e.hidden) return;
@@ -5339,7 +5349,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     // Cinq réponses (15 novembre) : « Ça dépend » revenait trop souvent et n'apprenait rien.
     var n = Object.keys(answers).filter(function(id){ return answers[id] && answers[id].note10; }).length;
     var head = '<div class="nt-h"><b>Boussole cinéma</b><button type="button" class="nt-x nt-xl" data-qzclose="1" aria-label="Fermer">✕ Fermer</button></div>';
-    var foot = '<div class="qz-acts"><button type="button" class="chip" data-qzxp="1">⚡ Mode express</button><button type="button" class="chip" data-qzlot="1">✍ Ajouter plusieurs films</button><button type="button" class="chip" data-qzimp="1">📥 Importer Letterboxd ou IMDb</button></div>' +
+    var foot = '<div class="qz-acts"><button type="button" class="chip" data-qzxp="1">⚡ Mode express</button><button type="button" class="chip" data-qzlot="1">✍ Ajouter plusieurs films</button><button type="button" class="chip" data-qzduel="1">⚖️ Départager mes films</button><button type="button" class="chip" data-qzimp="1">📥 Importer Letterboxd ou IMDb</button></div>' +
       '<p class="id-n">Boussole précise à <b>' + boussolePct(n) + ' %</b> · ' + n + ' film' + (n > 1 ? "s" : "") + ' noté' + (n > 1 ? "s" : "") + '. Les estimations apparaissent à partir de ' + RECO_MIN_QUIZ + ' films notés avec ce questionnaire, ou ' + RECO_MIN + ' sans.</p>';
     var mode = QZ_MODE || (qzDone(saved) ? "fait" : "q1");
     if (mode === "fait") return head +
@@ -5368,6 +5378,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (t.closest("[data-qzxp]")) { p.hidden = true; xpOpen(); return; }
     if (t.closest("[data-qzimp]")) { p.hidden = true; impOpen(); return; }
     if (t.closest("[data-qzlot]")) { p.hidden = true; lotOpen(); return; }
+    if (t.closest("[data-qzduel]")) { p.hidden = true; duelOpen(); return; }
     var md = t.closest("[data-qzmode]"); if (md) { QZ_MODE = md.dataset.qzmode; QZ = Object.assign({}, (CC.me && CC.me.quiz) || {}); p.innerHTML = qzHtml(); p.scrollTop = 0; return; }
     if (t.closest("[data-qzmore]")) { qzPick(true); qzPaint(); return; }
     // Un film du tirage : la réponse s'enregistre tout de suite, « Pas vu » compris.
@@ -5709,8 +5720,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   var XP = { q:[], i:0, hist:[], n:0, invite:null, reward:false }, XP_GUEST = "ccXpInviteV1";
   document.body.insertAdjacentHTML("beforeend", '<section class="xp" id="xp" role="dialog" aria-modal="true" aria-labelledby="xpTitle" hidden><div class="xp-wrap">' +
     '<header class="xp-head"><h2 id="xpTitle">Express</h2><button type="button" class="xp-x" data-xpclose="1">Fermer</button></header><div id="xpBody"></div></div></section>');
-  function xpPosterInto(id){
-    var el = document.querySelector('#xpBody .xp-poster[data-id="' + CSS.escape(id) + '"]'); if (!el) return;
+  function xpPosterInto(id, root){
+    var el = document.querySelector((root || "#xpBody .xp-poster") + '[data-id="' + CSS.escape(id) + '"]'); if (!el) return;
     var put = function(r){ if (r && r.poster && el.isConnected) { el.style.backgroundImage = 'url("https://image.tmdb.org/t/p/w342' + r.poster + '")'; el.classList.add("on"); } };
     if (IMG_C[id] && IMG_C[id].poster !== undefined) { put(IMG_C[id]); return; }
     if (!IMG_P[id] || (IMG_C[id] && IMG_C[id].poster === undefined)) IMG_P[id] = tmdbFind(films[id]).then(function(r){ IMG_C[id] = r || { p:[], poster:"" }; try { localStorage.setItem(IMG_KEY, JSON.stringify(IMG_C)); } catch (e) {} return IMG_C[id]; }, function(){ delete IMG_P[id]; return null; });
@@ -6212,6 +6223,122 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       var ta = $("lotTxt"); if (ta) ta.value = LOT.text; lotPaint(); return;
     }
     if (t.dataset.lotpendx) { var pid = t.dataset.lotpendx; delete answers[pid]; keepLocal(); save(pid, null); setTimeout(lotPaint, 60); return; }
+  });
+
+  // ---- Départager mes films : deux films notés presque pareil, lequel préfères-tu ? (idée 21, 5 décembre) ----
+  // Deux films que la personne a notés à 0,5 près : elle choisit celui qu'elle préfère, et leurs notes se rangent dans cet ordre en
+  // bougeant d'un cheveu (jamais plus de 0,4 ; rien ne bouge quand l'ordre était déjà bon). « Autant l'un que l'autre » les met à égalité.
+  // Un couple déjà posé ne revient pas (gardé sur cet appareil seulement) ; « Annuler » remet les deux notes d'avant.
+  document.body.insertAdjacentHTML("beforeend", '<div class="nt-panel duel-panel" id="duelPanel" role="dialog" aria-label="Départager mes films" hidden></div>');
+  var DU = { pair:null, hist:[], n:0, moved:0, msg:"", last:[], dirty:false }, DU_KEY = "ccDuelsV1-";
+  function duelKey(a, b){ return a < b ? a + "|" + b : b + "|" + a; }
+  function duelMem(){ try { return JSON.parse(localStorage.getItem(DU_KEY + ((window.CC && CC.uid) || "invite")) || "{}") || {}; } catch (e) { return {}; } }
+  function duelMemSave(m){
+    var ks = Object.keys(m);
+    if (ks.length > 600) ks.sort(function(x, y){ return m[x] - m[y]; }).slice(0, ks.length - 600).forEach(function(x){ delete m[x]; });
+    try { localStorage.setItem(DU_KEY + ((window.CC && CC.uid) || "invite"), JSON.stringify(m)); } catch (e) {}
+  }
+  function duelRated(){
+    var mine = myRep();
+    return Object.keys(mine).filter(function(id){ var a = mine[id], f = films[id]; return a && f && f.t && a.note10 > 0 && a.etat !== "pas_vu" && !xpEpisode(f); });
+  }
+  function duelPick(){
+    var mine = myRep(), mem = duelMem(), ids = duelRated(), pairs = [], w = [], tot = 0;
+    ids.sort(function(x, y){ return mine[y].note10 - mine[x].note10 || (x < y ? -1 : 1); });
+    for (var i = 0; i < ids.length; i++) {
+      for (var j = i + 1; j < ids.length; j++) {
+        var d = mine[ids[i]].note10 - mine[ids[j]].note10;
+        if (d > .5 + 1e-9) break;
+        if (mem[duelKey(ids[i], ids[j])]) continue;
+        // Un couple de notes égales vaut plus qu'un couple à 0,5 d'écart ; un film qui vient d'être posé attend un peu.
+        var r = DU.last.indexOf(ids[i]) >= 0 || DU.last.indexOf(ids[j]) >= 0;
+        var x = (d < .05 ? 3 : d < .25 ? 2 : 1) * (r ? .15 : 1);
+        pairs.push([ids[i], ids[j]]); w.push(x); tot += x;
+      }
+    }
+    if (!pairs.length) return null;
+    var pick = Math.random() * tot, k = 0;
+    while (k < pairs.length - 1 && (pick -= w[k]) > 0) k++;
+    var p = pairs[k]; return Math.random() < .5 ? p : [p[1], p[0]];
+  }
+  // Les nouvelles notes, en dixièmes. Le préféré passe devant d'au moins 0,2 ; chacun bouge de la moitié du chemin.
+  function duelNotes(wn, ln, tie){
+    var w = Math.round(wn * 10), l = Math.round(ln * 10), LO = 10, HI = 100;
+    if (tie) { var m = Math.round((w + l) / 2); return [m, m]; }
+    var need = 2 - (w - l); if (need <= 0) return [w, l];
+    var up = Math.ceil(need / 2), dn = need - up;
+    if (w + up > HI) { dn += w + up - HI; up = HI - w; }
+    if (l - dn < LO) { up += LO - (l - dn); dn = l - LO; }
+    return [Math.min(HI, w + up), Math.max(LO, l - dn)];
+  }
+  function duelSet(id, note10){
+    var prev = answers[id] ? Object.assign({}, answers[id]) : null, a = Object.assign({}, prev || { etat:"vu" });
+    a.note10 = note10; answers[id] = pack(a); RECO.sig = ""; save(id, prev);
+  }
+  // kind : "win" (win = film préféré), "tie" (autant l'un que l'autre), "skip" (passer)
+  function duelAct(kind, win){
+    var p = DU.pair; if (!p) return;
+    var mine = myRep(), a = p[0], b = p[1], was = [mine[a].note10, mine[b].note10], to = was.slice();
+    if (kind === "win") { var lose = win === a ? b : a, nn = duelNotes(mine[win].note10, mine[lose].note10, false); to[p.indexOf(win)] = nn[0] / 10; to[p.indexOf(lose)] = nn[1] / 10; }
+    else if (kind === "tie") { var m = duelNotes(was[0], was[1], true)[0] / 10; to = [m, m]; }
+    var changed = [0, 1].filter(function(i){ return to[i] !== was[i]; });
+    changed.forEach(function(i){ duelSet(p[i], to[i]); });
+    var mem = duelMem(); mem[duelKey(a, b)] = Date.now(); duelMemSave(mem);
+    DU.hist.push({ p:p, was:was, kind:kind, ch:changed.length });
+    if (kind !== "skip") DU.n++;
+    DU.moved += changed.length; if (changed.length) DU.dirty = true;
+    DU.msg = kind === "skip" ? "" : changed.length ? changed.map(function(i){ return films[p[i]].t + " " + fmtN(was[i]) + " → " + fmtN(to[i]); }).join(" · ") : "Tes notes disaient déjà ça.";
+    DU.last = p.slice(); DU.pair = duelPick(); duelPaint(true);
+  }
+  function duelUndo(){
+    var h = DU.hist.pop(); if (!h) return;
+    [0, 1].forEach(function(i){ var cur = (myRep()[h.p[i]] || {}).note10; if (cur !== h.was[i]) duelSet(h.p[i], h.was[i]); });
+    var mem = duelMem(); delete mem[duelKey(h.p[0], h.p[1])]; duelMemSave(mem);
+    if (h.kind !== "skip") DU.n--; DU.moved -= h.ch;
+    DU.pair = h.p; DU.last = []; DU.msg = "Annulé."; duelPaint(true);
+  }
+  function duelCard(id){
+    var f = films[id];
+    return '<button type="button" class="du-c" data-duelpick="' + esc(id) + '"><span class="du-p" data-id="' + esc(id) + '" aria-hidden="true"></span><b>' + esc(f.t) + '</b><small>' + esc([f.y, f.d].filter(Boolean).join(" · ")) + '</small></button>';
+  }
+  function duelSum(){ return [DU.msg, DU.n ? DU.n + " duel" + (DU.n > 1 ? "s" : "") : ""].filter(Boolean).join(" · "); }
+  function duelBodyHtml(){
+    var p = DU.pair;
+    if (!p) return '<p class="id-n">' + (duelRated().length < 2 ? "Note au moins deux films pour pouvoir les départager." : "Plus de duel à proposer pour l'instant : les films notés presque pareil ont tous été départagés.") + '</p>' +
+      (duelSum() ? '<p class="id-n du-sum" role="status">' + esc(duelSum()) + '</p>' : "") +
+      '<div class="du-acts">' + (DU.hist.length ? '<button type="button" class="chip" data-duelundo="1">← Annuler</button>' : "") + '<button type="button" class="chip" data-duelxp="1">⚡ Mode express</button></div>';
+    return '<p class="du-q">Lequel préfères-tu ?</p><div class="du-g">' + duelCard(p[0]) + duelCard(p[1]) + '</div>' +
+      '<div class="du-acts"><button type="button" class="chip" data-dueltie="1">Autant l\'un que l\'autre</button><button type="button" class="chip" data-duelskip="1">Passer</button>' +
+      (DU.hist.length ? '<button type="button" class="chip" data-duelundo="1">← Annuler</button>' : "") + '</div>' +
+      '<p class="id-n du-sum" role="status">' + esc(duelSum()) + '</p>';
+  }
+  function duelPaint(focus){
+    var b = $("duelBody"); if (!b) return;
+    b.innerHTML = duelBodyHtml();
+    (DU.pair || []).forEach(function(id){ xpPosterInto(id, "#duelPanel .du-p"); });
+    if (focus) { var c = b.querySelector(".du-c") || b.querySelector(".chip"); if (c) c.focus({ preventScroll:true }); }
+  }
+  function duelOpen(){
+    if (GUEST || (window.CC && CC.view)) { setStatus("Reviens à ton carnet pour départager tes films.", true); return; }
+    DU = { pair:null, hist:[], n:0, moved:0, msg:"", last:[], dirty:false };
+    DU.pair = duelPick();
+    $("duelPanel").innerHTML = '<div class="nt-h"><b>Départager mes films</b><button type="button" class="nt-x nt-xl" data-duelclose="1" aria-label="Fermer">✕ Fermer</button></div><div id="duelBody"></div>';
+    $("duelPanel").hidden = false; duelPaint(true);
+  }
+  if (window.CC) CC.openDuel = duelOpen;
+  $("duelPanel").addEventListener("click", function(ev){
+    var t = ev.target.closest("button"); if (!t) return;
+    if (t.dataset.duelclose) {
+      $("duelPanel").hidden = true;
+      if (DU.dirty) { DU.dirty = false; RECO.sig = ""; renderAll(); }
+      if (DU.n) toast(DU.n + " duel" + (DU.n > 1 ? "s" : "") + " : " + (DU.moved > 0 ? DU.moved + " note" + (DU.moved > 1 ? "s" : "") + " ajustée" + (DU.moved > 1 ? "s" : "") : "tes notes disaient déjà ça") + ".");
+      return;
+    }
+    if (t.dataset.duelpick) { duelAct("win", t.dataset.duelpick); return; }
+    if (t.dataset.dueltie) { duelAct("tie"); return; }
+    if (t.dataset.duelskip) { duelAct("skip"); return; }
+    if (t.dataset.duelundo) { duelUndo(); return; }
+    if (t.dataset.duelxp) { t.closest("#duelPanel").querySelector("[data-duelclose]").click(); xpOpen(); return; }
   });
 
   // ---- Soirée ciné : des films qu'aucun de vous n'a vus, et que tout le monde devrait aimer ----

@@ -1,5 +1,5 @@
-"""Quitter une page ouverte (idée 31, 5 décembre 2026) : Mon compte, film au hasard, Express, Boussole, Ciel et Dérive
-se referment avec leur bouton « Fermer », avec Échap et avec le bouton Retour du téléphone, sans quitter le Ciné-club,
+"""Quitter une page ouverte (idée 31, 5 décembre 2026) : Mon compte, film au hasard, Express, Boussole, Ciel, Dérive,
+« Ajouter plusieurs films » et « Départager mes films » se referment avec leur bouton « Fermer », avec Échap et avec le bouton Retour du téléphone, sans quitter le Ciné-club,
 et sans laisser d'étape en trop dans l'historique."""
 from pathlib import Path
 
@@ -16,6 +16,8 @@ PAGES = {
     "Boussole": (["#ccMoreB", "#ccQuiz"], "#qzPanel", "#qzPanel [data-qzclose]"),
     "Ciel": (["#ccMoreB", "#skyToggle"], "#sky", "#skyClose"),
     "Dérive": (["#ccMoreB", "#drToggle"], "#drift", "#drClose"),
+    "Ajouter plusieurs films": (["#ccMoreB", "#ccQuiz", "#qzPanel [data-qzlot]"], "#lotPanel", "#lotPanel [data-lotclose]"),
+    "Départager mes films": (["#ccMoreB", "#ccQuiz", "#qzPanel [data-qzduel]"], "#duelPanel", "#duelPanel [data-duelclose]"),
 }
 
 
