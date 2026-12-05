@@ -1053,7 +1053,7 @@ html.aff-calme .ccg-on{transition:none;}
 .aamenu .aa-app{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,var(--paper));}
 .ch-app{justify-self:center;margin-top:2px;border:1.5px solid currentColor;border-radius:99px;background:transparent;color:inherit;font:600 14px/1.2 var(--font);padding:9px 16px;cursor:pointer;opacity:.85;}
 .ch-app[hidden]{display:none;}
-#appPanel{z-index:60;}
+#appPanel{z-index:61;}
 .app-st{margin:0;padding-left:22px;display:grid;gap:8px;line-height:1.45;}
 .nt-panel{position:fixed;right:10px;left:10px;bottom:12px;max-width:440px;margin-left:auto;max-height:70vh;overflow:auto;z-index:41;display:grid;gap:8px;
   background:var(--paper);color:var(--ink);border:2px solid var(--k-b-C8963A);border-radius:16px;padding:12px 14px;box-shadow:0 8px 30px rgba(44,34,48,.3);}
@@ -1103,7 +1103,7 @@ section[data-auto="classement"] .seg button{font-size:12px;padding:7px 8px;}
 section[data-auto="classement"] .acts > button{font-size:12px;padding:6px 8px;min-height:0;}
 section[data-auto="classement"] .stars button{transform:scale(.88);}
 
-.qz-panel{gap:10px;}
+.qz-panel{gap:10px;z-index:61;}
 /* Mode express : une carte, quatre gros boutons, la suivante arrive aussitôt. */
 .xp{position:fixed;inset:0;z-index:44;overflow:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink);padding:max(14px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));}
 .xp[hidden]{display:none;}
@@ -1157,12 +1157,12 @@ html.xp-on body{overflow:hidden;}
 .soi-who{display:flex;flex-wrap:wrap;gap:6px;}
 .soi-f span{display:grid;gap:2px;}
 .soi-est{color:var(--muted);font-size:12px;}
-.imp-panel{max-height:60vh;}
+.imp-panel{max-height:60vh;z-index:61;}
 .imp-file{display:inline-grid;place-items:center;min-height:46px;border:1.5px dashed var(--line);border-radius:12px;padding:0 16px;cursor:pointer;font:600 15px/1 var(--font);}
 .imp-file input{position:absolute;opacity:0;width:1px;height:1px;}
 .imp-sum{margin:0;font-size:15px;}
 .imp-miss summary{cursor:pointer;color:var(--muted);font-size:13.5px;}
-.lot-panel{max-height:78vh;max-height:78svh;z-index:60;}
+.lot-panel{max-height:78vh;max-height:78svh;z-index:61;}
 .lot-panel textarea{width:100%;box-sizing:border-box;min-height:112px;}
 .lot-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;}
 .lot-r{display:grid;grid-template-columns:1fr auto auto;gap:2px 8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:6px 6px 6px 10px;font-size:14.5px;}
@@ -1189,13 +1189,14 @@ html.xp-on body{overflow:hidden;}
 .mpl-q{font-size:13.5px;color:var(--muted);}
 .mplb .np{display:flex;flex:1 1 100%;}
 .mplb .np-in{flex:1 1 auto;min-width:0;}
-.mpl-offer{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:61;max-width:520px;margin:0 auto;display:grid;gap:8px;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 8px 30px rgba(0,0,0,.28);}
+.mpl-offer{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:62;max-width:520px;margin:0 auto;display:grid;gap:8px;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 8px 30px rgba(0,0,0,.28);}
 .mo-t{margin:0;font:600 15px/1.3 var(--font);}
 .mo-c{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
 .mo-c .np{display:flex;flex:1 1 100%;}
 .mo-c .np-in{flex:1 1 auto;min-width:0;}
 .tri .chip{padding:7px 11px;}
-.duel-panel{max-height:82vh;max-height:82svh;z-index:60;}
+/* Les pages posées sur la liste passent devant le bouton flottant « ✕ Fermer » (z-index 60), qui les recouvrait. */
+.duel-panel{max-height:82vh;max-height:82svh;z-index:61;}
 .du-q{margin:0;font:600 17px/1.25 var(--font);}
 .du-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .du-c{display:grid;gap:5px;justify-items:center;align-content:start;text-align:center;padding:8px 8px 10px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;min-height:44px;}
@@ -1205,6 +1206,11 @@ html.xp-on body{overflow:hidden;}
 .du-p{width:100%;max-width:140px;aspect-ratio:2/3;border-radius:10px;background:linear-gradient(160deg,var(--paper),var(--line)) center/cover no-repeat;}
 .du-acts{display:flex;flex-wrap:wrap;gap:8px;}
 .du-sum{min-height:1.4em;}
+.vie-bar{height:4px;border-radius:3px;background:var(--line);overflow:hidden;}
+.vie-bar i{display:block;height:100%;border-radius:3px;background:var(--k-b-C8963A);transition:width .2s;}
+.vie-panel textarea{width:100%;box-sizing:border-box;min-height:5.5em;}
+.vie-s{font-size:12px;line-height:1.3;color:var(--muted);text-align:left;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+.vie-tag{display:inline-block;padding:6px 11px;border-radius:99px;font:600 13.5px/1.2 var(--font);background:var(--k-s-F9E3A8);color:var(--k-s-4A3300);border:1.5px solid var(--k-b-C8963A);}
 .xp-imp+.xp-imp{margin-top:-6px;}
 .st-tile.wide{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 
@@ -2125,6 +2131,15 @@ header.top .nuitb.aab{top:4px;}
   CC.setPart = function(part, v){
     if (!moved(CC.uid)) { var o = {}; o[part] = v; return fs.collection("profils").doc(CC.uid).update(o); }
     return cref(part).set(Object.assign({ uid:CC.uid, part:part, data:v }, CC.visOf(part)), { merge:true });
+  };
+  // Une réponse très personnelle (le quiz « Films qui me ressemblent ») : rangée dans mes réglages, que moi seul peux lire.
+  CC.setPrive = function(key, v){
+    var r = cref("reglages"), FP = firebase.firestore.FieldPath;
+    return r.update(new FP("data", key), v).catch(function(e){
+      if (!e || e.code !== "not-found") throw e;
+      var o = {}; o[key] = v;
+      return r.set({ uid:CC.uid, part:"reglages", vis:"moi", lect:[], data:o }, { merge:true });
+    });
   };
   // « reponses » et « maliste » : ranges dans le profil de la personne connectée, vus par le carnet comme des collections.
   function perUser(field){
@@ -3690,6 +3705,7 @@ header.top .nuitb.aab{top:4px;}
       out.forEach(function(f, i){ f._i = i; });
       return out;
     }
+    if (s.auto === "ressemble") { vieFilms().forEach(function(f){ out.push(f); }); return out; }
     if (s.auto === "mpl") {
       var PF0 = (mplOf(s.plid) || {}).f || {};
       Object.keys(PF0).forEach(function(id){
@@ -3720,7 +3736,7 @@ header.top .nuitb.aab{top:4px;}
     out.forEach(function(f, i){ f._i = i; });
     return out;
   }
-  function touchesAuto(before, after){ return before !== after && (AUTO[before] || AUTO[after] || (AUTO.meilleures && isSeen(before) !== isSeen(after))); }
+  function touchesAuto(before, after){ return before !== after && (AUTO[before] || AUTO[after] || ((AUTO.meilleures || AUTO.ressemble) && isSeen(before) !== isSeen(after))); }
 
   // Ordre « du mieux au moins bien » : les films pas vus d'abord, selon l'estimation ; puis les films vus, selon ta note.
   function tasteSort(list){
@@ -4705,7 +4721,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       (list.length > 1 ? '<button type="button" class="shb shd" data-rndsec="' + esc(s.id) + '" aria-label="Un film au hasard dans cette liste" title="Un film au hasard dans cette liste">🎲</button>' : "") +
       (fam ? '<div class="s-kick" style="color:' + famInk(fam) + '">' + famIcon(fam.id) + esc(fLabel(fam)) + '</div>' : "") +
       '<h2>' + esc(sTitre(s)) + '</h2>' +
-      '<div class="n" data-count="' + esc(s.id) + '"></div>' + subHtml + triHtml(s, empty ? 0 : list.length) + mplHeadHtml(s) + '</div>' + (empty ? '<p class="vide">' + esc(empty) + '</p>' : body) +
+      '<div class="n" data-count="' + esc(s.id) + '"></div>' + subHtml + triHtml(s, empty ? 0 : list.length) + mplHeadHtml(s) + vieHeadHtml(s) + '</div>' + (empty ? '<p class="vide">' + esc(empty) + '</p>' : body) +
       (s.auto === "conseils" ? plExtraHtml(s) : "") + (s.id === "ajouts-membres" ? ajPanelHtml() : "") + '</section>';
   }
 
@@ -5040,7 +5056,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // LAY_X : pour chaque page, le bouton « Fermer » qui sait la refermer proprement ("" : on la cache simplement).
   var LAY = { stack:[], skip:0 };
   var LAY_X = { lsheet:"[data-ccclose]", sheet:"#envClose", rsheet:"#rsClose", ssheet:"#shClose", vsheet:"#vClose", xp:"[data-xpclose]", sky:"#skyClose", drift:"#drClose",
-    qzPanel:"[data-qzclose]", impPanel:"[data-impclose]", lotPanel:"[data-lotclose]", duelPanel:"[data-duelclose]", appPanel:"[data-appx]", ntPanel:"" };
+    qzPanel:"[data-qzclose]", impPanel:"[data-impclose]", lotPanel:"[data-lotclose]", duelPanel:"[data-duelclose]", viePanel:"[data-vieclose]", appPanel:"[data-appx]", ntPanel:"" };
   function layOpenNow(id){ var e = $(id); return !!e && !e.hidden; }
   function layClose(id){
     var e = $(id); if (!e || e.hidden) return;
@@ -5513,7 +5529,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     // Cinq réponses (15 novembre) : « Ça dépend » revenait trop souvent et n'apprenait rien.
     var n = Object.keys(answers).filter(function(id){ return answers[id] && answers[id].note10; }).length;
     var head = '<div class="nt-h"><b>Boussole cinéma</b><button type="button" class="nt-x nt-xl" data-qzclose="1" aria-label="Fermer">✕ Fermer</button></div>';
-    var foot = '<div class="qz-acts"><button type="button" class="chip" data-qzxp="1">⚡ Mode express</button><button type="button" class="chip" data-qzlot="1">✍ Ajouter plusieurs films</button><button type="button" class="chip" data-qzduel="1">⚖️ Départager mes films</button><button type="button" class="chip" data-qzimp="1">📥 Importer Letterboxd ou IMDb</button></div>' +
+    var foot = '<div class="qz-acts"><button type="button" class="chip" data-qzxp="1">⚡ Mode express</button><button type="button" class="chip" data-qzlot="1">✍ Ajouter plusieurs films</button><button type="button" class="chip" data-qzduel="1">⚖️ Départager mes films</button><button type="button" class="chip" data-qzvie="1">🪞 Films qui me ressemblent</button><button type="button" class="chip" data-qzimp="1">📥 Importer Letterboxd ou IMDb</button></div>' +
       '<p class="id-n">Boussole précise à <b>' + boussolePct(n) + ' %</b> · ' + n + ' film' + (n > 1 ? "s" : "") + ' noté' + (n > 1 ? "s" : "") + '. Les estimations apparaissent à partir de ' + RECO_MIN_QUIZ + ' films notés avec ce questionnaire, ou ' + RECO_MIN + ' sans.</p>';
     var mode = QZ_MODE || (qzDone(saved) ? "fait" : "q1");
     if (mode === "fait") return head +
@@ -5543,6 +5559,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (t.closest("[data-qzimp]")) { p.hidden = true; impOpen(); return; }
     if (t.closest("[data-qzlot]")) { p.hidden = true; lotOpen(); return; }
     if (t.closest("[data-qzduel]")) { p.hidden = true; duelOpen(); return; }
+    if (t.closest("[data-qzvie]")) { p.hidden = true; vieOpen(); return; }
     var md = t.closest("[data-qzmode]"); if (md) { QZ_MODE = md.dataset.qzmode; QZ = Object.assign({}, (CC.me && CC.me.quiz) || {}); p.innerHTML = qzHtml(); p.scrollTop = 0; return; }
     if (t.closest("[data-qzmore]")) { qzPick(true); qzPaint(); return; }
     // Un film du tirage : la réponse s'enregistre tout de suite, « Pas vu » compris.
@@ -6505,6 +6522,271 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (t.dataset.duelxp) { t.closest("#duelPanel").querySelector("[data-duelclose]").click(); xpOpen(); return; }
   });
 
+  // ---- Films qui me ressemblent : un quiz sur la personne, puis des « lequel te ressemble ? » (idée 13, 5 décembre) ----
+  // Les réponses (caractère, loisirs, travail, amour, famille, situations, goûts de cinéma, quelques mots libres) pèsent sur des thèmes ;
+  // chaque film porte des thèmes par ses mots-clés du catalogue et par son résumé. Les films pas encore vus sont rangés du plus au moins ressemblant.
+  // Rien n'est partagé : le profil (poids des thèmes et mots libres, jamais les phrases) est rangé dans « réglages », lisible par soi seul,
+  // et sur l'appareil quand les règles ne sont pas publiées.
+  var VIE_F = [
+    ["cirque", "le cirque et la danse", ["cirque", "danse"], /cirque|acrobat|trapez|clown|danseu|danse|choregraph|ballet|funambul|jongl|contorsion|saltimbanqu|forain|chapiteau|equilibr/],
+    ["mer", "la mer et les profondeurs", ["ocean", "plongee", "iles", "sirenes"], /\bmers?\b|ocean|plong|sirene|marin|naufrag|\biles?\b|poisson|baleine|dauphin|apnee|sous-marin|plage|pecheu|bateau|navire|voilier|requin|abysse/],
+    ["musique", "la musique", ["musique"], /musicien|musique|chanteu|chanson|orchestre|concert|jazz|pianiste|violon|compositeur|opera|guitar|rappeu|groupe de rock/],
+    ["nature", "la nature et les animaux", [], /foret|montagne|\bnature\b|animal|animaux|campagne|\bferme\b|jardin|desert|riviere|sauvage|volcan|cheval|chevaux|\bloups?\b|\bours\b|oiseau|paysan|\bbois\b/],
+    ["sport", "le sport et l'exploit", ["exploits"], /\bsport|boxe|boxeu|champion|marathon|football|basket|escalad|alpinis|nageu|natation|gymnast|olympi|coureu|cycliste|\bsurf|skate|entraineur|\bmatch\b|athlete/],
+    ["fete", "la fête et les bandes d'amis", [], /fete|soiree|bande d'amis|copains|bande de potes|festival|\bbal\b|boite de nuit|night-club|mariage|vacances|colocation|\bpotes\b/],
+    ["reve", "les rêves et l'étrange", ["reve", "conte", "transformations"], /\breves?\b|onirique|surreal|fantast|magique|\bfee\b|etrange|hallucin|cauchemar|imaginaire|monde parallele|enchant|sorcier|sorciere|\bmagie\b/],
+    ["humour", "l'humour", ["humour-absurde", "comedie", "absurde"], /comique|humour|drole|burlesque|satire|parodie|farce|hilarant|pitre/],
+    ["amour", "l'amour", ["amour", "doux"], /amour|amoureu|couple|passion|romance|liaison|idylle|seduction|coup de foudre|epous|fiance|amant|maitresse/],
+    ["famille", "la famille", ["famille"], /famille|\bmeres?\b|\bperes?\b|\bfils\b|\bfilles?\b|\bfreres?\b|\bsoeurs?\b|parents|grand-mere|grand-pere|heritage|fratrie|\bmari\b|\bepouse\b|oncle|tante/],
+    ["enfance", "l'enfance", ["enfance", "enfants-inquietants"], /enfant|enfance|gamin|adolescen|\bados?\b|ecole|college|lycee|grandir|jeunesse|ecolier|orphelin|\bgosses?\b|\bbebes?\b/],
+    ["societe", "la société et la justice", ["societe", "injustice", "histoire-vraie"], /societe|classe sociale|pauvret|\bpauvres?\b|travailleu|ouvrier|immigr|racis|justice|proces|prison|banlieue|chomage|exclu|inegalit|misere|corrupt/],
+    ["histoire", "l'histoire", ["histoire", "histoire-vraie", "retro"], /guerre|resistance|nazi|revolution|empire|moyen age|siecle|histoire vraie|\broi\b|reine|colonial|occupation|soldat|bataille|dictat|totalitaire/],
+    ["science", "la science et le futur", ["sf", "temps"], /science|futur|robot|espace|planete|extraterrest|laboratoire|savant|scientifique|intelligence artificielle|clone|\bmachine|vaisseau|\balien|galax|cyber|virtuel|simulation/],
+    ["sombre", "le sombre et le frisson", ["horreur", "malaise", "violence", "paranoia", "enfants-inquietants"], /horreur|meurtre|tueur|crime|\bsang\b|\bpeur\b|angoisse|hant|serial|assassin|cadavre|terreur|massacre|torture|sinistre|menace|macabre/],
+    ["folie", "la folie et les obsessions", ["folie", "obsession", "doubles", "paranoia"], /folie|\bfous?\b|\bfolles?\b|obsess|paranoia|schizo|delire|identite|psychose|troubles mentaux|dedoublement|\bdoubles?\b|hantise|perd la tete|derange/],
+    ["marginaux", "les marginaux", ["marginaux"], /marginal|\bexclu|\bsdf\b|vagabond|clochard|outsider|rejet|handicap|solitaire|paria|mendiant|sans-abri|ostracis|banni/],
+    ["solitude", "la solitude", ["contemplatif"], /\bseul\b|\bseule\b|solitude|isole|isolement|ermite|solitaire|exil|abandonn|silence|reclus|cloitre/],
+    ["nostalgie", "la nostalgie et le temps qui passe", ["retro", "temps"], /souvenir|nostalgi|\bpasse\b|memoire|vieillesse|\bvieux\b|vieille|vieillir|deuil|disparu|autrefois|jadis|retrouvailles|fantome/],
+    ["voyage", "le voyage et la route", ["iles", "exploits"], /voyage|\broute\b|road movie|traverse|periple|tour du monde|migrat|aventurier|expedition|\btrain\b|fugue|s'enfuit|evasion|escapade/],
+    ["art", "les artistes et la création", ["couleurs", "neons", "animation"], /peintre|peinture|artiste|photograph|cineaste|theatre|tableau|sculpt|ecrivain|poete|musee|dessin|\bacteur\b|\bactrice\b|comedien|realisateur|tournage/],
+    ["recommencer", "recommencer sa vie", ["transformations"], /nouvelle vie|recommenc|reconstruire|reinvent|metamorphos|renaissance|second souffle|changer de vie|reprendre|repartir|renouveau|seconde chance|tout quitter|nouveau depart/],
+    ["revolte", "la révolte", ["injustice", "vengeance"], /revolte|rebelle|combat|lutte|vengeance|insurrection|greve|liberation|evader|se venger|desobeir|oppress|soulev/],
+    ["cuisine", "la cuisine", [], /cuisin|\bchef\b|restaurant|\brepas\b|gastronom|boulang|patissi|banquet|festin|traiteur|gourmand/],
+    ["ecriture", "l'écriture et les livres", ["voix-off"], /ecrivain|romancier|poete|\blivres?\b|journal intime|\broman\b|lecture|biblioth|scenariste|manuscrit|\blettres?\b|librairie|auteur/],
+    ["travail", "le monde du travail", [], /\btravail|bureau|employe|ouvrier|usine|patron|entreprise|metier|carriere|medecin|infirmi|avocat|policier|enseignant|professeur|journaliste|detective|serveu|chauffeur/]
+  ];
+  var VIE_FI = {}; VIE_F.forEach(function(x){ VIE_FI[x[0]] = x; });
+  // Les questions : chaque réponse pèse sur des thèmes. À plusieurs réponses, chacune pèse moins (1 ÷ √nombre de réponses).
+  var VIE_Q = [
+    { q:"Dans la vie, tu es plutôt…", o:[["Seul·e, j'ai besoin de calme", { solitude:1 }], ["Entouré·e, j'ai besoin de monde", { fete:1, humour:.3 }], ["Un peu des deux", {}]] },
+    { q:"Ce qui te décrit le mieux", multi:1, o:[["Rêveur·se", { reve:1, art:.3 }], ["Sensible", { amour:.5, famille:.4, nostalgie:.4 }], ["Drôle", { humour:1 }], ["Curieux·se", { science:.6, voyage:.5, art:.4 }],
+      ["Révolté·e", { revolte:1, societe:.5 }], ["Perfectionniste", { art:.6, folie:.4 }], ["Aventurier·ère", { voyage:1, sport:.4 }], ["Sportif·ve", { sport:1, cirque:.4 }]] },
+    { q:"Ton corps, ton énergie : tu pratiques, ou tu rêves de pratiquer…", multi:1, o:[["Cirque, danse, acrobatie", { cirque:1.4 }], ["Sport, escalade", { sport:1 }], ["Apnée, plongée, natation", { mer:1.2 }], ["Randonnée, nature", { nature:1 }], ["Rien de tout ça", {}]] },
+    { q:"Tes passions", multi:1, o:[["Musique", { musique:1 }], ["Lire, écrire", { ecriture:1 }], ["Dessin, peinture, photo", { art:1 }], ["Jeux vidéo, science-fiction", { science:1 }], ["Cuisine", { cuisine:1 }],
+      ["Animaux", { nature:.8 }], ["Voyages", { voyage:1 }], ["Fêtes, sorties", { fete:1 }]] },
+    { q:"Où te sens-tu chez toi ?", multi:1, o:[["En ville", { societe:.3, fete:.3, musique:.2 }], ["À la campagne, en forêt", { nature:1 }], ["Au bord de la mer", { mer:1 }], ["Sur la route", { voyage:1 }],
+      ["Chez moi, au calme", { solitude:.5, ecriture:.3, cuisine:.3 }], ["Sur scène, sous un chapiteau", { cirque:1, art:.4 }]] },
+    { q:"Ton travail, ou tes études", multi:1, o:[["Artiste, spectacle, création", { art:1, cirque:.4 }], ["Soigner, aider, enseigner", { societe:.6, famille:.3, enfance:.2 }], ["Un travail physique", { sport:.6, travail:.5 }],
+      ["Bureau, administration", { travail:1 }], ["Sciences, techniques", { science:1 }], ["Je cherche ma voie", { recommencer:1, marginaux:.2 }], ["Études", { enfance:.3, ecriture:.3 }]] },
+    { q:"En amour, tu es plutôt…", o:[["Pour un grand amour qui dure", { amour:1, famille:.4 }], ["Passionné·e, les montagnes russes", { amour:.8, folie:.5 }], ["Libre, je ne m'attache pas", { marginaux:.4, solitude:.4, voyage:.3 }],
+      ["En couple, tranquille", { amour:.4, famille:.5 }], ["Pas le sujet pour l'instant", {}]] },
+    { q:"Ta famille, ton enfance", multi:1, o:[["Une famille très unie", { famille:1 }], ["Une famille compliquée", { famille:1, folie:.3 }], ["Une enfance heureuse", { enfance:1, nostalgie:.6 }], ["Une enfance difficile", { enfance:1, societe:.4, revolte:.3 }],
+      ["J'ai grandi entre deux pays", { voyage:.5, marginaux:.4 }], ["Je suis parent, ou je le serai", { famille:.8, enfance:.4 }]] },
+    { q:"Tu te reconnais dans quelqu'un qui…", multi:1, o:[["recommence tout à zéro", { recommencer:1 }], ["se bat contre l'injustice", { revolte:1, societe:.5 }], ["cherche sa place", { marginaux:1, enfance:.3 }], ["vit un amour impossible", { amour:1 }],
+      ["devient artiste malgré tout", { art:1, cirque:.4 }], ["s'échappe vers la mer ou la route", { mer:.6, voyage:.8 }], ["perd un peu la tête", { folie:1 }], ["retrouve ses racines", { famille:.6, nostalgie:.6, histoire:.3 }]] },
+    { q:"Au cinéma, tu cherches…", multi:1, o:[["Un bon moment, rire", { humour:1, fete:.3 }], ["Être ému·e", { amour:.6, famille:.4, nostalgie:.4 }], ["Être bouleversé·e, réfléchir", { societe:.6, histoire:.4, sombre:.3 }],
+      ["Être dépaysé·e, rêver", { reve:1, voyage:.5 }], ["Avoir peur, être surpris·e", { sombre:1, folie:.4 }]] }
+  ];
+  var VIE_NR = 5, VIE_K = "ccVieV1-", VIE_C = {}, VIE = null;
+  var VIE_STOP = "aussi alors avoir beaucoup comme comment depuis encore entre faire mais moins parce pendant plutot quand souvent tellement toujours toute toutes vraiment passion aimer adore suis etre cette celui celle autres ainsi avant apres chaque chose choses faut jamais meme notre leurs selon votre quelque quelques moment personne petit petite peux veux voir films cinema j'aime beaucoup".split(" ");
+  function vieCan(){ return !!(window.CC && CC.uid && CC.me && !CC.view && !GUEST); }
+  // Le profil enregistré : celui du compte (réglages) ou, à défaut ou s'il est plus récent, celui de cet appareil.
+  function vieGet(){
+    var a = null, b = null;
+    try { a = ((window.CC && CC.me && CC.me.reglages) || {}).vie || null; } catch (e) {}
+    try { b = JSON.parse(localStorage.getItem(VIE_K + ((window.CC && CC.uid) || "invite")) || "null"); } catch (e) {}
+    var ok = function(x){ return !!x && !!x.w && typeof x.w === "object"; };
+    if (!ok(a)) a = null; if (!ok(b)) b = null;
+    return a && b ? (String(b.maj || "") > String(a.maj || "") ? b : a) : (a || b);
+  }
+  function vieSave(P){
+    try { localStorage.setItem(VIE_K + ((window.CC && CC.uid) || "invite"), JSON.stringify(P)); } catch (e) {}
+    return window.CC && CC.setPrive ? CC.setPrive("vie", P) : Promise.reject(new Error("pas de compte"));
+  }
+  function vieHits(f){
+    var c = VIE_C[f.id];
+    if (!c) c = VIE_C[f.id] = { t:norm([f.t || "", DESC[f.id] || f.p || "", (f.th || []).join(" ")].join(" ")), h:null };
+    if (c.h) return c.h;
+    var ks = f.k || [], h = {};
+    VIE_F.forEach(function(x){
+      var v = (x[2].length && ks.some(function(k){ return x[2].indexOf(k) >= 0; }) ? 1 : 0) + (x[3].test(c.t) ? .8 : 0);
+      if (v) h[x[0]] = v;
+    });
+    return (c.h = h);
+  }
+  function vieScore(f, w, mots){
+    var h = vieHits(f), s = 0;
+    Object.keys(w).forEach(function(k){ if (h[k]) s += w[k] * h[k]; });
+    // Les mots libres de la personne retrouvés dans le titre ou le résumé : un petit coup de pouce.
+    if (mots && mots.length) { var t = VIE_C[f.id].t, n = 0; mots.forEach(function(m){ if (t.indexOf(m) >= 0) n++; }); s += Math.min(1.05, .35 * n); }
+    return s;
+  }
+  function vieWhy(f, w){
+    var h = vieHits(f);
+    return Object.keys(w).filter(function(k){ return h[k] && w[k] > 0 && VIE_FI[k]; }).sort(function(a, b){ return w[b] * h[b] - w[a] * h[a] || (a < b ? -1 : 1); }).slice(0, 2).map(function(k){ return VIE_FI[k][1]; });
+  }
+  function vieTop(P, n){
+    var w = (P && P.w) || {};
+    return Object.keys(w).filter(function(k){ return VIE_FI[k] && w[k] > .3; }).sort(function(a, b){ return w[b] - w[a] || (a < b ? -1 : 1); }).slice(0, n).map(function(k){ return VIE_FI[k][1]; });
+  }
+  // La liste « Films qui me ressemblent » : les films pas encore vus, du plus ressemblant au moins ressemblant.
+  function vieFilms(){
+    var P = vieCan() ? vieGet() : null; if (!P) return [];
+    var w = P.w, mots = P.mots || [], out = [];
+    Object.keys(films).forEach(function(id){
+      var f = films[id]; if (!f || !f.t) return;
+      var e = (answers[id] || {}).etat; if (isSeen(e) || e === "oublie") return;
+      var s = vieScore(f, w, mots); if (s < .5) return;
+      out.push({ f:f, s:s + .03 * (estOf(f) || 0) });
+    });
+    out.sort(function(a, b){ return b.s - a.s || String(a.f.t).localeCompare(String(b.f.t), "fr"); });
+    return out.slice(0, 40).map(function(x, i){
+      var why = vieWhy(x.f, w);
+      return Object.assign({}, x.f, { r:why.length ? "Pour toi : " + why.join(" · ") : "", p:DESC[x.f.id] || x.f.p || "", sid:"ressemble", _h:null, _i:i });
+    });
+  }
+  function vieHeadHtml(s){
+    if (s.auto !== "ressemble") return "";
+    var P = vieGet(), top = P ? vieTop(P, 3) : [];
+    return '<div class="mpl-h"><button type="button" class="chip" data-vieopen="1">' + (P ? "↻ Refaire le quiz" : "🪞 Faire le quiz") + '</button>' + (top.length ? '<span class="mpl-q">' + esc(top.join(" · ")) + '</span>' : "") + '</div>';
+  }
+  function vieOne(k, v){ var o = {}; o[k] = v; return o; }
+  function vieAdd(w, add, k){ Object.keys(add).forEach(function(f){ if (VIE_FI[f]) w[f] = Math.max(-1.5, Math.min(3, (w[f] || 0) + add[f] * k)); }); }
+  document.body.insertAdjacentHTML("beforeend", '<div class="nt-panel duel-panel vie-panel" id="viePanel" role="dialog" aria-label="Films qui me ressemblent" hidden></div>');
+  function vieFresh(){ return { step:0, w:{}, sel:{}, text:"", mots:[], pair:null, shown:[], n:0, hist:[], lock:false, done:false, cloud:true, dirty:false, empty:false }; }
+  function vieTotal(){ return VIE_Q.length + 1 + VIE_NR; }
+  function vieHead(n){
+    var tot = vieTotal();
+    return '<div class="nt-h"><b>Films qui me ressemblent</b><button type="button" class="nt-x nt-xl" data-vieclose="1" aria-label="Fermer">✕ Fermer</button></div>' +
+      (n ? '<div class="vie-bar" role="progressbar" aria-valuemin="1" aria-valuemax="' + tot + '" aria-valuenow="' + n + '" aria-label="Question ' + n + ' sur ' + tot + '"><i style="width:' + Math.round(n / tot * 100) + '%"></i></div>' : "");
+  }
+  function vieNav(next, skipTxt){
+    return '<div class="du-acts">' + (VIE.hist.length ? '<button type="button" class="chip" data-vieback="1">← Retour</button>' : "") +
+      '<button type="button" class="chip" data-vieskip="1">' + (skipTxt || "Passer") + '</button>' + (next ? '<button type="button" class="plf-ok" data-vienext="1">Suivant</button>' : "") + '</div>';
+  }
+  function vieCard(id){
+    var f = films[id], p = String(DESC[id] || f.p || ""), cut = p.length > 130 ? p.slice(0, 130).replace(/\s+\S*$/, "") + "…" : p;
+    return '<button type="button" class="du-c" data-viepick="' + esc(id) + '"><span class="du-p" data-id="' + esc(id) + '" aria-hidden="true"></span><b>' + esc(f.t) + '</b><small>' + esc([f.y, f.d].filter(Boolean).join(" · ")) + '</small>' +
+      (cut ? '<span class="vie-s">' + esc(cut) + '</span>' : "") + '</button>';
+  }
+  function vieBodyHtml(){
+    var st = VIE.step, nq = VIE_Q.length;
+    if (VIE.done) {
+      var P = vieGet(), top = vieTop(P, 5);
+      if (VIE.empty) return vieHead(0) + '<p class="id-n">Pas assez de réponses pour te cerner. Réponds à quelques questions, même rapidement.</p><div class="du-acts"><button type="button" class="plf-ok" data-vieredo="1">Recommencer</button></div>';
+      return vieHead(0) + '<p class="qz-ok">✓ Ton portrait est prêt.</p>' +
+        (top.length ? '<div class="qz-o vie-tags">' + top.map(function(t){ return '<span class="vie-tag">' + esc(t) + '</span>'; }).join("") + '</div>' : "") +
+        '<div class="du-acts"><button type="button" class="plf-ok" data-vieshow="1">Voir mes films</button><button type="button" class="chip" data-vieredo="1">↻ Refaire</button></div>' +
+        '<p class="id-n" role="status">' + (VIE.cloud === null ? "Enregistrement…" : VIE.cloud ? "Tes réponses ne sont visibles que par toi." : "Gardé sur cet appareil : pas encore enregistré sur ton compte.") + '</p>';
+    }
+    if (st < nq) {
+      var q = VIE_Q[st];
+      return vieHead(st + 1) + '<p class="du-q">' + esc(q.q) + '</p><div class="qz-o vie-o" role="group" aria-label="' + esc(q.q) + '">' +
+        q.o.map(function(o, i){ return '<button type="button" class="chip" data-vieo="' + i + '" aria-pressed="' + !!VIE.sel[i] + '">' + esc(o[0]) + '</button>'; }).join("") + '</div>' + vieNav(!!q.multi);
+    }
+    if (st === nq) return vieHead(st + 1) + '<p class="du-q">Décris-toi comme tu veux</p>' +
+      '<textarea id="vieTxt" rows="4" maxlength="600" placeholder="Ce que tu aimes, ce que tu vis, ce qui te passionne…" aria-label="Décris-toi">' + esc(VIE.text) + '</textarea>' + vieNav(true);
+    var p = VIE.pair;
+    return vieHead(st + 1) + '<p class="du-q">Lequel te ressemble le plus ?</p><div class="du-g">' + vieCard(p[0]) + vieCard(p[1]) + '</div>' +
+      '<div class="du-acts">' + (VIE.hist.length ? '<button type="button" class="chip" data-vieback="1">← Retour</button>' : "") + '<button type="button" class="chip" data-vienone="1">Aucun des deux</button><button type="button" class="chip" data-vieskip="1">Passer</button></div>';
+  }
+  function viePaint(focus){
+    var p = $("viePanel"); p.innerHTML = vieBodyHtml(); p.scrollTop = 0;
+    if (!VIE.done && VIE.step > VIE_Q.length && VIE.pair) VIE.pair.forEach(function(id){ xpPosterInto(id, "#viePanel .du-p"); });
+    if (focus) { var c = p.querySelector(".vie-o .chip") || p.querySelector(".du-c") || p.querySelector("textarea") || p.querySelector(".plf-ok"); if (c) c.focus({ preventScroll:true }); }
+  }
+  // Deux films qui parlent d'autre chose l'un que l'autre, tous deux assez proches de ce qu'on sait déjà.
+  function viePair(){
+    var w = VIE.w, mots = VIE.mots, list = [];
+    Object.keys(films).forEach(function(id){
+      var f = films[id]; if (!f || !f.t || VIE.shown.indexOf(id) >= 0 || !(DESC[id] || f.p)) return;
+      var h = vieHits(f), n = Object.keys(h).length; if (n < 2) return;
+      list.push({ id:id, h:h, s:vieScore(f, w, mots) + .02 * n });
+    });
+    list.sort(function(a, b){ return b.s - a.s || (a.id < b.id ? -1 : 1); });
+    if (list.length < 2) return null;
+    var top = list.slice(0, 12), a = top[Math.floor(Math.random() * top.length)], best = null, bs = 1e9;
+    list.slice(0, 60).forEach(function(x){
+      if (x.id === a.id) return;
+      var ov = Object.keys(x.h).filter(function(k){ return a.h[k]; }).length + Math.random() * .5;
+      if (ov < bs) { bs = ov; best = x; }
+    });
+    return Math.random() < .5 ? [a.id, best.id] : [best.id, a.id];
+  }
+  function vieSnap(){ return { step:VIE.step, w:JSON.parse(JSON.stringify(VIE.w)), mots:VIE.mots.slice(), text:VIE.text, pair:VIE.pair, shown:VIE.shown.slice(), n:VIE.n }; }
+  // Passer à l'écran suivant ; commit : on garde ce qui est choisi sur cet écran.
+  function vieGo(commit){
+    var st = VIE.step, nq = VIE_Q.length;
+    VIE.hist.push(vieSnap());
+    if (commit && st < nq) {
+      var idx = Object.keys(VIE.sel).filter(function(k){ return VIE.sel[k]; }).map(Number), k = 1 / Math.sqrt(Math.max(1, idx.length));
+      idx.forEach(function(i){ vieAdd(VIE.w, VIE_Q[st].o[i][1], k); });
+      if (idx.length) VIE.n++;
+    }
+    if (commit && st === nq) {
+      var txt = ($("vieTxt") || {}).value != null ? $("vieTxt").value : VIE.text, t = norm(txt || "");
+      VIE.text = "";   // la phrase elle-même ne sert qu'à ce calcul : elle n'est ni gardée ni envoyée
+      if (t.replace(/\s/g, "").length >= 3) {
+        VIE_F.forEach(function(x){ if (x[3].test(t)) vieAdd(VIE.w, vieOne(x[0], 1), 1); });
+        var seen = {}; VIE.mots = t.split(/[^a-z0-9]+/).filter(function(m){ if (m.length < 5 || VIE_STOP.indexOf(m) >= 0 || seen[m]) return false; return (seen[m] = 1); }).slice(0, 20);
+        VIE.n++;
+      }
+    }
+    VIE.sel = {}; VIE.step++;
+    if (VIE.step > nq && VIE.step <= nq + VIE_NR) { VIE.pair = viePair(); if (!VIE.pair) { vieFinish(); return; } }
+    if (VIE.step > nq + VIE_NR) { vieFinish(); return; }
+    viePaint(true);
+  }
+  function vieRound(kind, id){
+    var p = VIE.pair; if (!p) return;
+    var ha = vieHits(films[p[0]]), hb = vieHits(films[p[1]]);
+    if (kind === "win") {
+      var hw = id === p[0] ? ha : hb, hl = id === p[0] ? hb : ha;
+      Object.keys(hw).forEach(function(k){ vieAdd(VIE.w, vieOne(k, 1), .7 * hw[k]); });
+      Object.keys(hl).forEach(function(k){ if (!hw[k]) vieAdd(VIE.w, vieOne(k, 1), -.35 * hl[k]); });
+      VIE.n++;
+    } else if (kind === "none") {
+      [ha, hb].forEach(function(h){ Object.keys(h).forEach(function(k){ vieAdd(VIE.w, vieOne(k, 1), -.3 * h[k]); }); });
+      VIE.n++;
+    }
+    VIE.shown.push(p[0], p[1]);
+    vieGo(false);
+  }
+  function vieFinish(){
+    VIE.done = true; VIE.pair = null;
+    var w = {}; Object.keys(VIE.w).forEach(function(k){ if (Math.abs(VIE.w[k]) >= .05) w[k] = Math.round(VIE.w[k] * 100) / 100; });
+    if (!Object.keys(w).length && !VIE.mots.length) { VIE.empty = true; viePaint(false); return; }
+    var P = { v:1, w:w, mots:VIE.mots.slice(), n:VIE.n, maj:new Date().toISOString() };
+    var me = VIE; me.dirty = true; me.cloud = null; viePaint(false);
+    vieSave(P).then(function(){ me.cloud = true; }, function(){ me.cloud = false; }).then(function(){ if (VIE === me && me.done && !$("viePanel").hidden) viePaint(false); });
+    TRI_V++; RECO.sig = "";
+  }
+  function vieBack(){
+    var h = VIE.hist.pop(); if (!h) return;
+    VIE.step = h.step; VIE.w = h.w; VIE.mots = h.mots; VIE.text = h.text; VIE.pair = h.pair; VIE.shown = h.shown; VIE.n = h.n; VIE.sel = {}; VIE.done = false; VIE.empty = false;
+    viePaint(true);
+  }
+  function vieOpen(){
+    if (!vieCan()) { setStatus("Connecte-toi à ton carnet pour faire le quiz.", true); return; }
+    VIE = vieFresh(); $("viePanel").hidden = false; viePaint(true);
+  }
+  if (window.CC) CC.openVie = vieOpen;
+  $("viePanel").addEventListener("click", function(ev){
+    var t = ev.target.closest("button"); if (!t || !VIE) return;
+    if (t.dataset.vieclose) {
+      $("viePanel").hidden = true;
+      if (VIE.dirty) { VIE.dirty = false; RECO.sig = ""; renderAll(); }
+      return;
+    }
+    if (t.dataset.vieshow) { $("viePanel").hidden = true; VIE.dirty = false; RECO.sig = ""; if (window.CC && CC.plOpen) CC.plOpen("ressemble"); return; }
+    if (t.dataset.vieredo) { VIE = vieFresh(); viePaint(true); return; }
+    if (VIE.lock) return;
+    if (t.dataset.vieo != null) {
+      var q = VIE_Q[VIE.step], i = +t.dataset.vieo; if (!q) return;
+      if (q.multi) { VIE.sel[i] = !VIE.sel[i]; t.setAttribute("aria-pressed", VIE.sel[i] ? "true" : "false"); return; }
+      VIE.sel = vieOne(i, true); t.parentNode.querySelectorAll("[data-vieo]").forEach(function(b){ b.setAttribute("aria-pressed", b === t ? "true" : "false"); });
+      VIE.lock = true; setTimeout(function(){ VIE.lock = false; if (VIE && !VIE.done) vieGo(true); }, 160);
+      return;
+    }
+    if (t.dataset.vienext) { vieGo(true); return; }
+    if (t.dataset.vieskip) { VIE.sel = {}; if (VIE.step > VIE_Q.length && VIE.pair) VIE.shown.push(VIE.pair[0], VIE.pair[1]); vieGo(false); return; }
+    if (t.dataset.viepick) { vieRound("win", t.dataset.viepick); return; }
+    if (t.dataset.vienone) { vieRound("none"); return; }
+    if (t.dataset.vieback) { vieBack(); return; }
+  });
+  $("viePanel").addEventListener("input", function(ev){ if (VIE && ev.target.id === "vieTxt") VIE.text = ev.target.value; });
+  document.addEventListener("click", function(ev){ if (ev.target.closest && ev.target.closest("[data-vieopen]")) vieOpen(); });
+
   // ---- Soirée ciné : des films qu'aucun de vous n'a vus, et que tout le monde devrait aimer ----
   if (window.CC) CC.soiree = function(uids){
     var P = CC.profils || {}, people = [{ u:CC.uid, name:"Toi", rep:myRep(), quiz:(CC.me && CC.me.quiz) || null }].concat(uids.filter(function(u){ return P[u]; }).map(function(u){ return { u:u, name:P[u].pseudo || "?", rep:P[u].rep || {}, quiz:P[u].quiz || null, cache:!!(P[u].cache && P[u].cache.rep) }; }));
@@ -6946,7 +7228,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     "s30-ecole-1-debuts":["🎞️", "#8B5E34"], "s31-ecole-2-classiques":["🎬", "#334155"], "s32-ecole-3-moderne":["🎥", "#1D4ED8"],
     "s10-cours-1-mouvements":["🎞️", "#8B5E34"], "s11-cours-2-courants":["📼", "#7E22CE"], "s12-cours-3-a-decouvrir":["🎨", "#C026D3"], "s13-cours-4-musique":["🎧", "#1D4ED8"]
   };
-  var SUB_AUTO = { liste:["🔖", "#C2410C"], stats:["📊", "#1D4ED8"], classement:["⭐", "#A16207"], oublie:["🤔", "#475569"], meilleures:["🏆", "#B45309"] };
+  var SUB_AUTO = { liste:["🔖", "#C2410C"], stats:["📊", "#1D4ED8"], classement:["⭐", "#A16207"], oublie:["🤔", "#475569"], meilleures:["🏆", "#B45309"], ressemble:["🪞", "#BE185D"] };
   var MV_IC = { debuts:["🎩", "#8B5E34"], classique:["🎬", "#334155"], modernites:["🌊", "#0369A1"], courants:["📽️", "#0F766E"],
     aujourdhui:["✨", "#A16207"], asie:["🏮", "#C53030"], animation:["✏️", "#C2410C"], documentaire:["🌍", "#15803D"] };
   var ENV_IC = { reconfort:["☕", "#92400E"], rire:["😂", "#A16207"], emotion:["😢", "#0E7490"], corps:["🤸", "#C2410C"], mer:["🌊", "#0369A1"],
@@ -7321,20 +7603,22 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   }
   function secPiece(s, i, countOnly){
     if (s._sugg) return rimePiece(s, i, countOnly);
+    if (s.auto === "ressemble" && !vieCan()) return { html:"", n:0, show:false };
     var bare = filter === "all";
     // Mes statistiques : pour toi seulement, quand aucun filtre n'est choisi.
     if (s.auto === "stats") return isMine() && bare ? { html:countOnly ? "" : statsHtml(s, i), n:0, show:true, stats:true } : { html:"", n:0, show:false };
     if (countOnly) {
       var nn = (s.films || []).filter(matchSt).length;
       if (nn) return { html:"", n:nn, show:true };
-      return { html:"", n:0, show:bare && ((s.auto === "liste" && isMine()) || s.auto === "conseils" || s.auto === "mpl") };
+      return { html:"", n:0, show:bare && ((s.auto === "liste" && isMine()) || s.auto === "conseils" || s.auto === "mpl" || s.auto === "ressemble") };
     }
-    var full = s.auto === "classement" || s.auto === "liste" || s.auto === "mpl" || s.auto === "conseils" || s.auto === "meilleures" ? (s.films || []) : tasteSort(s.films || []);
+    var full = s.auto === "classement" || s.auto === "liste" || s.auto === "mpl" || s.auto === "ressemble" || s.auto === "conseils" || s.auto === "meilleures" ? (s.films || []) : tasteSort(s.films || []);
     if (triOk(s)) full = triSort(s, full);
     var list = frz(s.id, full.filter(matchSt), full);
     if (list.length) return { html:sectionHtml(s, i, list), n:list.length, show:true };
     // « Ma liste » et les playlists vides restent visibles, avec le mode d'emploi.
     if (bare && s.auto === "liste" && isMine()) return { html:sectionHtml(s, i, [], "Ta liste est vide. Clique sur « + Ma liste » sous un film pour le mettre de côté ici."), n:0, show:true };
+    if (bare && s.auto === "ressemble") return { html:sectionHtml(s, i, [], vieGet() ? "Aucun film ne ressort pour l'instant." : "Fais le quiz pour voir ici les films qui te ressemblent."), n:0, show:true };
     if (bare && s.auto === "mpl") return { html:sectionHtml(s, i, [], "Cette playlist est vide. Sous un film, touche 🗂️ puis « " + s.titre + " » pour l'y ranger."), n:0, show:true };
     if (bare && s.auto === "conseils") {
       var nom = s.titre || s.prenom;
@@ -9616,7 +9900,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   }
 
   function setSections(docs){
-    FICHE = {}; var envs = null, fams = null, mouvs = null, secDocs = [];
+    FICHE = {}; VIE_C = {}; var envs = null, fams = null, mouvs = null, secDocs = [];
     RANG = null;
     docs.forEach(function(d){
       var x = d.data() || {};
@@ -9682,6 +9966,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       var x = MPL[mplKey(pid)];
       secDocs.push({ id:"mpl-" + pid, x:{ auto:"mpl", famille:"mespl", films:[], ordre:0.2 + k / 1000, titre:x.n, plid:pid } });
     });
+    // Films qui me ressemblent (idée 13) : une liste de Mon carnet, remplie par le quiz.
+    if (vieCan()) secDocs.push({ id:"ressemble", x:{ auto:"ressemble", famille:"carnet", films:[], ordre:0.17, titre:"Films qui me ressemblent" } });
     SEC_AUTO = {}; secDocs.forEach(function(d){ if (d.x.auto) SEC_AUTO[d.id] = d.x.auto; });
     sections = secDocs.map(function(d){
         var x = Object.assign({}, d.x); x.id = d.id;
