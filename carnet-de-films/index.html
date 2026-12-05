@@ -5533,6 +5533,81 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   }
   function N_(m, x){ return m.N[x] || 0; }
 
+  // ---- Films connus du grand public (idée 28, 5 décembre) ----
+  // Express doit proposer d'abord ce qu'on a le plus de chances d'avoir vu, pour récolter vite les premières notes et que les
+  // conseils personnalisés arrivent tôt après la création du compte. Trois niveaux de notoriété choisis à la main :
+  // très connus (≈ 85 % l'ont vu), connus (≈ 60 %), connus d'une bonne partie du public (≈ 40 %). Les autres films partent plus bas
+  // (jamais au-dessus de 33 %) ; ensuite ce que les membres ont vu et les réponses de la personne les relèvent ou les abaissent.
+  var NOTO = {}, NOTO_P = { 3:.85, 2:.6, 1:.4 }, NOTO_L = {
+    3:
+    "titanic-1997 le-roi-lion-1994 toy-story-1995 harry-potter-a-l-ecole-des-sorciers-2001 le-seigneur-des-anneaux-la-communaute-de-l-anneau-2001 " +
+    "la-guerre-des-etoiles-1977 retour-vers-le-futur-1985 jurassic-park-1993 e-t-l-extra-terrestre-1982 le-fabuleux-destin-d-amelie-poulain-2001 " +
+    "forrest-gump-1994 shrek-2001 la-haut-2009 avatar-2009 maman-j-ai-rate-l-avion-1990 la-belle-et-la-bete-disney-1991 matrix-1999 " +
+    "gladiator-2000 les-dents-de-la-mer-1975 le-parrain-1972 pulp-fiction-1994 la-liste-de-schindler-1993 le-silence-des-agneaux-1991 " +
+    "fight-club-1999 les-indestructibles-2004 ratatouille-2007 wall-e-2008 le-voyage-de-chihiro-2001 inception-2010 the-dark-knight-2008 " +
+    "les-evades-1994 la-vie-est-belle-1997 le-grand-bleu-1988 la-haine-1995 le-cinquieme-element-1997 la-ligne-verte-1999 seven-1995 " +
+    "le-magicien-d-oz-1939 un-jour-sans-fin-1993 vice-versa-2015 barbie-2023",
+    2:
+    "joker-2019 parasite-2019 oppenheimer-2023 terminator-2-le-jugement-dernier-1991 alien-le-huitieme-passager-1979 psychose-1960 shining-1980 " +
+    "l-exorciste-1973 orange-mecanique-1971 les-temps-modernes-1936 chantons-sous-la-pluie-1952 dragons-2010 la-la-land-2016 " +
+    "charlie-et-la-chocolaterie-2005 willy-wonka-et-la-chocolaterie-1971 sixieme-sens-1999 usual-suspects-1995 the-truman-show-1998 " +
+    "mad-max-fury-road-2015 interstellar-2014 shutter-island-2010 kill-bill-volume-1-2003 inglourious-basterds-2009 les-affranchis-1990 " +
+    "taxi-driver-1976 apocalypse-now-1979 full-metal-jacket-1987 amadeus-1984 le-pianiste-2002 american-beauty-1999 american-history-x-1998 " +
+    "american-psycho-2000 trainspotting-1996 leon-1994 gremlins-1984 beetlejuice-1988 jumanji-1995 les-valeurs-de-la-famille-addams-1993 " +
+    "edward-aux-mains-d-argent-1990 l-etrange-noel-de-monsieur-jack-1993 le-labyrinthe-de-pan-2006 la-mort-aux-trousses-1959 " +
+    "fenetre-sur-cour-1954 les-oiseaux-1963 docteur-folamour-1964 2001-l-odyssee-de-l-espace-1968 vol-au-dessus-d-un-nid-de-coucou-1975 " +
+    "rain-man-1988 quand-harry-rencontre-sally-1989 the-breakfast-club-1985 thelma-et-louise-1991 le-bon-la-brute-et-le-truand-1966 " +
+    "il-etait-une-fois-dans-l-ouest-1968 lawrence-d-arabie-1962 gandhi-1982 cinema-paradiso-1988 will-hunting-1997 memento-2000 " +
+    "ocean-s-eleven-2001 arrete-moi-si-tu-peux-2002 un-homme-d-exception-2001 moulin-rouge-2001 tigre-et-dragon-2000 billy-elliot-2000 " +
+    "whiplash-2014 get-out-2017 la-forme-de-l-eau-2017 le-parfum-histoire-d-un-meurtrier-2006 slumdog-millionaire-2008 little-miss-sunshine-2006 " +
+    "le-prestige-2006 big-fish-2003 eternal-sunshine-of-the-spotless-mind-2004 there-will-be-blood-2007 no-country-for-old-men-2007 " +
+    "the-big-lebowski-1998 fargo-1996 gone-girl-2014 birdman-2014 la-famille-tenenbaum-2001 the-grand-budapest-hotel-2014 dune-2021 " +
+    "everything-everywhere-all-at-once-2022 the-artist-2011 black-swan-2010 the-wrestler-2008 happiness-therapy-2012 " +
+    "un-long-dimanche-de-fiancailles-2004 oss-117-le-caire-nid-d-espions-2006 la-vie-des-autres-2006 les-miserables-2019 " +
+    "le-scaphandre-et-le-papillon-2007 anatomie-d-une-chute-2023 pauvres-creatures-2023 the-whale-2022 1917-2019 adieu-les-cons-2020 " +
+    "coraline-2009 le-chateau-ambulant-2004 princesse-mononoke-1997 le-tombeau-des-lucioles-1988 persepolis-2007 le-peuple-migrateur-2001 " +
+    "microcosmos-1996 chernobyl-serie-2019 adolescence-serie-2025 scream-1996 blade-runner-1982 la-folle-journee-de-ferris-bueller-1986 " +
+    "la-fievre-du-samedi-soir-1977 bambi-1942 pinocchio-1940 le-dictateur-1940 v-pour-vendetta-2005 les-sorcieres-1990 " +
+    "le-comte-de-monte-cristo-2024 desperate-housewives-serie-2004 sueurs-froides-1958",
+    1:
+    "citizen-kane-1941 a-bout-de-souffle-1960 les-quatre-cents-coups-1959 la-dolce-vita-1960 les-sept-samourais-1954 mon-oncle-1958 " +
+    "la-grande-illusion-1937 les-demoiselles-de-rochefort-1967 les-parapluies-de-cherbourg-1964 moonlight-2016 her-2013 drive-2011 " +
+    "ex-machina-2014 midsommar-2019 us-2019 heredite-2018 it-follows-2014 premier-contact-2016 les-fils-de-l-homme-2006 la-zone-d-interet-2023 " +
+    "twin-peaks-serie-1990 fleabag-serie-2016 american-horror-story-serie-2011 mr-robot-serie-2015 la-reine-margot-1994 " +
+    "le-secret-de-brokeback-mountain-2005 ponyo-sur-la-falaise-2008 oss-117-rio-ne-repond-plus-2009 oss-117-alerte-rouge-en-afrique-noire-2021 " +
+    "destination-finale-2000 a-l-ouest-rien-de-nouveau-2022 mulholland-drive-2001 donnie-darko-2001 requiem-for-a-dream-2000 old-boy-2003 " +
+    "memories-of-murder-2003 in-the-mood-for-love-2000 lost-in-translation-2003 heat-1995 pleasantville-1998 mystic-river-2003 zodiac-2007 " +
+    "the-revenant-2015 the-lobster-2015 la-favorite-2018 the-brutalist-2024 the-substance-2024 nope-2022 the-witch-2015 prisoners-2013 " +
+    "manchester-by-the-sea-2016 l-armee-des-12-singes-1995 gattaca-1997 dark-city-1998 the-game-1997 la-neuvieme-porte-1999 eyes-wide-shut-1999 " +
+    "magnolia-1999 boogie-nights-1997 ed-wood-1994 sweeney-todd-le-diabolique-barbier-de-fleet-street-2007 les-noces-funebres-2005 " +
+    "mary-et-max-2009 le-chant-de-la-mer-2014 le-roi-et-l-oiseau-1980 la-planete-sauvage-1973 paprika-2006 perfect-blue-1997 " +
+    "ghost-in-the-shell-1995 rec-2007 ring-1998 les-autres-2001 insaisissables-2013 les-associes-2003 toc-toc-2017 au-revoir-la-haut-2017 " +
+    "hors-normes-2019 un-prophete-2009 mustang-2015 portrait-de-la-jeune-fille-en-feu-2019 120-battements-par-minute-2017 titane-2021 " +
+    "drive-my-car-2021 une-separation-2011 amour-2012 la-grande-bellezza-2013 la-vie-aquatique-2004 moonrise-kingdom-2012 suzume-2022 " +
+    "moi-daniel-blake-2016 une-affaire-de-famille-2018 the-hours-2002 le-talentueux-mr-ripley-1999 la-piel-que-habito-2011 volver-2006 " +
+    "tout-sur-ma-mere-1999 femmes-au-bord-de-la-crise-de-nerfs-1988 il-faut-qu-on-parle-de-kevin-2011 la-pianiste-2001 funny-games-1997 " +
+    "dancer-in-the-dark-2000 melancholia-2011 mommy-2014 incendies-2010 babel-2006 les-hommes-du-president-1976 jfk-1991 lincoln-2012 " +
+    "killers-of-the-flower-moon-2023 l-histoire-sans-fin-1984 la-mouche-1986 the-thing-1982 rambo-1982 wall-street-1987 un-ticket-pour-deux-1987 " +
+    "oncle-buck-1989 douze-hommes-en-colere-1957 la-nuit-du-chasseur-1955 les-diaboliques-1955 le-voyage-dans-la-lune-1902 godzilla-1954 " +
+    "rosemary-s-baby-1968 carrie-au-bal-du-diable-1976 misery-1990 dead-zone-1983 easy-rider-1969 cabaret-1972 west-side-story-1961 " +
+    "annie-hall-1977 the-lighthouse-2019 uncut-gems-2019 split-2016 smile-2022 conclave-2024 nosferatu-2024 perfect-days-2023 past-lives-2023 " +
+    "la-mort-de-staline-2017 a-serious-man-2009 burn-after-reading-2008 o-brother-2000 true-grit-2010 free-solo-2018 amy-2015 citizenfour-2014 " +
+    "sugar-man-2012 la-cite-de-dieu-2002 y-tu-mama-tambien-2001 la-cite-des-enfants-perdus-1995 delicatessen-1991 micmacs-a-tire-larigot-2009 " +
+    "les-amants-du-pont-neuf-1991 un-plan-simple-1998 trois-couleurs-bleu-1993 snowpiercer-le-transperceneige-2013 okja-2017 the-host-2006 " +
+    "sans-filtre-2022 flow-2024 l-histoire-de-souleymane-2024 moi-capitaine-2023 nuit-et-brouillard-1956 harvey-milk-2008 pride-2014 selma-2014 " +
+    "tar-2022 the-father-2020 room-2015 la-vague-2008 the-machinist-2004"
+  };
+  Object.keys(NOTO_L).forEach(function(t){ NOTO_L[t].split(/\s+/).forEach(function(id){ if (id) NOTO[id] = +t; }); });
+  var XPK = { comedie:1, aventure:1, sf:1, suspense:1, animation:1, doux:1, amour:1 };
+  // Chance a priori d'avoir vu un film : sa notoriété, relevée par la part des membres qui l'ont vu (jamais abaissée par elle).
+  function xpBase(id, seenBy, nM){
+    var f = films[id] || {}, ks = f.k || [], t = NOTO[id], b;
+    if (t) b = NOTO_P[t];
+    else b = (/^(hollywood|nouvel-hollywood|ghibli)/.test(f.mv || "") ? .24 : .12) + (ks.some(function(k){ return XPK[k]; }) ? .05 : 0) +
+      (ks.indexOf("noir-et-blanc") >= 0 ? -.05 : 0) + ((+f.y || 2000) >= 1975 ? .04 : -.03);
+    return b + .25 * Math.min(1, ((seenBy && seenBy[id]) || 0) / (nM || 1)) * (1 - b);
+  }
+
   // ---- Ordre des films à proposer : d'abord les plus connus du club, puis ceux qui départagent les goûts ----
   function xpOrder(extraFirst){
     var P = (window.CC && CC.profils) || {}, seenBy = {}, notes = {}, mine = myRep();
@@ -5546,10 +5621,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var nM = Object.keys(P).length || 1, G = {};
     Object.keys(mine).forEach(function(id){ var a = mine[id], f = films[id]; if (!a || !f) return; var v = a.etat === "pas_vu" ? 0 : (repSeen(a) || a.note10) ? 1 : -1; if (v < 0) return;
       rFeats(f).forEach(function(x){ if (/^(k|d|c)\|/.test(x)) return; var g = G[x] || (G[x] = [0, 0]); g[0] += v; g[1]++; }); });
-    var POP = /^(hollywood|nouvel-hollywood|ghibli)/, POPK = { comedie:1, aventure:1, sf:1, suspense:1, animation:1, doux:1, amour:1 };
     var pseen = function(id){
-      var f = films[id], base = (POP.test(f.mv || "") ? .55 : .3) + ((f.k || []).some(function(k){ return POPK[k]; }) ? .1 : 0) + ((f.k || []).indexOf("noir-et-blanc") >= 0 ? -.12 : 0) + ((+f.y || 2000) >= 1975 ? .08 : -.05);
-      base += .3 * (seenBy[id] || 0) / nM;
+      var f = films[id], base = xpBase(id, seenBy, nM);
       var s0 = 0, w0 = 0; rFeats(f).forEach(function(x){ var g = G[x]; if (g) { s0 += (g[0] + base * 2) / (g[1] + 2); w0++; } });
       return w0 ? (base + 2 * s0 / w0) / 3 : base;
     };
@@ -5592,12 +5665,11 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       });
     });
     var m = tasteModel(mine, (window.CC && CC.me && CC.me.quiz) || null);
-    var POP = /^(hollywood|nouvel-hollywood|ghibli)/, POPK = { comedie:1, aventure:1, sf:1, suspense:1, animation:1, doux:1, amour:1 };
     var last = (XP.q || []).slice(-2).map(function(id){ return films[id] || {}; });
     var best = null, bestS = -1e9, seed = XP.seed || (XP.seed = String(Math.random()).slice(2, 8));
     free.forEach(function(id){
-      var f = films[id], fs = rFeats(f), ks = f.k || [];
-      var base = (POP.test(f.mv || "") ? .55 : .3) + (ks.some(function(k){ return POPK[k]; }) ? .1 : 0) + (ks.indexOf("noir-et-blanc") >= 0 ? -.12 : 0) + ((+f.y || 2000) >= 1975 ? .08 : -.05) + .3 * (seenBy[id] || 0) / nM;
+      var f = films[id], fs = rFeats(f);
+      var base = xpBase(id, seenBy, nM);
       // Chaque type d'indice pèse selon ce qu'il dit des films qu'on a vus : le courant (Hollywood, cinéma d'auteur…) beaucoup, un mot-clé peu.
       var s0 = 0, w0 = 0; fs.forEach(function(x){ var g = G[x]; if (!g) return; var w = XW[x.split("|")[0]] || .5, c = Math.min(1, g[1] / 3); s0 += w * c * (g[0] + base) / (g[1] + 1); w0 += w * c; });
       var pseen = w0 ? (base * 1.5 + s0) / (1.5 + w0) : base;
@@ -5687,7 +5759,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (!$("rsheet").hidden) $("rsClose").click();
     XP.i = 0; XP.hist = []; XP.reward = false; XP.seen = {};
     // Invitation : l'ordre de la personne qui invite ; sinon, chaque film est choisi au fur et à mesure (xpNext).
-    XP.q = XP.invite ? xpOrder(XP.invite.order) : [xpNext(), xpNext()].filter(Boolean);
+    XP.q = XP.invite ? xpOrder(XP.invite.order) : [];
+    if (!XP.invite) [0, 1].forEach(function(){ var nx = xpNext(); if (nx) XP.q.push(nx); });
     $("xp").hidden = false; document.documentElement.classList.add("xp-on"); document.querySelector(".wrap").inert = true; xpRender();
     var b = $("xpBody").querySelector(".xp-b"); if (b) b.focus({ preventScroll:true });
   }
@@ -5791,6 +5864,19 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (Object.keys(put).length) bulkAnswers(put).then(function(n){ toast(n + " réponse" + (n > 1 ? "s" : "") + " de ton essai rejoignent ton carnet."); });
   }
   if (window.CC) CC.hooks.push(guestMerge);
+  // Compte tout neuf (idée 28) : Express s'ouvre une seule fois, pour récolter les premières notes tout de suite.
+  // Seulement un compte créé il y a moins de 6 heures, sans aucune note ; les autres ne le voient jamais.
+  var XPW = "ccXpWelcomeV1", ANS_OK = false;
+  function xpWelcome(){
+    if (!ANS_OK || !(window.CC && CC.uid && CC.me && !CC.view) || XP.invite || !Object.keys(films).length) return;
+    var done = {}; try { done = JSON.parse(localStorage.getItem(XPW) || "{}") || {}; } catch (e) {}
+    if (done[CC.uid]) return;
+    done[CC.uid] = 1; try { localStorage.setItem(XPW, JSON.stringify(done)); } catch (e) { return; }
+    var born = Date.parse(CC.me.cree || "");
+    if (!born || Date.now() - born > 6 * 36e5 || ratedCount() > 0) return;
+    var tries = 0; (function go(){ if (!$("intro").hidden && tries++ < 150) { setTimeout(go, 100); return; } if ($("xp").hidden && !XP.invite) xpOpen(); })();
+  }
+  if (window.CC) CC.hooks.push(xpWelcome);
 
   // ---- Écriture groupée : beaucoup de réponses d'un coup (import, réponses sans compte), en quelques envois seulement ----
   function bulkAnswers(map){
@@ -9243,6 +9329,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     db.collection("catalogue").onSnapshot(function(snap){
       LASTCAT = snap.docs;
       var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc);
+      xpWelcome();
     }, function(e){
       loadErr("la liste de films", e);
       $("main").innerHTML = '<p class="notice">La liste de films n\'a pas pu se charger. Recharge la page.</p>';
@@ -9257,7 +9344,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         aliasIn(answers);
         // Les changements faits sur cet appareil et pas encore confirmés passent devant la version reçue, puis repartent.
         Object.keys(PEND).forEach(function(id){ if (PEND[id].a) answers[id] = PEND[id].a; else delete answers[id]; });
-        keepLocal(); renderAll();
+        keepLocal(); renderAll(); ANS_OK = true; xpWelcome();
         if (Object.keys(PEND).length) { pendSay(); resendPend(); }
         return;
       }
