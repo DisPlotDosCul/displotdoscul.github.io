@@ -172,7 +172,9 @@ def run():
         assert page.locator("#viePanel .du-p").count() == 2
         assert all(len(t) > 20 for t in page.locator("#viePanel .vie-s").all_inner_texts()), "chaque carte a un bout de résumé"
         inside(page, "#viePanel")
-        click_and_wait(page, cards.first)                                  # un film choisi
+        # Les deux films sont tirés au hasard : on passe celui-ci, pour que le profil final ne dépende pas du tirage
+        # (choisir un film et « Aucun des deux » sont vérifiés plus bas, sur le poids des réponses).
+        click_and_wait(page, page.locator("#viePanel [data-vieskip]"))
         assert question(page) == "Lequel te ressemble le plus ?"
         again = [c.get_attribute("data-viepick") for c in page.locator("#viePanel [data-viepick]").all()]
         assert not set(again) & set(pair), "un film déjà montré ne revient pas"
@@ -187,7 +189,7 @@ def run():
         assert saved["w"].get("solitude", 0) < .35, ("la réponse annulée par « Retour » ne compte pas", saved["w"])
         assert saved["w"]["fete"] >= .5, saved["w"]
         assert {"contorsion", "plongee", "apnee"} <= set(saved["mots"]), saved["mots"]
-        assert saved["n"] == 7, saved["n"]
+        assert saved["n"] == 6, saved["n"]
         assert "contorsion et de la" not in json.dumps(saved), "la phrase elle-même n'est jamais gardée"
         assert saved["maj"].startswith("20")
 

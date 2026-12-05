@@ -71,12 +71,12 @@ def catalogue_fixture():
 
 FIREBASE_JS = r"""
 (function(){
-  // Faux Firestore : collections, requêtes « where » (== et array-contains), écritures fusionnées, lots,
+  // Faux Firestore : collections, requêtes « where » (== et array-contains), « orderBy » et « limit », écritures fusionnées, lots,
   // et règles simulées : les collections de window.__fixtureDeny refusent lectures et écritures
-  // (par défaut, les nouvelles collections du 12 novembre, comme tant que les règles ne sont pas publiées).
+  // (par défaut, les nouvelles collections du 12 novembre et le chat du 5 décembre, comme tant que les règles ne sont pas publiées).
   // window.__fixtureRefuse : des documents précis (« collection/identifiant ») dont l'écriture est refusée, que le test peut changer en cours de route.
   var data = window.__fixture, listeners = {}, serial = 0;
-  var deny = window.__fixtureDeny || ['carnets', 'ajouts', 'commentairesPrives'];
+  var deny = window.__fixtureDeny || ['carnets', 'ajouts', 'commentairesPrives', 'chat'];
   window.__fixtureWrites = [];
   function copy(x){ return x === undefined ? undefined : JSON.parse(JSON.stringify(x)); }
   function refused(){ return Promise.reject({ code:'permission-denied', message:'Missing or insufficient permissions.' }); }
@@ -106,11 +106,16 @@ FIREBASE_JS = r"""
     if (f[1] === 'array-contains') return Array.isArray(v) && v.indexOf(f[2]) >= 0;
     return true;
   }
-  function snapshot(name, filters){
+  function snapshot(name, filters, opt){
     var ids = Object.keys(data[name] || {}).filter(function(id){ return (filters || []).every(function(f){ return match(data[name][id], f); }); });
+    if (opt && opt.ord) {
+      ids = ids.filter(function(id){ return data[name][id][opt.ord[0]] !== undefined; });
+      ids.sort(function(a, b){ var x = data[name][a][opt.ord[0]], y = data[name][b][opt.ord[0]], c = x < y ? -1 : x > y ? 1 : 0; return opt.ord[1] === 'desc' ? -c : c; });
+    }
+    if (opt && opt.lim) ids = ids.slice(0, opt.lim);
     return { docs:ids.map(function(id){ return doc(name,id); }), docChanges:function(){ return this.docs.map(function(d){ return {type:'added',doc:d}; }); } };
   }
-  function emit(name){ (listeners[name] || []).forEach(function(l){ queueMicrotask(function(){ l.cb(snapshot(name, l.f)); }); }); }
+  function emit(name){ (listeners[name] || []).forEach(function(l){ queueMicrotask(function(){ l.cb(snapshot(name, l.f, l.o)); }); }); }
   function write(name, id, fn, log){
     if (deny.indexOf(name) >= 0 || (window.__fixtureRefuse || []).indexOf(name + '/' + id) >= 0) return refused();
     window.__fixtureWrites.push(Object.assign({ collection:name, id:id }, log));
@@ -138,13 +143,15 @@ FIREBASE_JS = r"""
       delete:function(){ return write(name, id, function(){ delete data[name][id]; }, { deleted:true }); }
     };
   }
-  function query(name, filters){
+  function query(name, filters, opt){
+    opt = opt || {};
     return {
-      limit:function(){ return this; },
-      where:function(a, op, b){ return query(name, filters.concat([[a, op, b]])); },
+      limit:function(n){ return query(name, filters, Object.assign({}, opt, { lim:n })); },
+      orderBy:function(f, d){ return query(name, filters, Object.assign({}, opt, { ord:[f, d || 'asc'] })); },
+      where:function(a, op, b){ return query(name, filters.concat([[a, op, b]]), opt); },
       onSnapshot:function(cb, err){
         if (deny.indexOf(name) >= 0) { queueMicrotask(function(){ if (err) err({ code:'permission-denied' }); }); return function(){}; }
-        (listeners[name] = listeners[name] || []).push({ cb:cb, f:filters }); queueMicrotask(function(){ cb(snapshot(name, filters)); }); return function(){};
+        (listeners[name] = listeners[name] || []).push({ cb:cb, f:filters, o:opt }); queueMicrotask(function(){ cb(snapshot(name, filters, opt)); }); return function(){};
       },
       doc:function(id){ return ref(name, id); },
       add:function(v){ var r = ref(name); return r.set(v).then(function(){ return r; }); }

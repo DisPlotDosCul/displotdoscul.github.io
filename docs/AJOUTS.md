@@ -396,3 +396,23 @@ Rangés aussi ailleurs : Night Call dans « Malaise et folie › Tueurs et regar
 « Films historiques › Décolonisation, droits civiques et Vietnam » ; Les Femmes de Stepford dans « Théories du
 complot › Sociétés secrètes et sectes » ; Speak No Evil dans « Malaise et folie › Familles et maisons closes » et
 « Sous la menace › Malaise et rire nerveux ».
+
+## 5 décembre 2026 : frères Coen, John Hughes, « Le quatrième mur », « Pour enfants, mais traumatisants »
+
+Idées de la liste de Licia du 5 décembre, ajoutées dans `complements.json`. Les deux listes de cinéastes sont cachées
+(`cache: true`) : leurs films se trouvent dans « Par réalisateurs ». Les deux autres sont de nouveaux thèmes (famille « Thèmes »).
+
+
+| Liste | Films | Sous-catégories |
+|---|---|---|
+| `s59-freres-coen` Joel et Ethan Coen (cachée) | 10 (dont Sang pour sang, Miller's Crossing, O'Brother, Inside Llewyn Davis) | — |
+| `s60-john-hughes` John Hughes (cachée) | 7 (dont The Breakfast Club, La Folle Journée de Ferris Bueller) | — |
+| `s61-quatrieme-mur` Le quatrième mur (thème) | 16 | Il te regarde dans les yeux (9), Le film sait qu'il est un film (4), Tu es complice (3) |
+| `s62-enfants-traumatisants` Pour enfants, mais traumatisants (thème) | 17 | Seul face à des adultes dangereux (4), Une mort qu'on n'oublie pas (4), Des mondes qui basculent (6), Mignon… puis sanglant (3) |
+
+- 58 synopsis écrits pour des films qui n'en avaient pas (Pearl, American Psycho…) : la note d'une liste ne remplace plus le synopsis.
+- « Par réalisateurs » affiche une ligne sur la manière de chaque cinéaste (clé `realisateurs`, 193 cinéastes).
+- Le Feu follet passe de la Nouvelle Vague à la Modernité européenne (mécanisme `corrections`).
+- Un film des compléments déjà présent dans la base sous un autre identifiant prend l'identifiant de la base (pas de doublon).
+
+Vérifié par `tests/cineclub_catalogue.py`.

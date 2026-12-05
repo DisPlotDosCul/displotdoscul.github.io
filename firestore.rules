@@ -5,6 +5,7 @@ rules_version = '2';
 // L'administratrice est reconnue par l'empreinte SHA-256 de son adresse e-mail vérifiée : l'adresse n'est pas écrite ici.
 // Mise à jour du 3 décembre 2026 : l'administratrice peut LIRE (jamais modifier) tous les carnets et tous les commentaires
 // réservés, pour la sauvegarde complète du Ciné-club (bouton « 💾 Tout sauvegarder ») : sans cela, une panne ferait perdre les carnets privés.
+// Mise à jour du 5 décembre 2026 : le chat commun des membres (collection « chat »).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -128,6 +129,22 @@ service cloud.firestore {
       allow update: if signedIn() && resource.data.to == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lu']);
       allow delete: if signedIn() && (resource.data.from == request.auth.uid || isAdmin());
+    }
+
+    // Chat : une conversation commune à tous les membres, un message de 1000 caractères au plus, avec en option un film cité.
+    // Lu par les membres connectés ; écrit au nom de son auteur seulement, et pas depuis la bulle (comme le fil) ;
+    // jamais modifié ; retiré par son auteur ou par l'administratrice. Signalements et masquage : comme pour les commentaires.
+    match /chat/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'texte', 'ajout', 'film', 'titre', 'annee'])
+        && request.resource.data.texte is string && request.resource.data.texte.size() > 0 && request.resource.data.texte.size() <= 1000
+        && request.resource.data.ajout is string
+        && request.resource.data.get('film', '') is string && request.resource.data.get('film', '').size() <= 120
+        && request.resource.data.get('titre', '') is string && request.resource.data.get('titre', '').size() <= 200
+        && request.resource.data.get('annee', '') is string && request.resource.data.get('annee', '').size() <= 12
+        && profil(request.auth.uid).get('bulle', false) != true;
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
     }
 
     // Signalements : créés par un membre connecté, lus et traités par l'administratrice seulement.

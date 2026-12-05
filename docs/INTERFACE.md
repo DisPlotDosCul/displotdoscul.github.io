@@ -245,3 +245,62 @@ quitter le Ciné-club et sans étape en trop ; deux pages l'une sur l'autre (le 
 Les croix « ✕ » des panneaux deviennent « ✕ Fermer ».
 
 Vérifié par `tests/cineclub_recherche.py` (faux TMDB) et `tests/cineclub_pages.py`.
+
+
+## Les idées du 5 décembre 2026 : playlists, tri, quiz, duel, ajout en lot, chat
+
+Liste « Mes idées pour le Ciné-club » du 5 décembre ; une ligne par idée, avec ce qu'il faut savoir pour la suite.
+
+**Mes playlists** (idées 13 et 14) : chacun crée des playlists qu'il nomme comme il veut (bouton 🗂️ sous chaque film, catégorie
+« Mes playlists » dans Mon carnet : créer, renommer, supprimer avec confirmation). Après l'ajout d'un film au carnet, une petite
+proposition demande s'il faut le ranger dans une playlist. Elles sont rangées dans la partie « liste » du carnet (clés `~pl-…`) :
+même confidentialité que « Ma liste », aucune règle Firestore de plus.
+
+**Trier ses listes** (idée 15) : trois boutons sur une ligne, « Récents », « Par année », « Chances de plaire », dans les listes qu'on
+a créées soi-même (Ma liste, sa playlist de conseils, Mes playlists). L'ordre de chaque liste est retenu dans ce navigateur.
+
+**Films qui me ressemblent** (idée 13, Boussole → « 🪞 Films qui me ressemblent ») : dix questions à boutons (caractère, loisirs,
+passions, lieux, travail, amour, famille, situations, goûts de cinéma), quelques mots libres, puis cinq « lequel te ressemble le
+plus ? » avec deux films. Les réponses pèsent sur 26 thèmes que les films portent par leurs mots-clés et leur résumé ; la liste
+« Films qui me ressemblent » de Mon carnet range les films pas encore vus, avec « Pour toi : … » sous chacun.
+Le profil est **privé** : poids des thèmes et mots libres (jamais la phrase écrite) dans la partie « réglages » du carnet,
+que seule la personne lit (`CC.setPrive`), et gardés sur l'appareil tant que les règles des carnets ne sont pas publiées.
+L'administratrice lit tous les carnets pour la sauvegarde (règle du 3 décembre) : elle peut donc lire ce profil, jamais les amis.
+
+**Départager mes films** (idée 21, Boussole) : deux films notés à 0,5 près ; un clic sur celui qu'on préfère, et leurs notes
+se rangent dans cet ordre en bougeant d'un cheveu (au plus 0,4). Un couple déjà posé ne revient pas (gardé sur l'appareil).
+
+**Ajouter plusieurs films** (idée 22, Express et Boussole) : un film par ligne avec sa note ; chaque ligne est reconnue avant
+d'enregistrer (titre français, original ou traduit, année). Un film absent du carnet est ajouté comme film de membre ;
+si la base refuse (règles « ajouts » pas encore publiées), il est proposé à Licia et sa note attend.
+
+**Pages posées sur une liste** : elles passent devant le bouton flottant « ✕ Fermer » (z-index 61, bulle d'offre 62), qui
+recouvrait leurs boutons du bas.
+
+### Chat des membres (idée 25)
+
+Onglet « 💬 Chat » de la communauté (entre « Fil » et « 🔎 Avis de recherche »). Il ouvre une fenêtre à part : les messages
+arrivent en direct, la liste se redessine sans toucher à la zone où l'on écrit (le clavier reste ouvert, le texte tapé aussi),
+et qui relit d'anciens messages n'est pas ramené en bas. Sur téléphone, la fenêtre remonte au-dessus du clavier.
+
+- **Écrire** : 1000 caractères au plus ; Entrée envoie sur ordinateur (Maj + Entrée : à la ligne), sur téléphone Entrée fait un
+  retour à la ligne. Le message apparaît tout de suite ; si l'envoi échoue, le texte revient dans la zone d'écriture.
+- **Parler d'un film** : « 🎬 Parler d'un film » cherche dans le catalogue (ou cite un titre hors catalogue tel quel) ; le film
+  s'affiche sous le message et un toucher l'ouvre dans la recherche du carnet.
+- **Signaler** (⚑) : même formulaire que pour les commentaires (signalement à Licia, case « Ne plus voir les messages de… »),
+  puis retour au chat. Licia peut masquer le message pour tous (collection `masques`, `chat_<identifiant>`). Les messages des
+  personnes bloquées ou dans leur bulle ne s'affichent pas.
+- **Retirer** : chacun retire ses messages (deux touchers : « Retirer », puis « Confirmer ») ; Licia peut retirer n'importe lequel.
+- **Non lus** : une pastille sur « 👥 Communauté » et sur l'onglet. À la première ouverture sur un appareil, les messages déjà
+  là ne comptent pas (`ccChatVuV1-<compte>` dans le navigateur).
+- **Bulle** : pas d'onglet, pas d'écriture (comme le fil).
+- **Données** : collection `chat`, un document par message `{ uid, texte, ajout, film?, titre?, annee? }` ; les 200 derniers
+  sont lus. Échap et le bouton Retour du téléphone ferment la fenêtre (comme les autres pages).
+
+**À faire par Licia : publier `firestore.rules`** dans la console Firebase (Firestore Database > Règles > Publier). Le bloc
+`match /chat/{id}` y est nouveau : lecture pour les membres connectés, création seulement à son nom, texte de 1 à 1000
+caractères, champs limités, refusée depuis la bulle, aucune modification, suppression par l'auteur ou l'administratrice.
+Tant que ce n'est pas publié, le chat affiche « Le chat n'est pas encore activé » et rien d'autre ne change.
+
+Vérifié par `tests/cineclub_chat.py` (écrire, citer un film, signaler, bloquer, masquer, retirer, non lus, bulle, petit écran,
+touche Entrée, Échap et Retour) et par `tests/regles_firestore.mjs` (89 cas dans l'émulateur Firestore, dont 17 pour le chat).
