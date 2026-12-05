@@ -984,6 +984,15 @@ html.aff-grand .rime-grid{grid-template-columns:1fr;}
 .mfchip{display:inline-flex;align-items:center;gap:4px;font:600 14px/1.2 var(--font);color:var(--k-s-0B4F5E);background:var(--k-s-EAF5F6);border:1.5px solid var(--k-b-7DBBC9);border-radius:99px;padding:3px 3px 3px 12px;}
 .mfchip small{font-weight:500;color:var(--muted);}
 .mfchip button{flex:none;min-width:36px;min-height:36px;border:0;background:transparent;color:inherit;font:700 14px/1 var(--font);cursor:pointer;border-radius:99px;}
+.pf-chips,.shr{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;}
+.pf-add{display:flex;gap:6px;align-items:center;margin-top:6px;}
+.pf-add .ccin{flex:1;min-width:0;}
+.pfd summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:6px;}
+.cpf{font-size:13.5px;color:var(--muted);}
+.cpf.mine{color:var(--k-s-0B4F5E);}
+.cpf a{color:inherit;}
+.ouv-p.mine{background:var(--k-s-EAF5F6);border-color:var(--k-b-7DBBC9);color:var(--k-s-0B4F5E);font-weight:600;}
+.ouv-mine{margin:0 0 6px;font:600 13.5px/1.3 var(--font);color:var(--k-s-0B4F5E);}
 .mview{width:100%;margin:2px 0 4px;}
 .mh{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px;}
 
@@ -2171,6 +2180,7 @@ header.top .nuitb.aab{top:4px;}
         '<label class="ccl"><span>Mes goûts en une phrase</span><textarea id="ccGouts" class="ccin" maxlength="140" rows="2" placeholder="Par exemple : le cinéma qui dérange et les films d\'animation">' + esc(CC.me.gouts || "") + '</textarea></label>' +
         '<label class="ccl"><span>Le nom de ma playlist <i>(facultatif)</i></span><input type="text" id="ccPlT" class="ccin" maxlength="60" placeholder="' + esc(CC.me.pseudo) + '" value="' + esc(CC.me.plTitre || "") + '"></label>' +
         '<label class="ccl"><span>Ma playlist en une phrase <i>(facultatif)</i></span><input type="text" id="ccPlD" class="ccin" maxlength="160" placeholder="Les films que j\'ai aimés et que je conseille à tout le monde." value="' + esc(CC.me.plDesc || "") + '"></label>' +
+        pfDetails() +
         '<div class="plf-b"><button type="button" class="plf-ok" id="ccSave">Enregistrer</button><button type="button" class="plf-no" id="ccOut">Se déconnecter</button></div>' +
         '<div class="plf-b">' + (CC.admin ? "" : '<button type="button" class="plf-no" data-myplay="1">🎁 Voir ma playlist</button>') + '<button type="button" class="plf-no" data-ccimport="1">📥 Importer mes films (Letterboxd, IMDb)</button></div>' +
         '<div id="ccPriv" class="ccpriv">' + privHtml() + '</div>' +
@@ -2179,6 +2189,93 @@ header.top .nuitb.aab{top:4px;}
         (CC.admin ? '<div class="ccadm"><b>Importer des données</b><span class="sh-note">Un fichier préparé par Claude (films, réponses, liste, playlists). Tu verras ce qui sera ajouté ou remplacé avant toute écriture.</span><input type="file" id="ccFile" accept=".json,application/json"><div id="ccImp"></div></div>' : "");
     }
     $("lsheetBody").innerHTML = h + '<p class="sh-note" id="ccNote"></p><div class="plf-b"><button type="button" class="plf-no" data-ccclose="1">Fermer</button></div>';
+  }
+  // ---------- Mes plateformes : les abonnements de chacun, pour que chaque conseil dise où regarder le film ----------
+  // Chacun coche les siennes dans Mon compte (champ « plateformes » du profil : une liste de noms). Où un film se regarde vient de TMDB (JustWatch), via « Où le voir ».
+  // TMDB ne donne pas de lien direct vers chaque plateforme : le lien d'un conseil ouvre la page « où le regarder » du film, où chaque plateforme est cliquable.
+  var PLAT = [["Netflix", /netflix/], ["Prime Video", /^(?!.*channel).*(amazon (prime )?video|prime video)/], ["Disney+", /disney/], ["Canal+", /canal/], ["Max", /^max\b|\bhbo\b/],
+    ["Apple TV+", /apple tv/], ["Paramount+", /paramount/], ["MUBI", /mubi/], ["Arte", /\barte\b/], ["France.tv", /france ?tv|france\.tv/], ["OCS", /\bocs\b/], ["Crunchyroll", /crunchyroll/],
+    ["ADN", /animation digital|\badn\b/], ["UniversCiné", /universcin/], ["LaCinetek", /cinetek/], ["Filmo", /filmo/], ["Shadowz", /shadowz/], ["TF1+", /tf1/], ["M6+", /\bm6\b/],
+    ["YouTube", /youtube/], ["Orange", /orange/], ["Rakuten TV", /rakuten/], ["Pluto TV", /pluto/], ["Tubi", /tubi/]];
+  var PF_LINK = /^https:\/\/www\.themoviedb\.org\/(movie|tv)\/[\w%.-]+\/watch(\?locale=[A-Za-z]{2})?$/, PF_T = null;
+  function pfClean(l){
+    var o = [], seen = {};
+    (Array.isArray(l) ? l : []).forEach(function(x){
+      x = String(x == null ? "" : x).trim().replace(/\s+/g, " ").slice(0, 30);
+      var k = norm(x);
+      if (x && !seen[k] && o.length < 30) { seen[k] = 1; o.push(x); }
+    });
+    return o;
+  }
+  // « Netflix » reconnaît « Netflix » et « Netflix basic with Ads » ; un nom ajouté à la main se reconnaît s'il est contenu dans le nom de la plateforme, ou l'inverse.
+  function pfSame(label, name){
+    var n = norm(name), l = norm(label), e = PLAT.filter(function(p){ return norm(p[0]) === l; })[0];
+    if (e) return e[1].test(n);
+    return l.length >= 3 && n.length >= 3 && (n.indexOf(l) >= 0 || l.indexOf(n) >= 0);
+  }
+  CC.pfMine = function(name){ return pfClean(CC.me && CC.me.plateformes).some(function(l){ return pfSame(l, name); }); };
+  function pfCount(){ var n = pfClean(CC.me && CC.me.plateformes).length; return n ? " · " + n : ""; }
+  function pfHtml(){
+    var mine = pfClean(CC.me && CC.me.plateformes), known = PLAT.map(function(p){ return p[0]; }), kn = known.map(norm);
+    var extra = mine.filter(function(l){ return kn.indexOf(norm(l)) < 0; });
+    return '<div class="pf-chips" role="group" aria-label="Mes plateformes">' + known.concat(extra).map(function(l){
+      var on = mine.some(function(m){ return norm(m) === norm(l); });
+      return '<button type="button" class="chip" data-pfchip="' + esc(l) + '" aria-pressed="' + on + '">' + (on ? "✓ " : "") + esc(l) + '</button>'; }).join("") + '</div>' +
+      '<div class="pf-add"><input type="text" id="pfOther" class="ccin" maxlength="30" autocomplete="off" placeholder="Une autre plateforme" aria-label="Ajouter une autre plateforme"><button type="button" class="plf-no ccsm" data-pfadd="1">Ajouter</button></div>';
+  }
+  function pfDetails(){ return '<details class="pfd" id="ccPf"><summary>📺 Mes plateformes<span id="pfCount">' + pfCount() + '</span></summary><div id="pfBody">' + pfHtml() + '</div></details>'; }
+  function pfSave(list){
+    list = pfClean(list);
+    if (CC.me) CC.me.plateformes = list;
+    if (RAWP && RAWP[CC.uid]) RAWP[CC.uid].plateformes = list;
+    var b = $("pfBody"); if (b) b.innerHTML = pfHtml();
+    var c = $("pfCount"); if (c) c.textContent = pfCount();
+    clearTimeout(PF_T);
+    PF_T = setTimeout(function(){
+      if (!CC.uid) return;
+      fs.collection("profils").doc(CC.uid).update({ plateformes:list }).then(function(){ note("Plateformes enregistrées."); },
+        function(){ note("Plateformes pas enregistrées, réessaie dans un instant.", true); });
+    }, 500);
+  }
+  function pfAdd(){
+    var i = $("pfOther"), v = i ? String(i.value || "").trim().replace(/\s+/g, " ").slice(0, 30) : "";
+    if (!v) { if (i) i.focus(); return; }
+    var cur = pfClean(CC.me && CC.me.plateformes);
+    if (!cur.some(function(m){ return norm(m) === norm(v); })) cur.push(v);
+    pfSave(cur);
+    var j = $("pfOther"); if (j) j.focus();
+  }
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Enter" && ev.target && ev.target.id === "pfOther") { ev.preventDefault(); pfAdd(); } });
+  // Où un film se regarde, résumé pour un message : abonnement ou gratuit (pf), sinon location ou achat (pfr), et le lien « où le regarder » du film.
+  function pfSum(r){
+    if (!r || r.none || !r.groups || !r.groups.length) return null;
+    var abo = [], loc = [], seen = {};
+    r.groups.forEach(function(g){
+      var into = g[0] === "Location" || g[0] === "Achat" ? loc : abo;
+      (g[1] || []).forEach(function(p){ var n = String((p && p.n) || "").trim().slice(0, 30), k = norm(n); if (n && !seen[k] && into.length < 6) { seen[k] = 1; into.push(n); } });
+    });
+    if (!abo.length && !loc.length) return null;
+    var lk = String(r.link || ""), lk2 = String(r.tmdb || "");
+    return { pf:abo, pfr:loc, pfl:PF_LINK.test(lk) ? lk : PF_LINK.test(lk2) ? lk2 : "" };
+  }
+  // La réponse de TMDB pour l'envoi : au plus 5 secondes, et un conseil part quand même sans plateformes si elle n'arrive pas.
+  function pfFor(f){
+    if (!f || !f.id || !CC.ouvInfo) return Promise.resolve(null);
+    var slow = new Promise(function(res){ setTimeout(function(){ res(null); }, 5000); });
+    return Promise.race([Promise.resolve(CC.ouvInfo(f.id)).then(pfSum, function(){ return null; }), slow]);
+  }
+  // Dans un conseil reçu : « Tu peux le regarder sur Netflix » quand une de MES plateformes le propose, sinon la liste des plateformes.
+  function pfBlock(x){
+    if (!x) return "";
+    var ar = function(a){ return (Array.isArray(a) ? a : []).filter(function(s){ return typeof s === "string" && s; }).slice(0, 6); };
+    var abo = ar(x.pf), loc = ar(x.pfr), lk = String(x.pfl || "");
+    if (!abo.length && !loc.length) return "";
+    var mine = function(l){ return x.from === CC.uid ? [] : l.filter(function(n){ return CC.pfMine(n); }); }, ma = mine(abo), ml = mine(loc), h;
+    if (ma.length) h = "Tu peux le regarder sur <b>" + esc(ma.join(", ")) + "</b>";
+    else if (ml.length) h = "Tu peux le louer ou l'acheter sur <b>" + esc(ml.join(", ")) + "</b>";
+    else if (abo.length) h = "Disponible sur " + esc(abo.join(", "));
+    else h = "À louer ou acheter sur " + esc(loc.join(", "));
+    return '<div class="cpf' + (ma.length || ml.length ? " mine" : "") + '">📺 ' + h + (PF_LINK.test(lk) ? ' · <a href="' + esc(lk) + '" target="_blank" rel="noopener">Où le regarder</a>' : "") + '</div>';
   }
   // ---------- Qui voit quoi : quatre modes, et le mode personnalisé élément par élément ----------
   var PRIV_M = [["public", "🌍 Public", "Tous les membres voient ton carnet, tes commentaires et ton activité."],
@@ -2691,9 +2788,9 @@ header.top .nuitb.aab{top:4px;}
         var who = x.from === CC.uid ? "Toi" : pseudoOf(x.from);
         return x.mot ? '<div class="cmsg' + (x.from === CC.uid ? " moi" : "") + '"><b>' + esc(who) + '</b> « ' + esc(x.mot) + ' »' + (i ? flagBtn("msg", x.id, x.from === CC.uid ? "" : x.from, x.mot) : "") + '</div>' : "";
       }).join("");
-      var open = SEND && SEND.reply === t.key;
+      var open = SEND && SEND.reply === t.key, pfx = pfBlock(t.list.filter(function(z){ return z.pf || z.pfr; })[0]);
       var blocked = t.other === "*" || inBulle(t.other) || ((CC.profils[t.other] || {}).bloques || []).indexOf(CC.uid) >= 0;
-      return '<div class="cthread"><div class="cth">' + esc(head) + '<small>' + esc(ago(t.last)) + '</small></div>' + msgs +
+      return '<div class="cthread"><div class="cth">' + esc(head) + '<small>' + esc(ago(t.last)) + '</small></div>' + msgs + pfx +
         (open ? '<div class="crep"><textarea id="ccRepTxt" class="ccin" maxlength="200" rows="2" placeholder="Ta réponse (200 caractères au plus)"></textarea><div class="plf-b"><button type="button" class="plf-ok ccsm" data-repsend="' + esc(t.key) + '">Envoyer</button><button type="button" class="plf-no ccsm" data-repno="1">Annuler</button></div></div>' : "") +
         '<div class="plf-b">' + filmBtn(t.film, t.titre) + (open || t.other === "*" ? "" : blocked ? '<span class="sh-note">' + esc(other) + ' préfère rester dans sa bulle.</span>' : '<button type="button" class="plf-no ccsm" data-reply="' + esc(t.key) + '">Répondre</button>') +
         (first.from !== CC.uid ? flagBtn("msg", first.id, first.from, first.mot).replace('class="ccflag"', 'class="ccflag lab"').replace('>⚑<', '>⚑ Signaler<') : "") + '</div></div>';
@@ -2818,35 +2915,79 @@ header.top .nuitb.aab{top:4px;}
     var nf = SEND.films.length, nt = SEND.tos.length;
     return '<h3>Conseiller des films</h3>' + (SEND.done ? '<p class="sh-note ok">' + esc(SEND.done) + '</p>' : "") +
       '<div class="mh">À qui ?</div>' + (ids.length ? '<div class="mlist" role="group" aria-label="Membres du Ciné-club">' + pickRows(ids) + '</div>' : '<p class="sh-note">Pas encore d\'autre membre.</p>') +
-      '<div class="plf-b"><button type="button" class="chip mfami" data-mfami="1" aria-pressed="' + !!SEND.ami + '">' + (SEND.ami ? "✓ " : "") + '👤 Un ami qui n\'est pas dans le Ciné-club</button></div>' +
-      (SEND.ami ? '<p class="sh-note">Il n\'a pas de compte : tu lui envoies un message prêt à coller (ou à partager) avec la liste des films.</p>' : "") +
+      '<div class="plf-b"><button type="button" class="chip mfami" data-mfami="1" aria-pressed="' + !!SEND.ami + '">' + (SEND.ami ? "✓ " : "") + '📲 Par SMS, WhatsApp, Instagram…</button></div>' +
+      (SEND.ami ? '<p class="sh-note">Pour un ami qui n\'est pas dans le Ciné-club, ou pour prévenir quelqu\'un autrement : un message prêt à envoyer, avec les films et où les regarder.</p>' : "") +
       '<div class="mh">Quels films ?</div>' +
       (nf ? '<div class="mfchips">' + SEND.films.map(function(f){ return '<span class="mfchip"><span>' + esc(f.t) + (f.y ? ' <small>' + esc(f.y) + '</small>' : "") + '</span><button type="button" data-mfdel="' + esc(f.k) + '" aria-label="Retirer ' + esc(f.t) + '">✕</button></span>'; }).join("") + '</div>' : "") +
       '<label class="ccl"><span>' + (nf ? "Ajouter un autre film" : "Chercher un film") + '</span><input id="ccMfQ" class="ccin" type="search" autocomplete="off" maxlength="80" placeholder="Le titre, ou le cinéaste" value="' + esc(SEND.q || "") + '"></label>' +
       '<div id="ccMfRes">' + mfResults() + '</div>' +
       '<label class="ccl"><span>Un mot (facultatif)</span><textarea id="ccSendTxt" class="ccin" maxlength="200" rows="3" placeholder="Pourquoi ces films ? 200 caractères au plus">' + esc(SEND.mot || "") + '</textarea></label>' +
+      (nf ? pfToggleHtml() : "") +
       '<div class="plf-b">' + (nt ? '<button type="button" class="plf-ok" id="ccMultiGo"' + (nf ? "" : " disabled") + '>' + (nt > 1 ? "Envoyer à " + nt + " personnes" : "Envoyer à " + esc(pseudoOf(SEND.tos[0]))) + '</button>' : "") +
-        (SEND.ami ? '<button type="button" class="plf-ok" id="ccFriendGo"' + (nf ? "" : " disabled") + '>📤 Message pour mon ami</button>' : "") +
         '<button type="button" class="plf-no" data-sendno="1">' + (SEND.done ? "Fermer" : "Annuler") + '</button></div>' +
+      (SEND.ami || SEND.done ? '<div class="mh">Envoyer par message</div>' + shareRow(nf > 0) : "") +
       (!nt && !SEND.ami ? '<p class="sh-note">Choisis au moins une personne.</p>' : !nf ? '<p class="sh-note">Choisis au moins un film.</p>' : "") +
       '<p class="sh-note" id="ccSendNote"></p>';
   }
   function friendText(){
-    var L = SEND.films.map(function(f){ return "• " + f.t + (f.y ? " (" + f.y + ")" : "") + (f.d ? " — " + f.d : ""); });
+    var L = SEND.films.map(function(f){ return "• " + f.t + (f.y ? " (" + f.y + ")" : "") + (f.d ? " — " + f.d : "") + pfLine(f); });
     return "Salut ! " + (L.length > 1 ? "Voici " + L.length + " films que je te conseille" : "Voici un film que je te conseille") + " :\n" + L.join("\n") + (SEND.mot ? "\n« " + SEND.mot + " »" : "") +
       "\n\nOn en parle sur le Ciné-club : " + location.origin + location.pathname;
   }
-  function friendShare(btn){
-    SEND.mot = String(($("ccSendTxt") || {}).value || "").trim().slice(0, 200);
+  // Partager le message : l'application s'ouvre avec le texte déjà écrit (SMS, WhatsApp, e-mail) ; Messenger et Instagram n'acceptent pas de texte tout fait :
+  // le message est copié et l'application s'ouvre, il n'y a plus qu'à le coller. « Partager… » ouvre la liste des applications du téléphone.
+  var SHR = [["sys", "📤 Partager…"], ["sms", "💬 SMS"], ["wa", "WhatsApp"], ["msn", "Messenger"], ["ig", "Instagram"], ["mail", "✉️ E-mail"], ["copy", "📋 Copier"]];
+  function shareRow(on){
+    return '<div class="shr" role="group" aria-label="Envoyer par message">' + SHR.filter(function(s){ return s[0] !== "sys" || navigator.share; }).map(function(s){
+      return '<button type="button" class="chip" data-shr="' + s[0] + '"' + (on ? "" : " disabled") + '>' + esc(s[1]) + '</button>'; }).join("") + '</div>';
+  }
+  function isMobile(){ var u = navigator.userAgent || ""; return /Android|iPhone|iPad|iPod|Mobile/i.test(u) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(u)); }
+  function shrOpen(url, same){ try { window.open(url, same ? "_self" : "_blank", same ? "" : "noopener"); } catch (e) {} }
+  function copyTxt(txt){
+    if (navigator.clipboard && navigator.clipboard.writeText) { try { return navigator.clipboard.writeText(txt).then(function(){ return true; }, function(){ return false; }); } catch (e) {} }
+    return Promise.resolve(false);
+  }
+  function shareGo(kind){
+    SEND.mot = String(($("ccSendTxt") || {}).value || SEND.mot || "").trim().slice(0, 200);
     var txt = friendText(), n = $("ccSendNote");
     var said = function(m){ if (n) { n.textContent = m; n.className = "sh-note ok"; } };
     var box = function(){
-      if (!$("ccFriendTxt")) btn.parentNode.insertAdjacentHTML("afterend", '<textarea id="ccFriendTxt" class="ccin" readonly rows="7" aria-label="Message pour ton ami"></textarea>');
+      var row = document.querySelector(".shr"); if (!row) return;
+      if (!$("ccFriendTxt")) row.insertAdjacentHTML("afterend", '<textarea id="ccFriendTxt" class="ccin" readonly rows="7" aria-label="Message à envoyer"></textarea>');
       var ta = $("ccFriendTxt"); ta.value = txt; ta.focus(); ta.select();
     };
-    if (navigator.share) { navigator.share({ title:"Des films pour toi", text:txt }).then(function(){ said("✓ Message partagé."); }, function(e){ if (!e || e.name !== "AbortError") { box(); said("Copie le message ci-dessous."); } }); return; }
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function(){ said("✓ Message copié : colle-le dans une conversation avec ton ami."); }, function(){ box(); said("Copie le message ci-dessous."); }); return; }
-    box(); said("Copie le message ci-dessous.");
+    var cp = function(ok, fail){ return copyTxt(txt).then(function(good){ if (good) said(ok); else { box(); said(fail || "Copie le message ci-dessous."); } }); };
+    if (kind === "sys") {
+      if (!navigator.share) { cp("✓ Message copié : colle-le dans une conversation."); return; }
+      navigator.share({ title:"Des films pour toi", text:txt }).then(function(){ said("✓ Message partagé."); }, function(e){ if (!e || e.name !== "AbortError") { box(); said("Copie le message ci-dessous."); } });
+      return;
+    }
+    if (kind === "sms") {
+      if (isMobile()) { shrOpen("sms:?&body=" + encodeURIComponent(txt), true); said("✓ Tes messages s'ouvrent avec le texte prêt : choisis la personne."); }
+      else cp("✓ Message copié : colle-le dans tes SMS (sur ton téléphone, ce bouton ouvre directement tes messages).");
+      return;
+    }
+    if (kind === "wa") { shrOpen("https://wa.me/?text=" + encodeURIComponent(txt)); said("✓ WhatsApp s'ouvre avec le texte prêt : choisis la personne."); return; }
+    if (kind === "mail") { shrOpen("mailto:?subject=" + encodeURIComponent("Des films pour toi") + "&body=" + encodeURIComponent(txt), true); said("✓ Ton application e-mail s'ouvre avec le message prêt."); return; }
+    if (kind === "msn" || kind === "ig") {
+      var c = copyTxt(txt); shrOpen(kind === "msn" ? "https://www.messenger.com/" : "https://www.instagram.com/direct/inbox/");
+      c.then(function(good){ if (good) said("✓ Message copié : colle-le dans la conversation."); else { box(); said("Copie le message ci-dessous, puis colle-le dans la conversation."); } });
+      return;
+    }
+    cp("✓ Message copié : colle-le dans une conversation.");
+  }
+  function pfToggleHtml(){ var on = SEND.pf !== false; return '<div class="plf-b"><button type="button" class="chip" data-pftog="1" aria-pressed="' + on + '">' + (on ? "✓ " : "") + '📺 Dire où le regarder</button></div>'; }
+  // Ce que le conseil dira (un seul film) : lu dans les données déjà chargées, sans attendre.
+  function pfPreview(fid){
+    var s = pfSum(CC.ouvCached ? CC.ouvCached(fid) : null); if (!s) return "";
+    return s.pf.length ? "Disponible sur " + s.pf.slice(0, 4).join(", ") + "." : "À louer ou acheter sur " + s.pfr.slice(0, 4).join(", ") + ".";
+  }
+  // Le message pour un ami ou pour une application de messagerie : une ligne par film, avec où le voir quand on le sait.
+  function pfLine(f){
+    if (SEND.pf === false || !f.id || !CC.ouvCached) return "";
+    var s = pfSum(CC.ouvCached(f.id)); if (!s) return "";
+    var a = s.pf.length ? s.pf : s.pfr;
+    return "\n   📺 " + (s.pf.length ? "" : "À louer ou acheter : ") + a.slice(0, 4).join(", ") + (s.pfl ? " · " + s.pfl : "");
   }
   function renderSend(){
     if (SEND.multi) return renderMulti();
@@ -2860,7 +3001,9 @@ header.top .nuitb.aab{top:4px;}
       (SEND.pub ? "" : !ids.length ? '<p class="sh-note">Pas encore d\'autre membre. Envoie le lien de la page à un ami pour qu\'il te rejoigne.</p>' :
       '<div class="mlist" role="group" aria-label="Personnes choisies">' + pickRows(ids) + '</div>') +
       '<label class="ccl"><span>Un mot (facultatif)</span><textarea id="ccSendTxt" class="ccin" maxlength="200" rows="3" placeholder="Pourquoi ce film ? 200 caractères au plus">' + esc(SEND.mot || "") + '</textarea></label>' +
+      pfToggleHtml() + '<p class="sh-note" id="pfNote">' + esc(SEND.pf === false ? "" : pfPreview(SEND.film)) + '</p>' +
       '<div class="plf-b"><button type="button" class="plf-ok" id="ccSendGo"' + (ok ? "" : " disabled") + '>' + (SEND.pub ? "Conseiller à tout le monde" : SEND.tos.length > 1 ? "Envoyer à " + SEND.tos.length + " personnes" : "Envoyer le conseil") + '</button><button type="button" class="plf-no" data-sendno="1">Annuler</button></div>' +
+      '<div class="plf-b"><button type="button" class="plf-no" data-sendmsg="1">📲 Par SMS, WhatsApp, Instagram…</button></div>' +
       '<p class="sh-note" id="ccSendNote"></p>';
   }
   function renderReport(){
@@ -2921,9 +3064,16 @@ header.top .nuitb.aab{top:4px;}
     if (!CC.me) { openLogin(); return; }
     var info = (CC.filmInfo && CC.filmInfo(fid)) || {};
     SEND = { film:fid, titre:info.t || fid, annee:info.y || "", pub:true, tos:[], mot:"" }; REPORT = null; renderCom(); sheetOpen("msheet"); $("msheet").scrollTop = 0;
+    if (CC.ouvInfo) CC.ouvInfo(fid).then(function(){ var el = $("pfNote"); if (el && SEND && SEND.film === fid) el.textContent = pfPreview(fid); }, function(){});
   };
-  function sendMsg(to, film, titre, annee, mot, type){
-    return fs.collection("messages").add({ from:CC.uid, to:to, film:film, titre:titre || "", annee:annee || "", mot:String(mot || "").trim().slice(0, 200), type:type, ajout:new Date().toISOString(), lu:false });
+  // « extra » : où le voir (pf : abonnement ou gratuit, pfr : location ou achat, pfl : lien « où le regarder » du film), ajouté seulement quand il y en a.
+  function sendMsg(to, film, titre, annee, mot, type, extra){
+    var d = { from:CC.uid, to:to, film:film, titre:titre || "", annee:annee || "", mot:String(mot || "").trim().slice(0, 200), type:type, ajout:new Date().toISOString(), lu:false };
+    if (extra && ((extra.pf && extra.pf.length) || (extra.pfr && extra.pfr.length))) {
+      d.pf = extra.pf.slice(0, 6); d.pfr = extra.pfr.slice(0, 6);
+      if (extra.pfl && PF_LINK.test(extra.pfl)) d.pfl = extra.pfl;
+    }
+    return fs.collection("messages").add(d);
   }
 
   // ---------- Visite guidée (3 bulles), après le lever de rideau, une fois par appareil et par compte ----------
@@ -2970,6 +3120,9 @@ header.top .nuitb.aab{top:4px;}
     if (t.closest("#ccSend")) { sendLink(); return; }
     if (t.closest("#ccGoogle")) { google(); return; }
     if (t.closest("#ccSave")) { saveProfile(); return; }
+    var pfc = t.closest("[data-pfchip]");
+    if (pfc) { var pl0 = pfc.dataset.pfchip, cur0 = pfClean(CC.me && CC.me.plateformes), ix0 = cur0.map(norm).indexOf(norm(pl0)); if (ix0 >= 0) cur0.splice(ix0, 1); else cur0.push(pl0); pfSave(cur0); return; }
+    if (t.closest("[data-pfadd]")) { pfAdd(); return; }
     var pm = t.closest("[data-pmode]"); if (pm) { savePriv({ mode:pm.dataset.pmode }); return; }
     if (t.closest("[data-myplay]")) { sheetOpen(""); if (CC.plOpen) setTimeout(function(){ CC.plOpen("pl-" + CC.pid()); }, 60); return; }
     var av = t.closest("[data-amiview]"); if (av) { sheetOpen(""); CC.openMembers(av.dataset.amiview); return; }
@@ -2993,13 +3146,20 @@ header.top .nuitb.aab{top:4px;}
     var ct = t.closest("[data-ctab]"); if (ct) { TAB = ct.dataset.ctab; MSEL = ""; renderCom(); return; }
     var so = t.closest("[data-soi]"); if (so && !so.disabled) { var u1 = so.dataset.soi, k1 = SOI.indexOf(u1); if (k1 >= 0) SOI.splice(k1, 1); else SOI.push(u1); renderCom(); return; }
     var iv = t.closest("[data-invite]"); if (iv && CC.invite) { CC.invite(iv); return; }
+    if (t.closest("[data-pftog]") && SEND && !SEND.reply) { SEND.mot = ($("ccSendTxt") || {}).value || SEND.mot; SEND.pf = SEND.pf === false; renderCom(); return; }
+    var smg = t.closest("[data-sendmsg]");
+    if (smg && SEND && !SEND.multi && !SEND.reply) {
+      var fi0 = (CC.filmInfo && CC.filmInfo(SEND.film)) || {};
+      SEND = { multi:true, films:[{ k:SEND.film, id:SEND.film, t:SEND.titre, y:SEND.annee || "", d:fi0.d || "" }], tos:[], ami:true, mot:String(($("ccSendTxt") || {}).value || SEND.mot || "").trim().slice(0, 200), q:"", done:"", pf:SEND.pf };
+      renderCom(); $("msheet").scrollTop = 0; return;
+    }
     var mc = t.closest("[data-multiconseil]");
     if (mc) { var who0 = mc.dataset.multiconseil; SEND = { multi:true, films:[], tos:who0 && who0 !== "1" ? [who0] : [], ami:false, mot:"", q:"", done:"" }; REPORT = null; renderCom(); $("msheet").scrollTop = 0; return; }
     if (SEND && SEND.multi) {
       var mfa = t.closest("[data-mfadd]");
       if (mfa) {
         var fi = CC.filmInfo ? CC.filmInfo(mfa.dataset.mfadd) : null;
-        if (fi && SEND.films.length < MF_MAX && !SEND.films.some(function(f){ return f.k === mfa.dataset.mfadd; })) SEND.films.push({ k:mfa.dataset.mfadd, id:mfa.dataset.mfadd, t:fi.t, y:fi.y || "", d:fi.d || "" });
+        if (fi && SEND.films.length < MF_MAX && !SEND.films.some(function(f){ return f.k === mfa.dataset.mfadd; })) { SEND.films.push({ k:mfa.dataset.mfadd, id:mfa.dataset.mfadd, t:fi.t, y:fi.y || "", d:fi.d || "" }); if (CC.ouvInfo && SEND.pf !== false) CC.ouvInfo(mfa.dataset.mfadd); }
         SEND.q = ""; SEND.done = ""; SEND.mot = ($("ccSendTxt") || {}).value || SEND.mot; renderCom(); var qi = $("ccMfQ"); if (qi) qi.focus(); return;
       }
       if (t.closest("[data-mfraw]")) {
@@ -3010,16 +3170,19 @@ header.top .nuitb.aab{top:4px;}
       var mfd = t.closest("[data-mfdel]");
       if (mfd) { SEND.films = SEND.films.filter(function(f){ return f.k !== mfd.dataset.mfdel; }); SEND.mot = ($("ccSendTxt") || {}).value || SEND.mot; renderCom(); return; }
       if (t.closest("[data-mfami]")) { SEND.ami = !SEND.ami; SEND.mot = ($("ccSendTxt") || {}).value || SEND.mot; renderCom(); return; }
-      var fg = t.closest("#ccFriendGo"); if (fg) { friendShare(fg); return; }
+      var shb = t.closest("[data-shr]"); if (shb && !shb.disabled) { shareGo(shb.dataset.shr); return; }
       if (t.closest("#ccMultiGo")) {
         var mot2 = String(($("ccSendTxt") || {}).value || "").trim().slice(0, 200), sn2 = $("ccSendNote"), go2 = $("ccMultiGo"); SEND.mot = mot2;
         if (!SEND.films.length || !SEND.tos.length) return;
         go2.disabled = true; sn2.textContent = "Envoi…";
-        var nbf = SEND.films.length, per = SEND.tos.map(function(u){
-          return Promise.all(SEND.films.map(function(f){ return sendMsg(u, f.id, f.t, f.y, mot2, "conseil"); })).then(function(){ return { u:u, ok:true }; }, function(e){ return { u:u, ok:false, e:e }; });
-        });
-        Promise.all(per).then(function(rs){
+        var nbf = SEND.films.length, films2 = SEND.films.slice(), tos2 = SEND.tos.slice(), me2 = SEND;
+        (SEND.pf === false ? Promise.resolve(films2.map(function(){ return null; })) : Promise.all(films2.map(pfFor))).then(function(X){
+          return Promise.all(tos2.map(function(u){
+            return Promise.all(films2.map(function(f, i){ return sendMsg(u, f.id, f.t, f.y, mot2, "conseil", X[i]); })).then(function(){ return { u:u, ok:true }; }, function(e){ return { u:u, ok:false, e:e }; });
+          }));
+        }).then(function(rs){
           var ok = rs.filter(function(r){ return r.ok; }).map(function(r){ return pseudoOf(r.u); }), ko = rs.filter(function(r){ return !r.ok; });
+          if (SEND !== me2) return;
           SEND.tos = ko.map(function(r){ return r.u; });
           SEND.done = ok.length ? nbf + " film" + (nbf > 1 ? "s" : "") + " conseillé" + (nbf > 1 ? "s" : "") + " à " + ok.join(", ") + "." : "";
           renderCom(); $("msheet").scrollTop = 0;
@@ -3035,8 +3198,8 @@ header.top .nuitb.aab{top:4px;}
     if (t.closest("[data-sendno]")) { SEND = null; renderCom(); return; }
     if (t.closest("#ccSendGo")) {
       var mot = ($("ccSendTxt") || {}).value || "", sn = $("ccSendNote"), go = $("ccSendGo"); go.disabled = true; sn.textContent = "Envoi…";
-      var dests = SEND.pub ? ["*"] : SEND.tos.slice();
-      Promise.all(dests.map(function(d){ return sendMsg(d, SEND.film, SEND.titre, SEND.annee, mot, "conseil"); })).then(function(){ var who = SEND.pub ? "tout le monde" : SEND.tos.map(pseudoOf).join(", "); SEND = null; TAB = "pourmoi"; renderCom(); var n = $("msheetBody").querySelector(".ctabs"); if (n) n.insertAdjacentHTML("afterend", '<p class="sh-note ok">Conseil envoyé à ' + esc(who) + '.</p>'); },
+      var dests = SEND.pub ? ["*"] : SEND.tos.slice(), who = SEND.pub ? "tout le monde" : SEND.tos.map(pseudoOf).join(", "), fid = SEND.film, tit = SEND.titre, an = SEND.annee, me1 = SEND;
+      (SEND.pf === false ? Promise.resolve(null) : pfFor({ id:fid })).then(function(X){ return Promise.all(dests.map(function(d){ return sendMsg(d, fid, tit, an, mot, "conseil", X); })); }).then(function(){ if (SEND !== me1) return; SEND = null; TAB = "pourmoi"; renderCom(); var n = $("msheetBody").querySelector(".ctabs"); if (n) n.insertAdjacentHTML("afterend", '<p class="sh-note ok">Conseil envoyé à ' + esc(who) + '.</p>'); },
         function(e){ go.disabled = false; sn.textContent = e && e.code === "permission-denied" ? "Pas envoyé : cette personne préfère rester dans sa bulle, ou les nouvelles règles de la base ne sont pas encore publiées." : "Pas envoyé, réessaie dans un instant."; sn.className = "sh-note err"; });
       return;
     }
@@ -3768,15 +3931,22 @@ header.top .nuitb.aab{top:4px;}
       function(){ delete OUV_P[id]; return null; });
     return OUV_P[id];
   }
+  // Les plateformes du membre connecté (Mon compte) passent en premier, marquées d'un ✓, avec une phrase quand le film est dans son abonnement.
   function ouvInner(r){
     if (!r) return '<p class="fimg-n">La recherche ne répond pas, réessaie dans un instant.</p>';
     if (r.none) return '<p class="fimg-n">Film introuvable sur TMDB.</p>';
     if (!r.groups.length) return '<p class="fimg-n">Sur aucune plateforme en France pour l\'instant (cinémathèque, médiathèque ou DVD).</p>';
-    var href = r.link || r.tmdb;
-    return r.groups.map(function(g){ return '<div class="ouv-g"><b>' + esc(g[0]) + '</b>' + g[1].map(function(p){
-        return '<a class="ouv-p" href="' + esc(href) + '" target="_blank" rel="noopener">' + (p.logo ? '<img src="https://image.tmdb.org/t/p/w92' + esc(p.logo) + '" alt="" loading="lazy">' : "") + esc(p.n) + '</a>'; }).join("") + '</div>'; }).join("") +
+    var href = r.link || r.tmdb, mine = window.CC && CC.pfMine, now = [];
+    var out = r.groups.map(function(g){
+      var l = g[1].map(function(p){ return { p:p, m:!!(mine && mine(p.n)) }; });
+      l = l.filter(function(x){ return x.m; }).concat(l.filter(function(x){ return !x.m; }));
+      if (g[0] !== "Location" && g[0] !== "Achat") l.forEach(function(x){ if (x.m && now.indexOf(x.p.n) < 0) now.push(x.p.n); });
+      return '<div class="ouv-g"><b>' + esc(g[0]) + '</b>' + l.map(function(x){
+        return '<a class="ouv-p' + (x.m ? " mine" : "") + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + (x.p.logo ? '<img src="https://image.tmdb.org/t/p/w92' + esc(x.p.logo) + '" alt="" loading="lazy">' : "") + (x.m ? "✓ " : "") + esc(x.p.n) + '</a>'; }).join("") + '</div>'; }).join("");
+    return (now.length ? '<p class="ouv-mine">✓ Tu peux le regarder sur ' + esc(now.join(", ")) + '</p>' : "") + out +
       '<a class="fimg-s" href="' + esc(href) + '" target="_blank" rel="noopener" title="Données JustWatch, via TMDB">En France · source : JustWatch</a>';
   }
+  if (window.CC) { CC.ouvInfo = ouvFetch; CC.ouvCached = ouvFresh; }
   function ouvBoxHtml(id){ var c = ouvFresh(id); return '<div class="ouv" data-ouvbox="' + esc(id) + '" aria-live="polite">' + (c ? ouvInner(c) : '<p class="fimg-n">Recherche des plateformes…</p>') + '</div>'; }
   function ouvBtn(id, t){ return '<button type="button" class="fimg-b" data-ouv="' + esc(id) + '" aria-expanded="' + !!OUV_OPEN[id] + '" aria-label="Où voir ' + esc(t || "") + '">📺 ' + (OUV_OPEN[id] ? "Masquer où le voir" : "Où le voir") + '</button>' + (OUV_OPEN[id] ? ouvBoxHtml(id) : ""); }
   document.addEventListener("click", function(ev){

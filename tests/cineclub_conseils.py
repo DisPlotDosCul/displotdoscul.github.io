@@ -72,17 +72,17 @@ def run():
             page.wait_for_function("document.querySelector('#msheetBody .sh-note.ok') && document.querySelector('#msheetBody .sh-note.ok').textContent.indexOf('2 films conseillés à Camille') >= 0")
             assert page.locator("#ccMultiGo").count() == 0, "la personne ne doit pas rester sélectionnée (pas de double envoi)"
 
-            # Un ami qui n'est pas dans le Ciné-club : un message prêt à partager, avec la liste des films.
-            page.locator("[data-mfami]").click()
+            # Un ami qui n'est pas dans le Ciné-club (ou une personne qu'on prévient autrement) : un message prêt à partager, avec la liste des films.
             page.evaluate("window.__shared = null; Object.defineProperty(navigator, 'share', { value: function(d){ window.__shared = d; return Promise.resolve(); }, configurable: true })")
-            page.locator("#ccFriendGo").click()
+            page.locator("[data-mfami]").click()
+            page.locator("[data-shr='sys']").click()
             page.wait_for_function("window.__shared")
             text = page.evaluate("window.__shared.text")
             assert "Matrix (1999) — Lana et Lilly Wachowski" in text and "Parasite (2019)" in text and "Deux films à voir ensemble." in text and "cineclub.test/carnet-de-films" in text, text
             assert len(writes(page)) == 2, "un ami hors du club ne reçoit aucun message dans la base"
             # Sans partage possible : copie dans le presse-papiers, ou, à défaut, un champ à copier à la main.
             page.evaluate("Object.defineProperty(navigator, 'share', { value: undefined, configurable: true }); Object.defineProperty(navigator, 'clipboard', { value: { writeText: function(){ return Promise.reject(new Error('refusé')); } }, configurable: true })")
-            page.locator("#ccFriendGo").click()
+            page.locator("[data-shr='copy']").click()
             page.wait_for_selector("#ccFriendTxt")
             assert "Parasite (2019)" in page.locator("#ccFriendTxt").input_value()
 
