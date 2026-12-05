@@ -192,6 +192,9 @@ body.autre .fwrap{display:none;}
 .rg-l{flex:1;min-width:0;font:500 15px/1.2 var(--font);color:var(--ink);}
 .rg-b{flex:none;width:40px;height:38px;border-radius:10px;border:1.5px solid var(--fc);background:var(--paper);color:var(--fi);font:700 18px/1 var(--font);cursor:pointer;padding:0;}
 .rg-b:disabled{opacity:.35;cursor:default;}
+.rg-st{margin:0;font:500 13.5px/1.35 var(--font);color:var(--fi);}
+.rg-st:empty{display:none;}
+.rg-st .chip{margin-left:6px;}
 .pn-vide{margin:0;font-size:14.5px;color:var(--fi);}
 .pn-b{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
 .pn-b .dr-go{flex:1;padding:11px 14px;font-size:15px;}
@@ -3116,19 +3119,50 @@ header.top .nuitb.aab{top:4px;}
     ra = ra < 0 ? 1000 + (a.ordre == null ? 99 : a.ordre) : ra; rb = rb < 0 ? 1000 + (b.ordre == null ? 99 : b.ordre) : rb;
     return ((fa < 0 ? 99 : fa) - (fb < 0 ? 99 : fb)) || (ra - rb);
   }
+  // Ordre choisi sur cet appareil et pas encore confirmé par la base (5 décembre) : il est gardé ici, passe devant les données reçues
+  // entre-temps, et repart tout seul tant que l'enregistrement n'a pas réussi (refus, coupure, application fermée trop tôt).
+  var RANG_PEND = null, RANG_KEY = "carnetRangEnAttenteV1", RANG_BUSY = false, RANG_LAST = 0, RANG_OK = false;
+  try { RANG_PEND = JSON.parse(localStorage.getItem(RANG_KEY) || "null"); if (!RANG_PEND || typeof RANG_PEND !== "object") RANG_PEND = null; } catch (e) { RANG_PEND = null; }
+  function keepRang(){ try { if (RANG_PEND) localStorage.setItem(RANG_KEY, JSON.stringify(RANG_PEND)); else localStorage.removeItem(RANG_KEY); } catch (e) {} }
+  function rangNoteHtml(){
+    return RANG_PEND ? 'Pas encore enregistré pour les autres appareils. <button type="button" class="chip" data-rgretry="1">Réessayer</button>'
+      : RANG_OK ? "✓ Enregistré pour tout le monde." : "";
+  }
+  // Le message du panneau change sans redessiner le panneau : un doigt posé sur une flèche ne perd pas son toucher.
+  function rangNote(){ var n = $("rgSt"); if (n) n.innerHTML = rangNoteHtml(); }
+  function sendRang(){
+    var sent = RANG_PEND; if (!sent || RANG_BUSY) return;
+    if (!catCol) { setStatus("Pas enregistré : connecte-toi d'abord (bouton en haut).", true); rangNote(); return; }
+    RANG_BUSY = true; RANG_LAST = Date.now();
+    adminWrite(function(){ return catCol.doc("rangement").set(sent); }).then(function(){
+      if (RANG_PEND === sent) { RANG_PEND = null; keepRang(); }
+      RANG_OK = true; setStatus("Nouvel ordre enregistré"); rangNote();
+    }, function(e){ setStatus(adminErr("Ordre pas enregistré", e), true); rangNote(); }).then(function(){
+      RANG_BUSY = false;
+      // Un autre changement est arrivé pendant l'envoi : il part à son tour.
+      if (RANG_PEND && RANG_PEND !== sent && !RANG_T_ON) sendRang();
+    });
+  }
+  var RANG_T_ON = false;
+  // Un ordre en attente (refusé, ou jamais parti) est renvoyé de lui-même, sans jamais s'acharner : au plus une fois par minute.
+  function rangAuto(){
+    if (!RANG_PEND || RANG_BUSY || RANG_T_ON || GUEST || !catCol || !(window.CC && CC.admin) || navigator.onLine === false) return;
+    if (Date.now() - RANG_LAST < 60000) return;
+    sendRang();
+  }
+  setInterval(rangAuto, 10000); setTimeout(rangAuto, 4000);
+  window.addEventListener("online", function(){ RANG_LAST = 0; rangAuto(); });
   // Applique le rangement tout de suite (sans attendre la base), puis l'enregistre un peu plus tard.
   function applyRang(){
+    RANG.maj = new Date().toISOString(); RANG_PEND = RANG; keepRang(); rangNote();
     FAMS = rankBy(FAMS, RANG && Array.isArray(RANG.familles) ? RANG.familles : FORDER_DEF);
     MOUVS = rankBy(MOUVS, RANG && RANG.listes && RANG.listes.mouvements);
     ENVIES = rankBy(ENVIES, RANG && RANG.listes && RANG.listes.envies);
     sections.sort(secCmp);
     PEOPLE.sort(function(a, b){ return sections.findIndex(function(s){ return s.id === a.sid; }) - sections.findIndex(function(s){ return s.id === b.sid; }); });
     var anc = anchors(null); renderAll(); restore(anc);
-    clearTimeout(RANG_T);
-    RANG_T = setTimeout(function(){
-      if (!catCol) { setStatus("Pas enregistré : connecte-toi d'abord (bouton en haut).", true); return; }
-      adminWrite(function(){ return catCol.doc("rangement").set(RANG); }).then(function(){ setStatus("Nouvel ordre enregistré"); }, function(e){ setStatus(adminErr("Ordre pas enregistré", e), true); });
-    }, 700);
+    clearTimeout(RANG_T); RANG_T_ON = true;
+    RANG_T = setTimeout(function(){ RANG_T_ON = false; sendRang(); }, 700);
   }
   // Message clair quand Firebase refuse une écriture réservée à l'administratrice (catégories, rangement, apparence du site).
   // Test de l'accès administratrice (20 novembre) : ce que Firebase voit de la connexion, et une écriture d'essai.
@@ -3178,7 +3212,8 @@ header.top .nuitb.aab{top:4px;}
   function rangerHtml(f, fams){
     var fi = fams.map(function(x){ return { id:x.id, label:fLabel(x), pic:'<span class="em rg-fi" style="' + famStyle(x) + '">' + famIcon(famKey(x)) + '</span>' }; });
     var si = rangItems(f);
-    return '<div class="rg"><div class="rg-h">Ordre des catégories</div>' + fi.map(function(it, i){ return rangRow("rgf", it, i, fi.length); }).join("") + '</div>' +
+    return '<p class="rg-st" id="rgSt" role="status" aria-live="polite">' + rangNoteHtml() + '</p>' +
+      '<div class="rg"><div class="rg-h">Ordre des catégories</div>' + fi.map(function(it, i){ return rangRow("rgf", it, i, fi.length); }).join("") + '</div>' +
       (si.length > 1 ? '<div class="rg"><div class="rg-h">Ordre dans « ' + esc(fLabel(f)) + ' »</div>' + si.map(function(it, i){ return rangRow("rgs", it, i, si.length); }).join("") + '</div>' : "") +
       '<button type="button" class="dr-go" data-rgdone="1">Terminé</button>';
   }
@@ -4867,9 +4902,13 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // Dictée : NT_WANT reste vrai tant qu'on n'a pas appuyé sur « Arrêter » ; la reconnaissance se relance seule après un silence.
   var NT_WANT = false, NT_BASE = "", NT_MSG = "", NT_MSGERR = false, NT_IDLE = 0, NT_GAP = null, NT_HEARD = false, NT_TRY = 0;
   var NT_ANDROID = /Android/i.test(navigator.userAgent || ""), NT_WIN = /Windows/i.test(navigator.userAgent || "");
+  var NT_MAC = /Macintosh|Mac OS/i.test(navigator.userAgent || "") && !/iPhone|iPad/i.test(navigator.userAgent || ""), NT_FF = /Firefox\//i.test(navigator.userAgent || "");
+  var NT_LIVE = false, NT_WAIT = null;
   var NT_HELP = NT_WIN ? "Autre solution : clique dans le cadre puis appuie sur la touche Windows + H (dictée de Windows)."
     : /Android|iPhone|iPad/i.test(navigator.userAgent || "") ? "Autre solution : le micro du clavier du téléphone."
     : "Autre solution : la dictée du système (sur Mac, deux fois la touche Fn).";
+  var NT_PHONE = /Android|iPhone|iPad/i.test(navigator.userAgent || "");
+  var NT_SOUND = NT_WIN ? "Paramètres › Système › Son › Entrée" : NT_MAC ? "Réglages Système › Son › Entrée" : "les réglages de son de l'ordinateur";
   function notesHtml(){
     var on = NT_WANT;
     var mic = '<button type="button" class="plf-no nt-mic" data-ntmic="1" aria-pressed="' + on + '">' + (on ? "⏹ Arrêter la dictée" : "🎤 Dicter") + '</button>';
@@ -4913,22 +4952,55 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   function ntShow(){ var ta = $("ntTxt"); if (ta && ta.value !== NT_DRAFT) { ta.value = NT_DRAFT; ta.scrollTop = ta.scrollHeight; } }
   // discard : on jette ce qui n'est pas encore écrit (bouton « Noter », fermeture) ; sinon le dernier morceau entendu s'écrit encore.
   function ntMicStop(discard){
-    NT_WANT = false; clearTimeout(NT_GAP);
+    NT_WANT = false; clearTimeout(NT_GAP); clearTimeout(NT_WAIT);
     var r = NT_REC; if (!r) return;
     if (discard) { NT_REC = null; try { r.abort(); } catch (e) {} }
     else { try { r.stop(); } catch (e) { NT_REC = null; } }
   }
+  // Pourquoi la dictée ne marche pas, et quoi faire : une phrase sur la cause, une sur le geste utile (ordinateur compris).
   var NT_ERR = {
-    "not-allowed":"Le micro est refusé pour ce site. Autorise-le (cadenas à gauche de l'adresse, puis Micro), puis réessaie.",
-    "service-not-allowed":"Ce navigateur ne propose pas la dictée sur ce site.",
-    "audio-capture":"Aucun micro n'a été trouvé, ou un autre logiciel l'utilise déjà.",
-    "network":"La dictée de ce navigateur ne répond pas (elle passe par Internet).",
-    "language-not-supported":"Ce navigateur ne sait pas écouter le français."
+    "not-allowed":"Le micro est refusé pour ce site. Clique sur le cadenas à gauche de l'adresse, mets Micro sur « Autoriser », puis réessaie.",
+    "service-not-allowed":NT_WIN ? "Windows bloque la dictée en ligne : Paramètres › Confidentialité › Voix, puis active « Reconnaissance vocale en ligne »."
+      : NT_MAC ? "Le Mac bloque la dictée : Réglages Système › Clavier, puis active la Dictée."
+      : "Ce navigateur ne propose pas la dictée sur ce site.",
+    "audio-capture":NT_PHONE ? "Aucun micro n'a été trouvé, ou une autre appli l'utilise déjà." : "Aucun micro n'a été trouvé, ou un autre logiciel (Zoom, Teams, Discord…) l'utilise déjà. Vérifie : " + NT_SOUND + ".",
+    "network":"La dictée du navigateur ne répond pas : elle passe par Internet. Vérifie la connexion ; Brave, un VPN ou un bloqueur peuvent la couper, Chrome ou Edge marchent mieux.",
+    "language-not-supported":"Ce navigateur ne sait pas écouter le français.",
+    "timeout":"Le micro ne démarre pas. Une demande d'autorisation est peut-être restée cachée près de l'adresse, ou un autre logiciel utilise le micro.",
+    "unsupported":NT_FF ? "Firefox n'a pas de dictée. Ouvre le Ciné-club dans Chrome ou Edge." : "Ce navigateur n'a pas de dictée. Ouvre le Ciné-club dans Chrome, Edge ou Safari."
   };
+  // « Refusé » vient soit du site (micro bloqué), soit du système (micro autorisé, mais dictée coupée) : l'état du micro dit lequel.
+  function ntPerm(cb){
+    var done = false, fin = function(s){ if (!done) { done = true; cb(s || ""); } };
+    try { navigator.permissions.query({ name:"microphone" }).then(function(p){ fin(p && p.state); }, function(){ fin(""); }); setTimeout(fin, 800); } catch (e) { fin(""); }
+  }
+  function ntErrText(code, perm){
+    var m = NT_ERR[code] || "La dictée n'a pas pu démarrer.";
+    // Micro autorisé mais « refusé » : c'est l'ordinateur ou le navigateur qui coupe la dictée, pas le site.
+    if (code === "not-allowed" && perm === "granted") m = NT_WIN || NT_MAC ? NT_ERR["service-not-allowed"] : "Le micro est autorisé, mais le navigateur refuse la dictée.";
+    return m + " " + NT_HELP;
+  }
+  function ntFocus(){ var ta = $("ntTxt"); if (ta) { try { ta.focus({ preventScroll:true }); ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} } }
   function ntFail(code){
     ntMicStop(true);
-    ntSay((NT_ERR[code] || "La dictée n'a pas pu démarrer.") + " " + NT_HELP, true);
+    ntSay(ntErrText(code, ""), true);
     var b = document.querySelector("[data-ntmic]"); if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "🎤 Dicter"; }
+    // Le cadre est prêt à recevoir la dictée du système (Windows + H) : un seul geste de plus.
+    ntFocus();
+    if (code === "not-allowed") ntPerm(function(s){ if (s === "granted" && !NT_WANT && NT_MSGERR) ntSay(ntErrText(code, s), true); });
+  }
+  // Le micro n'a pas encore démarré : le plus souvent le navigateur attend un « Autoriser » qu'on ne voit pas près de l'adresse.
+  function ntArm(){
+    clearTimeout(NT_WAIT); NT_LIVE = false;
+    NT_WAIT = setTimeout(function(){
+      if (!NT_WANT || NT_LIVE || NT_HEARD) return;
+      ntSay("Le navigateur attend ton autorisation : clique sur « Autoriser » dans la petite fenêtre près de l'adresse (en haut à gauche).");
+      NT_WAIT = setTimeout(function(){ if (NT_WANT && !NT_LIVE && !NT_HEARD) ntSay(ntErrText("timeout", ""), true); }, 12000);
+    }, 1800);
+  }
+  function ntLive(){
+    NT_LIVE = true; clearTimeout(NT_WAIT);
+    if (NT_WANT && NT_MSG && (NT_MSGERR || /autorisation/.test(NT_MSG))) ntSay("J'écoute… Parle normalement, le texte s'écrit au fur et à mesure.");
   }
   function ntListen(){
     if (!NT_WANT) return;
@@ -4936,10 +5008,11 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     // Sur Android, l'écoute en continu répète les mots : on écoute phrase par phrase et on relance aussitôt.
     r.lang = "fr-FR"; r.continuous = !NT_ANDROID; r.interimResults = true; r.maxAlternatives = 1;
     var got = "";
+    r.onstart = r.onaudiostart = function(){ if (NT_REC === r) ntLive(); };
     r.onresult = function(e){
       if (NT_REC !== r) return;
       var parts = []; for (var i = 0; i < e.results.length; i++) parts.push(e.results[i][0].transcript);
-      got = ntJoin(parts); NT_IDLE = 0; NT_HEARD = true;
+      got = ntJoin(parts); NT_IDLE = 0; NT_HEARD = true; ntLive();
       NT_DRAFT = ntGlue(NT_BASE, got).slice(0, 1000); ntShow();
       if (NT_MSG && !NT_MSGERR) ntSay("");
     };
@@ -4953,6 +5026,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       if (NT_REC !== r) return;
       NT_REC = null; NT_BASE = NT_DRAFT;
       if (!got) NT_IDLE++;
+      // Deux écoutes de suite sans rien entendre : souvent le mauvais micro est choisi sur l'ordinateur, ou il est coupé.
+      if (NT_WANT && NT_IDLE === 2 && !NT_HEARD) ntSay(NT_PHONE ? "Je n'entends rien. Vérifie que le micro du téléphone n'est pas couvert, et que le site a le droit de l'utiliser." : "Je n'entends rien. Vérifie que le bon micro est choisi (" + NT_SOUND + ") et qu'il n'est pas coupé.");
       // Relance après une pause ; au bout d'environ une minute de silence, la dictée s'arrête d'elle-même.
       if (NT_WANT && NT_IDLE < 12) { clearTimeout(NT_GAP); NT_GAP = setTimeout(ntListen, NT_ANDROID ? 250 : 80); return; }
       if (NT_WANT) ntSay("Dictée arrêtée après un long silence.");
@@ -4972,12 +5047,12 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       setTimeout(function(){ if (r0 && NT_REC === r0) { NT_REC = null; try { r0.abort(); } catch (e) {} ntPaint(false); } }, 1500);
       return;
     }
-    if (!SR) { ntSay("Ce navigateur n'a pas de dictée. " + NT_HELP, true); return; }
+    if (!SR) { ntSay(ntErrText("unsupported", ""), true); ntFocus(); return; }
     if (NT_REC) { var o = NT_REC; NT_REC = null; try { o.abort(); } catch (e) {} }
     var ta = $("ntTxt"); if (ta) NT_DRAFT = ta.value;
     NT_WANT = true; NT_IDLE = 0; NT_HEARD = false; NT_BASE = NT_DRAFT;
     NT_MSG = "J'écoute… Parle normalement, le texte s'écrit au fur et à mesure."; NT_MSGERR = false;
-    ntListen(); ntPaint(false);
+    ntArm(); ntListen(); ntPaint(false);
   }
   function notesSync(){
     var b = $("ntBtn"), on = !!(window.CC && CC.admin);
@@ -6401,10 +6476,15 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (b.dataset.ajyes) { ajSet(b.dataset.ajyes, { verif:"ok", verifDate:now }, "Merci ! C'est confirmé."); return; }
     if (b.dataset.ajno) { AJV = { open:b.dataset.ajno, txt:"" }; renderAll(); var ta = document.querySelector('[data-ajtxt="' + CSS.escape(b.dataset.ajno) + '"]'); if (ta) ta.focus(); return; }
     if (b.dataset.ajmic) {
-      var ta2 = document.querySelector('[data-ajtxt="' + CSS.escape(b.dataset.ajmic) + '"]'); if (!SR || !ta2) return;
-      var rec = new SR(); rec.lang = "fr-FR"; rec.interimResults = false; b.textContent = "🎙️ J'écoute…";
+      var ta2 = document.querySelector('[data-ajtxt="' + CSS.escape(b.dataset.ajmic) + '"]'); if (!ta2) return;
+      var rec, ajWhy = function(c){ setStatus(c === "no-speech" ? "Je n'ai rien entendu : réessaie en parlant près du micro." : ntErrText(c, ""), true); b.textContent = "🎙️ Dicter"; ta2.focus(); };
+      if (!SR) { ajWhy("unsupported"); return; }
+      try { rec = new SR(); } catch (e) { ajWhy(""); return; }
+      rec.lang = "fr-FR"; rec.interimResults = false; b.textContent = "🎙️ J'écoute…";
       rec.onresult = function(e){ var t = Array.prototype.map.call(e.results, function(r){ return r[0].transcript; }).join(" "); ta2.value = (ta2.value ? ta2.value + " " : "") + t; AJV.txt = ta2.value; };
-      rec.onend = function(){ b.textContent = "🎙️ Dicter"; }; try { rec.start(); } catch (e) {}
+      rec.onerror = function(e){ var c = (e && e.error) || ""; if (c !== "aborted") ajWhy(c); };
+      rec.onend = function(){ b.textContent = "🎙️ Dicter"; };
+      try { rec.start(); } catch (e) { ajWhy(""); }
       return;
     }
     if (b.dataset.ajsend) {
@@ -7375,8 +7455,9 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   });
   $("view").addEventListener("click", function(){ view = view === "global" ? "cat" : "global"; renderAll(); toList(); });
   $("toc").addEventListener("click", function(ev){
-    var rg = ev.target.closest("[data-ranger],[data-rgdone],[data-rgf],[data-rgs]");
+    var rg = ev.target.closest("[data-ranger],[data-rgdone],[data-rgf],[data-rgs],[data-rgretry]");
     if (rg) {
+      if (rg.dataset.rgretry) { RANG_LAST = 0; sendRang(); return; }
       if (rg.dataset.ranger || rg.dataset.rgdone) { RANGER = rg.dataset.ranger ? !RANGER : false; renderToc(); return; }
       var dir = +rg.dataset.dir, f0 = tocFams().filter(function(x){ return x.id === TAB; })[0]; if (!f0) return;
       RANG = RANG ? JSON.parse(JSON.stringify(RANG)) : {}; RANG.listes = RANG.listes || {};
@@ -8660,6 +8741,11 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       }
       else { secDocs.push({ id:d.id, x:x }); if (d.id === HOST) HOSTRAW = JSON.parse(JSON.stringify(x)); }
     });
+    // Un ordre choisi ici et pas encore confirmé passe devant celui reçu, sauf si quelqu'un a enregistré plus récemment (autre appareil).
+    if (RANG_PEND) {
+      if (!RANG || String(RANG.maj || "") <= String(RANG_PEND.maj || "")) RANG = RANG_PEND;
+      else { RANG_PEND = null; keepRang(); rangNote(); }
+    }
     // Ordre du sommaire et des listes : mes films, ceux des amis, puis par sujet, par période, et enfin pour comprendre le cinéma (courants, école, cours).
     // « Envies » reste la dernière case.
     var FORDER = ["carnet", "playlists", "themes", "sante", "epoques", "realisateurs", "mouvements", "ecole", "cours"];

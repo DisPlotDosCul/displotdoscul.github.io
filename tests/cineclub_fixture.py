@@ -74,6 +74,7 @@ FIREBASE_JS = r"""
   // Faux Firestore : collections, requêtes « where » (== et array-contains), écritures fusionnées, lots,
   // et règles simulées : les collections de window.__fixtureDeny refusent lectures et écritures
   // (par défaut, les nouvelles collections du 12 novembre, comme tant que les règles ne sont pas publiées).
+  // window.__fixtureRefuse : des documents précis (« collection/identifiant ») dont l'écriture est refusée, que le test peut changer en cours de route.
   var data = window.__fixture, listeners = {}, serial = 0;
   var deny = window.__fixtureDeny || ['carnets', 'ajouts', 'commentairesPrives'];
   window.__fixtureWrites = [];
@@ -111,7 +112,7 @@ FIREBASE_JS = r"""
   }
   function emit(name){ (listeners[name] || []).forEach(function(l){ queueMicrotask(function(){ l.cb(snapshot(name, l.f)); }); }); }
   function write(name, id, fn, log){
-    if (deny.indexOf(name) >= 0) return refused();
+    if (deny.indexOf(name) >= 0 || (window.__fixtureRefuse || []).indexOf(name + '/' + id) >= 0) return refused();
     window.__fixtureWrites.push(Object.assign({ collection:name, id:id }, log));
     data[name] = data[name] || {}; fn(); emit(name); return Promise.resolve();
   }
