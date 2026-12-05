@@ -1,4 +1,5 @@
 """Catalogue public et membres entièrement fictifs, sans accès à Firebase."""
+import base64
 import csv
 import json
 import re
@@ -73,6 +74,7 @@ FIREBASE_JS = r"""
   // Faux Firestore : collections, requêtes « where » (== et array-contains), écritures fusionnées, lots,
   // et règles simulées : les collections de window.__fixtureDeny refusent lectures et écritures
   // (par défaut, les nouvelles collections du 12 novembre, comme tant que les règles ne sont pas publiées).
+  // window.__fixtureRefuse : des documents précis (« collection/identifiant ») dont l'écriture est refusée, que le test peut changer en cours de route.
   var data = window.__fixture, listeners = {}, serial = 0;
   var deny = window.__fixtureDeny || ['carnets', 'ajouts', 'commentairesPrives'];
   window.__fixtureWrites = [];
@@ -110,7 +112,7 @@ FIREBASE_JS = r"""
   }
   function emit(name){ (listeners[name] || []).forEach(function(l){ queueMicrotask(function(){ l.cb(snapshot(name, l.f)); }); }); }
   function write(name, id, fn, log){
-    if (deny.indexOf(name) >= 0) return refused();
+    if (deny.indexOf(name) >= 0 || (window.__fixtureRefuse || []).indexOf(name + '/' + id) >= 0) return refused();
     window.__fixtureWrites.push(Object.assign({ collection:name, id:id }, log));
     data[name] = data[name] || {}; fn(); emit(name); return Promise.resolve();
   }
@@ -174,6 +176,9 @@ def open_more(page):
         page.locator("#ccMoreB").click()
 
 
+PIXEL_PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==")
+
+
 def install_routes(context, fixture=None, complements=None):
     """Remplacer tous les accès réseau avant de charger la page."""
     fixture = fixture or catalogue_fixture()
@@ -207,6 +212,9 @@ def install_routes(context, fixture=None, complements=None):
         elif "api.themoviedb.org" in url:
             # Images et affiches : TMDB fictif, sans résultat.
             request_route.fulfill(content_type="application/json", body='{"results":[]}')
+        elif "image.tmdb.org" in url:
+            # Affiches et images : un pixel transparent suffit.
+            request_route.fulfill(content_type="image/png", body=PIXEL_PNG)
         elif "fonts.googleapis.com" in url:
             request_route.fulfill(content_type="text/css", body="")
         else:

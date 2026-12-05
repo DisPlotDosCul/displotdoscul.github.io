@@ -1,0 +1,24 @@
+name: Ciné-club — Départager mes films, deux notes qui se rangent (5 décembre)
+on:
+  pull_request:
+    paths:
+      - carnet-de-films/**
+      - tests/cineclub_duel.py
+      - tests/cineclub_fixture.py
+      - tests/cineclub_interface.py
+      - .github/workflows/cineclub-duel.yml
+permissions:
+  contents: read
+jobs:
+  duel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - run: python tests/cineclub_duel.py

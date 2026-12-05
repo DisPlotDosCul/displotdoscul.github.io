@@ -69,6 +69,20 @@ def run():
             page.evaluate("window.scrollTo(0, 0)")
             page.locator("#q").fill("zzzz film introuvable")
             page.locator("[data-avopen]").click()
+            # Écrire au clavier pendant qu'une mise à jour en direct arrive (un autre membre publie, un masque change) :
+            # le champ garde le curseur et tout le texte (blocage signalé le 20 novembre : on ne pouvait plus écrire).
+            page.locator("#avTxt").focus()
+            page.keyboard.type("Une fille avec un groin", delay=15)
+            page.evaluate("__fixturePut('messages', 'avis-autre', {from:'autre-membre', to:'*', type:'avis', genre:'un film', texte:'Un vieux film muet avec une lune dans l oeil', mot:'Un vieux film muet', ajout:new Date().toISOString(), lu:false})")
+            page.evaluate("__fixturePut('masques', 'm-test', {x:1})")
+            page.wait_for_timeout(200)
+            assert page.evaluate("document.activeElement && document.activeElement.id") == "avTxt", "le champ a perdu le curseur"
+            page.keyboard.type(" de cochon, maudite par une sorcière", delay=15)
+            assert page.locator("#avTxt").input_value() == "Une fille avec un groin de cochon, maudite par une sorcière"
+            # Dès qu'on a fini d'écrire, la liste se met à jour toute seule et le texte reste là.
+            page.locator("#avTxt").blur()
+            page.wait_for_function("document.querySelector('#msheetBody').textContent.indexOf('Un vieux film muet') >= 0")
+            assert page.locator("#avTxt").input_value() == "Une fille avec un groin de cochon, maudite par une sorcière"
             page.locator("#avTxt").fill("Une fille avec un groin de cochon, maudite par une sorcière, qui cherche l'amour")
             page.wait_for_function("document.querySelector('#avSugg') && document.querySelector('#avSugg').textContent.indexOf('Penelope') >= 0")
             page.locator("[data-avk='une série']").click()

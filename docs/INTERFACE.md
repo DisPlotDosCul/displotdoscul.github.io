@@ -214,3 +214,34 @@ Choix de Licia : les **envies** disent ce qu'on veut ressentir, les **thèmes** 
 
 Sur ordinateur, les listes d'une catégorie restent en grille de trois colonnes (elles passaient sur une seule colonne
 à cause d'une mesure trop stricte de la hauteur des noms).
+
+
+## Recherche par titre original ou traduit, petites affiches, pages qui se ferment (5 décembre 2026)
+
+**Titre original ou traduction** : « GoodFellas » trouve « Les Affranchis », « Spirited Away » trouve « Le Voyage de Chihiro »,
+« Nineteen Eighty-Four » trouve « 1984 ». Les autres titres de chaque film (original en alphabet latin, anglais, titre français
+de TMDB) sont dans `complements.json` (clé `titres`, 592 films) : la recherche les connaît tout de suite, sans réseau, et la
+ligne de suggestion montre le titre cherché en gras (« **GoodFellas** · 1990 · Martin Scorsese »). Quand le carnet ne connaît
+pas encore un titre (film ajouté par un membre…), TMDB le reconnaît : le film apparaît et le titre est gardé dans ce
+navigateur (`carnetTitresV1`). Un film absent du carnet est proposé avec « Pas dans le carnet · + Ajouter », qui ouvre le
+formulaire d'ajout déjà rempli (titre, année, film choisi : plus de nouvelle recherche TMDB à l'enregistrement).
+
+**Petites affiches** : 30 × 45 px, à gauche de chaque suggestion de la barre de recherche (clé `affiches`, 1158 films ; un petit
+rectangle discret quand il n'y en a pas). Aucune affiche dans les listes, pour ne pas faire « publicité ».
+
+**Ajouter un film** : pendant qu'on écrit le titre, TMDB propose des films et séries (affiche, année, titre original) ; un toucher
+remplit titre et année ; « Déjà dans le carnet » ouvre le film au lieu de le doubler.
+
+**Compositeur** : « ♪ Musique : Wendy Carlos et Rachel Elkind » sous la ligne année · cinéaste · pays · durée (clé `compositeurs`,
+1019 films ; les films sans compositeur crédité n'ont pas la ligne). Les films ajoutés par les membres gardent le leur
+(`tmdb.mus`).
+
+Les trois clés viennent d'une collecte unique sur TMDB (titre, année et cinéaste doivent concorder ; 2 films sans correspondance sûre
+n'ont rien) : pour un nouveau film, la recherche sait le trouver sans ces données.
+
+**Quitter une page** (idée 31) : Mon compte, film au hasard, Express, Boussole, Ciel, Dérive, importer, installer l'appli
+prennent une étape de l'historique. Le bouton Retour du téléphone, la touche Échap et le bouton « Fermer » les referment, sans
+quitter le Ciné-club et sans étape en trop ; deux pages l'une sur l'autre (le ciel puis un film) se referment l'une après l'autre.
+Les croix « ✕ » des panneaux deviennent « ✕ Fermer ».
+
+Vérifié par `tests/cineclub_recherche.py` (faux TMDB) et `tests/cineclub_pages.py`.
