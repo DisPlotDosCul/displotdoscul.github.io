@@ -1175,6 +1175,8 @@ html.xp-on body{overflow:hidden;}
 .lot-c,.lot-d{display:flex;flex-wrap:wrap;gap:6px;}
 .lot-pend summary{cursor:pointer;color:var(--muted);font-size:13.5px;padding:4px 0;}
 .lot-foot{position:sticky;bottom:-12px;background:var(--paper);padding:8px 0 2px;display:grid;gap:6px;}
+.tri{clear:both;display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+.tri .chip{padding:7px 11px;}
 .duel-panel{max-height:82vh;max-height:82svh;z-index:60;}
 .du-q{margin:0;font:600 17px/1.25 var(--font);}
 .du-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
@@ -3701,6 +3703,31 @@ header.top .nuitb.aab{top:4px;}
       return d || (x._i - y._i);
     });
   }
+  // Ordre des films dans les listes que la personne a créées elle-même (Ma liste, sa playlist de conseils, ses playlists) :
+  // « Récents » (le dernier ajouté d'abord), « Par année » (du plus ancien au plus récent), « Chances de plaire » (idée 15 du 21 novembre).
+  var TRI_K = "ccTriV1-";
+  function triAll(){ try { return JSON.parse(localStorage.getItem(TRI_K + ((window.CC && CC.uid) || "invite")) || "{}") || {}; } catch (e) { return {}; } }
+  function triGet(sid){ var m = triAll()[sid]; return m === "annee" || m === "plaire" ? m : ""; }
+  function triSet(sid, m){
+    var all = triAll(); if (m) all[sid] = m; else delete all[sid];
+    try { localStorage.setItem(TRI_K + ((window.CC && CC.uid) || "invite"), JSON.stringify(all)); } catch (e) {}
+  }
+  function triOk(s){
+    if (!s || s._sugg || (window.CC && CC.view)) return false;
+    if (s.auto === "liste" || s.auto === "mpl") return true;
+    return s.auto === "conseils" && !!(window.CC && CC.me && String(s.prenom) === CC.pid());
+  }
+  function triSort(s, list){
+    var m = triGet(s.id);
+    if (m === "annee") return list.slice().sort(function(x, y){ return ((+x.y || 9999) - (+y.y || 9999)) || String(x.t).localeCompare(String(y.t), "fr"); });
+    return m === "plaire" ? tasteSort(list) : list;
+  }
+  function triHtml(s, n){
+    if (n < 2 || !triOk(s)) return "";
+    var m = triGet(s.id);
+    function b(v, t){ return '<button type="button" class="chip" data-tri="' + esc(s.id) + '" data-m="' + v + '" aria-pressed="' + (m === v) + '">' + t + '</button>'; }
+    return '<div class="tri" role="group" aria-label="Ordre des films de cette liste">' + b("", "Récents") + b("annee", "Par année") + b("plaire", "Chances de plaire") + '</div>';
+  }
   // Vue « Tout classé » : chaque film une seule fois, avec les catégories où il se trouve.
   function globalFilms(){
     var seen = {}, out = [], where = {}, mubi = {};
@@ -4542,7 +4569,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       (list.length > 1 ? '<button type="button" class="shb shd" data-rndsec="' + esc(s.id) + '" aria-label="Un film au hasard dans cette liste" title="Un film au hasard dans cette liste">🎲</button>' : "") +
       (fam ? '<div class="s-kick" style="color:' + famInk(fam) + '">' + famIcon(fam.id) + esc(fLabel(fam)) + '</div>' : "") +
       '<h2>' + esc(sTitre(s)) + '</h2>' +
-      '<div class="n" data-count="' + esc(s.id) + '"></div>' + subHtml + '</div>' + (empty ? '<p class="vide">' + esc(empty) + '</p>' : body) +
+      '<div class="n" data-count="' + esc(s.id) + '"></div>' + subHtml + triHtml(s, empty ? 0 : list.length) + '</div>' + (empty ? '<p class="vide">' + esc(empty) + '</p>' : body) +
       (s.auto === "conseils" ? plExtraHtml(s) : "") + (s.id === "ajouts-membres" ? ajPanelHtml() : "") + '</section>';
   }
 
@@ -7136,8 +7163,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   function errCode(e){ return String((e && (e.code || e.message)) || "erreur inconnue").slice(0, 60); }
   // Une liste de la page : son HTML, son nombre de films, et si elle s'affiche avec les filtres du moment.
   var FRZ = { key:"", l:{}, n:{} };
-  var DATA_V = 0, DATA_SIG = "";
-  function frzKey(){ return [query || "", JSON.stringify(SHOW || null), filter, CC && CC.view || "", DATA_V].join("|"); }
+  var DATA_V = 0, DATA_SIG = "", TRI_V = 0;
+  function frzKey(){ return [query || "", JSON.stringify(SHOW || null), filter, CC && CC.view || "", DATA_V, TRI_V].join("|"); }
   function frz(sid, list, all){
     var k = frzKey(); if (FRZ.key !== k) FRZ = { key:k, l:{}, n:{} };
     var by = {}; (all || list).forEach(function(f){ by[f.id] = f; });
@@ -7166,6 +7193,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       return { html:"", n:0, show:bare && ((s.auto === "liste" && isMine()) || s.auto === "conseils") };
     }
     var full = s.auto === "classement" || s.auto === "liste" || s.auto === "conseils" || s.auto === "meilleures" ? (s.films || []) : tasteSort(s.films || []);
+    if (triOk(s)) full = triSort(s, full);
     var list = frz(s.id, full.filter(matchSt), full);
     if (list.length) return { html:sectionHtml(s, i, list), n:list.length, show:true };
     // « Ma liste » et les playlists vides restent visibles, avec le mode d'emploi.
@@ -9088,6 +9116,19 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     saveNom(row.dataset.id, ev.target.value); renderEnv();
     var chip = row.querySelector('[data-pn="_"]'); var i = envIdx("_", row.dataset.id);
     if (chip && i >= 0) chip.textContent = "♥ " + (ENVOI[i].nom || "Quelqu'un d'autre");
+  });
+  // Ordre choisi pour une liste (Récents, Par année, Chances de plaire).
+  $("main").addEventListener("click", function(ev){
+    var b = ev.target.closest && ev.target.closest("button[data-tri]"); if (!b) return;
+    var sid = b.dataset.tri, m = b.dataset.m || "";
+    if (triGet(sid) === m) return;
+    triSet(sid, m); TRI_V++;
+    var sec = b.closest("section"), top = sec ? sec.getBoundingClientRect().top : 0;
+    renderAll();
+    var ns = document.getElementById("sec-" + sid);
+    if (ns && sec) window.scrollBy(0, ns.getBoundingClientRect().top - top);
+    var nb = ns && ns.querySelector('[data-tri="' + CSS.escape(sid) + '"][data-m="' + m + '"]'); if (nb) nb.focus({ preventScroll:true });
+    setStatus(m === "annee" ? "Films rangés du plus ancien au plus récent." : m === "plaire" ? "Films rangés du plus au moins susceptible de te plaire." : "Films rangés du dernier ajouté au premier.");
   });
   // Sous-catégorie choisie dans le menu d'une liste.
   $("main").addEventListener("change", function(ev){
