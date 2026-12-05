@@ -1161,6 +1161,21 @@ html.xp-on body{overflow:hidden;}
 .imp-file input{position:absolute;opacity:0;width:1px;height:1px;}
 .imp-sum{margin:0;font-size:15px;}
 .imp-miss summary{cursor:pointer;color:var(--muted);font-size:13.5px;}
+.lot-panel{max-height:78vh;max-height:78svh;z-index:60;}
+.lot-panel textarea{width:100%;box-sizing:border-box;min-height:112px;}
+.lot-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;}
+.lot-r{display:grid;grid-template-columns:1fr auto auto;gap:2px 8px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:6px 6px 6px 10px;font-size:14.5px;}
+.lot-r.ask{border-style:dashed;}
+.lot-r.dup,.lot-r.same,.lot-r.kept,.lot-r.over{opacity:.7;}
+.lot-r i{font-style:normal;font-weight:700;display:inline-block;min-width:1.2em;}
+.lot-t small,.lot-w{color:var(--muted);font-size:12.5px;line-height:1.3;}
+.lot-n{font-weight:700;min-width:2.2ch;text-align:right;}
+.lot-x{border:0;background:transparent;color:var(--muted);font-size:16px;min-width:40px;min-height:40px;cursor:pointer;}
+.lot-w,.lot-c{grid-column:1/-1;}
+.lot-c,.lot-d{display:flex;flex-wrap:wrap;gap:6px;}
+.lot-pend summary{cursor:pointer;color:var(--muted);font-size:13.5px;padding:4px 0;}
+.lot-foot{position:sticky;bottom:-12px;background:var(--paper);padding:8px 0 2px;display:grid;gap:6px;}
+.xp-imp+.xp-imp{margin-top:-6px;}
 .st-tile.wide{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
 
 .ed-panel{max-height:62vh;z-index:45;}
@@ -4852,7 +4867,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // LAY_X : pour chaque page, le bouton « Fermer » qui sait la refermer proprement ("" : on la cache simplement).
   var LAY = { stack:[], skip:0 };
   var LAY_X = { lsheet:"[data-ccclose]", sheet:"#envClose", rsheet:"#rsClose", ssheet:"#shClose", vsheet:"#vClose", xp:"[data-xpclose]", sky:"#skyClose", drift:"#drClose",
-    qzPanel:"[data-qzclose]", impPanel:"[data-impclose]", appPanel:"[data-appx]", ntPanel:"" };
+    qzPanel:"[data-qzclose]", impPanel:"[data-impclose]", lotPanel:"[data-lotclose]", appPanel:"[data-appx]", ntPanel:"" };
   function layOpenNow(id){ var e = $(id); return !!e && !e.hidden; }
   function layClose(id){
     var e = $(id); if (!e || e.hidden) return;
@@ -4887,7 +4902,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   document.addEventListener("keydown", function(ev){
     if (ev.key !== "Escape" || ev.defaultPrevented || !LAY.stack.length) return;
     var lt = LAY.stack[LAY.stack.length - 1];
-    if (layOpenNow(lt)) layClose(lt);
+    // La touche est « consommée » : la page du dessous ne se ferme pas avec la même pression.
+    if (layOpenNow(lt)) { ev.preventDefault(); layClose(lt); }
   });
   function renderToc(){
     var fa = document.activeElement, fin = fa && fa.closest && fa.closest("#toc form[data-idform]") && fa.name ? { n:fa.name, p:fa.selectionStart } : null;
@@ -5323,7 +5339,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     // Cinq réponses (15 novembre) : « Ça dépend » revenait trop souvent et n'apprenait rien.
     var n = Object.keys(answers).filter(function(id){ return answers[id] && answers[id].note10; }).length;
     var head = '<div class="nt-h"><b>Boussole cinéma</b><button type="button" class="nt-x nt-xl" data-qzclose="1" aria-label="Fermer">✕ Fermer</button></div>';
-    var foot = '<div class="qz-acts"><button type="button" class="chip" data-qzxp="1">⚡ Mode express</button><button type="button" class="chip" data-qzimp="1">📥 Importer Letterboxd ou IMDb</button></div>' +
+    var foot = '<div class="qz-acts"><button type="button" class="chip" data-qzxp="1">⚡ Mode express</button><button type="button" class="chip" data-qzlot="1">✍ Ajouter plusieurs films</button><button type="button" class="chip" data-qzimp="1">📥 Importer Letterboxd ou IMDb</button></div>' +
       '<p class="id-n">Boussole précise à <b>' + boussolePct(n) + ' %</b> · ' + n + ' film' + (n > 1 ? "s" : "") + ' noté' + (n > 1 ? "s" : "") + '. Les estimations apparaissent à partir de ' + RECO_MIN_QUIZ + ' films notés avec ce questionnaire, ou ' + RECO_MIN + ' sans.</p>';
     var mode = QZ_MODE || (qzDone(saved) ? "fait" : "q1");
     if (mode === "fait") return head +
@@ -5351,6 +5367,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (t.closest("[data-qzclose]")) { p.hidden = true; return; }
     if (t.closest("[data-qzxp]")) { p.hidden = true; xpOpen(); return; }
     if (t.closest("[data-qzimp]")) { p.hidden = true; impOpen(); return; }
+    if (t.closest("[data-qzlot]")) { p.hidden = true; lotOpen(); return; }
     var md = t.closest("[data-qzmode]"); if (md) { QZ_MODE = md.dataset.qzmode; QZ = Object.assign({}, (CC.me && CC.me.quiz) || {}); p.innerHTML = qzHtml(); p.scrollTop = 0; return; }
     if (t.closest("[data-qzmore]")) { qzPick(true); qzPaint(); return; }
     // Un film du tirage : la réponse s'enregistre tout de suite, « Pas vu » compris.
@@ -5750,7 +5767,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     body.innerHTML = '<div class="xp-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Précision de ta boussole"><i style="width:' + pct + '%"></i></div>' +
       '<p class="xp-pct">Boussole précise à <b>' + pct + ' %</b> · ' + XP.n + ' réponse' + (XP.n > 1 ? "s" : "") + ' maintenant</p>' +
       (XP.reward ? xpRewardHtml() : xpCardHtml()) +
-      (XP.reward || XP.i ? "" : '<button type="button" class="xp-imp" data-ximp="1">Tu notes déjà sur Letterboxd ou IMDb ? Importer mes films</button>');
+      (XP.reward || XP.i ? "" : (XP.invite || GUEST || (window.CC && CC.view) ? "" : '<button type="button" class="xp-imp" data-xlot="1">Ajouter d\'un coup mes films aimés, avec leur note</button>') + '<button type="button" class="xp-imp" data-ximp="1">Tu notes déjà sur Letterboxd ou IMDb ? Importer mes films</button>');
     var id = XP.q[XP.i]; if (id && !XP.reward) xpPosterInto(id);
     // Les deux affiches suivantes se préparent en avance.
     [XP.i + 1, XP.i + 2].forEach(function(k){ var nid = XP.q[k]; if (nid && !IMG_C[nid] && !IMG_P[nid]) IMG_P[nid] = tmdbFind(films[nid]).then(function(r){ IMG_C[nid] = r || { p:[], poster:"" }; return IMG_C[nid]; }, function(){ delete IMG_P[nid]; return null; }); });
@@ -5808,10 +5825,11 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (t.dataset.xppeer) { xpClose(); if (CC.openMembers) CC.openMembers(t.dataset.xppeer); return; }
     if (t.dataset.xplogin) { xpClose(); var l = $("ccMe"); if (l) l.click(); return; }
     if (t.dataset.ximp) { impOpen(); return; }
+    if (t.dataset.xlot) { lotOpen(); return; }
   });
   document.addEventListener("keydown", function(ev){
     if ($("xp").hidden) return;
-    if (ev.key === "Escape") xpClose();
+    if (ev.key === "Escape") { if (ev.defaultPrevented) return; var lt = LAY.stack[LAY.stack.length - 1]; if (!lt || lt === "xp") xpClose(); }
     else if (!XP.reward && /^[1-4]$/.test(ev.key) && !/^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) xpAnswer({ "1":"pv", "2":"9", "3":"7", "4":"4" }[ev.key]);
   });
   document.querySelector("#topStats .ts-row").insertAdjacentHTML("beforeend", '<button type="button" class="chip ccb" id="ccXp" data-tx="btn.express" aria-label="Mode express : vu ou pas vu, en un toucher">⚡ Express</button>');
@@ -5879,7 +5897,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   if (window.CC) CC.hooks.push(xpWelcome);
 
   // ---- Écriture groupée : beaucoup de réponses d'un coup (import, réponses sans compte), en quelques envois seulement ----
-  function bulkAnswers(map){
+  function bulkAnswers(map, extra){
     var ids = Object.keys(map), now = new Date().toISOString();
     ids.forEach(function(id){ answers[id] = pack(map[id]); }); keepLocal(); RECO.sig = "";
     if (!(window.CC && CC.uid && CC.fs)) { renderAll(); return Promise.resolve(ids.length); }
@@ -5888,7 +5906,11 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     return chunks.reduce(function(p, ch){
       return p.then(function(){
         var pairs = {};
-        ch.forEach(function(id){ var a = answers[id], f = films[id] || {}; pairs[id] = { etat:a.etat || "", note:a.note || 0, note10:a.note10 || 0, titre:f.t || "", annee:f.y || "", cineaste:f.d || "", section:f.sid || "", maj:now }; });
+        ch.forEach(function(id){
+          var a = answers[id], f = films[id] || {}, x = (extra && extra[id]) || {};
+          pairs[id] = { etat:a.etat || "", note:a.note || 0, note10:a.note10 || 0, titre:f.t || x.t || "", annee:f.y || x.y || "", cineaste:f.d || "", section:f.sid || "", maj:now };
+          if (x.attente) pairs[id].attente = 1;
+        });
         return CC.putPart("rep", pairs);
       });
     }, Promise.resolve()).then(function(){ renderAll(); return ids.length; });
@@ -5970,6 +5992,226 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       bulkAnswers(put).then(function(n){ IMP2 = null; $("impPanel").hidden = true; toast(n + " film" + (n > 1 ? "s" : "") + " importé" + (n > 1 ? "s" : "") + " dans ton carnet."); if (!$("xp").hidden) xpOpen(); },
         function(){ IMP2 = null; impPaint(); setStatus("L'import n'a pas abouti, réessaie dans un instant.", true); });
     }
+  });
+
+  // ---- Ajouter plusieurs films d'un coup, avec leur note (idée 22, 5 décembre) ----
+  // Une liste tapée, collée ou dictée : un film par ligne, avec sa note sur 10 (« Parasite 9 », « Matrix (1999) 8,5 », « Amélie : 7/10 »).
+  // Chaque ligne est reconnue dans le carnet (titre français, original ou traduit) avant d'enregistrer, et l'aperçu dit ce qui va se passer.
+  // Un film qui n'y est pas encore est ajouté à la base comme un film proposé par la personne (l'équipe complète sa fiche ensuite) :
+  // sa note est gardée tout de suite. Si la base refuse l'ajout, le film est proposé à Licia et la note attend, en « attente d'ajout »,
+  // puis rejoint le film dès qu'il entre au carnet. Rien n'est écrasé sans que l'aperçu le dise.
+  document.body.insertAdjacentHTML("beforeend", '<div class="nt-panel lot-panel" id="lotPanel" role="dialog" aria-label="Ajouter plusieurs films" hidden></div>');
+  var LOT = { text:"", def:0, pick:{}, busy:"" }, LOT_MAX = 150, LOT_NEW = 25, LOTX = null;
+  function lotIndex(){
+    var ids = Object.keys(films), sig = ids.length + "|" + Object.keys(ALT_T).length + "|" + Object.keys(ALTX).length;
+    if (LOTX && LOTX.src === films && LOTX.sig === sig) return LOTX;
+    var by = {}, words = {}, add = function(k, id){ if (!k) return; var l = by[k] || (by[k] = []); if (l.indexOf(id) < 0) l.push(id); };
+    ids.forEach(function(id){
+      var f = films[id]; if (!f || !f.t) return;
+      words[id] = [f.t].concat(ALT_T[id] || [], ALTX[id] || []).map(function(n){ var k = tkey(n); add(k, id); return k.split(" "); });
+    });
+    return (LOTX = { src:films, sig:sig, by:by, words:words });
+  }
+  // Les lignes : une liste dictée arrive souvent d'une traite (« Parasite 9, Titanic 7 »), elle est coupée après chaque note.
+  function lotLines(text){
+    var t = String(text || "").replace(/\r\n?/g, "\n").replace(/\s*;\s*/g, "\n")
+      .replace(/(\b(?:10|[0-9])(?:[.,][0-9])?(?:\s*\/\s*(?:10|5))?)[ \t]*,[ \t]+(?=\S)/g, "$1\n");
+    return t.split("\n").map(function(l){ return l.replace(/\s+/g, " ").trim(); }).filter(Boolean).slice(0, LOT_MAX);
+  }
+  // Une ligne devient { titre, année, note sur 10 (−1 : pas de note) }. « 4/5 » vaut 8 ; une année ne se prend jamais pour une note.
+  function lotParse(raw){
+    var s = String(raw || "").replace(/^(?:[-•*·–—▪●◦]\s*|\d{1,3}\s*[.)]\s+)/, "").trim();
+    if (!s) return null;
+    var out = { raw:raw, s:s, t:s, y:0, n:-1 }, mn = s.match(/(?:^|[\s:;,\-–—(])(\d{1,2}(?:[.,]\d)?)(?:\s*\/\s*(10|5))?\s*\)?\s*$/);
+    if (mn) {
+      var raw1 = parseFloat(mn[1].replace(",", ".")), v = raw1 * (mn[2] === "5" ? 2 : 1), head = s.slice(0, mn.index).replace(/[\s:;,\-–—(]+$/, "");
+      if (head && v > 0 && v <= 10) { out.n = Math.round(v * 10) / 10; out.t = head; }
+    }
+    var ym = out.t.match(/^(.*?)[\s(]*\(?((?:18|19|20)\d\d)\)?\s*$/);
+    if (ym && ym[1].trim() && +ym[2] <= new Date().getFullYear() + 1) { out.y = +ym[2]; out.t = ym[1].replace(/[\s,;:\-–—(]+$/, ""); }
+    out.t = out.t.replace(/^[«“"]+\s*|\s*[»”"]+$/g, "").trim();
+    return out.t ? out : null;
+  }
+  // Films proches : tous les mots tapés se retrouvent (ou commencent un mot) dans un titre du carnet, « Amélie Poulain » → « Le Fabuleux Destin d'Amélie Poulain ».
+  function lotNear(k, ix){
+    var ws = k.split(" ").filter(Boolean); if (k.length < 4 || !ws.length) return [];
+    var out = [];
+    Object.keys(ix.words).forEach(function(id){
+      var hit = ix.words[id].some(function(tw){ return ws.every(function(w){ return tw.some(function(x){ return x === w || (w.length >= 4 && x.indexOf(w) === 0); }); }); });
+      if (hit) out.push(id);
+    });
+    out.sort(function(a, b){ return tkey(films[a].t).length - tkey(films[b].t).length || (+films[a].y || 0) - (+films[b].y || 0) || (a < b ? -1 : 1); });
+    return out.slice(0, 4);
+  }
+  function lotResolve(p){
+    var ix = lotIndex();
+    // « Toy Story 3 » : un titre qui finit par un chiffre reste un titre quand le carnet le connaît tel quel.
+    if (p.n > 0 && /\d$/.test(p.s) && ix.by[tkey(p.s)]) p = { raw:p.raw, s:p.s, t:p.s, y:0, n:-1 };
+    var k = tkey(p.t), cands = (ix.by[k] || []).slice(), st;
+    if (cands.length > 1 && p.y) { var same = cands.filter(function(i){ return +films[i].y === p.y; }); if (same.length) cands = same; }
+    if (cands.length === 1) st = p.y && +films[cands[0]].y && +films[cands[0]].y !== p.y ? "near" : "ok";
+    else if (cands.length > 1) st = "multi";
+    else { cands = lotNear(k, ix); st = cands.length ? "near" : "new"; }
+    return { p:p, st:st, ids:cands, key:k + "|" + (p.y || "") };
+  }
+  // Ce que fait chaque ligne : enregistrer (« put »), ajouter au carnet (« new »), rien (« same », « kept », « dup »), ou demander (« ask »).
+  function lotRows(text){
+    var mine = myRep(), rows = [], used = {}, nNew = 0, signed = !!(window.CC && CC.uid && CC.me && !CC.view);
+    lotLines(text).forEach(function(raw, li){
+      var p = lotParse(raw); if (!p) return;
+      var r = lotResolve(p), pk = LOT.pick[r.key];
+      r.raw = raw; r.li = li;
+      r.id = r.st === "ok" ? r.ids[0] : (pk && r.ids.indexOf(pk) >= 0 ? pk : "");
+      r.isNew = r.st === "new" || (r.st === "near" && pk === "new");
+      var dk = r.id || (r.isNew ? "new|" + tkey(r.p.t) + "|" + (r.p.y || "") : "");
+      if (dk && used[dk]) { r.act = "dup"; rows.push(r); return; }
+      if (dk) used[dk] = 1;
+      var n = r.p.n > 0 ? r.p.n : 0, cur = r.id ? mine[r.id] : null;
+      if (r.id) {
+        if (n) { r.was = (cur && cur.note10) || 0; r.act = r.was === n ? "same" : "put"; r.put = { etat:"vu", note10:n }; }
+        else if (cur && cur.etat) r.act = "kept";
+        else { r.act = "put"; r.put = { etat:"vu", note10:LOT.def }; }
+      } else if (r.isNew) {
+        r.put = { etat:"vu", note10:n || LOT.def };
+        if (!signed) r.act = "login"; else if (nNew >= LOT_NEW) r.act = "over"; else { r.act = "new"; nNew++; }
+      } else r.act = "ask";
+      rows.push(r);
+    });
+    return rows;
+  }
+  function lotPending(){
+    var raw = (window.CC && CC.uid && CC.me && !CC.view && CC.me.rep) || {};
+    return Object.keys(raw).filter(function(id){ return raw[id] && raw[id].attente && !films[id]; })
+      .map(function(id){ return { id:id, t:raw[id].titre || id, y:raw[id].annee || "", n:raw[id].note10 || 0 }; });
+  }
+  function lotRowHtml(r){
+    var f = r.id && films[r.id], nm = f ? f.t : r.p.t, yr = f ? f.y : (r.p.y || ""), icon = r.act === "ask" ? "?" : r.act === "new" || r.act === "login" || r.act === "over" ? "＋" : "✓";
+    var typed = f && tkey(r.p.t) !== tkey(f.t) ? ' <small>« ' + esc(r.p.t) + ' »</small>' : "";
+    var note = r.put ? r.put.note10 : 0, tail = "";
+    if (r.act === "dup") tail = "doublon, ignoré";
+    else if (r.act === "same") tail = "déjà noté " + fmtN(r.was) + " : rien à changer";
+    else if (r.act === "kept") tail = "déjà dans ton carnet : tes réponses sont gardées";
+    else if (r.act === "put" && r.was) tail = "remplace ta note " + fmtN(r.was);
+    else if (r.act === "new") tail = "pas encore dans le carnet : ajouté avec ta note";
+    else if (r.act === "login") tail = "pas encore dans le carnet : connecte-toi pour l'ajouter";
+    else if (r.act === "over") tail = "déjà " + LOT_NEW + " nouveaux films : à faire ensuite";
+    else if (r.act === "ask") tail = r.st === "multi" ? "plusieurs films s'appellent ainsi : lequel ?" : "c'est bien lui ?";
+    var chips = "";
+    if (r.st === "multi" || r.st === "near") {
+      chips = '<div class="lot-c" role="group" aria-label="Quel film ?">' + r.ids.map(function(id){
+        var g = films[id]; return '<button type="button" class="chip" data-lotpick="' + esc(id) + '" data-lotkey="' + esc(r.key) + '" aria-pressed="' + (r.id === id) + '">' + esc(g.t) + (g.y ? " (" + esc(g.y) + ")" : "") + (r.st === "multi" && g.d ? " · " + esc(g.d) : "") + '</button>'; }).join("") +
+        (r.st === "near" ? '<button type="button" class="chip" data-lotpick="new" data-lotkey="' + esc(r.key) + '" aria-pressed="' + r.isNew + '">Un autre film</button>' : "") + '</div>';
+    }
+    return '<li class="lot-r ' + (r.act === "ask" ? "ask" : r.act) + '"><span class="lot-t"><i aria-hidden="true">' + icon + '</i> <b>' + esc(nm) + '</b>' + (yr ? ' <small>' + esc(yr) + '</small>' : "") + typed + '</span>' +
+      '<span class="lot-n">' + (note ? fmtN(note) : "") + '</span><button type="button" class="lot-x" data-lotx="' + r.li + '" aria-label="Retirer « ' + esc(nm) + ' » de la liste">✕</button>' +
+      (tail ? '<small class="lot-w">' + esc(tail) + '</small>' : "") + chips + '</li>';
+  }
+  function lotBodyHtml(){
+    var rows = lotRows(LOT.text), todo = rows.filter(function(r){ return r.act === "put" || r.act === "new"; }), nNew = rows.filter(function(r){ return r.act === "new"; }).length;
+    var ask = rows.filter(function(r){ return r.act === "ask"; }).length, noNote = rows.some(function(r){ return !(r.p.n > 0) && (r.act === "put" || r.act === "new"); });
+    var pend = lotPending(), h = "";
+    if (LOT.busy) return '<p class="id-n" role="status">' + esc(LOT.busy) + '</p>';
+    if (rows.length) h += '<ul class="lot-list" aria-label="Aperçu de ta liste">' + rows.map(lotRowHtml).join("") + '</ul>';
+    if (noNote) h += '<div class="lot-d" role="group" aria-label="Films sans note">' + [[0, "Sans note"], [7, "7 · Bien"], [9, "9 · Adoré"]].map(function(d){
+      return '<button type="button" class="chip" data-lotdef="' + d[0] + '" aria-pressed="' + (LOT.def === d[0]) + '">' + d[1] + '</button>'; }).join("") + '</div>';
+    if (pend.length) h += '<details class="lot-pend"><summary>' + pend.length + ' en attente d\'ajout</summary><ul class="lot-list">' + pend.map(function(x){
+      return '<li class="lot-r"><span class="lot-t"><b>' + esc(x.t) + '</b>' + (x.y ? ' <small>' + esc(x.y) + '</small>' : "") + '</span><span class="lot-n">' + (x.n ? fmtN(x.n) : "") + '</span><button type="button" class="lot-x" data-lotpendx="' + esc(x.id) + '" aria-label="Retirer « ' + esc(x.t) + ' » de l\'attente">✕</button></li>'; }).join("") + '</ul></details>';
+    h += '<div class="lot-foot">' + (rows.length ? '<p class="imp-sum"><b>' + todo.length + ' film' + (todo.length > 1 ? "s" : "") + '</b> à enregistrer' + (nNew ? ', dont ' + nNew + ' nouveau' + (nNew > 1 ? "x" : "") + ' dans le carnet' : "") + (ask ? ' · ' + ask + ' à préciser' : "") + '</p>' : "") +
+      '<div class="nt-b"><button type="button" class="plf-ok" data-lotgo="1"' + (todo.length ? "" : " disabled") + '>' + (todo.length ? "Enregistrer " + todo.length + " film" + (todo.length > 1 ? "s" : "") : "Enregistrer") + '</button></div></div>';
+    return h;
+  }
+  function lotPaint(){ var b = $("lotBody"); if (b) b.innerHTML = lotBodyHtml(); }
+  function lotShell(){
+    $("lotPanel").innerHTML = '<div class="nt-h"><b>Ajouter plusieurs films</b><button type="button" class="nt-x nt-xl" data-lotclose="1" aria-label="Fermer">✕ Fermer</button></div>' +
+      '<textarea id="lotTxt" rows="5" aria-label="Mes films, un par ligne, avec leur note sur 10" placeholder="Parasite 9&#10;Amélie Poulain 8,5&#10;Matrix (1999) 7" spellcheck="false" autocomplete="off"></textarea><div id="lotBody"></div>';
+    $("lotTxt").value = LOT.text; lotPaint();
+  }
+  function lotOpen(){
+    if (GUEST || (window.CC && CC.view)) { setStatus("Reviens à ton carnet pour ajouter des films.", true); return; }
+    LOT.busy = ""; $("lotPanel").hidden = false; lotShell();
+    var t = $("lotTxt"); if (t) t.focus({ preventScroll:true });
+  }
+  if (window.CC) CC.openLot = lotOpen;
+  // Ajout d'un film absent du carnet : chez la base des films ajoutés par les membres, sinon proposé à Licia.
+  function lotAddFilm(fid, t, yy, k){
+    var now = new Date().toISOString();
+    if (!(window.CC && CC.uid && CC.me)) return Promise.resolve("");
+    var prop = function(){
+      if (!propCol) return Promise.resolve("");
+      return propCol.doc(CC.pid() + "__" + Date.now().toString(36) + "-" + k).set({ uid:CC.uid, prenom:CC.pid(), titre:t, annee:yy ? String(yy) : "", mot:"", ajout:now })
+        .then(function(){ return "prop"; }, function(){ return ""; });
+    };
+    if (!ajCol) return prop();
+    return ajCol.doc(fid).set({ uid:CC.uid, fid:fid, t:t, y:yy ? String(yy) : "", d:"", mot:"", ajout:now }).then(function(){ return "ajout"; }, prop);
+  }
+  function lotSave(){
+    if (LOT.busy) return;
+    var rows = lotRows(LOT.text), put = {}, extra = {}, news = [];
+    rows.forEach(function(r){ if (r.act === "put" && r.id) put[r.id] = r.put; else if (r.act === "new") news.push(r); });
+    var total = Object.keys(put).length + news.length; if (!total) return;
+    LOT.busy = "Enregistrement de " + total + " film" + (total > 1 ? "s" : "") + "…"; lotPaint();
+    var added = [], proposed = [], failed = {}, used = {}, stamp = Date.now().toString(36), chain = Promise.resolve();
+    news.forEach(function(r, k){
+      chain = chain.then(function(){
+        var t = r.p.t.charAt(0).toUpperCase() + r.p.t.slice(1), yy = r.p.y || 0, fid = (slug(t) || "film") + "-" + (yy || "sans-annee");
+        if (films[fid] || used[fid]) fid += "-" + stamp + k;
+        used[fid] = 1;
+        return lotAddFilm(fid, t, yy, k).then(function(how){
+          if (how === "ajout") { put[fid] = r.put; extra[fid] = { t:t, y:yy }; added.push({ fid:fid, t:t, y:yy }); }
+          else if (how === "prop") { put[fid] = r.put; extra[fid] = { t:t, y:yy, attente:1 }; proposed.push(t); }
+          else failed[r.li] = 1;
+        });
+      });
+    });
+    chain.then(function(){ return Object.keys(put).length ? bulkAnswers(put, extra) : 0; }).then(function(n){
+      Object.keys(put).forEach(xpGuestKeep);
+      // Ce qui n'a pas pu être fait (à préciser, trop de nouveaux films, refus de la base) reste dans la liste.
+      var keep = rows.filter(function(r){ return r.act === "ask" || r.act === "over" || r.act === "login" || failed[r.li]; }).map(function(r){ return r.raw; });
+      LOT.text = keep.join("\n"); LOT.busy = "";
+      var bad = Object.keys(failed).length;
+      var say = [];
+      if (n) say.push(n + " film" + (n > 1 ? "s" : "") + " dans ton carnet" + (added.length ? ", dont " + added.length + " ajouté" + (added.length > 1 ? "s" : "") + " au catalogue" : ""));
+      if (proposed.length) say.push(proposed.length + " proposé" + (proposed.length > 1 ? "s" : "") + " à Licia, ta note " + (proposed.length > 1 ? "les attend" : "l'attend"));
+      if (bad) say.push(bad + " n'" + (bad > 1 ? "ont" : "a") + " pas pu être ajouté" + (bad > 1 ? "s" : ""));
+      toast((say.join(" · ") || "Rien n'a pu être enregistré") + ".");
+      if (keep.length || bad) { lotShell(); } else $("lotPanel").hidden = true;
+      if (!$("xp").hidden) xpOpen();
+      // Les fiches des films ajoutés se remplissent toutes seules (TMDB), l'une après l'autre.
+      added.reduce(function(p, a){ return p.then(function(){ return ajEnrich(a.fid, a.t, a.y, "", null).catch(function(){}); }); }, Promise.resolve());
+    }, function(){ LOT.busy = ""; lotShell(); setStatus("L'ajout n'a pas abouti, réessaie dans un instant.", true); });
+  }
+  // Une note en attente (le film n'était pas encore au carnet) rejoint le film dès qu'il y entre, même sous un autre identifiant.
+  function lotReconcile(){
+    if (!ANS_OK || !(window.CC && CC.uid && CC.me && !CC.view) || !Object.keys(films).length) return;
+    var raw = CC.me.rep || {}, ix = lotIndex(), moved = 0;
+    Object.keys(raw).forEach(function(id){
+      var r = raw[id]; if (!r || !r.attente || films[id] || !r.titre) return;
+      var c = (ix.by[tkey(r.titre)] || []).slice(), y = +r.annee || 0;
+      if (y && c.length > 1) { var s = c.filter(function(i){ return +films[i].y === y; }); if (s.length) c = s; }
+      if (c.length !== 1) return;
+      var nid = c[0], prev = answers[nid];
+      if (!(prev && prev.etat)) { answers[nid] = pack(r); save(nid, null); moved++; }
+      delete answers[id]; save(id, null);
+    });
+    if (moved) { RECO.sig = ""; renderAll(); toast(moved + " film" + (moved > 1 ? "s" : "") + " en attente " + (moved > 1 ? "sont entrés" : "est entré") + " au carnet avec " + (moved > 1 ? "leur note" : "sa note") + "."); }
+  }
+  if (window.CC) CC.hooks.push(lotReconcile);
+  var LOT_T = null;
+  $("lotPanel").addEventListener("input", function(ev){
+    if (ev.target.id !== "lotTxt") return;
+    LOT.text = ev.target.value; clearTimeout(LOT_T); LOT_T = setTimeout(lotPaint, 180);
+  });
+  $("lotPanel").addEventListener("click", function(ev){
+    var t = ev.target.closest("button"); if (!t) return;
+    if (t.dataset.lotclose) { $("lotPanel").hidden = true; return; }
+    if (t.dataset.lotgo) { lotSave(); return; }
+    if (t.dataset.lotdef != null && t.dataset.lotdef !== "") { LOT.def = +t.dataset.lotdef; lotPaint(); return; }
+    if (t.dataset.lotpick) { LOT.pick[t.dataset.lotkey] = t.dataset.lotpick; lotPaint(); return; }
+    if (t.dataset.lotx != null && t.dataset.lotx !== "") {
+      var ls = lotLines(LOT.text); ls.splice(+t.dataset.lotx, 1); LOT.text = ls.join("\n");
+      var ta = $("lotTxt"); if (ta) ta.value = LOT.text; lotPaint(); return;
+    }
+    if (t.dataset.lotpendx) { var pid = t.dataset.lotpendx; delete answers[pid]; keepLocal(); save(pid, null); setTimeout(lotPaint, 60); return; }
   });
 
   // ---- Soirée ciné : des films qu'aucun de vous n'a vus, et que tout le monde devrait aimer ----
@@ -9324,12 +9566,12 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (window.CC) CC.hooks.push(function(){ if (LASTCAT) { var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc); } });
     db.collection("ajouts").limit(3000).onSnapshot(function(snap){
       AJ = snap.docs.map(function(d){ return Object.assign({ id:d.id }, d.data() || {}); });
-      if (LASTCAT) { var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc); }
+      if (LASTCAT) { var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc); lotReconcile(); }
     }, function(){});
     db.collection("catalogue").onSnapshot(function(snap){
       LASTCAT = snap.docs;
       var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc);
-      xpWelcome();
+      xpWelcome(); lotReconcile();
     }, function(e){
       loadErr("la liste de films", e);
       $("main").innerHTML = '<p class="notice">La liste de films n\'a pas pu se charger. Recharge la page.</p>';
@@ -9344,7 +9586,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         aliasIn(answers);
         // Les changements faits sur cet appareil et pas encore confirmés passent devant la version reçue, puis repartent.
         Object.keys(PEND).forEach(function(id){ if (PEND[id].a) answers[id] = PEND[id].a; else delete answers[id]; });
-        keepLocal(); renderAll(); ANS_OK = true; xpWelcome();
+        keepLocal(); renderAll(); ANS_OK = true; xpWelcome(); lotReconcile();
         if (Object.keys(PEND).length) { pendSay(); resendPend(); }
         return;
       }

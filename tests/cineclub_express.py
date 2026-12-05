@@ -1,5 +1,6 @@
 """Idée 28 : Express propose d'abord les films que le plus de monde a vus (trois niveaux de notoriété), pour récolter vite les
 premières notes, et s'ouvre tout seul, une seule fois, pour un compte tout neuf (jamais pour un compte ancien ou qui a déjà des notes)."""
+import json
 import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -80,6 +81,9 @@ def run():
         page.locator("[data-xpclose]").click()
         page.locator("#xp").wait_for(state="hidden")
         # Il ne s'ouvre qu'une fois : après un rechargement, on reste sur le carnet.
+        # (Le faux Firestore repart de zéro à chaque chargement : on lui rend l'état d'avant, comme le ferait la vraie base.)
+        saved = page.evaluate("() => JSON.parse(JSON.stringify(__fixture))")
+        context.add_init_script("window.__fixture = " + json.dumps(saved) + ";")
         page.reload(wait_until="networkidle")
         page.wait_for_function("window.CC && CC.me && CC.filmInfo && CC.filmInfo('matrix-1999')")
         if page.locator("#introX").is_visible():
