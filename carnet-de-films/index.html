@@ -35,9 +35,15 @@ header.top::after{content:"";justify-self:center;width:min(132px,42%);height:8px
 .qwrap{position:relative;flex:1;min-width:0;}
 .qwrap input{width:100%;box-sizing:border-box;padding-right:40px !important;}
 .qsug{position:absolute;top:calc(100% + 6px);left:0;right:-52px;z-index:12;display:grid;gap:2px;padding:5px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(20,10,30,.35);}
-.qsug button{display:flex;justify-content:space-between;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;border-radius:9px;background:transparent;color:var(--ink);font:500 15px/1.25 var(--font);padding:10px 10px;cursor:pointer;}
-.qsug button small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:45%;}
-.qsug button:hover,.qsug button:focus-visible{background:var(--bg);}
+.qsug button,.addsug button{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;row-gap:1px;align-items:center;width:100%;box-sizing:border-box;text-align:left;border:0;border-radius:9px;background:transparent;color:var(--ink);font:500 15px/1.25 var(--font);padding:5px 8px;cursor:pointer;}
+.qsug .qp,.addsug .qp{grid-row:1 / span 2;width:30px;height:45px;border-radius:3px;object-fit:cover;background:var(--line);display:block;opacity:.92;}
+.qsug button span,.addsug button span{grid-column:2;min-width:0;overflow-wrap:anywhere;align-self:end;}
+.qsug button small,.addsug button small{grid-column:2;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:start;}
+.qsug button small b,.addsug button small b{font-weight:600;color:var(--ink);opacity:.85;}
+.qsug button:hover,.qsug button:focus-visible,.addsug button:hover,.addsug button:focus-visible{background:var(--bg);}
+.addsug{display:grid;gap:2px;margin:-2px 0 8px;padding:4px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;}
+.addsug:empty{display:none;}
+.mus{font-size:12.5px;color:var(--muted);margin-top:1px;}
 .row-tools input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;display:none;}
 .qx{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font:600 14px/1 var(--font);cursor:pointer;padding:0;}
 .qx[hidden]{display:none;}
@@ -1054,6 +1060,7 @@ html.aff-calme .ccg-on{transition:none;}
 @keyframes ntPulse{50%{opacity:.25;}}
 @media (prefers-reduced-motion:reduce){.nt-msg.rec::before{animation:none;}}
 .nt-x{border:0;background:transparent;color:var(--muted);font-size:18px;cursor:pointer;padding:4px 8px;}
+.nt-xl{border:1.5px solid var(--line);border-radius:99px;color:var(--ink);font:600 14px/1 var(--font);padding:8px 13px;min-height:38px;}
 .nt-panel textarea{font:400 16px/1.35 var(--font);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;resize:vertical;}
 .nt-b{display:flex;gap:8px;flex-wrap:wrap;}
 .nt-l{margin:0;padding-left:22px;display:grid;gap:6px;font-size:14.5px;}
@@ -3325,7 +3332,8 @@ header.top .nuitb.aab{top:4px;}
   var OUBLI_P = "Oublié, à revoir à deux : ";
   // Mon estimation ne s'affiche que pour les films « Pas vu », « Oublié » et « Pas fini ».
   // Un film pas encore répondu en a une aussi, sauf s'il vient de ton historique MUBI (déjà vu, oublié ou pas fini).
-  var RECO = { sig:"", P:{} }, RECO_MIN = 10, RECO_MIN_QUIZ = 5, FAM5 = {}, FAM5_K = ["esthetique", "sombre", "frisson", "reflexion", "relations"], REAL_SPEC = {};
+  var RECO = { sig:"", P:{} }, RECO_MIN = 10, RECO_MIN_QUIZ = 5, FAM5 = {}, FAM5_K = ["esthetique", "sombre", "frisson", "reflexion", "relations"], REAL_SPEC = {},
+    ALT_T = {}, ALTX = {}, ALTQ = {}, AFF_D = {}, COMPO = {};
   // Part de chaque famille dans un film (dixièmes, total 10), analysée film par film ; à défaut, d'après ses mots-clés, à parts égales.
   function famW(f){
     var w = FAM5[f.id];
@@ -3546,17 +3554,30 @@ header.top .nuitb.aab{top:4px;}
   // Suggestions de titres, dans l'ordre où on les attend : le titre commence par ce qu'on tape, puis un mot du titre
   // (« c » trouve « La Cité… » après « Cube »), puis le nom d'un cinéaste, et seulement ensuite le reste.
   var RANK_ART = /^(le |la |les |l'|un |une |des |the |a |an |el |los |las |il |lo |der |die |das )/;
+  var RANK_VIA = {};
+  // Titre original ou traduit (complements.json, ou appris par la recherche) : « GoodFellas » trouve « Les Affranchis ».
+  function altMatch(id, q, sub){
+    var al = (ALT_T[id] || []).concat(ALTX[id] || []), i, n;
+    for (i = 0; i < al.length; i++) {
+      n = norm(al[i]);
+      if (n.indexOf(q) === 0 || n.replace(RANK_ART, "").indexOf(q) === 0 || (" " + n.replace(/[^a-z0-9']+/g, " ")).indexOf(" " + q) >= 0 || n.indexOf("'" + q) >= 0) return { s:1.5, v:al[i] };
+    }
+    if (sub) for (i = 0; i < al.length; i++) if (norm(al[i]).indexOf(q) >= 0) return { s:3.5, v:al[i] };
+    return null;
+  }
   function rankFilms(raw, limit){
     var q = norm(String(raw || "").trim()); if (!q) return [];
-    var out = [];
+    var out = []; RANK_VIA = {};
     Object.keys(films).forEach(function(id){
       var f = films[id]; if (!f || !f.t) return;
-      var t = norm(f.t), sc = -1;
+      var t = norm(f.t), sc = -1, via = "", am;
       if (t.indexOf(q) === 0 || t.replace(RANK_ART, "").indexOf(q) === 0) sc = 0;
       else if ((" " + t.replace(/[^a-z0-9']+/g, " ")).indexOf(" " + q) >= 0 || t.indexOf("'" + q) >= 0) sc = 1;
+      else if ((am = altMatch(id, q, false))) { sc = am.s; via = am.v; }
       else if (f.d && (" " + norm(f.d).replace(/[^a-z0-9']+/g, " ")).indexOf(" " + q) >= 0) sc = 2;
       else if (q.length >= 3 && t.indexOf(q) >= 0) sc = 3;
-      if (sc >= 0) out.push({ id:id, s:sc, t:t });
+      else if (q.length >= 3 && (am = altMatch(id, q, true))) { sc = am.s; via = am.v; }
+      if (sc >= 0) { out.push({ id:id, s:sc, t:t }); if (via) RANK_VIA[id] = via; }
     });
     out.sort(function(a, b){ return a.s - b.s || a.t.length - b.t.length || (a.t < b.t ? -1 : a.t > b.t ? 1 : 0); });
     return out.slice(0, limit || 6).map(function(x){ return x.id; });
@@ -3605,9 +3626,10 @@ header.top .nuitb.aab{top:4px;}
     if (!matchSt(f)) return false;
     if (!query && SHOW && !matchShow(f, SHOW)) return false;
     if (query) {
+      if (ALTQ[query] && ALTQ[query][f.id]) return true;
       // On cherche dans le titre, le cinéaste, l'année, la description, la note de section, le nom de la catégorie et les envies.
       if (f._h == null) f._h = norm([f.t, f.d, f.y, f.c || "", f.p || DESC[f.id] || "", f.r || "", SECT[f.sid] || "",
-        (f.k || []).map(function(t){ return LABEL_OF[t] || ""; }).join(" "), (f.th || []).join(" "), (MV_INFO[f.mv] || {}).label || "", tkey(f.t)].join(" "));
+        (f.k || []).map(function(t){ return LABEL_OF[t] || ""; }).join(" "), (f.th || []).join(" "), (MV_INFO[f.mv] || {}).label || "", tkey(f.t), (ALT_T[f.id] || []).concat(ALTX[f.id] || []).join(" ")].join(" "));
       var hay = f._h;
       // « douze » trouve aussi « 12 », et l'inverse.
       var words = query.split(/\s+/).map(function(w){ return NUMW[w] || w; });
@@ -3671,7 +3693,9 @@ header.top .nuitb.aab{top:4px;}
     "lawrence-d-arabie-1962":947, "van-gogh-1991":4734, "ed-wood-1994":522, "i-m-not-there-2007":3902, "control-2007":5708,
     "seraphine-2008":14415, "mr-turner-2014":245700, "grizzly-man-2005":501, "amy-2015":331781, "sugar-man-2012":84334,
     "truman-capote-2005":398, "barbara-2017":451618, "gainsbourg-vie-heroique-2010":31900, "stories-we-tell-2012":128216,
-    "man-on-the-moon-1999":1850 };
+    "man-on-the-moon-1999":1850,
+    // Contrôle du 5 décembre 2026 : séries et films que la recherche par titre ne retrouvait pas.
+    "du-cote-d-orouet-1971":133467, "the-fall-2006":14784, "twin-peaks-the-return-serie-2017":"tv/1920", "fleabag-serie-2016":"tv/67070", "adolescence-serie-2025":"tv/249042" };
   try { localStorage.removeItem("carnetImagesV1"); localStorage.removeItem("carnetImagesV2"); } catch (e) {}
   try { IMG_C = JSON.parse(localStorage.getItem(IMG_KEY) || "{}") || {}; } catch (e) { IMG_C = {}; }
   var IMG_SEL = {};
@@ -3806,6 +3830,120 @@ header.top .nuitb.aab{top:4px;}
     var box = t.closest(".info").querySelector(".xtra"); if (box) box.hidden = !MORE[k];
     t.textContent = MORE[k] ? "moins" : "plus…"; t.setAttribute("aria-expanded", MORE[k] ? "true" : "false");
   });
+  // ---- Titre original ou traduit, petites affiches, suggestions de films (5 décembre 2026) ----
+  // ALT_T : autres titres de chaque film (original, anglais, TMDB), venus de complements.json ; ALTX : titres appris par la recherche
+  // dans ce navigateur ; ALTQ : films que TMDB a reconnus pour une recherche. AFF_D : affiches du carnet ; AFF_C : affiches trouvées ici.
+  var ALTX_KEY = "carnetTitresV1", AFF_KEY = "carnetAffichesV1", AFF_C = {}, AFF_P = {}, TMS = { cache:{}, busy:{} }, TM_BASE = "https://api.themoviedb.org/3/";
+  try { ALTX = JSON.parse(localStorage.getItem(ALTX_KEY) || "{}") || {}; } catch (e) { ALTX = {}; }
+  try { AFF_C = JSON.parse(localStorage.getItem(AFF_KEY) || "{}") || {}; } catch (e) { AFF_C = {}; }
+  function tmGet(u){ return fetch(u).then(function(r){ if (!r.ok) throw Error("tmdb " + r.status); return r.json(); }); }
+  function affSave(){ try { localStorage.setItem(AFF_KEY, JSON.stringify(AFF_C)); } catch (e) {} }
+  function altSave(){ try { localStorage.setItem(ALTX_KEY, JSON.stringify(ALTX)); } catch (e) {} }
+  // Chemin de l'affiche d'un film : celle du carnet, puis celle déjà vue ici ; "" = aucune ; undefined = pas encore cherchée.
+  function affPath(id){
+    if (AFF_D[id]) return AFF_D[id];
+    if (IMG_C[id] && IMG_C[id].poster) return IMG_C[id].poster;
+    return AFF_C[id];
+  }
+  function affUrl(p){ return "https://image.tmdb.org/t/p/w92" + p; }
+  // Une seule recherche légère pour un film sans affiche connue ; on la garde seulement si le titre et l'année concordent.
+  function affFetch(id){
+    var f = films[id]; if (!f) return Promise.resolve("");
+    if (AFF_P[id]) return AFF_P[id];
+    var fixe = TMDB_FIXE[id], fixeTv = typeof fixe === "string" && fixe.indexOf("tv/") === 0;
+    var tv = fixeTv || /\(série\)$/.test(f.t || ""), title = String(f.t || "").replace(/\s*\(série\)$/, ""), key = "api_key=" + TMDB_KEY, p;
+    if (fixe) p = tmGet(TM_BASE + (tv ? "tv/" : "movie/") + (fixeTv ? fixe.slice(3) : fixe) + "?" + key + "&language=fr-FR").then(function(d){ return (d && d.poster_path) || ""; });
+    else {
+      var nt = tkey(title), u = function(y){ return TM_BASE + "search/" + (tv ? "tv" : "movie") + "?" + key + "&language=fr-FR&query=" + encodeURIComponent(title) + (y && f.y ? (tv ? "&first_air_date_year=" : "&year=") + f.y : ""); };
+      p = tmGet(u(true)).then(function(j){ return (j.results || []).length ? j : tmGet(u(false)); }).then(function(j){
+        var ok = (j.results || []).slice(0, 10).filter(function(r){
+          var y = +String(r.release_date || r.first_air_date || "").slice(0, 4) || 0;
+          return (tkey(r.title || r.name || "") === nt || tkey(r.original_title || r.original_name || "") === nt) && (!f.y || !y || Math.abs(y - f.y) <= 1);
+        })[0];
+        return (ok && ok.poster_path) || "";
+      });
+    }
+    AFF_P[id] = p.then(function(path){ AFF_C[id] = path; affSave(); return path; }, function(){ delete AFF_P[id]; return undefined; });
+    return AFF_P[id];
+  }
+  // Petite affiche (30 × 45 px) ; sans affiche, un petit rectangle discret garde les lignes alignées.
+  function qpHtml(id, path){
+    if (path === undefined) path = id ? affPath(id) : "";
+    return path ? '<img class="qp" src="' + esc(affUrl(path)) + '" alt="" width="30" height="45" decoding="async">' : '<i class="qp" aria-hidden="true"></i>';
+  }
+  // Les affiches encore inconnues se cherchent après l'affichage des lignes, et se glissent à leur place.
+  function qpFill(box){
+    Array.prototype.forEach.call(box.querySelectorAll("button[data-qsug]"), function(b){
+      var id = b.dataset.qsug; if (affPath(id) !== undefined || !b.querySelector("i.qp")) return;
+      affFetch(id).then(function(p){ var i = p && b.isConnected && b.querySelector("i.qp"); if (i) i.outerHTML = qpHtml(id, p); });
+    });
+  }
+  // Recherche TMDB (films et séries) pour un début de titre, dans n'importe quelle langue.
+  function tmSearch(q){
+    q = String(q || "").trim(); var k = norm(q);
+    if (q.length < 2) return Promise.resolve([]);
+    if (TMS.cache[k]) return Promise.resolve(TMS.cache[k]);
+    if (TMS.busy[k]) return TMS.busy[k];
+    TMS.busy[k] = tmGet(TM_BASE + "search/multi?api_key=" + TMDB_KEY + "&language=fr-FR&include_adult=false&query=" + encodeURIComponent(q)).then(function(j){
+      var list = (j.results || []).filter(function(r){ return r.media_type === "movie" || r.media_type === "tv"; }).slice(0, 8).map(function(r){
+        return { kind:r.media_type, id:r.id, title:String(r.title || r.name || ""), orig:String(r.original_title || r.original_name || ""),
+          year:+String(r.release_date || r.first_air_date || "").slice(0, 4) || 0, poster:r.poster_path || "" };
+      }).filter(function(r){ return r.title; });
+      TMS.cache[k] = list; delete TMS.busy[k]; return list;
+    }, function(){ delete TMS.busy[k]; return null; });
+    return TMS.busy[k];
+  }
+  function noSerie(t){ return String(t || "").replace(/\s*\(série\)$/, ""); }
+  // Le film du carnet qui correspond à un résultat TMDB : même titre (français, original ou traduit) et année à un an près.
+  function tmMap(r){
+    var ks = [tkey(r.title), tkey(r.orig)].filter(Boolean), best = "";
+    Object.keys(films).some(function(id){
+      var f = films[id]; if (!f || !f.t) return false;
+      if (r.year && f.y && Math.abs(r.year - f.y) > 1) return false;
+      var names = [f.t].concat(ALT_T[id] || [], ALTX[id] || []);
+      for (var i = 0; i < names.length; i++) if (ks.indexOf(tkey(noSerie(names[i]))) >= 0) { best = id; return true; }
+      return false;
+    });
+    return best;
+  }
+  // Un titre que le carnet ne connaissait pas pour ce film est gardé ici : la prochaine recherche le trouve sans réseau.
+  function learnAlt(id, r){
+    var f = films[id]; if (!f) return;
+    if (r.poster && affPath(id) === undefined) { AFF_C[id] = r.poster; affSave(); }
+    var have = {}; [f.t].concat(ALT_T[id] || [], ALTX[id] || []).forEach(function(n){ have[tkey(noSerie(n))] = 1; });
+    var add = [r.title, r.orig].filter(function(n){ return n && /[A-Za-zÀ-ÿ]/.test(n) && !have[tkey(n)]; });
+    if (!add.length) return;
+    ALTX[id] = (ALTX[id] || []).concat(add).slice(0, 4); f._h = null; altSave();
+  }
+  // Le compositeur de la musique d'après les crédits TMDB.
+  function tmCompo(cr){
+    var crew = (cr && cr.crew) || [], out = [];
+    ["Original Music Composer", "Composer", "Music", "Music Director"].some(function(job){
+      out = []; crew.forEach(function(c){ if (c.job === job && out.indexOf(c.name) < 0) out.push(c.name); }); return out.length > 0;
+    });
+    return out.slice(0, 3);
+  }
+  function tmHint(r){ return r.orig && tkey(r.orig) !== tkey(r.title) && /[A-Za-zÀ-ÿ]/.test(r.orig) ? r.orig : ""; }
+  // Suggestions de l'ajout d'un film : ce que TMDB propose pendant qu'on écrit le titre.
+  var ADD_T = 0;
+  function addSugHtml(){
+    return ((ADDQ && ADDQ.sug) || []).map(function(r, i){
+      var f = r.fid ? films[r.fid] : null;
+      return '<button type="button" role="option" data-tmpick="' + i + '">' + qpHtml(r.fid || "", r.poster || (r.fid ? affPath(r.fid) : "") || "") + '<span>' + esc(r.title) + '</span><small>' +
+        (f ? '<b>Déjà dans le carnet</b>' : esc([r.year, tmHint(r)].filter(Boolean).join(" · "))) + '</small></button>';
+    }).join("");
+  }
+  function addSugPaint(){ var el = document.querySelector("[data-addsug]"); if (el) el.innerHTML = addSugHtml(); }
+  function addSuggest(v){
+    clearTimeout(ADD_T); v = String(v || "").trim();
+    if (v.length < 2) { if (ADDQ) ADDQ.sug = []; addSugPaint(); return; }
+    ADD_T = setTimeout(function(){
+      tmSearch(v).then(function(list){
+        if (!list || !ADDQ || String(ADDQ.titre != null ? ADDQ.titre : "").trim() !== v) return;
+        ADDQ.sug = list.slice(0, 5).map(function(r){ return Object.assign({}, r, { fid:tmMap(r) }); }); addSugPaint();
+      });
+    }, 300);
+  }
   function filmHtml(f){
     var a = answers[f.id] || {}, n10 = a.note10 || 0;
     var seg = ["vu","pas_fini","oublie","pas_vu"].map(function(k){
@@ -3857,6 +3995,7 @@ header.top .nuitb.aab{top:4px;}
       motFields(f) + ccSendBtn(f) + '</div>' : "";
     var ro = n10 ? "Noté <b>" + fmtN(n10) + "</b>/10 par " + esc(VN()) : "";
     var meta = [f.y, f.d, f.c, dureeTexte(f)].filter(function(x){ return x; }).map(esc);
+    var mus = COMPO[f.id] && COMPO[f.id].length ? '<div class="mus">♪ Musique : ' + esc(joinNames(COMPO[f.id])) + '</div>' : "";
     var courant = MV_INFO[f.mv] ? '<button type="button" class="mvb" data-mv="' + esc(f.mv) + '" title="Voir les films de ce mouvement">' + esc(MV_INFO[f.mv].label) + '</button>' : "";
     var cmp = f.sid && (SEC_AUTO[f.sid] === "classement"), mk = f.sid + "|" + f.id, mo = true; // 21 nov : tout est affiché directement, plus de « plus… ».
     var detailId = "fiche-" + encodeURIComponent(mk), themes = Array.isArray(f.th) ? f.th.filter(Boolean) : [];
@@ -3867,11 +4006,11 @@ header.top .nuitb.aab{top:4px;}
     return '<div class="info"><div class="th"><div class="t">' + esc(f.t) + '</div>' +
 est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       '</div>' +
-      (!cmp && meta.length ? '<div class="m">' + meta.join(" · ") + '</div>' : "") + ajn + (!cmp ? av : "") +
+      (!cmp && meta.length ? '<div class="m">' + meta.join(" · ") + '</div>' : "") + (!cmp ? mus : "") + ajn + (!cmp ? av : "") +
       // Le résumé reste visible sur toutes les fiches ; seule « Mes films notés » le replie derrière « plus… ».
       (!cmp ? text : "") +
       '<div class="xtra" id="' + esc(detailId) + '"' + (mo ? "" : " hidden") + '>' +
-      (cmp && meta.length ? '<div class="m">' + meta.join(" · ") + '</div>' + av : "") +
+      (cmp && meta.length ? '<div class="m">' + meta.join(" · ") + '</div>' + mus + av : "") +
       (cmp ? text : "") + (courant ? '<div class="ctx">' + courant + '</div>' : "") +
       (themes.length ? '<div class="fiche-themes" aria-label="Thèmes">' + themes.map(esc).join(" · ") + '</div>' : "") +
       (f.fiab ? '<p class="fiche-fiab">Données ' + esc(f.fiab) + '</p>' : "") + plw + '</div></div>' +
@@ -4484,6 +4623,9 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   }
   window.addEventListener("popstate", function(ev){
     var st = ev.state, msh = $("msheet");
+    // Une page ouverte par-dessus la liste (Mon compte, Express, Boussole…) : Retour la referme, rien d'autre ne bouge.
+    if (LAY.skip > 0) { LAY.skip--; return; }
+    if (LAY.stack.length) { var lt = LAY.stack[LAY.stack.length - 1]; if (!st || st.lay !== lt) { layClose(lt); return; } }
     if (msh && !msh.hidden && !(st && st.com)) { msh.hidden = true; if (st && st.cc && !st.guard && st.i === NAV.i) return; }
     if (st && st.cc && st.guard) { navGuard(); return; }
     if (!st || !st.cc) return;
@@ -4500,6 +4642,48 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   $("navBack").addEventListener("click", function(){ if (NAV.i > 0) history.back(); });
   $("topBack").addEventListener("click", function(){ if (NAV.i > 0) history.back(); });
   $("navFwd").addEventListener("click", function(){ if (NAV.i < NAV.max) history.forward(); });
+  // 5 décembre (idée 31) : une page qui s'ouvre par-dessus la liste (Mon compte, Express, Boussole, film au hasard, Ciel, Dérive…)
+  // prend une étape de l'historique : le bouton Retour du téléphone la referme au lieu de changer d'écran, et Échap aussi.
+  // LAY_X : pour chaque page, le bouton « Fermer » qui sait la refermer proprement ("" : on la cache simplement).
+  var LAY = { stack:[], skip:0 };
+  var LAY_X = { lsheet:"[data-ccclose]", sheet:"#envClose", rsheet:"#rsClose", ssheet:"#shClose", vsheet:"#vClose", xp:"[data-xpclose]", sky:"#skyClose", drift:"#drClose",
+    qzPanel:"[data-qzclose]", impPanel:"[data-impclose]", appPanel:"[data-appx]", ntPanel:"" };
+  function layOpenNow(id){ var e = $(id); return !!e && !e.hidden; }
+  function layClose(id){
+    var e = $(id); if (!e || e.hidden) return;
+    var b = LAY_X[id] ? e.querySelector(LAY_X[id]) : null;
+    if (b) b.click(); else e.hidden = true;
+  }
+  function layScan(){
+    var opened = [], closed = {}, nc = 0;
+    Object.keys(LAY_X).forEach(function(id){
+      var open = layOpenNow(id), at = LAY.stack.indexOf(id);
+      if (open && at < 0) opened.push(id); else if (!open && at >= 0) { closed[id] = 1; nc++; }
+    });
+    if (!opened.length && !nc) return;
+    var cur = history.state || {}, top = LAY.stack[LAY.stack.length - 1], k = 0, i;
+    for (i = LAY.stack.length - 1; i >= 0 && closed[LAY.stack[i]]; i--) k++;
+    LAY.stack = LAY.stack.filter(function(id){ return !closed[id]; });
+    if (nc && opened.length) {
+      // D'une page à l'autre : la même étape de l'historique sert aux deux.
+      opened.forEach(function(id){ LAY.stack.push(id); });
+      try { history.replaceState(Object.assign({}, cur, { lay:LAY.stack[LAY.stack.length - 1] }), ""); } catch (e) {}
+      return;
+    }
+    if (nc) {
+      // Fermée avec son bouton : on retire aussi l'étape qu'elle avait ajoutée, pour que Retour ne retombe pas sur une page déjà fermée.
+      if (k && cur.lay && cur.lay === top && !cur.com) { LAY.skip++; try { history.go(-k); } catch (e) { LAY.skip--; } }
+      return;
+    }
+    opened.forEach(function(id){ LAY.stack.push(id); try { history.pushState(Object.assign({}, history.state || {}, { lay:id }), ""); } catch (e) {} });
+  }
+  new MutationObserver(function(list){ if (list.some(function(m){ return m.target.id && LAY_X[m.target.id] !== undefined; })) layScan(); })
+    .observe(document.body, { subtree:true, attributes:true, attributeFilter:["hidden"] });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key !== "Escape" || ev.defaultPrevented || !LAY.stack.length) return;
+    var lt = LAY.stack[LAY.stack.length - 1];
+    if (layOpenNow(lt)) layClose(lt);
+  });
   function renderToc(){
     var fa = document.activeElement, fin = fa && fa.closest && fa.closest("#toc form[data-idform]") && fa.name ? { n:fa.name, p:fa.selectionStart } : null;
     renderToc0(); navLater();
@@ -4893,7 +5077,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var opt = function(k, v, l){ return '<button type="button" class="chip" data-qz="' + k + '" data-v="' + v + '" aria-pressed="' + (String(q[k]) === String(v)) + '">' + l + '</button>'; };
     // Cinq réponses (15 novembre) : « Ça dépend » revenait trop souvent et n'apprenait rien.
     var n = Object.keys(answers).filter(function(id){ return answers[id] && answers[id].note10; }).length;
-    var head = '<div class="nt-h"><b>Boussole cinéma</b><button type="button" class="nt-x" data-qzclose="1" aria-label="Fermer">✕</button></div>';
+    var head = '<div class="nt-h"><b>Boussole cinéma</b><button type="button" class="nt-x nt-xl" data-qzclose="1" aria-label="Fermer">✕ Fermer</button></div>';
     var foot = '<div class="qz-acts"><button type="button" class="chip" data-qzxp="1">⚡ Mode express</button><button type="button" class="chip" data-qzimp="1">📥 Importer Letterboxd ou IMDb</button></div>' +
       '<p class="id-n">Boussole précise à <b>' + boussolePct(n) + ' %</b> · ' + n + ' film' + (n > 1 ? "s" : "") + ' noté' + (n > 1 ? "s" : "") + '. Les estimations apparaissent à partir de ' + RECO_MIN_QUIZ + ' films notés avec ce questionnaire, ou ' + RECO_MIN + ' sans.</p>';
     var mode = QZ_MODE || (qzDone(saved) ? "fait" : "q1");
@@ -4977,7 +5161,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   function edHex(v){ v = String(v || "").trim(); if (/^#[0-9a-f]{6}$/i.test(v)) return v; var m = v.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/); return m ? "#" + [m[1], m[2], m[3]].map(function(n){ return (+n).toString(16).padStart(2, "0"); }).join("") : "#888888"; }
   function edHtml(){
     var tabs = [["dispo", "Disposition"], ["textes", "Textes"], ["couleurs", "Couleurs"]];
-    var h = '<div class="nt-h"><b>✏️ Modifier le site</b><button type="button" class="nt-x" data-edclose="1" aria-label="Fermer">✕</button></div>' +
+    var h = '<div class="nt-h"><b>✏️ Modifier le site</b><button type="button" class="nt-x nt-xl" data-edclose="1" aria-label="Fermer">✕ Fermer</button></div>' +
       '<div class="ed-tabs" role="tablist">' + tabs.map(function(t){ return '<button type="button" class="chip" role="tab" data-edtab="' + t[0] + '" aria-selected="' + (ED.tab === t[0]) + '" aria-pressed="' + (ED.tab === t[0]) + '">' + t[1] + '</button>'; }).join("") + '</div>';
     var mv = function(list, saved, grp){ var o = edOrder(list, saved); return '<ol class="ed-ord">' + o.map(function(k, i){ var it = list.filter(function(x){ return x[0] === k; })[0];
       return '<li><span>' + esc(it[1]) + '</span><button type="button" data-edmv="' + grp + '|' + k + '|-1" aria-label="Monter ' + esc(it[1]) + '"' + (i ? "" : " disabled") + '>↑</button><button type="button" data-edmv="' + grp + '|' + k + '|1" aria-label="Descendre ' + esc(it[1]) + '"' + (i < o.length - 1 ? "" : " disabled") + '>↓</button></li>'; }).join("") + '</ol>'; };
@@ -5383,7 +5567,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   document.body.insertAdjacentHTML("beforeend", '<div class="nt-panel imp-panel" id="impPanel" role="dialog" aria-label="Importer mes films" hidden></div>');
   var IMP2 = null;
   function impHtml(){
-    var h = '<div class="nt-h"><b>Importer mes films</b><button type="button" class="nt-x" data-impclose="1" aria-label="Fermer">✕</button></div>';
+    var h = '<div class="nt-h"><b>Importer mes films</b><button type="button" class="nt-x nt-xl" data-impclose="1" aria-label="Fermer">✕ Fermer</button></div>';
     if (!IMP2) return h + '<p class="id-n">Letterboxd : Réglages › Données › Exporter tes données (fichier .zip). IMDb : Tes notes › ⋯ › Exporter (fichier .csv).</p>' +
       '<label class="imp-file"><input type="file" id="impFile" accept=".zip,.csv,text/csv,application/zip"><span>Choisir le fichier</span></label>';
     if (IMP2.busy) return h + '<p class="id-n">' + esc(IMP2.busy) + '</p>';
@@ -6082,13 +6266,16 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       (window.CC && CC.openAvis && !amis ? '<button type="button" class="addq-b" data-avopen="1">🔎 Je ne connais pas le titre : lancer un avis de recherche</button>' : "") + '</div>';
     return '<form class="addq addf" data-addform="1">' +
       '<label><span>Titre du film</span><input name="titre" maxlength="120" required autocomplete="off" value="' + esc(ADDQ.titre != null ? ADDQ.titre : raw) + '"></label>' +
+      '<div class="addsug" data-addsug="1" role="listbox" aria-label="Films proposés">' + addSugHtml() + '</div>' +
       '<label><span>Année <i>(si vous la connaissez)</i></span><input name="annee" inputmode="numeric" maxlength="4" autocomplete="off" value="' + esc(ADDQ.annee || "") + '"></label>' +
       '<label><span>Autres indices <i>(facultatif)</i></span><input name="indices" maxlength="200" autocomplete="off" placeholder="Cinéaste, acteur, genre, pays, un détail…" value="' + esc(ADDQ.indices || "") + '"></label>' +
       (amis ? '<label><span>Ton prénom</span><input name="nom" maxlength="30" autocomplete="off" value="' + esc(ADDQ.nom != null ? ADDQ.nom : monNom()) + '"></label>' : "") +
       '<div class="plf-b"><button type="submit" class="plf-ok">' + (amis ? "Ajouter à mes conseils à valider" : "Ajouter à la base de données") + '</button>' +
       '<button type="button" class="plf-no" data-addno="1">Annuler</button></div></form>';
   }
-  function addMissing(t, y, nom, ind){
+  // Le film choisi dans les suggestions : images et affiche tout de suite, sans nouvelle recherche.
+  function applyPick(fid, pick){ if (!pick || !pick.id) return; TMDB_FIXE[fid] = pick.t === "tv" ? "tv/" + pick.id : pick.id; if (pick.poster) AFF_D[fid] = pick.poster; }
+  function addMissing(t, y, nom, ind, pick){
     t = String(t || "").trim().replace(/\s+/g, " ").slice(0, 120); if (!t) return;
     // Les indices (cinéaste, acteur, genre, détail…) aident à reconnaître le bon film quand on l'ajoute.
     ind = String(ind || "").trim().replace(/\s+/g, " ").slice(0, 200);
@@ -6109,16 +6296,18 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       // Chaque membre ajoute lui-même le film à la base (idée 18). Si la base refuse encore (règles pas publiées),
       // le film part dans les propositions, comme avant, pour que Licia l'ajoute.
       var fid = (slug(t) || "film") + "-" + (yy || "sans-annee"); if (films[fid]) fid += "-" + Date.now().toString(36);
+      applyPick(fid, pick);
       ADDQ = null; $("q").value = t; $("qx").hidden = false; query = norm(t); renderAll(); setStatus("Enregistrement…");
       var prop = function(){ return propCol.doc(CC.pid() + "__" + Date.now().toString(36)).set({ uid:CC.uid, prenom:CC.pid(), titre:t, annee:yy ? String(yy) : "", mot:ind, ajout:new Date().toISOString() })
         .then(function(){ setStatus("« " + t + " » est proposé : Licia pourra l'ajouter au carnet."); }, function(e){ setStatus("Pas envoyé (" + errCode(e) + "), réessaie dans un instant.", true); }); };
       if (!ajCol) { prop(); return; }
       ajCol.doc(fid).set({ uid:CC.uid, fid:fid, t:t, y:yy ? String(yy) : "", d:"", mot:ind, ajout:new Date().toISOString() })
-        .then(function(){ setStatus("« " + t + " » est dans la base. Recherche de sa fiche…"); return ajEnrich(fid, t, yy, ind).then(function(tm){
+        .then(function(){ setStatus("« " + t + " » est dans la base. Recherche de sa fiche…"); return ajEnrich(fid, t, yy, ind, pick).then(function(tm){
           setStatus(tm ? "« " + t + " » : trouvé « " + tm.titre + " » (" + tm.an + (tm.d ? ", " + tm.d : "") + "). Vérifie que c'est le bon dans « Films ajoutés par les membres »." : "« " + t + " » est dans la base (pas trouvé sur TMDB : Licia complétera la fiche)."); }); }, prop);
       return;
     }
     var id = (slug(t) || "film") + "-" + (yy || "sans-annee"); if (films[id]) id += "-" + Date.now().toString(36);
+    applyPick(id, pick);
     var entry = { id:id, t:t, y:yy || "", d:"", r:ind ? "Indices : " + ind : "" };
     var raw = HOSTRAW ? JSON.parse(JSON.stringify(HOSTRAW)) : { ordre:9, famille:"playlists", titre:"Films ajoutés depuis les playlists", cache:true, films:[] };
     raw.films = (raw.films || []).concat([entry]); HOSTRAW = raw;
@@ -6141,7 +6330,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       };
       if (ajCol && CC.me) {
         return ajCol.doc(id).set({ uid:CC.uid, fid:id, t:t, y:yy ? String(yy) : "", d:"", mot:ind, ajout:new Date().toISOString() }).then(function(){
-          setStatus("« " + t + " » est dans « Films ajoutés par les membres ». Recherche de sa fiche…"); ajEnrich(id, t, yy, ind);
+          setStatus("« " + t + " » est dans « Films ajoutés par les membres ». Recherche de sa fiche…"); ajEnrich(id, t, yy, ind, pick);
         }, function(){ return propCol ? propose() : setStatus("Pas enregistré (" + code + "), réessaie dans un instant.", true); });
       }
       if (propCol && CC.me) return propose();
@@ -6153,10 +6342,10 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // À l'ajout, le site cherche le film sur TMDB (titre, année, indices) et enregistre : identifiant, titre original,
   // cinéaste, pays, durée, résumé, affiche et lien IMDb. La personne qui l'a ajouté confirme « c'est bien lui » ou écrit
   // (ou dicte) ce qui ne va pas : sa remarque part aussi dans la Boîte à idées. Licia valide ensuite, un par un ou tous d'un coup.
-  function ajEnrich(fid, t, y, ind){
+  function ajEnrich(fid, t, y, ind, pick){
     if (!ajCol) return Promise.resolve(null);
     var f = { id:fid, t:t, y:y || "", d:ind || "", k:[] };
-    return tmdbFind(f).then(function(r){
+    return (pick && pick.id ? Promise.resolve({ t:pick.t === "tv" ? "tv" : "movie", id:pick.id }) : tmdbFind(f)).then(function(r){
       if (!r || !r.id) return null;
       var base = "https://api.themoviedb.org/3/" + r.t + "/" + r.id + "?api_key=" + TMDB_KEY;
       var get = function(lang){ return fetch(base + "&language=" + lang + "&append_to_response=credits,external_ids").then(function(x){ return x.ok ? x.json() : null; }); };
@@ -6166,7 +6355,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
           var dirs = ((d.credits || {}).crew || []).filter(function(c){ return c.job === "Director"; }).map(function(c){ return c.name; }).concat((d.created_by || []).map(function(c){ return c.name; }));
           var tm = { id:d.id, t:r.t, titre:d.title || d.name || "", orig:d.original_title || d.original_name || "", an:String(d.release_date || d.first_air_date || "").slice(0, 4),
             d:dirs.slice(0, 3).join(" et "), c:(d.production_countries || []).map(function(c){ return c.name; }).slice(0, 3).join(", "),
-            duree:d.runtime || ((d.episode_run_time || [])[0] || 0), p:String(ov || "").slice(0, 900), poster:d.poster_path || "", imdb:(d.external_ids || {}).imdb_id || d.imdb_id || "" };
+            duree:d.runtime || ((d.episode_run_time || [])[0] || 0), p:String(ov || "").slice(0, 900), poster:d.poster_path || "", imdb:(d.external_ids || {}).imdb_id || d.imdb_id || "", mus:tmCompo(d.credits) };
           return firebase.firestore().collection("ajouts").doc(fid).set({ tmdb:tm, d:tm.d }, { merge:true }).then(function(){ return tm; }, function(){ return tm; });
         });
       });
@@ -7250,21 +7439,34 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (ev.target.closest("[data-shut]")) { SHOW = null; renderAll(); window.scrollTo({ top:0 }); return; }
     if (ev.target.closest("[data-addq]")) {
       ADDQ = {}; renderAll();
-      var ti = document.querySelector('form[data-addform] [name="titre"]'); if (ti) { ti.focus({ preventScroll:true }); try { ti.setSelectionRange(ti.value.length, ti.value.length); } catch (e) {} }
+      var ti = document.querySelector('form[data-addform] [name="titre"]'); if (ti) { ti.focus({ preventScroll:true }); try { ti.setSelectionRange(ti.value.length, ti.value.length); } catch (e) {} ADDQ.titre = ti.value; addSuggest(ti.value); }
       return;
     }
-    if (ev.target.closest("[data-addno]")) { ADDQ = null; renderAll(); }
+    if (ev.target.closest("[data-addno]")) { ADDQ = null; renderAll(); return; }
+    // Un film proposé pendant l'écriture du titre : il remplit le titre et l'année ; s'il est déjà dans le carnet, on l'ouvre.
+    var pk = ev.target.closest("[data-tmpick]"); if (!pk || !ADDQ) return;
+    var r = (ADDQ.sug || [])[+pk.dataset.tmpick]; if (!r) return;
+    if (r.fid && films[r.fid]) {
+      var ft = films[r.fid].t; ADDQ = null; $("q").value = ft; $("qx").hidden = false; query = norm(ft); renderAll();
+      setStatus("« " + ft + " » est déjà dans le carnet."); return;
+    }
+    ADDQ.titre = r.title; ADDQ.annee = r.year ? String(r.year) : ""; ADDQ.pick = { t:r.kind, id:r.id, titre:r.title, poster:r.poster }; ADDQ.sug = [];
+    var form = document.querySelector("form[data-addform]");
+    if (form) { form.elements.namedItem("titre").value = r.title; form.elements.namedItem("annee").value = ADDQ.annee; }
+    addSugPaint();
   });
   $("main").addEventListener("input", function(ev){
     var fm = ev.target.closest && ev.target.closest("form[data-addform]"); if (!fm || !ADDQ) return;
     ADDQ[ev.target.name] = ev.target.value;
+    if (ev.target.name === "titre") { ADDQ.pick = null; addSuggest(ev.target.value); }
   });
   $("main").addEventListener("submit", function(ev){
     var fm = ev.target.closest("form[data-addform]"); if (!fm) return;
     ev.preventDefault();
     var el = fm.elements, y = el.namedItem("annee").value.trim();
     if (y && !/^[0-9]{4}$/.test(y)) { setStatus("L'année doit avoir quatre chiffres, ou rester vide.", true); el.namedItem("annee").focus(); return; }
-    addMissing(el.namedItem("titre").value, y, el.namedItem("nom") ? el.namedItem("nom").value : "", el.namedItem("indices") ? el.namedItem("indices").value : "");
+    var pick = ADDQ && ADDQ.pick && String(ADDQ.pick.titre).trim() === el.namedItem("titre").value.trim() ? ADDQ.pick : null;
+    addMissing(el.namedItem("titre").value, y, el.namedItem("nom") ? el.namedItem("nom").value : "", el.namedItem("indices") ? el.namedItem("indices").value : "", pick);
   });
   $("q").addEventListener("input", function(){ $("qx").hidden = !$("q").value; ADDQ = null; });
   // Chercher remplace le film tiré au hasard : il ne doit pas cacher les résultats.
@@ -7283,12 +7485,53 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   $("q").addEventListener("blur", function(){ if (!query) document.documentElement.classList.remove("qon"); });
   $("q").addEventListener("input", diceAway);
   // Suggestions sous la recherche : un toucher amène directement au film.
-  var QSUG_T = 0;
+  var QSUG_T = 0, QR_T = 0, QNEW = [];
+  function tmVia(f, r){ return [r.title, r.orig].filter(function(n){ return n && /[A-Za-zÀ-ÿ]/.test(n) && tkey(n) !== tkey(noSerie(f.t)); })[0] || ""; }
+  function qRowHtml(id, via){
+    var f = films[id];
+    return '<button type="button" role="option" data-qsug="' + esc(id) + '">' + qpHtml(id) + '<span>' + esc(f.t) + '</span><small>' +
+      (via ? '<b>' + esc(via) + '</b>' + (f.y || f.d ? " · " : "") : "") + esc([f.y, f.d].filter(Boolean).join(" · ")) + '</small></button>';
+  }
+  function qNewHtml(r, i){
+    var det = [r.year, tmHint(r)].filter(Boolean).join(" · ");
+    return '<button type="button" role="option" class="qn" data-qnew="' + i + '">' + qpHtml("", r.poster || "") + '<span>' + esc(r.title) + '</span><small><b>Pas dans le carnet</b> · ' + esc(det) + (det ? " · " : "") + '+ Ajouter</small></button>';
+  }
+  // Un film connu sous un autre titre (original, traduction) que le carnet ignore : TMDB le reconnaît, on le retrouve ici.
+  function qRemote(v){
+    clearTimeout(QR_T);
+    QR_T = setTimeout(function(){
+      var k = norm(v.trim());
+      tmSearch(v).then(function(list){
+        if (!list) return;
+        var set = {};
+        list.forEach(function(r){ var fid = tmMap(r); if (fid) { set[fid] = 1; learnAlt(fid, r); } });
+        var first = !ALTQ[k] && Object.keys(set).length > 0; ALTQ[k] = set;
+        if (norm($("q").value.trim()) !== k) return;
+        if (document.activeElement === $("q")) qSugPaint();
+        if (first && query === k) renderAll();
+      });
+    }, 350);
+  }
   function qSugPaint(){
     clearTimeout(QSUG_T);
-    var box = $("qSug"), v = $("q").value, ids = v.trim() && document.activeElement === $("q") ? rankFilms(v, 6) : [];
-    box.innerHTML = ids.map(function(id){ var f = films[id]; return '<button type="button" role="option" data-qsug="' + esc(id) + '"><span>' + esc(f.t) + '</span><small>' + esc([f.y, f.d].filter(Boolean).join(" · ")) + '</small></button>'; }).join("");
-    box.hidden = !ids.length;
+    var box = $("qSug"), v = $("q").value, on = !!v.trim() && document.activeElement === $("q"), ids = on ? rankFilms(v, 5) : [], via = {}, nw = [];
+    Object.keys(RANK_VIA).forEach(function(k){ via[k] = RANK_VIA[k]; });
+    if (on) {
+      var list = TMS.cache[norm(v.trim())], un = [];
+      if (list) {
+        list.forEach(function(r){
+          var fid = tmMap(r);
+          if (!fid) { un.push(r); return; }
+          if (ids.indexOf(fid) < 0 && ids.length < 5) { ids.push(fid); via[fid] = tmVia(films[fid], r); }
+        });
+        // Rien dans le carnet : les films que TMDB propose, à ajouter d'un geste.
+        if (!ids.length) nw = un.slice(0, 3);
+      } else if (ids.length < 4 && v.trim().length >= 3) qRemote(v);
+    }
+    QNEW = nw;
+    box.innerHTML = ids.map(function(id){ return qRowHtml(id, via[id]); }).join("") + nw.map(qNewHtml).join("");
+    box.hidden = !ids.length && !nw.length;
+    qpFill(box);
   }
   $("q").addEventListener("input", qSugPaint);
   $("q").addEventListener("focus", qSugPaint);
@@ -7298,7 +7541,21 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (ev.key === "ArrowDown" && !$("qSug").hidden) { ev.preventDefault(); var b = $("qSug").querySelector("button"); if (b) b.focus(); }
   });
   $("qSug").addEventListener("pointerdown", function(ev){ ev.preventDefault(); });
+  // Une affiche qui ne se charge pas laisse la place à un petit rectangle vide.
+  $("qSug").addEventListener("error", function(ev){
+    var t = ev.target; if (!t || t.tagName !== "IMG" || !t.classList.contains("qp")) return;
+    var i = document.createElement("i"); i.className = "qp"; i.setAttribute("aria-hidden", "true"); t.replaceWith(i);
+  }, true);
   $("qSug").addEventListener("click", function(ev){
+    var nb = ev.target.closest("[data-qnew]");
+    if (nb) {
+      var r = QNEW[+nb.dataset.qnew]; if (!r) return;
+      clearTimeout(qTimer); $("qSug").hidden = true; query = norm($("q").value.trim());
+      ADDQ = { titre:r.title, annee:r.year ? String(r.year) : "", pick:{ t:r.kind, id:r.id, titre:r.title, poster:r.poster }, sug:[] };
+      document.documentElement.classList.add("qon"); renderAll(); $("q").blur();
+      var fm = document.querySelector("form[data-addform]"); if (fm) jumpTo(fm, 70); else qTop();
+      return;
+    }
     var b = ev.target.closest("[data-qsug]"); if (!b) return;
     var id = b.dataset.qsug, f = films[id]; if (!f) return;
     clearTimeout(qTimer); $("qSug").hidden = true;
@@ -8706,6 +8963,9 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         .map(function(x){ var who = (P[x.uid] && P[x.uid].pseudo) || "un membre";
           var tm = x.tmdb || {};
           if (tm.id && !TMDB_FIXE[x.fid]) TMDB_FIXE[x.fid] = tm.t === "tv" ? "tv/" + tm.id : tm.id;
+          if (tm.poster) AFF_D[x.fid] = tm.poster;
+          if (tm.mus && tm.mus.length && !COMPO[x.fid]) COMPO[x.fid] = tm.mus;
+          if (tm.orig && tkey(tm.orig) !== tkey(String(tm.titre || x.t)) && !ALT_T[x.fid]) ALT_T[x.fid] = [String(tm.orig)];
           var etat = x.ok ? "" : x.verif === "ko" ? " · ⚠️ à corriger" : x.verif === "ok" ? "" : " · à vérifier";
           return { id:x.fid, t:String(tm.titre || x.t), y:/^[0-9]{4}$/.test(String(tm.an || x.y || "")) ? +(tm.an || x.y) : "", d:String(x.d || tm.d || ""), p:String(tm.p || ""), c:String(tm.c || ""), duree:+tm.duree || 0,
             r:"Ajouté par " + who + (x.mot ? " · Indices : " + x.mot : "") + etat, aj:x.uid || "" }; });
@@ -8716,6 +8976,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     CC.ajouts = function(){ return AJ; };
     fetch("complements.json", { cache:"no-cache" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
       if (!j) return; COMP = j; FAM5 = j.familles || {}; REAL_SPEC = j.realisateurs || {};
+      ALT_T = j.titres || {}; AFF_D = Object.assign({}, j.affiches || {}); COMPO = j.compositeurs || {};
       if (LASTCAT) { var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc); }
     }).catch(function(){});
     if (window.CC) CC.hooks.push(function(){ if (LASTCAT) { var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc); } });
@@ -8940,7 +9201,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var p = document.getElementById("appPanel");
     if (!on) { if (p) p.hidden = true; return; }
     if (!p) { document.body.insertAdjacentHTML("beforeend", '<div class="nt-panel" id="appPanel" role="dialog" aria-label="Installer l\'appli"></div>'); p = document.getElementById("appPanel"); }
-    p.innerHTML = '<div class="nt-h"><b>📲 Installer l\'appli</b><button type="button" class="nt-x" data-appx="1" aria-label="Fermer">✕</button></div><ol class="app-st">' + steps().map(function(t){ return "<li>" + t + "</li>"; }).join("") + "</ol>";
+    p.innerHTML = '<div class="nt-h"><b>📲 Installer l\'appli</b><button type="button" class="nt-x nt-xl" data-appx="1" aria-label="Fermer">✕ Fermer</button></div><ol class="app-st">' + steps().map(function(t){ return "<li>" + t + "</li>"; }).join("") + "</ol>";
     p.hidden = false;
   }
   document.addEventListener("click", function(ev){

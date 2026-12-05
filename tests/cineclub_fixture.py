@@ -1,4 +1,5 @@
 """Catalogue public et membres entièrement fictifs, sans accès à Firebase."""
+import base64
 import csv
 import json
 import re
@@ -174,6 +175,9 @@ def open_more(page):
         page.locator("#ccMoreB").click()
 
 
+PIXEL_PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==")
+
+
 def install_routes(context, fixture=None, complements=None):
     """Remplacer tous les accès réseau avant de charger la page."""
     fixture = fixture or catalogue_fixture()
@@ -207,6 +211,9 @@ def install_routes(context, fixture=None, complements=None):
         elif "api.themoviedb.org" in url:
             # Images et affiches : TMDB fictif, sans résultat.
             request_route.fulfill(content_type="application/json", body='{"results":[]}')
+        elif "image.tmdb.org" in url:
+            # Affiches et images : un pixel transparent suffit.
+            request_route.fulfill(content_type="image/png", body=PIXEL_PNG)
         elif "fonts.googleapis.com" in url:
             request_route.fulfill(content_type="text/css", body="")
         else:
