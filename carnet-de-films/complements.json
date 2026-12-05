@@ -15856,6 +15856,390 @@
      "r": "Six contes du Far West, du cow-boy chantant au voyage en diligence qui finit mal."
     }
    ]
+  },
+  "s60-john-hughes": {
+   "titre": "John Hughes",
+   "famille": "themes",
+   "ordre": 9,
+   "cache": true,
+   "sous_titre": "Les films de John Hughes, et ceux qu'il a écrits : ils se retrouvent aussi dans « Par réalisateurs ».",
+   "films": [
+    {
+     "id": "seize-bougies-pour-sam-1984",
+     "t": "Seize bougies pour Sam",
+     "y": 1984,
+     "d": "John Hughes",
+     "r": "Le premier film de John Hughes : un anniversaire oublié et un amour impossible."
+    },
+    {
+     "id": "the-breakfast-club-1985",
+     "t": "The Breakfast Club",
+     "y": 1985,
+     "d": "John Hughes",
+     "r": "Cinq lycéens en retenue un samedi : le film d'adolescents le plus cité des années 1980."
+    },
+    {
+     "id": "la-folle-journee-de-ferris-bueller-1986",
+     "t": "La Folle Journée de Ferris Bueller",
+     "y": 1986,
+     "d": "John Hughes",
+     "r": "Un lycéen sèche les cours et te le dit en regardant la caméra."
+    },
+    {
+     "id": "rose-bonbon-1986",
+     "t": "Rose bonbon",
+     "y": 1986,
+     "d": "Howard Deutch",
+     "r": "Écrit par John Hughes, réalisé par Howard Deutch : l'amour entre deux milieux sociaux."
+    },
+    {
+     "id": "un-ticket-pour-deux-1987",
+     "t": "Un ticket pour deux",
+     "y": 1987,
+     "d": "John Hughes",
+     "r": "Steve Martin et John Candy, un trajet impossible vers Thanksgiving ; drôle, puis bouleversant."
+    },
+    {
+     "id": "oncle-buck-1989",
+     "t": "Oncle Buck",
+     "y": 1989,
+     "d": "John Hughes",
+     "r": "John Candy garde trois enfants, et la plus âgée n'est pas contente."
+    },
+    {
+     "id": "maman-j-ai-rate-l-avion-1990",
+     "t": "Maman, j'ai raté l'avion !",
+     "y": 1990,
+     "d": "Chris Columbus",
+     "r": "Écrit et produit par John Hughes, réalisé par Chris Columbus : Noël, un enfant seul et des pièges cruels."
+    }
+   ]
+  },
+  "s61-quatrieme-mur": {
+   "famille": "themes",
+   "ordre": 1.3702,
+   "titre": "Le quatrième mur",
+   "sous_titre": "Au théâtre, le « quatrième mur » est la paroi invisible entre la scène et la salle. Ici, des films et des séries la traversent : un personnage te regarde, te parle, t'accuse, ou sort de l'écran pour te chercher.",
+   "parties": [
+    {
+     "titre": "Il te regarde dans les yeux",
+     "aide": "Un personnage se tourne vers la caméra et te parle, comme à un complice",
+     "ids": [
+      "la-folle-journee-de-ferris-bueller-1986",
+      "a-bout-de-souffle-1960",
+      "pierrot-le-fou-1965",
+      "les-quatre-cents-coups-1959",
+      "les-affranchis-1990",
+      "trainspotting-1996",
+      "fight-club-1999",
+      "annie-hall-1977",
+      "fleabag-serie-2016"
+     ]
+    },
+    {
+     "titre": "Le film sait qu'il est un film",
+     "aide": "La pellicule brûle, l'écran devient une porte, le lecteur est appelé par son nom",
+     "ids": [
+      "persona-1966",
+      "sherlock-junior-1924",
+      "la-rose-pourpre-du-caire-1985",
+      "l-histoire-sans-fin-1984"
+     ]
+    },
+    {
+     "titre": "Tu es complice",
+     "aide": "Le film te met en cause : si tu regardes, tu participes",
+     "ids": [
+      "funny-games-1997",
+      "cache-2005",
+      "the-truman-show-1998"
+     ]
+    }
+   ],
+   "films": [
+    {
+     "id": "la-folle-journee-de-ferris-bueller-1986",
+     "t": "La Folle Journée de Ferris Bueller",
+     "y": 1986,
+     "d": "John Hughes",
+     "r": "Ferris t'explique son plan dès la première minute, commente l'action, et te renvoie chez toi après le générique."
+    },
+    {
+     "id": "a-bout-de-souffle-1960",
+     "t": "À bout de souffle",
+     "y": 1960,
+     "d": "Jean-Luc Godard",
+     "r": "Au volant, Michel se tourne vers la caméra et envoie promener ceux qui n'aiment ni la mer, ni la montagne, ni la ville."
+    },
+    {
+     "id": "pierrot-le-fou-1965",
+     "t": "Pierrot le fou",
+     "y": 1965,
+     "d": "Jean-Luc Godard",
+     "r": "Ferdinand et Marianne s'adressent au public entre deux fuites, dans un cinéma de couleurs et de citations."
+    },
+    {
+     "id": "les-quatre-cents-coups-1959",
+     "t": "Les Quatre Cents Coups",
+     "y": 1959,
+     "d": "François Truffaut",
+     "r": "Dernier plan : Antoine arrive au bord de la mer, se retourne, et te regarde ; l'image se fige."
+    },
+    {
+     "id": "les-affranchis-1990",
+     "t": "Les Affranchis",
+     "y": 1990,
+     "d": "Martin Scorsese",
+     "r": "Henry Hill raconte sa vie de gangster à la caméra, et à la fin, te parle depuis sa banlieue de témoin protégé."
+    },
+    {
+     "id": "trainspotting-1996",
+     "t": "Trainspotting",
+     "y": 1996,
+     "d": "Danny Boyle",
+     "r": "Renton te parle comme à un complice, de « Choisis la vie » jusqu'à la dernière phrase."
+    },
+    {
+     "id": "fight-club-1999",
+     "t": "Fight Club",
+     "y": 1999,
+     "d": "David Fincher",
+     "r": "Le narrateur te parle, Tyler aussi : il te prévient même de la brûlure de cigarette qui annonce un changement de bobine."
+    },
+    {
+     "id": "annie-hall-1977",
+     "t": "Annie Hall",
+     "y": 1977,
+     "d": "Woody Allen",
+     "r": "Alvy se tourne vers toi dès la première scène, discute avec des inconnus dans la file du cinéma et fait venir un professeur pour trancher une dispute."
+    },
+    {
+     "id": "fleabag-serie-2016",
+     "t": "Fleabag",
+     "y": 2016,
+     "d": "Série de Phoebe Waller-Bridge",
+     "r": "Fleabag te regarde dans les yeux et commente tout, jusqu'à ce que quelqu'un remarque qu'elle te parle."
+    },
+    {
+     "id": "persona-1966",
+     "t": "Persona",
+     "y": 1966,
+     "d": "Ingmar Bergman",
+     "r": "La pellicule brûle dans le projecteur au milieu de l'histoire, puis le film reprend comme si de rien n'était."
+    },
+    {
+     "id": "sherlock-junior-1924",
+     "t": "Sherlock Junior",
+     "y": 1924,
+     "d": "Buster Keaton",
+     "r": "Un projectionniste s'endort, marche dans l'écran et se retrouve dans un film dont le décor change à chaque coupe."
+    },
+    {
+     "id": "la-rose-pourpre-du-caire-1985",
+     "t": "La Rose pourpre du Caire",
+     "y": 1985,
+     "d": "Woody Allen",
+     "r": "Un personnage regarde la spectatrice qui voit son film pour la cinquième fois, sort de l'écran et l'emmène avec lui."
+    },
+    {
+     "id": "l-histoire-sans-fin-1984",
+     "t": "L'Histoire sans fin",
+     "y": 1984,
+     "d": "Wolfgang Petersen",
+     "r": "Bastian, qui lit le livre, est appelé par son nom par l'Impératrice : le lecteur fait partie de l'histoire."
+    },
+    {
+     "id": "funny-games-1997",
+     "t": "Funny Games",
+     "y": 1997,
+     "d": "Michael Haneke",
+     "r": "Paul te fait un clin d'œil, te propose un pari, et quand l'histoire tourne mal pour lui, il rembobine le film."
+    },
+    {
+     "id": "cache-2005",
+     "t": "Caché",
+     "y": 2005,
+     "d": "Michael Haneke",
+     "r": "Le film s'ouvre sur un plan fixe qui est en réalité une cassette qu'on regarde : tu occupes la place de celui qui épie."
+    },
+    {
+     "id": "the-truman-show-1998",
+     "t": "The Truman Show",
+     "y": 1998,
+     "d": "Peter Weir",
+     "r": "Tout le monde regarde la vie de Truman ; quand il salue le public avant de partir, il te salue aussi."
+    }
+   ]
+  },
+  "s62-enfants-traumatisants": {
+   "famille": "themes",
+   "ordre": 1.3703,
+   "titre": "Pour enfants, mais traumatisants",
+   "sous_titre": "Des films qu'on croyait inoffensifs parce qu'ils étaient « pour enfants », et qui ont laissé une trace : une mort, une sorcière, un monde qui bascule. Souvent les meilleurs souvenirs de peur.",
+   "parties": [
+    {
+     "titre": "Seul face à des adultes dangereux",
+     "aide": "Cambrioleurs, brigands, sorcières, fausse mère : les adultes ne protègent plus",
+     "ids": [
+      "maman-j-ai-rate-l-avion-1990",
+      "les-trois-brigands-2007",
+      "les-sorcieres-1990",
+      "coraline-2009"
+     ]
+    },
+    {
+     "titre": "Une mort qu'on n'oublie pas",
+     "aide": "La scène qui a fait pleurer toute une génération d'enfants",
+     "ids": [
+      "bambi-1942",
+      "le-roi-lion-1994",
+      "l-histoire-sans-fin-1984",
+      "le-tombeau-des-lucioles-1988"
+     ]
+    },
+    {
+     "titre": "Des mondes qui basculent",
+     "aide": "Un tunnel, une île, un grenier : le décor se déforme et plus rien n'est sûr",
+     "ids": [
+      "le-magicien-d-oz-1939",
+      "pinocchio-1940",
+      "willy-wonka-et-la-chocolaterie-1971",
+      "le-voyage-de-chihiro-2001",
+      "jumanji-1995",
+      "la-planete-sauvage-1973"
+     ]
+    },
+    {
+     "titre": "Mignon… puis sanglant",
+     "aide": "Des animaux adorables, des massacres : des films classés tous publics",
+     "ids": [
+      "gremlins-1984",
+      "watership-down-1978",
+      "the-plague-dogs-1982"
+     ]
+    }
+   ],
+   "films": [
+    {
+     "id": "maman-j-ai-rate-l-avion-1990",
+     "t": "Maman, j'ai raté l'avion !",
+     "y": 1990,
+     "d": "Chris Columbus",
+     "r": "Un enfant de huit ans seul à la maison, deux cambrioleurs, un voisin qu'on dit tueur : les pièges font encore grincer des dents."
+    },
+    {
+     "id": "les-trois-brigands-2007",
+     "t": "Les Trois Brigands",
+     "y": 2007,
+     "d": "Hayo Freitag",
+     "r": "Un orphelinat sinistre, trois brigands qui font peur : l'histoire est tendre, mais l'ouverture reste effrayante."
+    },
+    {
+     "id": "les-sorcieres-1990",
+     "t": "Les Sorcières",
+     "y": 1990,
+     "d": "Nicolas Roeg",
+     "r": "Des sorcières qui changent les enfants en souris, et un visage qui se décolle : le cauchemar de bien des enfants."
+    },
+    {
+     "id": "coraline-2009",
+     "t": "Coraline",
+     "y": 2009,
+     "d": "Henry Selick",
+     "r": "Une « autre mère » qui coud des boutons à la place des yeux."
+    },
+    {
+     "id": "bambi-1942",
+     "t": "Bambi",
+     "y": 1942,
+     "d": "David Hand",
+     "r": "La mère de Bambi disparaît hors champ, et c'est la scène qui a le plus marqué les enfants depuis 1942."
+    },
+    {
+     "id": "le-roi-lion-1994",
+     "t": "Le Roi lion",
+     "y": 1994,
+     "d": "Roger Allers et Rob Minkoff",
+     "r": "Mufasa meurt sous les yeux de son fils, qui se croit coupable."
+    },
+    {
+     "id": "l-histoire-sans-fin-1984",
+     "t": "L'Histoire sans fin",
+     "y": 1984,
+     "d": "Wolfgang Petersen",
+     "r": "Le Néant qui avale le monde, et Artax qui s'enfonce dans les Marais de la tristesse."
+    },
+    {
+     "id": "le-tombeau-des-lucioles-1988",
+     "t": "Le Tombeau des lucioles",
+     "y": 1988,
+     "d": "Isao Takahata",
+     "r": "Deux enfants seuls à la fin de la guerre : un film d'animation qui ne s'adresse pas qu'aux enfants, et dont personne ne sort indemne."
+    },
+    {
+     "id": "le-magicien-d-oz-1939",
+     "t": "Le Magicien d'Oz",
+     "y": 1939,
+     "d": "Victor Fleming",
+     "r": "Les singes volants et la sorcière verte font peur depuis 1939."
+    },
+    {
+     "id": "pinocchio-1940",
+     "t": "Pinocchio",
+     "y": 1940,
+     "d": "Ben Sharpsteen et Hamilton Luske",
+     "r": "L'île des plaisirs où les garçons se changent en ânes, puis la baleine : un conte de Disney plus noir qu'il n'en a l'air."
+    },
+    {
+     "id": "willy-wonka-et-la-chocolaterie-1971",
+     "t": "Willy Wonka et la Chocolaterie",
+     "y": 1971,
+     "d": "Mel Stuart",
+     "r": "Le tunnel de la barque, avec ses visions de cauchemar, reste la scène qui fait peur."
+    },
+    {
+     "id": "le-voyage-de-chihiro-2001",
+     "t": "Le Voyage de Chihiro",
+     "y": 2001,
+     "d": "Hayao Miyazaki",
+     "r": "Les parents de Chihiro se changent en cochons dès le début, et l'enfant doit affronter seule un monde d'esprits."
+    },
+    {
+     "id": "jumanji-1995",
+     "t": "Jumanji",
+     "y": 1995,
+     "d": "Joe Johnston",
+     "r": "Un jeu de société qui lâche des fauves et un chasseur dans une maison de banlieue."
+    },
+    {
+     "id": "la-planete-sauvage-1973",
+     "t": "La Planète sauvage",
+     "y": 1973,
+     "d": "René Laloux",
+     "r": "Un dessin animé d'auteur où les humains sont de petites bêtes élevées par des géants bleus."
+    },
+    {
+     "id": "gremlins-1984",
+     "t": "Gremlins",
+     "y": 1984,
+     "d": "Joe Dante",
+     "r": "De petites créatures adorables qui, mouillées, deviennent des monstres : la mère de Billy les affronte dans sa cuisine."
+    },
+    {
+     "id": "watership-down-1978",
+     "t": "Watership Down",
+     "y": 1978,
+     "d": "Martin Rosen",
+     "r": "Des lapins en dessin animé, un champ qui se couvre de sang, un lapin pris au collet : un film jugé tous publics à sa sortie en Angleterre."
+    },
+    {
+     "id": "the-plague-dogs-1982",
+     "t": "The Plague Dogs",
+     "y": 1982,
+     "d": "Martin Rosen",
+     "r": "Deux chiens s'échappent d'un laboratoire d'expériences : un film d'animation très dur, par le réalisateur de Watership Down."
+    }
+   ]
   }
  },
  "fiches": {
@@ -32343,6 +32727,420 @@
     "destin"
    ],
    "fiab": "à vérifier"
+  },
+  "seize-bougies-pour-sam-1984": {
+   "p": "Samantha fête ses seize ans, mais sa famille, débordée par le mariage de sa sœur, l'a oublié. Entre un amoureux inaccessible, un petit génie collant et un bal de lycée, elle traverse la pire journée de sa vie. Le premier film de John Hughes, une comédie d'adolescents tendre, dont certaines blagues ont très mal vieilli.",
+   "c": "États-Unis",
+   "k": [
+    "comedie",
+    "famille",
+    "retro"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 6.5,
+   "duree": 93,
+   "av": [],
+   "th": [
+    "anniversaire oublié",
+    "premier amour",
+    "adolescence"
+   ],
+   "fiab": "à vérifier"
+  },
+  "the-breakfast-club-1985": {
+   "p": "Un samedi, cinq lycéens que tout oppose (un sportif, une fille populaire, un premier de la classe, une marginale et un rebelle) passent leur journée de retenue dans la bibliothèque. Sous l'œil d'un surveillant, ils se disputent, se confient et découvrent qu'ils se ressemblent plus qu'ils ne le croyaient. Le film d'adolescents le plus cité des années 1980.",
+   "c": "États-Unis",
+   "k": [
+    "comedie",
+    "societe",
+    "marginaux",
+    "retro"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 7.5,
+   "duree": 97,
+   "av": [],
+   "th": [
+    "clans",
+    "adolescence",
+    "confidences"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-folle-journee-de-ferris-bueller-1986": {
+   "p": "Ferris, lycéen de Chicago, fait semblant d'être malade pour sécher les cours. Il entraîne son meilleur ami, anxieux, et sa petite amie dans une journée de ville, au volant d'une Ferrari empruntée, pendant que le proviseur tente de le prendre en faute. Ferris s'adresse directement au spectateur du début à la fin.",
+   "c": "États-Unis",
+   "k": [
+    "comedie",
+    "voix-off",
+    "retro",
+    "humour-absurde"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 7.5,
+   "duree": 103,
+   "av": [],
+   "th": [
+    "liberté",
+    "amitié",
+    "adolescence"
+   ],
+   "fiab": "à vérifier"
+  },
+  "rose-bonbon-1986": {
+   "p": "Andie, lycéenne modeste qui coud ses propres robes, tombe amoureuse de Blane, un garçon riche de l'autre bord du lycée. Son meilleur ami Duckie, amoureux d'elle, supporte mal cette histoire, et les camarades de Blane aussi. Écrit par John Hughes, un film sur les classes sociales à l'adolescence, à la musique new wave.",
+   "c": "États-Unis",
+   "k": [
+    "amour",
+    "societe",
+    "musique",
+    "retro"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 6.5,
+   "duree": 96,
+   "av": [],
+   "th": [
+    "classes sociales",
+    "premier amour",
+    "amitié"
+   ],
+   "fiab": "à vérifier"
+  },
+  "un-ticket-pour-deux-1987": {
+   "p": "Neal, un publicitaire pressé, veut rentrer à Chicago pour Thanksgiving. Un vendeur d'anneaux de rideaux de douche, Del, le suit d'avion en train, de train en voiture, de galère en galère. Steve Martin et John Candy font de ce film de route une comédie de plus en plus drôle, puis très émouvante.",
+   "c": "États-Unis",
+   "k": [
+    "comedie",
+    "doux",
+    "famille",
+    "retro"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 7.5,
+   "duree": 93,
+   "av": [],
+   "th": [
+    "voyage",
+    "amitié improbable",
+    "solitude"
+   ],
+   "fiab": "à vérifier"
+  },
+  "oncle-buck-1989": {
+   "p": "Buck, célibataire désordonné et fauché, doit garder pendant quelques jours les trois enfants de son frère. Il s'attache vite à eux, au grand effroi de l'aînée, une adolescente rebelle qui le prend de haut. John Candy porte cette comédie familiale, qui lance le petit Macaulay Culkin.",
+   "c": "États-Unis",
+   "k": [
+    "comedie",
+    "famille",
+    "doux",
+    "retro"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 6.5,
+   "duree": 100,
+   "av": [],
+   "th": [
+    "responsabilité",
+    "famille",
+    "adolescence"
+   ],
+   "fiab": "à vérifier"
+  },
+  "maman-j-ai-rate-l-avion-1990": {
+   "p": "À Noël, une famille nombreuse part pour Paris en oubliant Kevin, huit ans, à la maison. Seul, il se débrouille, se lie avec un voisin que le quartier dit dangereux, puis défend la maison contre deux cambrioleurs avec des pièges de plus en plus cruels. Écrit et produit par John Hughes.",
+   "c": "États-Unis",
+   "k": [
+    "comedie",
+    "famille",
+    "enfance",
+    "retro"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 7,
+   "duree": 103,
+   "av": [],
+   "th": [
+    "solitude",
+    "enfance",
+    "famille"
+   ],
+   "fiab": "à vérifier"
+  },
+  "pierrot-le-fou-1965": {
+   "p": "Ferdinand (Jean-Paul Belmondo), marié sans plaisir, quitte sa famille avec Marianne (Anna Karina), une ancienne amante poursuivie par des gangsters. Ils fuient vers le sud, volent des voitures, vivent au bord de la mer, lisent des poèmes. Un film de couleurs primaires, de citations et de regards face caméra, qui finit par une explosion.",
+   "c": "France, Italie",
+   "k": [
+    "couleurs",
+    "amour",
+    "voix-off",
+    "violence"
+   ],
+   "mv": "nouvelle-vague",
+   "e": 7.5,
+   "duree": 112,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "fuite",
+    "amour fou",
+    "liberté"
+   ],
+   "fiab": "à vérifier"
+  },
+  "annie-hall-1977": {
+   "p": "Alvy Singer, humoriste new-yorkais névrosé, revient sur son histoire avec Annie Hall (Diane Keaton) : la rencontre, le bonheur, les disputes, la rupture. Il parle à la caméra, discute avec des passants, revisite son enfance en dessin animé et fait apparaître un professeur sorti de nulle part pour trancher une dispute.",
+   "c": "États-Unis",
+   "k": [
+    "comedie",
+    "amour",
+    "voix-off",
+    "humour-absurde"
+   ],
+   "mv": "nouvel-hollywood",
+   "e": 7.5,
+   "duree": 93,
+   "av": [],
+   "th": [
+    "couple",
+    "névrose",
+    "mémoire"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-rose-pourpre-du-caire-1985": {
+   "p": "New Jersey, 1935. Cecilia (Mia Farrow), serveuse mal mariée, se réfugie dans les salles de cinéma. Un soir, le héros du film qu'elle voit pour la cinquième fois la regarde, sort de l'écran et l'emmène avec lui. L'acteur qui joue ce héros arrive à son tour, et Cecilia doit choisir entre le rêve et la vie.",
+   "c": "États-Unis",
+   "k": [
+    "amour",
+    "retro",
+    "reve",
+    "conte"
+   ],
+   "mv": "independant-americain",
+   "e": 8,
+   "duree": 82,
+   "av": [],
+   "th": [
+    "cinéma",
+    "illusion",
+    "évasion"
+   ],
+   "fiab": "à vérifier"
+  },
+  "fleabag-serie-2016": {
+   "p": "À Londres, une jeune femme dont le café s'effondre, la meilleure amie est morte et la famille recomposée se déchire, enchaîne les aventures sans lendemain et les mensonges. Elle raconte tout au spectateur, qu'elle regarde dans les yeux, jusqu'au jour où quelqu'un remarque qu'elle disparaît parfois. Deux saisons de six épisodes.",
+   "c": "Royaume-Uni",
+   "k": [
+    "comedie",
+    "heroines",
+    "serie",
+    "malaise"
+   ],
+   "mv": "series",
+   "e": 8,
+   "duree": 27,
+   "av": [
+    "suicide"
+   ],
+   "th": [
+    "deuil",
+    "culpabilité",
+    "foi"
+   ],
+   "fiab": "à vérifier",
+   "duree_episode": true
+  },
+  "les-trois-brigands-2007": {
+   "p": "Trois brigands, qui terrorisent les diligences au fond d'une forêt noire, enlèvent Tiffany, une orpheline qui fuyait son orphelinat. Elle ne les craint pas et les transforme peu à peu en papas, pendant qu'ils volent des enfants maltraités. Adapté du livre de Tomi Ungerer, un conte tendre à l'ouverture effrayante.",
+   "c": "Allemagne",
+   "k": [
+    "animation",
+    "conte",
+    "enfance",
+    "doux"
+   ],
+   "mv": "animation-auteur",
+   "e": 6.5,
+   "duree": 79,
+   "av": [],
+   "th": [
+    "enfance",
+    "famille choisie",
+    "peur"
+   ],
+   "fiab": "à vérifier"
+  },
+  "les-sorcieres-1990": {
+   "p": "Luke, neuf ans, orphelin, vit chez sa grand-mère norvégienne, qui lui explique que les sorcières existent et détestent les enfants. Dans un hôtel de bord de mer, il surprend le congrès des sorcières d'Angleterre et leur Grande Sorcière (Anjelica Huston), qui le change en souris. Adapté de Roald Dahl, avec des effets de la maison de Jim Henson.",
+   "c": "Royaume-Uni, États-Unis",
+   "k": [
+    "conte",
+    "enfance",
+    "horreur",
+    "transformations"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 7,
+   "duree": 91,
+   "av": [
+    "images choquantes"
+   ],
+   "th": [
+    "enfance",
+    "transformation",
+    "peur"
+   ],
+   "fiab": "à vérifier"
+  },
+  "bambi-1942": {
+   "p": "Un faon naît dans la forêt, se lie d'amitié avec un lapin et une mouffette, apprend à marcher sur la glace, découvre l'amour et la saison des chasseurs. Il perd sa mère très tôt, apprend à vivre seul et devient prince de la forêt. Le dessin animé de Disney le plus beau, et le plus triste.",
+   "c": "États-Unis",
+   "k": [
+    "animation",
+    "conte",
+    "enfance",
+    "larmes"
+   ],
+   "mv": "hollywood-classique",
+   "e": 7,
+   "duree": 70,
+   "av": [],
+   "th": [
+    "deuil",
+    "nature",
+    "grandir"
+   ],
+   "fiab": "à vérifier"
+  },
+  "pinocchio-1940": {
+   "p": "Une marionnette de bois, que la fée bleue a rendue vivante, doit prouver qu'elle est courageuse, sincère et généreuse pour devenir un vrai petit garçon. Avec Jiminy Cricket pour conscience, Pinocchio est vendu à un montreur de marionnettes, entraîné dans une île de plaisirs où les garçons se changent en ânes, et avalé par une baleine. Plus sombre que sa réputation.",
+   "c": "États-Unis",
+   "k": [
+    "animation",
+    "conte",
+    "aventure",
+    "enfance"
+   ],
+   "mv": "hollywood-classique",
+   "e": 7.5,
+   "duree": 88,
+   "av": [
+    "maltraitance"
+   ],
+   "th": [
+    "désobéissance",
+    "vérité",
+    "enfance"
+   ],
+   "fiab": "à vérifier"
+  },
+  "le-magicien-d-oz-1939": {
+   "p": "Dorothy, emportée avec sa maison par une tornade du Kansas, se retrouve au pays d'Oz. Elle suit une route de briques jaunes avec un épouvantail, un bûcheron en fer-blanc et un lion peureux, pour demander à un magicien de la renvoyer chez elle, poursuivie par la Méchante Sorcière de l'Ouest et ses singes volants. Le Technicolor y rend le monde éblouissant.",
+   "c": "États-Unis",
+   "k": [
+    "conte",
+    "couleurs",
+    "aventure",
+    "musique"
+   ],
+   "mv": "hollywood-classique",
+   "e": 7,
+   "duree": 102,
+   "av": [],
+   "th": [
+    "foyer",
+    "courage",
+    "illusion"
+   ],
+   "fiab": "à vérifier"
+  },
+  "willy-wonka-et-la-chocolaterie-1971": {
+   "p": "Charlie, petit garçon pauvre, trouve l'un des cinq tickets d'or qui permettent de visiter la chocolaterie secrète de Willy Wonka (Gene Wilder). Avec quatre autres enfants gâtés et leurs parents, il traverse des pièces extravagantes où chaque défaut est puni. La barque dans le tunnel, éclairée de visions, a fait peur à des générations.",
+   "c": "États-Unis",
+   "k": [
+    "conte",
+    "couleurs",
+    "musique",
+    "retro"
+   ],
+   "mv": "nouvel-hollywood",
+   "e": 7,
+   "duree": 100,
+   "av": [],
+   "th": [
+    "gourmandise",
+    "punition",
+    "excentricité"
+   ],
+   "fiab": "à vérifier"
+  },
+  "l-histoire-sans-fin-1984": {
+   "p": "Bastian, un garçon harcelé, se cache dans le grenier de son école pour lire un livre volé : le royaume de Fantasia est dévoré par le Néant, et le jeune guerrier Atreyu cherche un remède pour l'Impératrice enfantine. Bastian comprend peu à peu qu'il fait partie de l'histoire et que l'Impératrice l'appelle, lui, par son nom.",
+   "c": "Allemagne, États-Unis",
+   "k": [
+    "conte",
+    "aventure",
+    "enfance",
+    "reve"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 7.5,
+   "duree": 102,
+   "av": [],
+   "th": [
+    "lecture",
+    "deuil",
+    "imagination"
+   ],
+   "fiab": "à vérifier"
+  },
+  "watership-down-1978": {
+   "p": "Fiver, un jeune lapin voyant, annonce la destruction de sa garenne. Avec Hazel et quelques autres, il fuit les champs, traverse routes et rivières, cherche une colline sûre et affronte un général tyrannique. Un film d'animation anglais tiré du roman de Richard Adams, classé tout public à sa sortie, qui n'épargne ni le sang ni la peur.",
+   "c": "Royaume-Uni",
+   "k": [
+    "animation",
+    "animaux",
+    "aventure",
+    "violence"
+   ],
+   "mv": "animation-auteur",
+   "e": 7.5,
+   "duree": 92,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "exode",
+    "chef",
+    "mort"
+   ],
+   "fiab": "à vérifier"
+  },
+  "gremlins-1984": {
+   "p": "À la veille de Noël, un inventeur offre à son fils un petit mogwai qui obéit à trois règles : jamais de lumière vive, jamais d'eau, jamais de nourriture après minuit. Évidemment, les règles sont brisées, et la petite ville est envahie de créatures cruelles et farceuses, jusque dans la cuisine de la mère. Une comédie noire de Noël, pour enfants, disait-on.",
+   "c": "États-Unis",
+   "k": [
+    "comedie",
+    "horreur",
+    "humour-absurde",
+    "retro"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 7,
+   "duree": 106,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "consommation",
+    "Noël",
+    "chaos"
+   ],
+   "fiab": "à vérifier"
   }
  },
  "familles": {
@@ -33485,12 +34283,227 @@
   "a-serious-man-2009": "21061",
   "true-grit-2010": "32005",
   "inside-llewyn-davis-2013": "42022",
-  "la-ballade-de-buster-scruggs-2018": "42301"
+  "la-ballade-de-buster-scruggs-2018": "42301",
+  "seize-bougies-pour-sam-1984": "20008",
+  "the-breakfast-club-1985": "10027",
+  "la-folle-journee-de-ferris-bueller-1986": "30007",
+  "rose-bonbon-1986": "30007",
+  "un-ticket-pour-deux-1987": "10009",
+  "oncle-buck-1989": "10009",
+  "maman-j-ai-rate-l-avion-1990": "30304",
+  "pierrot-le-fou-1965": "42022",
+  "annie-hall-1977": "10036",
+  "la-rose-pourpre-du-caire-1985": "50104",
+  "fleabag-serie-2016": "10036",
+  "les-trois-brigands-2007": "52102",
+  "les-sorcieres-1990": "32500",
+  "bambi-1942": "60202",
+  "pinocchio-1940": "51301",
+  "le-magicien-d-oz-1939": "62101",
+  "willy-wonka-et-la-chocolaterie-1971": "62110",
+  "l-histoire-sans-fin-1984": "42211",
+  "watership-down-1978": "42301",
+  "gremlins-1984": "30502"
  },
  "familles_ordre": "esthetique,sombre,frisson,reflexion,relations (dixièmes, total 10)",
  "corrections": {
   "le-feu-follet-1963": {
    "mv": "modernite-europeenne"
   }
+ },
+ "realisateurs": {
+  "quentin dupieux": "Absurde français déglingué : objets, tueurs et réalités qui dérapent",
+  "joel et ethan coen": "Polars et comédies noires aux dialogues ciselés, où tout dérape",
+  "david lynch": "Rêves, cauchemars et banlieues inquiétantes : l'étrange comme logique",
+  "david cronenberg": "Body horror : le corps qui mute, la chair et la technologie",
+  "yorgos lanthimos": "Mondes aux règles absurdes, jeu d'acteurs glacé, cruauté froide",
+  "albert dupontel": "Comédies noires et rageuses : burlesque et colère sociale",
+  "pedro almodovar": "Mélodrames pop et colorés : femmes fortes, désir, secrets de famille",
+  "stanley kubrick": "Symétrie, froideur, perfectionnisme : un genre différent à chaque film",
+  "tim burton": "Contes gothiques et colorés : marginaux, monstres tendres, enfance",
+  "alfred hitchcock": "Le maître du suspense : voyeurisme, culpabilité, faux coupables",
+  "bong joon-ho": "Satire sociale qui change de genre en route : rire, peur, drame",
+  "jean-luc godard": "Nouvelle Vague : montage heurté, citations, cinéma qui se regarde",
+  "lars von trier": "Provocation et cruauté : héroïnes sacrifiées, dispositifs radicaux",
+  "martin scorsese": "Hommes violents et mafieux, caméra mobile, rock omniprésent",
+  "park chan-wook": "Vengeances élégantes et cruelles, images léchées, humour noir",
+  "paul thomas anderson": "Fresques américaines sur des obsessionnels, longs plans-séquences",
+  "steven spielberg": "Émerveillement et peur d'enfance, grand spectacle très humain",
+  "christopher nolan": "Le temps et la mémoire en puzzle, grand spectacle à l'ancienne",
+  "darren aronofsky": "Obsessions et chutes : corps poussés à bout, caméra collée au visage",
+  "denis villeneuve": "Science-fiction et thrillers à grande échelle : silences, images immenses",
+  "roman polanski": "Paranoïa et huis clos : appartements qui rendent fou",
+  "alain resnais": "Mémoire et temps qui se brouillent, récits en labyrinthe",
+  "andrei tarkovski": "Poésie lente : eau, feu, mémoire, quête spirituelle",
+  "david fincher": "Thrillers sombres et précis : images froides, obsessions, manipulations",
+  "gaspar noe": "Cinéma-choc : plans-séquences, couleurs saturées, excès sensoriels",
+  "jean-pierre jeunet": "Bricolage poétique : teintes sépia, drôles de gueules, mécaniques",
+  "jim jarmusch": "Cool, lent et décalé : marginaux, errance, musique",
+  "krzysztof kieslowski": "Destin, hasard et morale : une humanité intime et mystérieuse",
+  "michael haneke": "Froideur clinique : la violence et la culpabilité du spectateur",
+  "ridley scott": "Grandes fresques visuelles : science-fiction, histoire, mondes denses",
+  "todd haynes": "Mélodrames stylisés sur les apparences, la norme et le désir",
+  "wim wenders": "Errance, routes et villes : anges, musique et solitude",
+  "akira kurosawa": "Samouraïs et humanisme : pluie, vent, grands plans d'ensemble",
+  "charlie chaplin": "Burlesque tendre : le vagabond contre la machine et l'injustice",
+  "claire denis": "Corps, désir et distance : récits fragmentés, lumière sensuelle",
+  "f. w. murnau": "Expressionnisme du muet : ombres, vampires, images oniriques",
+  "federico fellini": "Cirque, rêves et souvenirs : cortèges baroques, nostalgie",
+  "hayao miyazaki": "Animation poétique : nature, vol, enfants courageux, magie douce",
+  "ingmar bergman": "Foi, silence, couples et gros plans : l'âme à l'épreuve",
+  "james cameron": "Spectacle technologique, héroïnes d'action, mondes d'eau",
+  "ken loach": "Réalisme social : classes ouvrières, colère et solidarité",
+  "leos carax": "Poésie, performance et amours extrêmes : un cinéma-opéra",
+  "luc besson": "Action stylisée, héros et héroïnes, images léchées",
+  "michel hazanavicius": "Pastiche et hommage : l'histoire du cinéma comme jeu",
+  "milos forman": "Individus contre l'institution : humour et humanité",
+  "quentin tarantino": "Dialogues bavards, violence stylisée, cinéma de genre cité partout",
+  "sofia coppola": "Solitudes pastel : jeunesse, luxe, ennui et silence",
+  "wes anderson": "Symétrie, pastel, maquettes : familles fantasques et mélancolie",
+  "alejandro gonzalez inarritu": "Destins croisés et plans-séquences : souffle et violence",
+  "andrea arnold": "Réalisme brut, caméra à l'épaule : des jeunesses en lutte",
+  "apichatpong weerasethakul": "Cinéma lent, rêves et esprits : jungle, sommeil, mémoire",
+  "ari aster": "Horreur de deuil et de famille : rituels, cauchemars en plein jour",
+  "brian de palma": "Hommages à Hitchcock : écran divisé, voyeurisme, suspense formel",
+  "costa-gavras": "Thrillers politiques : dictatures, mécanismes du pouvoir",
+  "celine sciamma": "Regards, groupes de filles, désir : sobriété et grande douceur",
+  "damien chazelle": "Musique, passion et obsession : mouvement, jazz, couleurs",
+  "danny boyle": "Énergie, montage vif, musique : jeunesse, chaos et espoir",
+  "francis ford coppola": "Fresques de famille et de pouvoir : ambitions démesurées",
+  "guillermo del toro": "Contes sombres et monstres tendres : guerre, enfance, fantastique",
+  "gus van sant": "Adolescents, errance, lenteur : fait divers et poésie",
+  "hideo nakata": "J-Horror : fantômes de vidéo, eau, image qui contamine",
+  "jaco van dormael": "Poésie bizarre : enfants, destins, humour et tendresse",
+  "jordan peele": "Horreur sociale : racisme, classes, doubles inquiétants",
+  "kim ki-duk": "Silence, violence, rédemption : un cinéma corporel et allégorique",
+  "louis malle": "Genres variés : enfance, scandale, liberté de ton",
+  "luis bunuel": "Surréalisme : bourgeoisie moquée, rêves, désirs contrariés",
+  "m. night shyamalan": "Fantastique à chute finale : peur, famille, ironie",
+  "michelangelo antonioni": "Incommunicabilité, ennui et paysages vides : énigmes sans réponse",
+  "mike figgis": "Expérimentateur : écran divisé, plans-séquences, drames à petit budget",
+  "pablo larrain": "Mémoire du Chili et portraits de personnalités, images granuleuses",
+  "raoul peck": "Mémoire, pouvoir et colonialisme : documentaire et fiction",
+  "robert eggers": "Horreur d'époque : langue ancienne, sorcellerie, boue et brume",
+  "robert zemeckis": "Effets spéciaux et voyages dans le temps : fantaisie populaire",
+  "satoshi kon": "Animation vertigineuse : rêve et réalité, identité, cinéma qui se replie",
+  "sergio leone": "Westerns spaghetti : gros plans, silence, musique de Morricone",
+  "serguei eisenstein": "Montage soviétique : foules, symboles, révolution",
+  "spike lee": "Cinéma politique et rythmé : racisme, quartiers, colère",
+  "takeshi kitano": "Yakuzas silencieux, humour pince-sans-rire, violence brusque",
+  "terry gilliam": "Imaginaire baroque : absurde, bureaucratie, fantasmagorie",
+  "thomas vinterberg": "Dogme 95 et drames de groupe : vérité, hypocrisie, alcool",
+  "tom tykwer": "Cinéma-énergie : hasards, destins, rythme techno",
+  "william friedkin": "Thrillers nerveux au réalisme sale : L'Exorciste, French Connection",
+  "wong kar-wai": "Romances floues et néons : manque, mémoire, ralentis, voix off",
+  "zhang yimou": "Couleurs éclatantes, chorégraphies, histoire chinoise : drames et wuxia",
+  "abbas kiarostami": "Cinéma iranien : la frontière entre fiction et réalité, routes et enfants",
+  "abderrahmane sissako": "Afrique contemporaine : douceur, exil, poésie politique",
+  "adrian lyne": "Thrillers érotiques : désir, couple, scandale",
+  "agnes varda": "Documentaire et fiction mêlés : regard curieux, humour, féminisme",
+  "alan j. pakula": "Thrillers paranoïaques des années 1970 : complots, journalistes",
+  "alejandro jodorowsky": "Surréalisme mystique : symboles, rituels, couleurs, provocation",
+  "alex garland": "Science-fiction inquiète : intelligences artificielles, corps, violence",
+  "alfonso cuaron": "Plans-séquences et grande humanité : intimité et catastrophe",
+  "andrzej wajda": "Histoire polonaise : guerre, résistance, mémoire",
+  "andre techine": "Drames français : désirs, jeunesse, familles",
+  "ang lee": "Cinéaste caméléon : désir contenu, familles, grands écarts de genre",
+  "anthony minghella": "Mélodrames historiques : passions, guerre, mensonges, belle lumière",
+  "barry sonnenfeld": "Comédies fantastiques et noires : La Famille Addams, Men in Black",
+  "bennett miller": "Drames sobres sur l'Amérique : obsession, ambition, faits réels",
+  "bernardo bertolucci": "Sensualité, politique et histoire : grands plans et passions",
+  "bill plympton": "Animation dessinée à la main : humour noir et déformations",
+  "billy wilder": "Comédies et films noirs cyniques : dialogues parfaits",
+  "bob fosse": "Comédie musicale sombre : danse, cabaret, corps",
+  "brad bird": "Animation d'action humaine : rythme, humour, héros en famille",
+  "buster keaton": "Burlesque muet impassible : cascades réelles, mécanique précise",
+  "bela tarr": "Plans interminables en noir et blanc, boue, désolation",
+  "carl theodor dreyer": "Foi et visages : gros plans, silence, intensité spirituelle",
+  "charlie kaufman": "Identités brouillées : mémoire, mélancolie, récit qui se replie",
+  "chris marker": "Essai et mémoire : voix off, photos, voyages dans le temps",
+  "clint eastwood": "Classicisme sobre : justice, vieillesse, héros fatigués",
+  "daniel kwan": "Absurde bricolé : multivers, familles, émotion sous le délire",
+  "daniel scheinert": "Absurde bricolé : multivers, familles, émotion sous le délire",
+  "dario argento": "Giallo baroque : meurtres stylisés, couleurs, musique de Goblin",
+  "edward yang": "Chroniques de Taïwan : villes, familles, grande ampleur",
+  "frank darabont": "Adaptations de Stephen King : prison, espoir, humanité",
+  "fritz lang": "Expressionnisme et film noir : villes, foules, machines, fatalité",
+  "georges franju": "Poésie macabre : horreur douce et fantastique à la française",
+  "henri-georges clouzot": "Suspense noir : tension, cruauté, humanité fatiguée",
+  "henry selick": "Animation en volume : contes sombres et étranges, poupées",
+  "hirokazu kore-eda": "Familles recomposées : douceur, enfance, petits gestes",
+  "hiroshi teshigahara": "Cinéma japonais d'avant-garde : sable, corps, métaphore",
+  "jack arnold": "Science-fiction des années 1950 : monstres et angoisses atomiques",
+  "jacques cluzaud": "Documentaires nature : animaux, océans, grands spectacles",
+  "jacques demy": "Comédies musicales entièrement chantées : couleurs, amours, pluie",
+  "jacques perrin": "Documentaires nature : migrations, océans, images prises au plus près",
+  "jacques rozier": "Nouvelle Vague de vacances : improvisation, légèreté, flâneries",
+  "jacques tati": "Burlesque sonore : architecture moderne, gags précis, peu de dialogues",
+  "jafar panahi": "Cinéma iranien sous interdit : tournages contraints, regard humain",
+  "jane campion": "Désir et nature : héroïnes silencieuses, paysages, romantisme sombre",
+  "jean cocteau": "Poésie et magie : miroirs, masques, mythes",
+  "jean renoir": "Humanisme et chœur de personnages : chacun a ses raisons",
+  "jean vigo": "Poésie anarchiste : rêve, enfance et révolte",
+  "jean-jacques beineix": "Cinéma du look : néons, musique, jeunesse et pop",
+  "jean-pierre melville": "Polars silencieux : hommes seuls, chapeaux, code d'honneur",
+  "jia zhangke": "Chine contemporaine : villes qui changent, gens ordinaires, lenteur",
+  "joachim trier": "Jeunesse et mélancolie d'Oslo : mémoire, doutes, mouvement",
+  "joe wright": "Adaptations picturales : plans-séquences, costumes, romantisme",
+  "john carpenter": "Horreur minimaliste : musique synthétique, ville, siège",
+  "jonathan glazer": "Cinéma froid et hypnotique : regard extraterrestre, silence",
+  "joseph losey": "Drames de classe : pouvoir, domination, élégance glacée",
+  "josh et benny safdie": "Thrillers à bout de souffle : New York, anxiété, caméra rapprochée",
+  "julia ducournau": "Body horror français : corps, famille, fureur",
+  "kelly reichardt": "Lenteur et solitude : Amérique modeste, paysages, précarité",
+  "kim jee-woon": "Genres coréens stylisés : thriller, horreur, western, violence élégante",
+  "lana et lilly wachowski": "Science-fiction philosophique : simulation, identités, action stylisée",
+  "luca guadagnino": "Désirs et lumières d'été : sensualité, corps, vacances italiennes",
+  "mamoru oshii": "Anime d'auteur : philosophie, villes, cyborgs, silence",
+  "marc caro": "Univers sombres et rétro-futuristes : artisanat, visages, cirques",
+  "marcel carne": "Réalisme poétique : brume, quais, amours tragiques",
+  "marjane satrapi": "Récits dessinés et animés : exil, humour, mémoire intime",
+  "masaki kobayashi": "Cinéma japonais humaniste : critique des codes, samouraïs, guerre",
+  "mati diop": "Fantômes et migrations : poésie documentaire",
+  "max ophuls": "Caméra ballerine : mouvements de grue, amours et destinées, valse",
+  "michael powell": "Couleurs oniriques : cinéma anglais baroque, danse et folie",
+  "mike leigh": "Réalisme anglais : improvisation, familles, quotidien",
+  "mohammad rasoulof": "Cinéma iranien contraint : peine de mort, pouvoir, courage",
+  "na hong-jin": "Thrillers coréens très durs : traque, fanatisme, possession",
+  "nicolas winding refn": "Néons et violences : silence, couleurs saturées, musique électro",
+  "oliver stone": "Histoire de l'Amérique : paranoïa, guerre, caméra fébrile",
+  "orson welles": "Profondeur de champ, ombres et ego : un baroque génial",
+  "ousmane sembene": "Père du cinéma africain : colonialisme, société sénégalaise",
+  "panos cosmatos": "Hallucinations rétro : couleurs saturées, synthétiseurs, rituels",
+  "paolo sorrentino": "Baroque italien : décadence, beauté, fêtes, mélancolie",
+  "paweł pawlikowski": "Noir et blanc serré : exil, amour, Europe de l'Est",
+  "pete docter": "Animation Pixar : émotions, mondes intérieurs, larmes",
+  "peter jackson": "Fantaisie à grande échelle : mondes épiques, effets, passion",
+  "peter weir": "Des mondes qui en cachent un autre : mystère, illusion, nature",
+  "philip barantini": "Plan-séquence sous pression : cuisine, tension, groupe",
+  "pier paolo pasolini": "Poésie et scandale : sous-prolétariat, mythes, politique",
+  "rainer werner fassbinder": "Mélodrames cruels : pouvoir dans le couple, société allemande",
+  "rene laloux": "Animation psychédélique française : science-fiction étrange",
+  "rob reiner": "Comédies tendres et aventures : amitié, nostalgie",
+  "roberto rossellini": "Néoréalisme : après-guerre, visages ordinaires, ruines",
+  "rodney ascher": "Documentaires sur les obsessions : théories, peurs, films qui hantent",
+  "ruben ostlund": "Satire sociale : malaise, groupe, cruauté de l'argent",
+  "sam mendes": "Cinéma classique et soigné : famille, guerre, plans-séquences",
+  "sam raimi": "Horreur comique et fantasque : caméra folle, énergie",
+  "sarah polley": "Drames intimes : mémoire, deuil, regard féminin",
+  "sidney lumet": "Justice et ville : huis clos, New York, morale",
+  "spike jonze": "Solitudes poétiques : technologie, amour, imaginaire",
+  "stephen daldry": "Mélodrames anglais : familles, enfance, émotion",
+  "steven soderbergh": "Cinéaste expérimental : formes variées, thrillers sobres, ironie",
+  "tarsem singh": "Visuel somptueux : costumes, couleurs, rêve",
+  "todd field": "Drames lents et mordants : couples, pouvoir, grandes interprètes",
+  "viktor kossakovsky": "Documentaire contemplatif : noir et blanc, matière, humanité",
+  "werner herzog": "Obsessions démesurées : jungle, folie, narration solennelle",
+  "wes craven": "Horreur américaine : cauchemars, méta, adolescents",
+  "eric rohmer": "Dialogues et morale : amours, hasards, étés en France",
+  "john hughes": "Comédies d'adolescents des années 1980 : lycées, banlieue de Chicago, rires et larmes",
+  "chris columbus": "Films familiaux à grand spectacle : enfants, Noël, magie",
+  "martin rosen": "Animation anglaise sans concession : animaux, exode, cruauté humaine",
+  "woody allen": "Comédies new-yorkaises : névroses, couples, mots d'esprit et jazz",
+  "chris carter": "Séries fantastiques : complots, paranormal, X-Files",
+  "david robert mitchell": "Genre et mystère : malédictions, nuit, banlieues et énigmes de Los Angeles"
  }
 }

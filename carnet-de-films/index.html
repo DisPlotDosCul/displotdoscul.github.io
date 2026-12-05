@@ -3325,7 +3325,7 @@ header.top .nuitb.aab{top:4px;}
   var OUBLI_P = "Oublié, à revoir à deux : ";
   // Mon estimation ne s'affiche que pour les films « Pas vu », « Oublié » et « Pas fini ».
   // Un film pas encore répondu en a une aussi, sauf s'il vient de ton historique MUBI (déjà vu, oublié ou pas fini).
-  var RECO = { sig:"", P:{} }, RECO_MIN = 10, RECO_MIN_QUIZ = 5, FAM5 = {}, FAM5_K = ["esthetique", "sombre", "frisson", "reflexion", "relations"];
+  var RECO = { sig:"", P:{} }, RECO_MIN = 10, RECO_MIN_QUIZ = 5, FAM5 = {}, FAM5_K = ["esthetique", "sombre", "frisson", "reflexion", "relations"], REAL_SPEC = {};
   // Part de chaque famille dans un film (dixièmes, total 10), analysée film par film ; à défaut, d'après ses mots-clés, à parts égales.
   function famW(f){
     var w = FAM5[f.id];
@@ -8366,7 +8366,9 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       var name = Object.keys(o.forms).sort(function(a, b){ return (o.forms[b] - o.forms[a]) || (b.length - a.length); })[0];
       var pays = Object.keys(o.pays).sort(function(a, b){ return o.pays[b] - o.pays[a]; })[0] || "";
       var r = REAL_R.filter(function(x){ return x[3].test(pays); })[0];
-      (groups[r[0]] = groups[r[0]] || []).push({ titre:name, aide:o.ids.length + " films dans le carnet", ids:o.ids });
+      // Une ligne sur la manière du cinéaste (compléments, clé « realisateurs ») remplace le simple nombre de films.
+      var spec = REAL_SPEC[k];
+      (groups[r[0]] = groups[r[0]] || []).push({ titre:name, aide:spec || (o.ids.length + " films dans le carnet"), ids:o.ids });
     });
     REAL_R.forEach(function(r, i){
       var ps = groups[r[0]]; if (!ps) return;
@@ -8660,16 +8662,28 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var LASTCAT = null, COMP = null;
     function compDocs(docs){
       if (!COMP) return docs;
-      var S = COMP.sections || {}, seen = {}, out = [{ id:"fiches-complements", data:function(){ return { fiches:COMP.fiches || {} }; } }];
+      var S = COMP.sections || {}, seen = {};
+      // Même titre et même année qu'un film de la base, mais un autre identifiant : le film des compléments prend l'identifiant de la base
+      // (il n'apparaît pas deux fois, et ses listes, notes et fiches restent attachées au film déjà connu).
+      var baseK = {}, baseId = {}, alias = {};
+      docs.forEach(function(d){ ((d.data() || {}).films || []).forEach(function(f){ if (f && f.t) { baseK[tkey(f.t) + "|" + f.y] = f.id; baseId[f.id] = 1; } }); });
+      Object.keys(S).forEach(function(id){ (S[id].films || []).forEach(function(f){ var o = f.t ? baseK[tkey(f.t) + "|" + f.y] : ""; if (o && o !== f.id && !baseId[f.id]) alias[f.id] = o; }); });
+      function al(i){ return alias[i] || i; }
+      function mapFilms(list){ var s = {}; return (list || []).map(function(f){ return alias[f.id] ? Object.assign({}, f, { id:al(f.id) }) : f; }).filter(function(f){ if (s[f.id]) return false; s[f.id] = 1; return true; }); }
+      function mapParts(ps){ return !ps || !Object.keys(alias).length ? ps : ps.map(function(p){
+        return Object.assign({}, p, p.ids ? { ids:p.ids.map(al) } : {}, p.sous ? { sous:p.sous.map(function(q){ return Object.assign({}, q, q.ids ? { ids:q.ids.map(al) } : {}); }) } : {}); }); }
+      var fiches = Object.assign({}, COMP.fiches || {});
+      Object.keys(alias).forEach(function(a){ var b = alias[a]; if (fiches[a]) fiches[b] = Object.assign({}, fiches[a], fiches[b] || {}); if (FAM5[a] && !FAM5[b]) FAM5[b] = FAM5[a]; });
+      var out = [{ id:"fiches-complements", data:function(){ return { fiches:fiches }; } }];
       docs.forEach(function(d){
         var add = S[d.id]; seen[d.id] = 1;
         if (!add) { out.push(d); return; }
         out.push({ id:d.id, data:function(){
           var x = Object.assign({}, d.data() || {}), have = {};
           (x.films || []).forEach(function(f){ have[f.id] = 1; });
-          x.films = (x.films || []).concat((add.films || []).filter(function(f){ return !have[f.id]; }));
+          x.films = (x.films || []).concat(mapFilms(add.films).filter(function(f){ return !have[f.id]; }));
           // Les sous-catégories des compléments remplacent celles de la base ; une liste peut être cachée (ses films sont rangés ailleurs).
-          if (add.parties) x.parties = add.parties;
+          if (add.parties) x.parties = mapParts(add.parties);
           if (add.cache) x.cache = true;
           if (add.sous_titre) x.sous_titre = add.sous_titre;
           // Une petite note pour les films de la base qui n'en ont pas encore dans cette liste.
@@ -8678,7 +8692,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         } });
       });
       // Nouvelles listes qui n'existent pas encore dans la base.
-      Object.keys(S).forEach(function(id){ if (!seen[id] && S[id].titre) out.push({ id:id, data:function(){ return JSON.parse(JSON.stringify(S[id])); } }); });
+      Object.keys(S).forEach(function(id){ if (!seen[id] && S[id].titre) out.push({ id:id, data:function(){ var x = JSON.parse(JSON.stringify(S[id])); x.films = mapFilms(x.films); x.parties = mapParts(x.parties); return x; } }); });
       // Corrections de fiches (mouvement, pays…) : elles passent devant la base, qui garde sinon la priorité.
       if (COMP.corrections) out.push({ id:"fiches-corrections", data:function(){ return { fiches:COMP.corrections }; } });
       return out;
@@ -8701,7 +8715,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     function catDocs(){ return (LASTCAT || []).concat(ajDoc()); }
     CC.ajouts = function(){ return AJ; };
     fetch("complements.json", { cache:"no-cache" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
-      if (!j) return; COMP = j; FAM5 = j.familles || {};
+      if (!j) return; COMP = j; FAM5 = j.familles || {}; REAL_SPEC = j.realisateurs || {};
       if (LASTCAT) { var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc); }
     }).catch(function(){});
     if (window.CC) CC.hooks.push(function(){ if (LASTCAT) { var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc); } });
