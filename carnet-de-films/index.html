@@ -725,9 +725,10 @@ html.intro-on,html.intro-on body{overflow:hidden;}
 html.aff-grand .seg button{min-height:40px;padding:11px 10px;}
 html.aff-grand .acts{flex-wrap:wrap;}
 html.aff-grand .acts > button{min-height:40px;}
-html.aff-grand .fsh.ico,html.aff-grand .cmb,html.aff-calme .fsh.ico,html.aff-calme .cmb{width:auto;padding:0 12px;}
+html.aff-grand .fsh.ico,html.aff-grand .cmb,html.aff-grand .mpb,html.aff-calme .fsh.ico,html.aff-calme .cmb,html.aff-calme .mpb{width:auto;padding:0 12px;}
 html.aff-grand .fsh.ico::after,html.aff-calme .fsh.ico::after{content:" Partager";font:600 14.5px/1 var(--font);}
 html.aff-grand .cmb::after,html.aff-calme .cmb::after{content:" Commenter";font:600 14.5px/1 var(--font);}
+html.aff-grand .mpb::after,html.aff-calme .mpb::after{content:" Playlists";font:600 14.5px/1 var(--font);}
 html.aff-calme .acts{flex-wrap:wrap;}
 html.aff-calme .acts > button{min-height:38px;}
 html.aff-grand .stars{display:grid;grid-template-columns:repeat(5,40px);gap:2px 6px;}
@@ -1176,6 +1177,23 @@ html.xp-on body{overflow:hidden;}
 .lot-pend summary{cursor:pointer;color:var(--muted);font-size:13.5px;padding:4px 0;}
 .lot-foot{position:sticky;bottom:-12px;background:var(--paper);padding:8px 0 2px;display:grid;gap:6px;}
 .tri{clear:both;display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+.mpb{flex:0 0 auto!important;width:38px;font-size:16px;line-height:1;color:var(--ink);background:transparent;border:1.5px dashed var(--line);border-radius:99px;cursor:pointer;padding:0;}
+.mpb[aria-expanded="true"]{background:var(--k-s-FBDDB8);border-style:solid;}
+@media (max-width:400px){
+  .acts.x5{flex-wrap:wrap;}
+  .acts.x5 > .lst,.acts.x5 > .plb{flex:1 1 42%;}
+  .acts.x5 > .mpb,.acts.x5 > .fsh,.acts.x5 > .cmb{flex:1 1 28%!important;width:auto;min-height:40px;}
+}
+.mpl-h{clear:both;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px;}
+.mpl-h .np-in{flex:1 1 11em;min-width:0;}
+.mpl-q{font-size:13.5px;color:var(--muted);}
+.mplb .np{display:flex;flex:1 1 100%;}
+.mplb .np-in{flex:1 1 auto;min-width:0;}
+.mpl-offer{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:61;max-width:520px;margin:0 auto;display:grid;gap:8px;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 8px 30px rgba(0,0,0,.28);}
+.mo-t{margin:0;font:600 15px/1.3 var(--font);}
+.mo-c{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.mo-c .np{display:flex;flex:1 1 100%;}
+.mo-c .np-in{flex:1 1 auto;min-width:0;}
 .tri .chip{padding:7px 11px;}
 .duel-panel{max-height:82vh;max-height:82svh;z-index:60;}
 .du-q{margin:0;font:600 17px/1.25 var(--font);}
@@ -1483,7 +1501,7 @@ html.sky-on #rsheet{z-index:50;}
 .ccm-d{font-size:13.5px;line-height:1.3;color:var(--muted);text-align:left;}
 /* Boutons moins « appli d'IA » : plus de pilules aux contours fins, des coins à peine arrondis
    et un bord du bas plus marqué, comme une touche ou un ticket. */
-.addq-b,.pl-open,.chip,.sub,.allb,.shb,.dr-back,.dr-clear,.tp-x,.mvx,.lst,.plb,.fsh,.shopt,.av-b,.padd,.pdel,.plf-ok,.plf-no,.cmb,.idb,.dice,.fbtn,.seg,.subp select,.totop,.aamenu button,.mini,.minis.cats .mini .sq,.c-who,.c-nom,.c-in,.np-in{border-radius:6px!important;}
+.addq-b,.pl-open,.chip,.sub,.allb,.shb,.dr-back,.dr-clear,.tp-x,.mvx,.lst,.plb,.fsh,.shopt,.av-b,.padd,.pdel,.plf-ok,.plf-no,.cmb,.mpb,.idb,.dice,.fbtn,.seg,.subp select,.totop,.aamenu button,.mini,.minis.cats .mini .sq,.c-who,.c-nom,.c-in,.np-in{border-radius:6px!important;}
 .chip,.sub,.allb,.shb,.plf-no,.shopt,.av-b,.mvx,.tp-x,.dr-back,.fbtn,.mini,.minis.cats .mini .sq,.idb{border-width:1px!important;}
 /* 14 novembre : bords réguliers sur les quatre côtés (le bord du bas épais faisait brouillon) ; le relief vient
    d'une ombre douce, la même partout, et d'un léger soulèvement au survol. */
@@ -1493,8 +1511,8 @@ html.sky-on #rsheet{z-index:50;}
 @media (prefers-reduced-motion:reduce){.chip:hover,.sub:hover,.allb:hover,.mini:hover,.sx-c:hover,.ccf-b:hover,.feedcard:hover{transform:none;}}
 /* Harmonie générale (14 novembre) : un seul arrondi pour tous les boutons, des bords pleins et fins ;
    le pointillé est gardé seulement pour les cadres qui regroupent (sous-catégories, nuances, séparateurs). */
-.addq-b,.pl-open,.chip,.sub,.allb,.shb,.dr-back,.dr-clear,.tp-x,.mvx,.lst,.plb,.fsh,.shopt,.av-b,.padd,.pdel,.plf-ok,.plf-no,.cmb,.idb,.dice,.fbtn,.seg,.totop,.aamenu button,.mini,.minis.cats .mini .sq,.sx-c,.ccf-b,.feedcard,.more,.nt-clear,.com-back{border-radius:8px!important;}
-.chip.env.nuance,#envies .chip.env.nuance,.chip.vchip,.sub.vchip,.row-s.vchip,.lst,.plb,.fsh,.cmb,.addq-b,.pl-open,.more,.nt-clear,.dr-images button,.aamenu .aa-intro,.plc .chip.autre-p{border-style:solid!important;border-width:1px!important;}
+.addq-b,.pl-open,.chip,.sub,.allb,.shb,.dr-back,.dr-clear,.tp-x,.mvx,.lst,.plb,.fsh,.shopt,.av-b,.padd,.pdel,.plf-ok,.plf-no,.cmb,.mpb,.idb,.dice,.fbtn,.seg,.totop,.aamenu button,.mini,.minis.cats .mini .sq,.sx-c,.ccf-b,.feedcard,.more,.nt-clear,.com-back{border-radius:8px!important;}
+.chip.env.nuance,#envies .chip.env.nuance,.chip.vchip,.sub.vchip,.row-s.vchip,.lst,.plb,.fsh,.cmb,.mpb,.addq-b,.pl-open,.more,.nt-clear,.dr-images button,.aamenu .aa-intro,.plc .chip.autre-p{border-style:solid!important;border-width:1px!important;}
 .chip.env.nuance,.chip.vchip,.sub.vchip,.more,.nt-clear,.aamenu .aa-intro{border-color:var(--line)!important;}
 .idb,.dice{border-style:solid!important;}
 .sub .sl{-webkit-hyphens:auto;hyphens:auto;}
@@ -3672,6 +3690,16 @@ header.top .nuitb.aab{top:4px;}
       out.forEach(function(f, i){ f._i = i; });
       return out;
     }
+    if (s.auto === "mpl") {
+      var PF0 = (mplOf(s.plid) || {}).f || {};
+      Object.keys(PF0).forEach(function(id){
+        if (!films[id]) return;
+        out.push(Object.assign({}, films[id], { r:"", p:DESC[id] || films[id].p || "", sid:s.id, _h:null }));
+      });
+      out.sort(function(x, y){ return String(PF0[y.id]).localeCompare(String(PF0[x.id])); });
+      out.forEach(function(f, i){ f._i = i; });
+      return out;
+    }
     if (s.auto === "liste") {
       Object.keys(LISTE).forEach(function(id){
         if (!films[id]) return;
@@ -3728,6 +3756,113 @@ header.top .nuitb.aab{top:4px;}
     function b(v, t){ return '<button type="button" class="chip" data-tri="' + esc(s.id) + '" data-m="' + v + '" aria-pressed="' + (m === v) + '">' + t + '</button>'; }
     return '<div class="tri" role="group" aria-label="Ordre des films de cette liste">' + b("", "Récents") + b("annee", "Par année") + b("plaire", "Chances de plaire") + '</div>';
   }
+  // ---------- Mes playlists (idées 13 et 14 : « chacun peut créer des playlists qu'il nomme comme il veut ») ----------
+  // Elles sont rangées dans la partie « liste » du carnet, sous des clés « ~pl-… » : elles se voient donc comme « Ma liste »
+  // (même confidentialité) et ne demandent aucune nouvelle règle à publier. Une playlist : { n:nom, f:{ film:date de rangement }, t:date de création }.
+  var MPL = {}, MPL_MAX = 40, MPL_FILMS = 400, OPEN_MP = "", MPNEW = "", MPL_OPEN = false, MPL_NEWTOC = false, MPL_REN = "", MPL_DEL = "", MPL_RB = function(){};
+  function mplKey(pid){ return "~pl-" + pid; }
+  function mplOf(pid){ return MPL[mplKey(pid)] || null; }
+  function mplIds(){ return Object.keys(MPL).sort(function(a, b){ return String(MPL[a].t).localeCompare(String(MPL[b].t)) || a.localeCompare(b); }).map(function(k){ return k.slice(4); }); }
+  function mplSig(m){ return Object.keys(m).sort().map(function(k){ var x = m[k]; return k + "|" + x.n + "|" + x.t + "|" + Object.keys(x.f).sort().map(function(i){ return i + "=" + x.f[i]; }).join(","); }).join(";"); }
+  function mplCan(){ return !!(window.CC && CC.uid && CC.me && !CC.view && !GUEST && listCol); }
+  var mplQ = Promise.resolve();
+  function mplPush(pid){
+    if (!listCol) return;
+    mplQ = mplQ.then(function(){
+      var x = mplOf(pid), d = listCol.doc(mplKey(pid));
+      return x ? d.set({ n:x.n, f:x.f, t:x.t }) : d.delete();
+    }).then(function(){ setStatus("Playlists enregistrées."); }, function(e){
+      if (e && e.code === "invalid_argument") { denied(); setStatus("Tu ne peux pas modifier ce carnet.", true); }
+      else setStatus("Pas enregistré, réessaie dans un instant.", true);
+    });
+  }
+  function mplName(v){ return String(v || "").replace(/\s+/g, " ").trim().slice(0, 60); }
+  // Crée une playlist (ou reprend celle qui porte déjà ce nom) et rend son identifiant.
+  function mplNew(name){
+    name = mplName(name); if (!name) return "";
+    var same = mplIds().filter(function(p){ return norm(mplOf(p).n) === norm(name); })[0];
+    if (same) return same;
+    if (mplIds().length >= MPL_MAX) { setStatus("Tu as déjà " + MPL_MAX + " playlists : c'est le maximum.", true); return ""; }
+    var pid = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    MPL[mplKey(pid)] = { n:name, f:{}, t:new Date().toISOString() };
+    mplPush(pid); return pid;
+  }
+  function mplRename(pid, name){ var x = mplOf(pid); name = mplName(name); if (!x || !name) return false; x.n = name; mplPush(pid); return true; }
+  function mplDelete(pid){ if (!mplOf(pid)) return; delete MPL[mplKey(pid)]; mplPush(pid); }
+  // Range un film dans une playlist, ou l'en retire. Rend vrai quand il y est après l'appel.
+  function mplToggle(pid, fid){
+    var x = mplOf(pid); if (!x || !films[fid]) return false;
+    if (x.f[fid]) delete x.f[fid];
+    else {
+      if (Object.keys(x.f).length >= MPL_FILMS) { setStatus("Cette playlist est pleine (" + MPL_FILMS + " films).", true); return false; }
+      x.f[fid] = new Date().toISOString();
+    }
+    mplPush(pid); return !!x.f[fid];
+  }
+  function mplAddMany(pid, fids){
+    var x = mplOf(pid); if (!x) return 0; var n = 0, now = new Date().toISOString();
+    fids.forEach(function(f){ if (films[f] && !x.f[f] && Object.keys(x.f).length < MPL_FILMS) { x.f[f] = now; n++; } });
+    if (n) mplPush(pid); return n;
+  }
+  // Les listes déjà affichées se mettent à jour ; si une liste doit apparaître ou disparaître, la page se redessine.
+  function mplTouch(fids){
+    var anc = anchors(null);
+    if (renderAutos()) fids.forEach(refreshFilm); else renderAll();
+    restore(anc);
+  }
+  function mplHeadHtml(s){
+    if (s.auto !== "mpl") return "";
+    var id = esc(s.plid);
+    if (MPL_REN === s.plid) return '<div class="mpl-h"><input type="text" class="np-in mpr-in" maxlength="60" value="' + esc(s.titre) + '" aria-label="Nouveau nom de la playlist" autocomplete="off">' +
+      '<button type="button" class="chip np-ok" data-mprok="' + id + '">OK</button><button type="button" class="chip" data-mprno="1">Annuler</button></div>';
+    if (MPL_DEL === s.plid) return '<div class="mpl-h"><span class="mpl-q">Supprimer cette playlist ? Les films restent dans le carnet.</span>' +
+      '<button type="button" class="chip np-ok" data-mpdelok="' + id + '">Oui, supprimer</button><button type="button" class="chip" data-mprno="1">Non</button></div>';
+    return '<div class="mpl-h"><button type="button" class="chip" data-mpren="' + id + '">✎ Renommer</button><button type="button" class="chip" data-mpdel="' + id + '">🗑 Supprimer</button></div>';
+  }
+  // Dans Mon carnet : « Mes playlists », qui s'ouvre sur la liste de ses playlists et de quoi en créer une.
+  function mplTocHtml(){
+    var arr = TOCDATA.mespl || [], on = MPL_OPEN;
+    var h = '<button type="button" class="sub vchip" data-mplc="1" aria-expanded="' + on + '">' + subIc(["🗂️", "#0E7490"]) + '<span class="sl">Mes playlists</span><span class="sc">' + arr.length + '<span class="sx-ar" aria-hidden="true">' + (on ? "▾" : "▸") + '</span></span></button>';
+    if (!on) return h;
+    return h + '<div class="sx-open mplb" role="group" aria-label="Mes playlists">' + arr.map(function(x){
+      var cur = !!SHOW && SHOW.k === "sec" && SHOW.id === x.id;
+      return '<button type="button" class="sx-c" data-s="' + esc(x.id) + '"' + (cur ? ' aria-pressed="true"' : "") + '>' + esc(x.titre) + ' <span class="sc">' + x.n + '</span></button>';
+    }).join("") + (MPL_NEWTOC
+      ? '<span class="np"><input type="text" class="np-in" id="mplNewIn" maxlength="60" placeholder="Nom de la playlist" aria-label="Nom de la nouvelle playlist" autocomplete="off"><button type="button" class="chip np-ok" data-mplok="1">Créer</button></span>'
+      : '<button type="button" class="sx-c sx-all" data-mplnew="1">＋ Nouvelle playlist</button>') + '</div>';
+  }
+  // Sous un film : les playlists où le ranger.
+  function mplChooser(f){
+    if (OPEN_MP !== f.id || !mplCan()) return "";
+    var ids = mplIds();
+    return '<div class="plc mpc" role="group" aria-label="Mes playlists"><span class="plq">' + (ids.length ? "Ranger dans :" : "Tu n'as pas encore de playlist :") + '</span>' +
+      ids.map(function(pid){
+        var x = mplOf(pid), on = !!x.f[f.id];
+        return '<button type="button" class="chip" data-mpt="' + esc(pid) + '" aria-pressed="' + on + '">' + (on ? "✓ " : "") + esc(x.n) + '</button>';
+      }).join("") +
+      (MPNEW === f.id
+        ? '<span class="np"><input type="text" class="np-in mpn-in" maxlength="60" placeholder="Nom de la playlist" aria-label="Nom de la nouvelle playlist" autocomplete="off"><button type="button" class="chip np-ok" data-mpnok="1">OK</button></span>'
+        : '<button type="button" class="chip autre-p" data-mpnew="1">＋ Nouvelle playlist</button>') + '</div>';
+  }
+  // Un film que le membre vient d'ajouter au carnet : on lui propose de le ranger tout de suite (idée 14).
+  var MO = { fids:[], t:0, hide:0, nw:false };
+  function mpOffer(fids){
+    if (!mplCan()) return;
+    fids.forEach(function(f){ if (MO.fids.indexOf(f) < 0) MO.fids.push(f); });
+    clearTimeout(MO.t); MO.t = setTimeout(function(){ MO.fids = MO.fids.filter(function(f){ return films[f]; }); if (MO.fids.length) mpOfferPaint(); }, 1400);
+  }
+  function mpOfferPaint(){
+    var el = document.getElementById("mplOffer");
+    if (!el) { el = document.createElement("div"); el.id = "mplOffer"; el.className = "mpl-offer"; el.setAttribute("role", "group"); el.setAttribute("aria-label", "Ranger dans une playlist"); document.body.appendChild(el); }
+    var n = MO.fids.length, ids = mplIds();
+    el.innerHTML = '<p class="mo-t">' + (n === 1 ? "« " + esc(films[MO.fids[0]].t) + " » est dans le carnet. Le ranger dans une playlist ?" : n + " films ajoutés au carnet. Les ranger dans une playlist ?") + '</p>' +
+      '<div class="mo-c">' + ids.map(function(pid){ return '<button type="button" class="chip" data-mpo="' + esc(pid) + '">' + esc(mplOf(pid).n) + '</button>'; }).join("") +
+      (MO.nw ? '<span class="np"><input type="text" class="np-in" id="mpoIn" maxlength="60" placeholder="Nom de la playlist" aria-label="Nom de la nouvelle playlist" autocomplete="off"><button type="button" class="chip np-ok" data-mpook="1">OK</button></span>'
+             : '<button type="button" class="chip autre-p" data-mponew="1">＋ Nouvelle playlist</button>') +
+      '<button type="button" class="chip" data-mpono="1">Non merci</button></div>';
+    clearTimeout(MO.hide); MO.hide = setTimeout(function(){ var e = document.getElementById("mplOffer"); if (e && !e.contains(document.activeElement)) mpOfferClose(); }, 45000);
+  }
+  function mpOfferClose(){ clearTimeout(MO.t); clearTimeout(MO.hide); MO.fids = []; MO.nw = false; var e = document.getElementById("mplOffer"); if (e) e.remove(); }
   // Vue « Tout classé » : chaque film une seule fois, avec les catégories où il se trouve.
   function globalFilms(){
     var seen = {}, out = [], where = {}, mubi = {};
@@ -4274,9 +4409,10 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       '<div class="ctrl"><div class="seg" role="group" aria-label="As-tu vu ce film ?">' + seg + '</div>' +
       '<div class="rate"' + (seenish(a) ? "" : " hidden") + '><div class="stars" role="group" aria-label="Ta note sur 10">' + stars + '</div>' +
       '<div class="nv">' + nv + '</div></div>' +
-      '<div class="acts"><button type="button" class="lst" data-l="1" aria-pressed="' + !!LISTE[f.id] + '">' + (LISTE[f.id] ? "✓ Ma liste" : "+ Ma liste") + '</button>' + plb +
+      '<div class="acts' + (mplCan() ? " x5" : "") + '"><button type="button" class="lst" data-l="1" aria-pressed="' + !!LISTE[f.id] + '">' + (LISTE[f.id] ? "✓ Ma liste" : "+ Ma liste") + '</button>' + plb +
+      (mplCan() ? '<button type="button" class="mpb" data-mpl="1" aria-expanded="' + (OPEN_MP === f.id) + '" aria-label="Ranger ' + esc(f.t) + ' dans une de mes playlists" title="Mes playlists">🗂️</button>' : "") +
       '<button type="button" class="fsh ico" data-fshare="1" aria-label="Partager ' + esc(f.t) + '" title="Partager">↗</button>' +
-      '<button type="button" class="cmb" data-com="1" aria-expanded="' + (OPEN_COM === f.sid + "|" + f.id) + '" aria-label="Commenter ' + esc(f.t) + '" title="Commenter">💬</button></div></div>' + plc + comForm(f) +
+      '<button type="button" class="cmb" data-com="1" aria-expanded="' + (OPEN_COM === f.sid + "|" + f.id) + '" aria-label="Commenter ' + esc(f.t) + '" title="Commenter">💬</button></div></div>' + plc + mplChooser(f) + comForm(f) +
       '<button type="button" class="fimg-b" data-img="' + esc(f.id) + '" aria-expanded="' + !!IMG_OPEN[f.id] + '" aria-label="Images du film ' + esc(f.t) + '">🎞 ' + (IMG_OPEN[f.id] ? "Masquer les images" : "Images du film") + '</button>' + (IMG_OPEN[f.id] ? imgBoxHtml(f.id) : "") + ouvBtn(f.id, f.t);
   }
 
@@ -4569,7 +4705,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       (list.length > 1 ? '<button type="button" class="shb shd" data-rndsec="' + esc(s.id) + '" aria-label="Un film au hasard dans cette liste" title="Un film au hasard dans cette liste">🎲</button>' : "") +
       (fam ? '<div class="s-kick" style="color:' + famInk(fam) + '">' + famIcon(fam.id) + esc(fLabel(fam)) + '</div>' : "") +
       '<h2>' + esc(sTitre(s)) + '</h2>' +
-      '<div class="n" data-count="' + esc(s.id) + '"></div>' + subHtml + triHtml(s, empty ? 0 : list.length) + '</div>' + (empty ? '<p class="vide">' + esc(empty) + '</p>' : body) +
+      '<div class="n" data-count="' + esc(s.id) + '"></div>' + subHtml + triHtml(s, empty ? 0 : list.length) + mplHeadHtml(s) + '</div>' + (empty ? '<p class="vide">' + esc(empty) + '</p>' : body) +
       (s.auto === "conseils" ? plExtraHtml(s) : "") + (s.id === "ajouts-membres" ? ajPanelHtml() : "") + '</section>';
   }
 
@@ -4803,7 +4939,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   function tocFams(){
     var fams = [];
     FAMS.forEach(function(f){
-      if (!f || !f.id) return;
+      if (!f || !f.id || f.id === "mespl") return;
       if (f.mouvements) { if (MOUVS.length) fams.push(f); }
       else if (view !== "global" && (TOCMAP[f.id] || sections.some(function(s){ return s.famille === f.id && !s.cache; }))) fams.push(f);
     });
@@ -4994,7 +5130,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       }).join("") + (f.id === "playlists" && isMine() && CCA() && PEOPLE.length ? '<button type="button" class="sub vchip" data-vmsg="1">' + subIc(["✉️", "#0E7490"]) + '<span class="sl">Valider un message reçu</span></button>' : "") +
         (f.id === "carnet" && ROLE === "proprio" && !GUEST && CCA() ? '<button type="button" class="sub vchip" data-guest="1">' + subIc(["👀", "#475569"]) + '<span class="sl">Voir comme mes amis</span></button>' : "") +
         // Chacun a sa playlist (pour conseiller des films à tous) : rangée dans la communauté, elle s'ouvre aussi depuis Mon carnet.
-        (f.id === "carnet" && isMine() && CCM() && SELF() && !CC.view ? '<button type="button" class="sub vchip" data-s="pl-' + esc(CC.pid()) + '">' + subIc(["🎁", "#BE185D"]) + '<span class="sl">Ma playlist : je conseille des films à tous</span><span class="sc">' + Object.keys(CONSEILS[CC.pid()] || {}).length + '</span></button>' : "") + '</div>' +
+        (f.id === "carnet" && isMine() && CCM() && SELF() && !CC.view ? '<button type="button" class="sub vchip" data-s="pl-' + esc(CC.pid()) + '">' + subIc(["🎁", "#BE185D"]) + '<span class="sl">Ma playlist : je conseille des films à tous</span><span class="sc">' + Object.keys(CONSEILS[CC.pid()] || {}).length + '</span></button>' : "") +
+        (f.id === "carnet" && mplCan() ? mplTocHtml() : "") + '</div>' +
         ((TOCDATA[f.id] || []).length ? '<button type="button" class="allb" data-showfam="' + esc(f.id) + '"' + (SHOW && ((SHOW.k === "fam" && SHOW.id === f.id) || (SHOW.k === "all" && f.id === "epoques")) ? ' aria-pressed="true"' : "") + '>' + esc(allLabel(f)) + '</button>' : "");
     }
     TOC_FIT = true;
@@ -7190,14 +7327,15 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (countOnly) {
       var nn = (s.films || []).filter(matchSt).length;
       if (nn) return { html:"", n:nn, show:true };
-      return { html:"", n:0, show:bare && ((s.auto === "liste" && isMine()) || s.auto === "conseils") };
+      return { html:"", n:0, show:bare && ((s.auto === "liste" && isMine()) || s.auto === "conseils" || s.auto === "mpl") };
     }
-    var full = s.auto === "classement" || s.auto === "liste" || s.auto === "conseils" || s.auto === "meilleures" ? (s.films || []) : tasteSort(s.films || []);
+    var full = s.auto === "classement" || s.auto === "liste" || s.auto === "mpl" || s.auto === "conseils" || s.auto === "meilleures" ? (s.films || []) : tasteSort(s.films || []);
     if (triOk(s)) full = triSort(s, full);
     var list = frz(s.id, full.filter(matchSt), full);
     if (list.length) return { html:sectionHtml(s, i, list), n:list.length, show:true };
     // « Ma liste » et les playlists vides restent visibles, avec le mode d'emploi.
     if (bare && s.auto === "liste" && isMine()) return { html:sectionHtml(s, i, [], "Ta liste est vide. Clique sur « + Ma liste » sous un film pour le mettre de côté ici."), n:0, show:true };
+    if (bare && s.auto === "mpl") return { html:sectionHtml(s, i, [], "Cette playlist est vide. Sous un film, touche 🗂️ puis « " + s.titre + " » pour l'y ranger."), n:0, show:true };
     if (bare && s.auto === "conseils") {
       var nom = s.titre || s.prenom;
       var own = window.CC && CC.me && String(s.prenom) === CC.pid() && !CC.view;
@@ -9130,6 +9268,97 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var nb = ns && ns.querySelector('[data-tri="' + CSS.escape(sid) + '"][data-m="' + m + '"]'); if (nb) nb.focus({ preventScroll:true });
     setStatus(m === "annee" ? "Films rangés du plus ancien au plus récent." : m === "plaire" ? "Films rangés du plus au moins susceptible de te plaire." : "Films rangés du dernier ajouté au premier.");
   });
+  // Mes playlists : boutons sous chaque film, sur la page d'une playlist, dans le sommaire et dans la proposition qui suit un ajout.
+  function mplFilmRow(id, sel){ return document.querySelector('#main .film[data-id="' + CSS.escape(id) + '"] ' + sel); }
+  // Nouvelle playlist depuis un film : elle est créée et le film y entre aussitôt.
+  function mplMake(inp, id){
+    var pid = mplNew(inp ? inp.value : ""); if (!pid) { if (inp) inp.focus(); return; }
+    if (!mplOf(pid).f[id]) mplToggle(pid, id);
+    MPNEW = ""; MPL_OPEN = true;
+    setStatus("« " + films[id].t + " » est dans la playlist « " + mplOf(pid).n + " ».");
+    MPL_RB();
+    refocus(mplFilmRow(id, ".mpc [data-mpt]"));
+  }
+  $("main").addEventListener("click", function(ev){
+    var b = ev.target.closest && ev.target.closest("button"); if (!b) return;
+    var d = b.dataset, row = b.closest(".film"), id = row && row.dataset.id, sec = b.closest("section.s"), sid = sec ? sec.id.slice(4) : "";
+    if (d.mpl && id) {
+      var was = OPEN_MP; OPEN_MP = was === id ? "" : id; MPNEW = "";
+      if (was && was !== id) refreshFilm(was);
+      refreshFilm(id);
+      refocus(mplFilmRow(id, OPEN_MP ? ".mpc [data-mpt], .mpc [data-mpnew]" : ".mpb"));
+      return;
+    }
+    if (d.mpt && id) {
+      var before = !!(mplOf(d.mpt) || { f:{} }).f[id]; mplToggle(d.mpt, id);
+      var after = !!(mplOf(d.mpt) || { f:{} }).f[id]; if (after === before) return;
+      setStatus("« " + films[id].t + " » " + (after ? "est rangé dans « " : "n'est plus dans « ") + mplOf(d.mpt).n + " ».");
+      mplTouch([id]);
+      refocus(mplFilmRow(id, '[data-mpt="' + CSS.escape(d.mpt) + '"]'));
+      return;
+    }
+    if (d.mpnew && id) { MPNEW = id; refreshFilm(id); var ip = mplFilmRow(id, ".mpn-in"); if (ip) ip.focus(); return; }
+    if (d.mpnok && id) { mplMake(row.querySelector(".mpn-in"), id); return; }
+    // Page d'une playlist : renommer, supprimer.
+    if (d.mpren) { MPL_REN = d.mpren; MPL_DEL = ""; keepSection(sid, renderAll); var ri = document.querySelector("#sec-" + CSS.escape(sid) + " .mpr-in"); if (ri) { ri.focus(); ri.select(); } return; }
+    if (d.mpdel) { MPL_DEL = d.mpdel; MPL_REN = ""; keepSection(sid, renderAll); return; }
+    if (d.mprno) { MPL_REN = ""; MPL_DEL = ""; keepSection(sid, renderAll); return; }
+    if (d.mprok) {
+      var inp = document.querySelector("#sec-" + CSS.escape(sid) + " .mpr-in");
+      var other = mplIds().filter(function(p){ return p !== d.mprok && inp && norm(mplOf(p).n) === norm(mplName(inp.value)); })[0];
+      if (other) { setStatus("Tu as déjà une playlist « " + mplOf(other).n + " ».", true); inp.focus(); return; }
+      if (!inp || !mplRename(d.mprok, inp.value)) { if (inp) inp.focus(); return; }
+      MPL_REN = ""; setStatus("Playlist renommée : « " + mplOf(d.mprok).n + " ».");
+      MPL_RB(); return;
+    }
+    if (d.mpdelok) {
+      var nm = (mplOf(d.mpdelok) || {}).n || ""; mplDelete(d.mpdelok); MPL_DEL = "";
+      SHOW = null; TAB = "carnet"; MPL_OPEN = true;
+      setStatus("Playlist « " + nm + " » supprimée. Les films sont toujours dans le carnet.");
+      MPL_RB(); window.scrollTo({ top:0 }); return;
+    }
+  });
+  $("main").addEventListener("keydown", function(ev){
+    if (ev.key !== "Enter" || !ev.target.classList) return;
+    var t = ev.target;
+    if (t.classList.contains("mpn-in")) { ev.preventDefault(); var row = t.closest(".film"); if (row) mplMake(t, row.dataset.id); }
+    else if (t.classList.contains("mpr-in")) { ev.preventDefault(); var ok = t.parentNode.querySelector("[data-mprok]"); if (ok) ok.click(); }
+  });
+  $("toc").addEventListener("click", function(ev){
+    var b = ev.target.closest && ev.target.closest("button"); if (!b) return;
+    var d = b.dataset;
+    if (d.mplc) { MPL_OPEN = !MPL_OPEN; MPL_NEWTOC = false; keepToc(renderToc); return; }
+    if (d.mplnew) { MPL_NEWTOC = true; keepToc(renderToc); var ip = $("mplNewIn"); if (ip) ip.focus({ preventScroll:true }); return; }
+    if (d.mplok) { mplMakeToc(); return; }
+    if (d.s && b.closest(".mplb")) { SHOW = { k:"sec", id:d.s }; showFilms(); return; }
+  });
+  $("toc").addEventListener("keydown", function(ev){
+    if (ev.key === "Enter" && ev.target.id === "mplNewIn") { ev.preventDefault(); mplMakeToc(); }
+  });
+  function mplMakeToc(){
+    var inp = $("mplNewIn"), pid = mplNew(inp ? inp.value : ""); if (!pid) { if (inp) inp.focus(); return; }
+    MPL_NEWTOC = false; MPL_OPEN = true;
+    setStatus("Playlist « " + mplOf(pid).n + " » créée.");
+    MPL_RB();
+    SHOW = { k:"sec", id:"mpl-" + pid }; showFilms();
+  }
+  // Après un ajout : ranger le film (ou les films) dans une playlist, ou non.
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest && ev.target.closest("#mplOffer button"); if (!b) return;
+    var d = b.dataset;
+    if (d.mpono) { mpOfferClose(); return; }
+    if (d.mponew) { MO.nw = true; mpOfferPaint(); var ip = document.getElementById("mpoIn"); if (ip) ip.focus(); return; }
+    var pid = d.mpo;
+    if (d.mpook) { pid = mplNew((document.getElementById("mpoIn") || {}).value); if (!pid) { var i2 = document.getElementById("mpoIn"); if (i2) i2.focus(); return; } }
+    if (!pid || !mplOf(pid)) return;
+    var fids = MO.fids.slice(), n = mplAddMany(pid, fids), nm = mplOf(pid).n;
+    mpOfferClose();
+    setStatus(n === 1 ? "« " + films[fids[0]].t + " » est rangé dans « " + nm + " »." : n + " films rangés dans « " + nm + " ».");
+    MPL_RB();
+  });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "Enter" && ev.target && ev.target.id === "mpoIn") { ev.preventDefault(); var ok = document.querySelector("#mplOffer [data-mpook]"); if (ok) ok.click(); }
+  });
   // Sous-catégorie choisie dans le menu d'une liste.
   $("main").addEventListener("change", function(ev){
     var t = ev.target; if (!t.dataset || !t.dataset.subp) return;
@@ -9421,6 +9650,11 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     // Par réalisateurs : une catégorie faite à partir de tous les films (cinéastes d'au moins deux films), rangés par région.
     if (!FAMS.some(function(f){ return f.id === "realisateurs"; }))
       FAMS.push({ id:"realisateurs", label:"Par réalisateurs", aide:"Les cinéastes qui ont au moins deux films dans le carnet : choisis une région, puis un nom." });
+    // Mes playlists (idées 13 et 14) : une catégorie de Mon carnet, sans case à part ; ses listes s'ouvrent depuis Mon carnet.
+    if (!FAMS.some(function(f){ return f.id === "mespl"; })) {
+      var cf0 = FAMS.filter(function(f){ return f.id === "carnet"; })[0] || {};
+      FAMS.push({ id:"mespl", label:"Mes playlists", aide:"Tes playlists", fond:cf0.fond, bord:cf0.bord, encre:cf0.encre });
+    }
     FORDER_DEF = FORDER;
     FAMS = rankBy(FAMS, RANG && Array.isArray(RANG.familles) ? RANG.familles : FORDER);
     FAM_OF = {};
@@ -9442,6 +9676,11 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       if (own) { own.x = Object.assign({}, own.x, { titre:pr.plTitre || pr.pseudo }, pr.plDesc ? { sous_titre:pr.plDesc } : {}); return; }
       secDocs.push({ id:"pl-" + pid, x:{ auto:"conseils", famille:"playlists", films:[], ordre:0.9, prenom:pid, titre:pr.plTitre || pr.pseudo,
         sous_titre:pr.plDesc || "Les films " + que(pr.pseudo) + " a aimés et conseille." } });
+    });
+    // Chacun ses playlists, nommées comme il veut : une liste par playlist.
+    if (mplCan()) mplIds().forEach(function(pid, k){
+      var x = MPL[mplKey(pid)];
+      secDocs.push({ id:"mpl-" + pid, x:{ auto:"mpl", famille:"mespl", films:[], ordre:0.2 + k / 1000, titre:x.n, plid:pid } });
     });
     SEC_AUTO = {}; secDocs.forEach(function(d){ if (d.x.auto) SEC_AUTO[d.id] = d.x.auto; });
     sections = secDocs.map(function(d){
@@ -9657,12 +9896,22 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       if (changed) renderLive();
     }, function(e){ if (window.CC && CC.uid) loadErr("les propositions", e); });
     listCol.limit(1000).onSnapshot(function(snap){
-      var next = {};
-      snap.docs.forEach(function(d){ next[d.id] = (d.data() || {}).ajout || "1"; });
+      var next = {}, mp = {};
+      snap.docs.forEach(function(d){
+        if (d.id.charAt(0) === "~") {
+          // Mes playlists : { n:nom, f:{ film:date }, t:date de création }.
+          var v = d.data() || {};
+          if (d.id.indexOf("~pl-") === 0 && v.n) mp[d.id] = { n:mplName(v.n), f:v.f && typeof v.f === "object" && !Array.isArray(v.f) ? v.f : {}, t:String(v.t || "") };
+          return;
+        }
+        next[d.id] = (d.data() || {}).ajout || "1";
+      });
       aliasIn(next);
       var diff = Object.keys(LISTE).filter(function(k){ return !(k in next); }).concat(Object.keys(next).filter(function(k){ return LISTE[k] !== next[k]; }));
       LISTE = next; keepList();
-      if (diff.length) {
+      var plChanged = mplSig(mp) !== mplSig(MPL);
+      if (plChanged) { MPL = mp; MPL_RB(); }
+      else if (diff.length) {
         var anc = anchors(null);
         if (diff.length <= 40 && renderAutos()) diff.forEach(refreshFilm); else renderAll();
         restore(anc);
@@ -9707,7 +9956,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       return out;
     }
     // Films ajoutés directement par les membres (collection « ajouts ») : une liste de plus, « Films ajoutés par les membres ».
-    var AJ = [];
+    var AJ = [], AJ_SEEN = null;
     function ajDoc(){
       if (!AJ.length) return [];
       var P = (window.CC && CC.profils) || {}, seen = {};
@@ -9725,6 +9974,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         sous_titre:"Les films que les membres ont ajoutés à la base. Licia les range ensuite dans les bonnes catégories.", films:fl }; } }];
     }
     function catDocs(){ return (LASTCAT || []).concat(ajDoc()); }
+    MPL_RB = function(){ if (LASTCAT) { var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc); } };
     CC.ajouts = function(){ return AJ; };
     fetch("complements.json", { cache:"no-cache" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
       if (!j) return; COMP = j; FAM5 = j.familles || {}; REAL_SPEC = j.realisateurs || {};
@@ -9735,6 +9985,16 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     db.collection("ajouts").limit(3000).onSnapshot(function(snap){
       AJ = snap.docs.map(function(d){ return Object.assign({ id:d.id }, d.data() || {}); });
       if (LASTCAT) { var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc); lotReconcile(); }
+      // Un film que je viens d'ajouter au carnet : on me propose de le ranger dans une de mes playlists (idée 14).
+      if (window.CC && CC.uid) {
+        var mineA = {}; AJ.forEach(function(x){ if (x.uid === CC.uid && x.fid) mineA[x.fid] = x.ajout || ""; });
+        if (AJ_SEEN === null) AJ_SEEN = mineA;
+        else {
+          var fresh = Object.keys(mineA).filter(function(f){ return !(f in AJ_SEEN) && Date.now() - Date.parse(mineA[f]) < 180000; });
+          Object.keys(mineA).forEach(function(f){ AJ_SEEN[f] = mineA[f]; });
+          if (fresh.length) mpOffer(fresh);
+        }
+      }
     }, function(){});
     db.collection("catalogue").onSnapshot(function(snap){
       LASTCAT = snap.docs;
