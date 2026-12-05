@@ -1,11 +1,11 @@
-// Vérifie firestore.rules dans l'émulateur Firestore (12 novembre) : 72 cas (profils, carnets privés, amis,
-// commentaires privés, playlists, films ajoutés, messages, catalogue).
+// Vérifie firestore.rules dans l'émulateur Firestore (12 novembre) : 89 cas (profils, carnets privés, amis,
+// commentaires privés, playlists, films ajoutés, messages, chat, catalogue).
 // Lancer : npm i firebase-tools @firebase/rules-unit-testing firebase
 //          npx firebase emulators:exec --project demo-cineclub --only firestore "node tests/regles_firestore.mjs"
 // L'adresse de l'administratrice n'est jamais écrite : pour le test, son empreinte est remplacée par celle d'une adresse fictive.
 import { createHash } from "node:crypto";
 import { initializeTestEnvironment, assertSucceeds, assertFails } from "@firebase/rules-unit-testing";
-import { doc, setDoc, getDoc, updateDoc, deleteDoc, collection, query, where, getDocs, deleteField, arrayUnion, writeBatch } from "firebase/firestore";
+import { doc, setDoc, getDoc, updateDoc, deleteDoc, collection, query, where, orderBy, limit, getDocs, deleteField, arrayUnion, writeBatch } from "firebase/firestore";
 import fs from "node:fs";
 const ADMIN_TEST = createHash("sha256").update("admin@test.invalid").digest("base64");
 const RULES = fs.readFileSync(new URL("../firestore.rules", import.meta.url), "utf8").replace(/toBase64\(\) == '[^']+'/, "toBase64() == '" + ADMIN_TEST + "'");
@@ -110,6 +110,25 @@ await t("Bob marque lu", assertSucceeds(updateDoc(doc(B, "messages/m2"), { lu: t
 await t("Bob ne change pas le type", assertFails(updateDoc(doc(B, "messages/m2"), { type: "x" })));
 await t("Carol annule sa demande", assertSucceeds(deleteDoc(doc(C, "messages/m2"))));
 await t("conseil à tous", assertSucceeds(setDoc(doc(C, "messages/m5"), m("*", "conseil", { mot: "x" }))));
+// Chat
+const ch = (uid, extra) => Object.assign({ uid, texte: "J'ai adoré ce film !", ajout: "2026-12-05T10:00:00.000Z" }, extra || {});
+await t("chat : écrire un message", assertSucceeds(setDoc(doc(A, "chat/c1"), ch("alice"))));
+await t("chat : citer un film", assertSucceeds(setDoc(doc(B, "chat/c2"), ch("bob", { film: "matrix-1999", titre: "Matrix", annee: "1999" }))));
+await t("chat : un autre membre le lit", assertSucceeds(getDoc(doc(C, "chat/c1"))));
+await t("chat : lire les derniers messages", assertSucceeds(getDocs(query(collection(C, "chat"), orderBy("ajout", "desc"), limit(200)))));
+await t("chat : sans compte, rien", assertFails(getDoc(doc(Z, "chat/c1"))));
+await t("chat : sans compte, pas d'écriture", assertFails(setDoc(doc(Z, "chat/c3"), ch("alice"))));
+await t("chat : au nom d'un autre", assertFails(setDoc(doc(A, "chat/c4"), ch("bob"))));
+await t("chat : message vide", assertFails(setDoc(doc(A, "chat/c5"), ch("alice", { texte: "" }))));
+await t("chat : plus de 1000 caractères", assertFails(setDoc(doc(A, "chat/c6"), ch("alice", { texte: "a".repeat(1001) }))));
+await t("chat : exactement 1000 caractères", assertSucceeds(setDoc(doc(A, "chat/c7"), ch("alice", { texte: "a".repeat(1000) }))));
+await t("chat : champ inconnu refusé", assertFails(setDoc(doc(A, "chat/c8"), ch("alice", { admin: true }))));
+await t("chat : titre de film trop long", assertFails(setDoc(doc(A, "chat/c9"), ch("alice", { film: "x", titre: "t".repeat(201), annee: "2000" }))));
+await t("chat : depuis la bulle", assertFails(setDoc(doc(db("bulle"), "chat/c10"), ch("bulle"))));
+await t("chat : message modifié", assertFails(updateDoc(doc(A, "chat/c1"), { texte: "autre" })));
+await t("chat : retirer le message d'un autre", assertFails(deleteDoc(doc(B, "chat/c1"))));
+await t("chat : retirer son message", assertSucceeds(deleteDoc(doc(A, "chat/c1"))));
+await t("chat : l'administratrice retire un message", assertSucceeds(deleteDoc(doc(admin, "chat/c2"))));
 // Catalogue
 await t("catalogue lu sans compte", assertSucceeds(getDoc(doc(Z, "films/x"))));
 await t("catalogue écrit par un membre", assertFails(setDoc(doc(A, "films/x"), { a: 1 })));

@@ -214,3 +214,93 @@ Choix de Licia : les **envies** disent ce qu'on veut ressentir, les **thèmes** 
 
 Sur ordinateur, les listes d'une catégorie restent en grille de trois colonnes (elles passaient sur une seule colonne
 à cause d'une mesure trop stricte de la hauteur des noms).
+
+
+## Recherche par titre original ou traduit, petites affiches, pages qui se ferment (5 décembre 2026)
+
+**Titre original ou traduction** : « GoodFellas » trouve « Les Affranchis », « Spirited Away » trouve « Le Voyage de Chihiro »,
+« Nineteen Eighty-Four » trouve « 1984 ». Les autres titres de chaque film (original en alphabet latin, anglais, titre français
+de TMDB) sont dans `complements.json` (clé `titres`, 592 films) : la recherche les connaît tout de suite, sans réseau, et la
+ligne de suggestion montre le titre cherché en gras (« **GoodFellas** · 1990 · Martin Scorsese »). Quand le carnet ne connaît
+pas encore un titre (film ajouté par un membre…), TMDB le reconnaît : le film apparaît et le titre est gardé dans ce
+navigateur (`carnetTitresV1`). Un film absent du carnet est proposé avec « Pas dans le carnet · + Ajouter », qui ouvre le
+formulaire d'ajout déjà rempli (titre, année, film choisi : plus de nouvelle recherche TMDB à l'enregistrement).
+
+**Petites affiches** : 30 × 45 px, à gauche de chaque suggestion de la barre de recherche (clé `affiches`, 1158 films ; un petit
+rectangle discret quand il n'y en a pas). Aucune affiche dans les listes, pour ne pas faire « publicité ».
+
+**Ajouter un film** : pendant qu'on écrit le titre, TMDB propose des films et séries (affiche, année, titre original) ; un toucher
+remplit titre et année ; « Déjà dans le carnet » ouvre le film au lieu de le doubler.
+
+**Compositeur** : « ♪ Musique : Wendy Carlos et Rachel Elkind » sous la ligne année · cinéaste · pays · durée (clé `compositeurs`,
+1019 films ; les films sans compositeur crédité n'ont pas la ligne). Les films ajoutés par les membres gardent le leur
+(`tmdb.mus`).
+
+Les trois clés viennent d'une collecte unique sur TMDB (titre, année et cinéaste doivent concorder ; 2 films sans correspondance sûre
+n'ont rien) : pour un nouveau film, la recherche sait le trouver sans ces données.
+
+**Quitter une page** (idée 31) : Mon compte, film au hasard, Express, Boussole, Ciel, Dérive, importer, installer l'appli
+prennent une étape de l'historique. Le bouton Retour du téléphone, la touche Échap et le bouton « Fermer » les referment, sans
+quitter le Ciné-club et sans étape en trop ; deux pages l'une sur l'autre (le ciel puis un film) se referment l'une après l'autre.
+Les croix « ✕ » des panneaux deviennent « ✕ Fermer ».
+
+Vérifié par `tests/cineclub_recherche.py` (faux TMDB) et `tests/cineclub_pages.py`.
+
+
+## Les idées du 5 décembre 2026 : playlists, tri, quiz, duel, ajout en lot, chat
+
+Liste « Mes idées pour le Ciné-club » du 5 décembre ; une ligne par idée, avec ce qu'il faut savoir pour la suite.
+
+**Mes playlists** (idées 13 et 14) : chacun crée des playlists qu'il nomme comme il veut (bouton 🗂️ sous chaque film, catégorie
+« Mes playlists » dans Mon carnet : créer, renommer, supprimer avec confirmation). Après l'ajout d'un film au carnet, une petite
+proposition demande s'il faut le ranger dans une playlist. Elles sont rangées dans la partie « liste » du carnet (clés `~pl-…`) :
+même confidentialité que « Ma liste », aucune règle Firestore de plus.
+
+**Trier ses listes** (idée 15) : trois boutons sur une ligne, « Récents », « Par année », « Chances de plaire », dans les listes qu'on
+a créées soi-même (Ma liste, sa playlist de conseils, Mes playlists). L'ordre de chaque liste est retenu dans ce navigateur.
+
+**Films qui me ressemblent** (idée 13, Boussole → « 🪞 Films qui me ressemblent ») : dix questions à boutons (caractère, loisirs,
+passions, lieux, travail, amour, famille, situations, goûts de cinéma), quelques mots libres, puis cinq « lequel te ressemble le
+plus ? » avec deux films. Les réponses pèsent sur 26 thèmes que les films portent par leurs mots-clés et leur résumé ; la liste
+« Films qui me ressemblent » de Mon carnet range les films pas encore vus, avec « Pour toi : … » sous chacun.
+Le profil est **privé** : poids des thèmes et mots libres (jamais la phrase écrite) dans la partie « réglages » du carnet,
+que seule la personne lit (`CC.setPrive`), et gardés sur l'appareil tant que les règles des carnets ne sont pas publiées.
+L'administratrice lit tous les carnets pour la sauvegarde (règle du 3 décembre) : elle peut donc lire ce profil, jamais les amis.
+
+**Départager mes films** (idée 21, Boussole) : deux films notés à 0,5 près ; un clic sur celui qu'on préfère, et leurs notes
+se rangent dans cet ordre en bougeant d'un cheveu (au plus 0,4). Un couple déjà posé ne revient pas (gardé sur l'appareil).
+
+**Ajouter plusieurs films** (idée 22, Express et Boussole) : un film par ligne avec sa note ; chaque ligne est reconnue avant
+d'enregistrer (titre français, original ou traduit, année). Un film absent du carnet est ajouté comme film de membre ;
+si la base refuse (règles « ajouts » pas encore publiées), il est proposé à Licia et sa note attend.
+
+**Pages posées sur une liste** : elles passent devant le bouton flottant « ✕ Fermer » (z-index 61, bulle d'offre 62), qui
+recouvrait leurs boutons du bas.
+
+### Chat des membres (idée 25)
+
+Onglet « 💬 Chat » de la communauté (entre « Fil » et « 🔎 Avis de recherche »). Il ouvre une fenêtre à part : les messages
+arrivent en direct, la liste se redessine sans toucher à la zone où l'on écrit (le clavier reste ouvert, le texte tapé aussi),
+et qui relit d'anciens messages n'est pas ramené en bas. Sur téléphone, la fenêtre remonte au-dessus du clavier.
+
+- **Écrire** : 1000 caractères au plus ; Entrée envoie sur ordinateur (Maj + Entrée : à la ligne), sur téléphone Entrée fait un
+  retour à la ligne. Le message apparaît tout de suite ; si l'envoi échoue, le texte revient dans la zone d'écriture.
+- **Parler d'un film** : « 🎬 Parler d'un film » cherche dans le catalogue (ou cite un titre hors catalogue tel quel) ; le film
+  s'affiche sous le message et un toucher l'ouvre dans la recherche du carnet.
+- **Signaler** (⚑) : même formulaire que pour les commentaires (signalement à Licia, case « Ne plus voir les messages de… »),
+  puis retour au chat. Licia peut masquer le message pour tous (collection `masques`, `chat_<identifiant>`). Les messages des
+  personnes bloquées ou dans leur bulle ne s'affichent pas.
+- **Retirer** : chacun retire ses messages (deux touchers : « Retirer », puis « Confirmer ») ; Licia peut retirer n'importe lequel.
+- **Non lus** : une pastille sur « 👥 Communauté » et sur l'onglet. À la première ouverture sur un appareil, les messages déjà
+  là ne comptent pas (`ccChatVuV1-<compte>` dans le navigateur).
+- **Bulle** : pas d'onglet, pas d'écriture (comme le fil).
+- **Données** : collection `chat`, un document par message `{ uid, texte, ajout, film?, titre?, annee? }` ; les 200 derniers
+  sont lus. Échap et le bouton Retour du téléphone ferment la fenêtre (comme les autres pages).
+
+**À faire par Licia : publier `firestore.rules`** dans la console Firebase (Firestore Database > Règles > Publier). Le bloc
+`match /chat/{id}` y est nouveau : lecture pour les membres connectés, création seulement à son nom, texte de 1 à 1000
+caractères, champs limités, refusée depuis la bulle, aucune modification, suppression par l'auteur ou l'administratrice.
+Tant que ce n'est pas publié, le chat affiche « Le chat n'est pas encore activé » et rien d'autre ne change.
+
+Vérifié par `tests/cineclub_chat.py` (écrire, citer un film, signaler, bloquer, masquer, retirer, non lus, bulle, petit écran,
+touche Entrée, Échap et Retour) et par `tests/regles_firestore.mjs` (89 cas dans l'émulateur Firestore, dont 17 pour le chat).
