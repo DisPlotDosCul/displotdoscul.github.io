@@ -1,5 +1,5 @@
 {
- "note": "Compléments du catalogue ajoutés par Claude ; fusionnés au chargement, la base Firebase passe avant.",
+ "note": "Compléments du catalogue ajoutés par Claude ; fusionnés au chargement, la base Firebase passe avant, sauf les « corrections » qui passent devant la base.",
  "sections": {
   "s02-annees-2000": {
    "films": [
@@ -6780,6 +6780,76 @@
      "y": 1970,
      "d": "Michelangelo Antonioni",
      "r": "Pink Floyd pour l'explosion finale, Jerry Garcia à la guitare dans le désert, les Rolling Stones et les Youngbloods."
+    },
+    {
+     "id": "sang-pour-sang-1984",
+     "t": "Sang pour sang",
+     "y": 1984,
+     "d": "Joel et Ethan Coen",
+     "r": "Carter Burwell débute avec ce film : un piano sec et répétitif."
+    },
+    {
+     "id": "arizona-junior-1987",
+     "t": "Arizona Junior",
+     "y": 1987,
+     "d": "Joel et Ethan Coen",
+     "r": "Carter Burwell : une partition fondée sur la country, banjo en tête."
+    },
+    {
+     "id": "miller-s-crossing-1990",
+     "t": "Miller's Crossing",
+     "y": 1990,
+     "d": "Joel et Ethan Coen",
+     "r": "Carter Burwell : une partition d'orchestre d'inspiration irlandaise."
+    },
+    {
+     "id": "the-barber-l-homme-qui-n-etait-pas-la-2001",
+     "t": "The Barber : L'Homme qui n'était pas là",
+     "y": 2001,
+     "d": "Joel et Ethan Coen",
+     "r": "Carter Burwell et des sonates de Beethoven au piano."
+    },
+    {
+     "id": "burn-after-reading-2008",
+     "t": "Burn After Reading",
+     "y": 2008,
+     "d": "Joel et Ethan Coen",
+     "r": "Carter Burwell : un tambour de film d'espionnage, ironique à force de sérieux."
+    },
+    {
+     "id": "a-serious-man-2009",
+     "t": "A Serious Man",
+     "y": 2009,
+     "d": "Joel et Ethan Coen",
+     "r": "Carter Burwell ; « Somebody to Love » de Jefferson Airplane traverse le film."
+    },
+    {
+     "id": "true-grit-2010",
+     "t": "True Grit",
+     "y": 2010,
+     "d": "Joel et Ethan Coen",
+     "r": "Carter Burwell : des hymnes religieux américains réarrangés."
+    },
+    {
+     "id": "la-ballade-de-buster-scruggs-2018",
+     "t": "La Ballade de Buster Scruggs",
+     "y": 2018,
+     "d": "Joel et Ethan Coen",
+     "r": "Carter Burwell, et des chansons de cow-boys chantées par les personnages."
+    },
+    {
+     "id": "o-brother-2000",
+     "t": "O'Brother",
+     "y": 2000,
+     "d": "Joel et Ethan Coen",
+     "r": "T Bone Burnett : un disque de country et de bluegrass d'époque, qui a fait le succès du film."
+    },
+    {
+     "id": "inside-llewyn-davis-2013",
+     "t": "Inside Llewyn Davis",
+     "y": 2013,
+     "d": "Joel et Ethan Coen",
+     "r": "T Bone Burnett produit le folk de 1961, chanté en direct par les acteurs."
     }
    ],
    "notes": {
@@ -7020,12 +7090,20 @@
       {
        "titre": "Carter Burwell",
        "ids": [
+        "sang-pour-sang-1984",
+        "arizona-junior-1987",
+        "miller-s-crossing-1990",
         "barton-fink-1991",
         "fargo-1996",
         "the-big-lebowski-1998",
         "being-john-malkovich-1999",
+        "the-barber-l-homme-qui-n-etait-pas-la-2001",
         "no-country-for-old-men-2007",
-        "anomalisa-2015"
+        "burn-after-reading-2008",
+        "a-serious-man-2009",
+        "true-grit-2010",
+        "anomalisa-2015",
+        "la-ballade-de-buster-scruggs-2018"
        ]
       },
       {
@@ -7360,7 +7438,9 @@
         "her-2013",
         "ghost-dog-la-voie-du-samourai-1999",
         "les-triplettes-de-belleville-2003",
-        "cold-war-2018"
+        "cold-war-2018",
+        "o-brother-2000",
+        "inside-llewyn-davis-2013"
        ]
       }
      ]
@@ -15697,6 +15777,85 @@
      "r": "L'Homme mystère, visage blanc et sourire immobile, qui est aussi chez vous en ce moment."
     }
    ]
+  },
+  "s59-freres-coen": {
+   "titre": "Joel et Ethan Coen",
+   "famille": "themes",
+   "ordre": 9,
+   "cache": true,
+   "sous_titre": "Les films des frères Coen : ils se retrouvent aussi dans « Par réalisateurs ».",
+   "films": [
+    {
+     "id": "sang-pour-sang-1984",
+     "t": "Sang pour sang",
+     "y": 1984,
+     "d": "Joel et Ethan Coen",
+     "r": "Le premier film des Coen : un polar texan où chaque malentendu coûte un mort."
+    },
+    {
+     "id": "arizona-junior-1987",
+     "t": "Arizona Junior",
+     "y": 1987,
+     "d": "Joel et Ethan Coen",
+     "r": "Un burlesque tendre et cartoon : voler un bébé parce qu'on n'a pas pu en avoir."
+    },
+    {
+     "id": "miller-s-crossing-1990",
+     "t": "Miller's Crossing",
+     "y": 1990,
+     "d": "Joel et Ethan Coen",
+     "r": "Un film de gangsters en chapeau et pardessus, où personne ne dit ce qu'il pense."
+    },
+    {
+     "id": "o-brother-2000",
+     "t": "O'Brother",
+     "y": 2000,
+     "d": "Joel et Ethan Coen",
+     "r": "Une Odyssée en bluegrass dans le Mississippi des années 1930."
+    },
+    {
+     "id": "the-barber-l-homme-qui-n-etait-pas-la-2001",
+     "t": "The Barber : L'Homme qui n'était pas là",
+     "y": 2001,
+     "d": "Joel et Ethan Coen",
+     "r": "Un film noir en noir et blanc où le héros se tait et regarde sa vie lui échapper."
+    },
+    {
+     "id": "burn-after-reading-2008",
+     "t": "Burn After Reading",
+     "y": 2008,
+     "d": "Joel et Ethan Coen",
+     "r": "Des idiots qui jouent aux espions : une farce où tout le monde se trompe."
+    },
+    {
+     "id": "a-serious-man-2009",
+     "t": "A Serious Man",
+     "y": 2009,
+     "d": "Joel et Ethan Coen",
+     "r": "Un homme sans histoire écrasé par un destin sans explication : une parabole juive et absurde."
+    },
+    {
+     "id": "true-grit-2010",
+     "t": "True Grit",
+     "y": 2010,
+     "d": "Joel et Ethan Coen",
+     "r": "Un western de vengeance, mené par une adolescente têtue."
+    },
+    {
+     "id": "inside-llewyn-davis-2013",
+     "t": "Inside Llewyn Davis",
+     "y": 2013,
+     "d": "Joel et Ethan Coen",
+     "r": "Une semaine dans la vie d'un chanteur folk qui échoue partout, dans le New York de 1961."
+    },
+    {
+     "id": "la-ballade-de-buster-scruggs-2018",
+     "t": "La Ballade de Buster Scruggs",
+     "y": 2018,
+     "d": "Joel et Ethan Coen",
+     "r": "Six contes du Far West, du cow-boy chantant au voyage en diligence qui finit mal."
+    }
+   ]
   }
  },
  "fiches": {
@@ -16407,7 +16566,8 @@
     "profondeurs",
     "confiance"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Un sous-marin nucléaire américain a coulé au fond de l'Atlantique. L'équipe d'une plate-forme de forage sous-marine, dont le chef et son ex-femme, l'ingénieure qui l'a conçue, part le secourir avec un commando de la Navy de plus en plus paranoïaque. Dans le noir et la pression des abysses, ils croisent une présence faite d'eau et de lumière. Un film de plongée et d'apnée, tourné en grande partie dans l'eau."
   },
   "adieu-les-cons-2020": {
    "duree": 87,
@@ -16541,7 +16701,8 @@
     "consommation",
     "double vie"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "New York, 1987. Patrick Bateman, jeune banquier de Wall Street, soigne ses cartes de visite, ses réservations de restaurant et sa peau, et tue la nuit. Autour de lui, tout le monde le confond avec quelqu'un d'autre. La satire d'un milieu où l'on ne se regarde que dans le miroir laisse planer un doute : a-t-il vraiment tué, ou tout imaginé ?"
   },
   "amour-2012": {
    "duree": 127,
@@ -16673,7 +16834,8 @@
     "forces naturelles",
     "climat"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Un documentaire presque sans paroles sur l'eau sous toutes ses formes : la glace fine du lac Baïkal où une voiture s'enfonce, les icebergs du Groenland, l'Atlantique pendant l'ouragan Irma, les chutes du Salto Ángel. La caméra filme la puissance de l'eau comme un personnage, sur la musique de l'un des violoncellistes du groupe Apocalyptica."
   },
   "arrete-moi-si-tu-peux-2002": {
    "duree": 141,
@@ -16735,7 +16897,8 @@
     "prémonition",
     "obsession"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Un architecte arrive dans une maison de campagne où il reconnaît chaque invité : il a déjà rêvé cette soirée. Les convives racontent tour à tour des histoires étranges (un miroir hanté, un ventriloque dominé par sa marionnette) avant que le cauchemar ne se referme sur lui. Un film à sketches britannique, classique du fantastique."
   },
   "au-hasard-balthazar-1966": {
    "duree": 95,
@@ -16785,7 +16948,8 @@
     "amour persistant",
     "au-delà"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Un médecin meurt dans un accident et se réveille dans un paradis qui ressemble aux tableaux que peignait sa femme : couleurs en mouvement, peinture encore humide. Quand elle disparaît à son tour, accablée, il traverse le paradis puis l'enfer pour la retrouver. Un voyage visuel dans l'au-delà, porté par Robin Williams."
   },
   "au-dela-des-montagnes-2015": {
    "duree": 131,
@@ -16823,7 +16987,8 @@
     "traumatisme",
     "apparences"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Un veuf, sur le conseil d'un ami producteur, organise un faux casting pour trouver une nouvelle épouse et s'éprend d'Asami, une jeune femme timide et très douce. Le drame sentimental glisse peu à peu, puis brusquement, vers l'horreur : la dernière demi-heure est restée célèbre pour sa violence."
   },
   "aupres-de-moi-toujours-2010": {
    "duree": 103,
@@ -16963,7 +17128,8 @@
     "exploration",
     "héritage"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Un documentaire construit à partir des archives de Jacques-Yves Cousteau : l'invention du scaphandre autonome, la Calypso, les films sous-marins, puis l'engagement pour la protection des océans. Il n'en cache pas les contradictions : les premiers films maltraitaient les récifs qu'ils montraient, et la vie de famille a souffert des expéditions."
   },
   "beetlejuice-1988": {
    "duree": 92,
@@ -17086,7 +17252,8 @@
     "classes sociales",
     "masculinité"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Dans une ville minière du nord-est de l'Angleterre, pendant la grève de 1984-1985, Billy, 11 ans, abandonne la salle de boxe pour le cours de danse classique de Mme Wilkinson. Son père et son frère, mineurs en grève, ne comprennent pas, jusqu'au jour où ils voient danser Billy. Une comédie dramatique sur le talent, la classe sociale et le regard des siens."
   },
   "birdman-2014": {
    "duree": 119,
@@ -17172,7 +17339,8 @@
     "vérité",
     "regard"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Londres, années 1960. Thomas, photographe de mode blasé, agrandit des clichés pris dans un parc et croit y voir un meurtre. Plus il approche l'image, plus elle se dissout en grain. Antonioni fait de l'enquête un doute sur ce que l'on voit, jusqu'à une dernière scène de tennis mimé, sans balle."
   },
   "blue-velvet-1986": {
    "duree": 120,
@@ -17263,7 +17431,8 @@
     "solitude",
     "amour idéalisé"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Tomek, 19 ans, espionne chaque soir avec une longue-vue Magda, une artiste plus âgée qui vit en face de chez lui. Lorsqu'elle découvre qu'il est amoureux d'elle, elle l'approche, puis le blesse, et la rencontre tourne au drame. Version longue du sixième film de la série « Le Décalogue » de Kieślowski."
   },
   "buffalo-66-1998": {
    "duree": 110,
@@ -17341,7 +17510,8 @@
     "liberté sexuelle",
     "spectacle"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Berlin, 1931. Sally Bowles, chanteuse du Kit Kat Klub, et Brian, un jeune écrivain anglais, vivent une liaison et une amitié pendant que les nazis montent. Les numéros de cabaret, menés par un étrange maître de cérémonie, commentent l'époque qui bascule. Une comédie musicale sombre, récompensée par huit Oscars."
   },
   "cache-2005": {
    "duree": 117,
@@ -17410,7 +17580,8 @@
     "puberté",
     "fanatisme"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Carrie White, lycéenne timide élevée par une mère fanatique, découvre qu'elle a des pouvoirs télékinétiques. Moquée par ses camarades, elle est élue reine du bal de fin d'année par un coup monté : du sang de porc lui est versé dessus, et sa vengeance est terrible. D'après le premier roman de Stephen King."
   },
   "cecil-b-demented-2000": {
    "duree": 87,
@@ -17508,7 +17679,8 @@
     "spectacle",
     "exploitation"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Fin du XIXe siècle : Rafael Padilla, ancien esclave cubain, devient « Chocolat », partenaire de Footit, clown blanc anglais, et le duo triomphe à Paris. Mais le public rit de lui plus qu'avec lui. Quand il veut jouer Othello au théâtre, le racisme de l'époque se referme sur lui. Omar Sy dans un rôle dramatique."
   },
   "chocolat-1988": {
    "duree": 105,
@@ -17663,7 +17835,8 @@
     "confiance",
     "identité"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Pendant le passage d'une comète, huit amis réunis pour un dîner voient la lumière s'éteindre dans tout le quartier, sauf dans une maison, identique à la leur, à quelques mètres. Ils y découvrent leurs doubles. Tourné avec peu de moyens, presque entièrement dans un salon, avec des dialogues en grande partie improvisés, un thriller sur les mondes parallèles."
   },
   "cold-war-2018": {
    "duree": 89,
@@ -17865,7 +18038,8 @@
     "coopération",
     "absurdité bureaucratique"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Six inconnus se réveillent dans un labyrinthe de salles cubiques piégées, sans savoir qui les a enfermés ni pourquoi. Ils cherchent une sortie en déchiffrant les chiffres gravés sur les portes, pendant que la peur les dresse les uns contre les autres. Un huis clos canadien à petit budget, devenu culte."
   },
   "cure-1997": {
    "duree": 111,
@@ -17936,7 +18110,8 @@
     "identité",
     "réalité fabriquée"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "John Murdoch se réveille amnésique, dans une chambre d'hôtel, à côté d'un cadavre. Il découvre une ville où il fait toujours nuit : chaque soir à minuit, des Étrangers pâles arrêtent le temps, déplacent les bâtiments et réécrivent la mémoire des habitants. Un film de science-fiction très sombre, souvent rapproché de Matrix, sorti un an plus tard."
   },
   "darkman-1990": {
    "duree": 96,
@@ -18181,7 +18356,8 @@
     "filiation",
     "secret familial"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Dolores, gouvernante sur une île du Maine, est soupçonnée d'avoir tué sa patronne âgée. Sa fille, journaliste à New York, revient et rouvre les blessures du passé : la mort du père vingt ans plus tôt, un jour d'éclipse. D'après Stephen King, un portrait de femme dure, porté par Kathy Bates."
   },
   "donnie-darko-2001": {
    "duree": 113,
@@ -18350,7 +18526,8 @@
     "transmission",
     "corps blessé"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Élise, danseuse classique de haut niveau, se blesse en pleine représentation et doit renoncer à sa carrière. Elle part en Bretagne, travaille comme cuisinière dans une maison d'artistes, et rencontre la danse contemporaine, jusqu'à intégrer une compagnie. Cédric Klapisch filme la danse et la reconstruction du corps, avec la danseuse Marion Barbeau."
   },
   "enemy-2013": {
    "duree": 91,
@@ -18599,7 +18776,8 @@
     "immobilité",
     "soupçon"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Jeff, photographe immobilisé chez lui par une jambe plâtrée, passe ses journées à épier ses voisins par la fenêtre. Il se persuade que l'un d'eux a tué sa femme. Avec sa fiancée Lisa (Grace Kelly) et son infirmière, il enquête depuis son fauteuil, puis le danger traverse la cour. Hitchcock filme tout depuis un seul décor."
   },
   "festen-1998": {
    "duree": 105,
@@ -19331,7 +19509,8 @@
     "guerre civile",
     "secret familial"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "À la mort de leur mère, des jumeaux canadiens reçoivent deux lettres : l'une pour un père qu'ils croyaient mort, l'autre pour un frère dont ils ignoraient tout. Ils partent au Moyen-Orient sur les traces de leur mère Nawal, prise dans une guerre civile, et découvrent une vérité qui bouleverse tout. Adapté de la pièce de Wajdi Mouawad."
   },
   "inception-2010": {
    "duree": 148,
@@ -19727,7 +19906,8 @@
     "trahison",
     "monde invisible"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Quatre histoires de fantômes japonais tirées des récits de Lafcadio Hearn : une femme aux cheveux noirs, la femme des neiges, un musicien aveugle dont le corps est couvert de textes sacrés, sauf les oreilles, et un homme qui avale un visage dans sa tasse de thé. Décors peints en studio, couleurs stylisées et musique de Tōru Takemitsu."
   },
   "l-accident-de-piano-2025": {
    "duree": 88,
@@ -19793,7 +19973,8 @@
     "transport",
     "regard"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Un plan fixe d'environ cinquante secondes : un train entre en gare de La Ciotat, les voyageurs descendent et montent. L'un des tout premiers films des frères Lumière. La légende raconte que les spectateurs de 1896 reculaient sur leur siège en voyant la locomotive foncer vers eux."
   },
   "l-atalante-1934": {
    "duree": 89,
@@ -19916,7 +20097,8 @@
     "solitude",
     "condition humaine"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Après avoir traversé un nuage radioactif, puis reçu un insecticide, Scott Carey rétrécit de quelques millimètres par semaine. Sa maison devient un monde de géants, avec un chat et une araignée pour menaces. Un classique de la science-fiction qui finit sur une réflexion étonnante : devenir infiniment petit, c'est peut-être toujours exister."
   },
   "l-homme-qui-voulait-savoir-1988": {
    "duree": 107,
@@ -19960,7 +20142,8 @@
     "tentation",
     "imaginaire"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Dans un théâtre ambulant, le docteur Parnassus, un immortel qui a jadis parié avec le diable, fait entrer les spectateurs dans un miroir qui mène à leur imagination. Pour sauver sa fille avant son seizième anniversaire, il doit gagner un nouveau pari. Dernier film d'Heath Ledger, dont le rôle a été achevé par Johnny Depp, Jude Law et Colin Farrell."
   },
   "l-innocence-2023": {
    "duree": 127,
@@ -19983,7 +20166,8 @@
     "identité",
     "paranoïa"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Dans une petite ville californienne, un médecin découvre que les habitants sont remplacés un à un, pendant leur sommeil, par des copies nées de gousses venues de l'espace : elles ont le même visage, mais plus d'émotions. Un classique de la science-fiction, lu tantôt comme une peur du communisme, tantôt comme une peur du conformisme."
   },
   "l-operation-diabolique-1966": {
    "duree": 107,
@@ -19995,7 +20179,8 @@
     "identité",
     "aliénation"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Un banquier quinquagénaire, las de sa vie, s'adresse à une organisation secrète qui, contre une forte somme, le fait officiellement mourir et lui offre un nouveau visage et une nouvelle vie d'artiste à Malibu. Mais cette seconde vie a un prix. Caméra grand-angle déformante de James Wong Howe, pour un thriller d'une grande angoisse."
   },
   "l-age-d-or-1930": {
    "duree": 63,
@@ -20377,7 +20562,8 @@
     "compassion",
     "peine capitale"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "1935, Louisiane. Paul Edgecomb est le gardien-chef d'un couloir de la mort où le sol est d'un vert pâle. Il accueille John Coffey, un géant condamné pour le meurtre de deux fillettes, qui a le don de guérir et qui pleure sur la douleur des autres. D'après Stephen King, un conte cruel sur l'innocence et la peine de mort."
   },
   "la-liste-de-schindler-1993": {
    "duree": 195,
@@ -20479,7 +20665,8 @@
     "humiliation",
     "spectacle"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Un petit cirque ambulant arrive dans une ville de Suède. Albert, le directeur, tente de revoir la famille qu'il a quittée, tandis qu'Anne, sa jeune compagne, se laisse séduire par un acteur. Tous deux traversent l'humiliation, comme le clown Frost dans un long flash-back resté célèbre. Un film de Bergman sur les artistes exposés au regard des autres."
   },
   "la-nuit-du-chasseur-1955": {
    "duree": 92,
@@ -20665,7 +20852,8 @@
     "solitude",
     "nature"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Un naufragé échoue sur une île déserte. Chaque fois qu'il tente de s'enfuir sur un radeau, une grande tortue rouge le renverse. Il la voit un jour se transformer en femme, et ils fondent une famille sur l'île. Un film d'animation sans paroles, coproduit par le studio Ghibli, sur les cycles de la vie."
   },
   "la-tete-contre-les-murs-1959": {
    "duree": 95,
@@ -20762,7 +20950,8 @@
     "rencontres",
     "transformations sociales"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Dans la même salle de bal parisienne, de 1936 à 1983, les mêmes danseurs voient passer le Front populaire, la guerre, la Libération, les années 1950, Mai 68 et les années disco. Aucune parole : seulement des visages, des corps, des chansons et des pas de danse, pour raconter un demi-siècle d'histoire."
   },
   "le-ballon-blanc-1995": {
    "duree": 85,
@@ -20838,7 +21027,8 @@
     "fratrie",
     "tradition orale"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Ben, dix ans, vit dans un phare sur la côte irlandaise avec son père et sa petite sœur Saoirse, qui ne parle pas. Il découvre que Saoirse est une selkie, une créature de la mer des légendes irlandaises. Ensemble, ils traversent un monde de contes et de fées pour rentrer chez eux. Un film d'animation dessiné à la main."
   },
   "le-charme-discret-de-la-bourgeoisie-1972": {
    "duree": 102,
@@ -21182,7 +21372,8 @@
     "vie marine",
     "exploitation animale"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "À bord de la Calypso, l'équipe du commandant Cousteau plonge en mer Rouge, dans l'océan Indien et en Méditerranée. Premier grand documentaire sous-marin en couleurs, Palme d'or à Cannes et Oscar, il fait découvrir les fonds marins au grand public. Certaines scènes (explosifs sur un récif, requins tués) choquent aujourd'hui."
   },
   "le-mystificateur-2003": {
    "duree": 94,
@@ -21289,7 +21480,8 @@
     "survie",
     "création musicale"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Varsovie, 1939. Władysław Szpilman, pianiste juif polonais, voit sa famille déportée et survit seul dans les ruines du ghetto, se cachant de ruine en ruine. Un officier allemand l'entend jouer et ne le dénonce pas. D'après les mémoires de Szpilman, un film de Roman Polanski, qui a lui-même survécu au ghetto de Cracovie. Palme d'or 2002."
   },
   "le-poison-1945": {
    "duree": 101,
@@ -21507,7 +21699,8 @@
     "fratrie",
     "famine"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Japon, été 1945. Après les bombardements de Kobe, Seita, 14 ans, et sa petite sœur Setsuko, 4 ans, orphelins, tentent de survivre seuls, dans un abri en bord de lac, avec les lucioles pour seule lumière. Un film d'animation du studio Ghibli, devenu l'un des films de guerre les plus bouleversants."
   },
   "le-vertige-2026": {
    "duree": 68,
@@ -21549,7 +21742,8 @@
     "poursuite",
     "modernité"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Des bandits montent à bord d'un train, assomment l'employé, braquent les voyageurs et s'enfuient à cheval, poursuivis par une milice. Un film de douze minutes, l'un des premiers westerns, avec un montage alterné et un célèbre gros plan final où un bandit tire face à la caméra."
   },
   "le-voleur-de-bicyclette-1948": {
    "duree": 89,
@@ -21673,7 +21867,8 @@
     "amour",
     "dépendance"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Alex, jeune cracheur de feu sans abri, et Michèle, une jeune peintre qui perd la vue, s'aiment sur le pont Neuf, fermé pour travaux, à Paris. Leur passion se heurte à la rue, à la drogue et à la maladie, jusqu'à une nuit de feux d'artifice. Un film de Leos Carax dont le tournage, interminable et coûteux, est resté légendaire."
   },
   "les-associes-2003": {
    "duree": 116,
@@ -21750,7 +21945,8 @@
     "guerre",
     "illusion"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Japon, XVIe siècle, pendant la guerre civile. Deux paysans, un potier et son beau-frère, quittent leurs femmes pour chercher fortune. L'un est ensorcelé par une princesse fantôme, l'autre devient samouraï, et leurs épouses paient le prix de leur ambition. Un conte de fantômes magnifique de Mizoguchi, entre rêve et réalité."
   },
   "les-crimes-du-futur-2022": {
    "duree": 107,
@@ -21799,7 +21995,8 @@
     "vengeance",
     "culpabilité"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Dans un pensionnat de province, la directrice fragile et la maîtresse de son mari tyrannique s'allient pour le noyer dans une baignoire. Mais son corps disparaît, et il semble revenir les hanter. Clouzot dévoile un piège machiné pour faire mourir de peur la directrice, malade du cœur. Un film à suspense resté célèbre pour son dénouement."
   },
   "orphelins-baudelaire-the-carnivorous-carnival-2018": {
    "duree": 44,
@@ -21874,7 +22071,8 @@
     "transmission",
     "amour"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Londres, 1914. Calvero, un clown de music-hall sur le déclin, sauve une jeune danseuse désespérée, Terry, et lui redonne goût à la vie et à la scène, pendant que lui sombre dans l'oubli. Chaplin y fait ses adieux au personnage du clown, avec un numéro en duo avec Buster Keaton."
   },
   "les-fils-de-l-homme-2006": {
    "duree": 109,
@@ -21974,7 +22172,8 @@
     "répression",
     "ambiguïté"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Une gouvernante, Miss Giddens, est engagée pour s'occuper de deux enfants orphelins dans un grand manoir de campagne. Elle croit y voir les fantômes de l'ancien valet et de l'ancienne gouvernante, qui tourmenteraient les enfants. Adapté du « Tour d'écrou » de Henry James, un film d'une ambiguïté totale entre fantômes réels et folie."
   },
   "les-intranquilles-2021": {
    "duree": 117,
@@ -22308,7 +22507,8 @@
     "exploitation",
     "mémoire amoureuse"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Dans un cirque, un bonimenteur met en scène la vie de Lola Montès, célèbre courtisane, ancienne amante de Liszt et du roi de Bavière, devenue attraction de foire. Entre souvenirs et numéros, Max Ophüls signe un film en Cinémascope et en couleurs, échec à sa sortie et aujourd'hui considéré comme un chef-d'œuvre."
   },
   "lost-highway-1997": {
    "duree": 134,
@@ -23070,7 +23270,8 @@
     "exploitation",
     "ambition"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Dans les années 1940, Stan Carlisle, un homme sans le sou, rejoint une fête foraine, y apprend les ficelles du mentalisme, puis part faire carrière en ville comme faux médium auprès de riches clients, avec l'aide d'une psychologue (Cate Blanchett). Un film noir de Guillermo del Toro, remake d'un film de 1947, sur l'ascension et la chute."
   },
   "nimic-2019": {
    "duree": 12,
@@ -23130,7 +23331,8 @@
     "mémoire",
     "déshumanisation"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Un court documentaire de trente minutes sur les camps d'extermination nazis. Des images d'archives en noir et blanc alternent avec des plans en couleur de ce qu'il reste d'Auschwitz et de Majdanek dix ans plus tard. Texte de Jean Cayrol lu par Michel Bouquet, musique de Hanns Eisler : l'un des films les plus importants sur la mémoire."
   },
   "nurse-betty-2000": {
    "duree": 110,
@@ -23203,7 +23405,8 @@
     "amour",
     "croyance"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "En Irlande, un pêcheur (Colin Farrell) remonte dans ses filets une jeune femme, Ondine, qui dit ne pas vouloir qu'on la voie. Sa fille, malade, est persuadée qu'elle est une selkie, une créature de la mer des légendes irlandaises. Entre conte et drame, des hommes viennent bientôt la chercher."
   },
   "onibaba-1964": {
    "duree": 103,
@@ -23254,7 +23457,8 @@
     "mort",
     "amour"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Orphée, poète célèbre de Paris, est fasciné par une princesse mystérieuse qui est la Mort. Elle emporte sa femme Eurydice ; il traverse un miroir pour aller la reprendre aux enfers. Cocteau transpose le mythe grec dans le Paris d'après-guerre, avec des trucages artisanaux : miroirs liquides, images passées à l'envers."
   },
   "oslo-31-aout-2011": {
    "duree": 95,
@@ -23412,7 +23616,8 @@
     "célébrité",
     "isolement"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Texas, 1918, pendant la grippe espagnole. Pearl vit sur la ferme de ses parents pendant que son mari est parti à la guerre. Elle rêve de devenir danseuse et vedette de cinéma, mais sa frustration la mène à la violence. Préquel de « X », tourné en Technicolor, avec Mia Goth, dont le long gros plan final au sourire figé a marqué les esprits."
   },
   "pepi-luci-bom-et-les-autres-filles-du-quartier-1980": {
    "duree": 82,
@@ -23579,7 +23784,8 @@
     "création",
     "discipline"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Polina, jeune Russe formée à la danse classique par un professeur très exigeant, découvre à Aix-en-Provence la danse contemporaine et un autre rapport au corps. Elle doute, change de voie et cherche sa propre manière de danser. Adapté de la bande dessinée de Bastien Vivès, avec des chorégraphies d'Angelin Preljocaj."
   },
   "portrait-de-la-jeune-fille-en-feu-2019": {
    "duree": 122,
@@ -23761,7 +23967,8 @@
     "épuisement",
     "mort"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Joe Gideon, chorégraphe et metteur en scène de Broadway, répète un spectacle le jour et monte son film la nuit, à coups de cigarettes, d'amphétamines et de conquêtes. Son corps lâche. Film autobiographique de Bob Fosse, qui se termine par un numéro halluciné face à la mort."
   },
   "quoi-de-neuf-bob-1991": {
    "duree": 99,
@@ -23964,7 +24171,8 @@
     "communauté",
     "expression corporelle"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Un documentaire sur les quartiers de South Central, à Los Angeles, où des jeunes inventent deux danses, le clowning et le krumping, avec des maquillages de clown, des mouvements violents et très rapides. Pour eux, danser est une alternative aux gangs et une manière de survivre. Réalisé par le photographe David LaChapelle."
   },
   "room-2015": {
    "duree": 118,
@@ -24119,7 +24327,8 @@
     "voyage",
     "regard"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Une voix de femme lit les lettres d'un caméraman voyageur qui parcourt le Japon, l'Afrique de l'Ouest, l'Islande et San Francisco. Chris Marker mêle images de voyage, extraits de films et images électroniques pour penser la mémoire, le temps et ce que l'on choisit de se rappeler. Un film essai."
   },
   "santa-sangre-1989": {
    "duree": 123,
@@ -24307,7 +24516,8 @@
     "mémoire",
     "témoignage"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Plus de neuf heures de film, sans aucune image d'archives : des survivants, des bourreaux et des témoins polonais racontent, dans les lieux mêmes (Treblinka, Chełmno, Auschwitz), la destruction des Juifs d'Europe. Claude Lanzmann y a travaillé douze ans. L'un des grands films sur la mémoire."
   },
   "shock-corridor-1963": {
    "duree": 101,
@@ -24925,7 +25135,8 @@
     "massacre animal",
     "engagement écologique"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Ric O'Barry, ancien dresseur des dauphins de la série Flipper, et une équipe d'apnéistes, de techniciens et de militants filment en secret la chasse aux dauphins dans une baie de Taiji, au Japon. Un documentaire d'infiltration, mené comme un film de braquage, Oscar du meilleur documentaire."
   },
   "the-cowboy-and-the-frenchman-1988": {
    "duree": 26,
@@ -25156,7 +25367,8 @@
     "altérité",
     "exploitation"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Pologne, années 1980. Deux sirènes, Silver et Golden, sortent de la mer et rejoignent un cabaret de Varsovie, où elles deviennent chanteuses. L'une tombe amoureuse d'un musicien, au risque de perdre sa voix. Une comédie musicale d'horreur, libre variation sur « La Petite Sirène », avec une musique synthétique de l'époque."
   },
   "the-machinist-2004": {
    "duree": 101,
@@ -25358,7 +25570,8 @@
     "amitié",
     "transgression"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "En 1974, Philippe Petit, funambule français, prépare un coup extraordinaire : tendre un câble entre les deux tours du World Trade Center à New York et marcher dessus, en secret, à plus de 400 mètres de haut. Un film de casse, avec Joseph Gordon-Levitt, dont la dernière partie est un vertige de cinéma."
   },
   "the-whale-2022": {
    "duree": 117,
@@ -25632,7 +25845,8 @@
     "amour",
     "perfectionnisme"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Au cirque Médrano, à Paris, Mike, ancien trapéziste devenu boiteux, entraîne le jeune Tino pour réussir le triple saut périlleux. Lola, acrobate ambitieuse, se glisse entre eux. Burt Lancaster, Tony Curtis et Gina Lollobrigida dans un film de cirque, filmé sous les trapèzes."
   },
   "triangle-2009": {
    "duree": 99,
@@ -25646,7 +25860,8 @@
     "boucle temporelle",
     "destin"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Jess, mère d'un enfant autiste, rejoint des amis pour une sortie en voilier. Après une tempête, ils montent à bord d'un paquebot désert, où se dessine peu à peu une boucle sans fin : chaque fin les ramène au début. Un thriller psychologique à boucle temporelle, tout en retournements."
   },
   "trois-couleurs-blanc-1994": {
    "duree": 92,
@@ -26071,7 +26286,8 @@
     "enfermement",
     "parentalité"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "Gemma et Tom, un jeune couple à la recherche d'une maison, visitent un lotissement de pavillons identiques à perte de vue. Ils ne trouvent plus la sortie : toutes les rues les ramènent à la maison numéro 9. On leur livre un bébé à élever. Une fable étouffante sur la vie de banlieue et la routine."
   },
   "vive-l-amour-1994": {
    "duree": 118,
@@ -26212,7 +26428,8 @@
     "amour interdit",
     "violence collective"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "p": "À New York, dans l'Upper West Side, deux bandes rivales, les Jets (blancs) et les Sharks (portoricains), se disputent le quartier. Tony et Maria, qui se sont rencontrés lors d'un bal, tombent amoureux. Transposition de « Roméo et Juliette » sur la musique de Leonard Bernstein et les chorégraphies de Jerome Robbins, récompensée par dix Oscars."
   },
   "whiplash-2014": {
    "duree": 107,
@@ -31921,6 +32138,211 @@
     "hospitalité"
    ],
    "fiab": "à vérifier"
+  },
+  "sang-pour-sang-1984": {
+   "p": "Texas. Le patron d'un bar, jaloux, engage un détective véreux pour tuer sa femme et son amant. Chacun croit voir ce que l'autre a fait, et la machination se retourne contre ceux qui l'ont montée. Le premier film des frères Coen, un polar noir et ironique où tout repose sur des malentendus.",
+   "c": "États-Unis",
+   "k": [
+    "suspense",
+    "violence",
+    "paranoia"
+   ],
+   "mv": "independant-americain",
+   "e": 7.5,
+   "duree": 99,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "malentendu",
+    "jalousie",
+    "meurtre"
+   ],
+   "fiab": "à vérifier"
+  },
+  "arizona-junior-1987": {
+   "p": "En Arizona, un petit voleur récidiviste et une ancienne policière veulent un enfant et n'en ont pas. Quand une famille fait des quintuplés, ils en enlèvent un. Un motard sorti de l'enfer des ex-prisonniers et un chasseur de primes les poursuivent. Une comédie burlesque, dans un esprit de dessin animé.",
+   "c": "États-Unis",
+   "k": [
+    "comedie",
+    "humour-absurde",
+    "famille"
+   ],
+   "mv": "independant-americain",
+   "e": 7,
+   "duree": 94,
+   "av": [],
+   "th": [
+    "enlèvement",
+    "parentalité",
+    "burlesque"
+   ],
+   "fiab": "à vérifier"
+  },
+  "miller-s-crossing-1990": {
+   "p": "Dans une ville américaine de la Prohibition, deux bandes se disputent le pouvoir. Tom, le conseiller d'un parrain irlandais, trahit son patron par amitié ou par calcul, personne ne sait. Un film noir dense, très écrit, aux dialogues précis et aux plans d'une grande élégance, sur la loyauté et le mensonge.",
+   "c": "États-Unis",
+   "k": [
+    "suspense",
+    "violence",
+    "retro"
+   ],
+   "mv": "neo-noir",
+   "e": 8,
+   "duree": 115,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "loyauté",
+    "trahison",
+    "mensonge"
+   ],
+   "fiab": "à vérifier"
+  },
+  "o-brother-2000": {
+   "p": "Mississippi, années 1930. Trois bagnards évadés, menés par le beau parleur Ulysses Everett, cherchent un magot, croisent un chanteur de blues qui a vendu son âme, des sirènes, un cyclope et un candidat à la mairie. Une relecture burlesque de L'Odyssée, portée par une musique country et bluegrass.",
+   "c": "États-Unis",
+   "k": [
+    "comedie",
+    "musique",
+    "humour-absurde"
+   ],
+   "mv": "independant-americain",
+   "e": 7.5,
+   "duree": 107,
+   "av": [],
+   "th": [
+    "évasion",
+    "mythologie",
+    "Sud américain"
+   ],
+   "fiab": "à vérifier"
+  },
+  "the-barber-l-homme-qui-n-etait-pas-la-2001": {
+   "p": "Californie, 1949. Ed Crane, coiffeur effacé, pense échapper à sa vie en faisant chanter l'amant de sa femme. Tout lui échappe : un meurtre, un procès, un piano. Un film noir en noir et blanc, aux plans magnifiques et au rythme lent, narré par un homme qui parle peu.",
+   "c": "États-Unis",
+   "k": [
+    "noir-et-blanc",
+    "contemplatif",
+    "suspense"
+   ],
+   "mv": "neo-noir",
+   "e": 7.5,
+   "duree": 116,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "chantage",
+    "invisibilité",
+    "destin"
+   ],
+   "fiab": "à vérifier"
+  },
+  "burn-after-reading-2008": {
+   "p": "À Washington, un analyste de la CIA licencié écrit ses mémoires. Deux employés d'une salle de sport trouvent le CD, pensent avoir mis la main sur un secret d'État et tentent de le monnayer. Une farce d'espionnage où chacun a tort sur tout, y compris les services secrets.",
+   "c": "États-Unis",
+   "k": [
+    "comedie",
+    "humour-absurde",
+    "paranoia"
+   ],
+   "mv": "independant-americain",
+   "e": 7,
+   "duree": 96,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "bêtise",
+    "espionnage",
+    "adultère"
+   ],
+   "fiab": "à vérifier"
+  },
+  "a-serious-man-2009": {
+   "p": "Minnesota, 1967. Larry Gopnik, professeur de physique, voit sa vie s'écrouler : sa femme le quitte, son frère s'installe chez lui, un étudiant le soudoie. Il consulte trois rabbins pour comprendre pourquoi. Une comédie noire et métaphysique, inspirée du livre de Job, sur le hasard et le silence de Dieu.",
+   "c": "États-Unis",
+   "k": [
+    "humour-absurde",
+    "malaise",
+    "societe"
+   ],
+   "mv": "independant-americain",
+   "e": 8,
+   "duree": 106,
+   "av": [],
+   "th": [
+    "destin",
+    "foi",
+    "famille"
+   ],
+   "fiab": "à vérifier"
+  },
+  "true-grit-2010": {
+   "p": "Arkansas, 1878. Mattie Ross, 14 ans, engage un marshal alcoolique et borgne, Rooster Cogburn, pour retrouver l'assassin de son père. Un Texas Ranger se joint à la poursuite. Les Coen adaptent le roman de Charles Portis avec une langue précise, des paysages froids et une jeune actrice, Hailee Steinfeld, au centre du film.",
+   "c": "États-Unis",
+   "k": [
+    "aventure",
+    "violence",
+    "retro"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 7.5,
+   "duree": 110,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "vengeance",
+    "adolescence",
+    "Far West"
+   ],
+   "fiab": "à vérifier"
+  },
+  "inside-llewyn-davis-2013": {
+   "p": "New York, hiver 1961. Llewyn Davis, chanteur folk sans succès, dort sur les canapés de ses amis, perd un chat, croise un producteur et un musicien qui s'appelle Bob Dylan. Une semaine de galère, tournée dans des gris et des bleus, où les chansons disent ce que Llewyn ne dit pas.",
+   "c": "États-Unis",
+   "k": [
+    "musique",
+    "contemplatif",
+    "marginaux"
+   ],
+   "mv": "independant-americain",
+   "e": 8,
+   "duree": 104,
+   "av": [],
+   "th": [
+    "échec",
+    "musique folk",
+    "errance"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-ballade-de-buster-scruggs-2018": {
+   "p": "Six histoires courtes du Far West : un cow-boy chanteur trop sûr de lui, un braqueur de banque, un artiste ambulant sans bras ni jambes, un chercheur d'or, une jeune femme sur la piste de l'Oregon, cinq voyageurs dans une diligence. Un film à sketches sur la mort, tour à tour drôle, cruel et mélancolique.",
+   "c": "États-Unis",
+   "k": [
+    "comedie",
+    "violence",
+    "conte"
+   ],
+   "mv": "independant-americain",
+   "e": 7.5,
+   "duree": 133,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "mort",
+    "Far West",
+    "destin"
+   ],
+   "fiab": "à vérifier"
   }
  },
  "familles": {
@@ -33053,7 +33475,22 @@
   "faust-une-legende-allemande-1926": "52120",
   "full-metal-jacket-1987": "23230",
   "les-femmes-de-stepford-1975": "13231",
-  "speak-no-evil-2022": "14212"
+  "speak-no-evil-2022": "14212",
+  "sang-pour-sang-1984": "33400",
+  "arizona-junior-1987": "40105",
+  "miller-s-crossing-1990": "44101",
+  "o-brother-2000": "50005",
+  "the-barber-l-homme-qui-n-etait-pas-la-2001": "43120",
+  "burn-after-reading-2008": "20206",
+  "a-serious-man-2009": "21061",
+  "true-grit-2010": "32005",
+  "inside-llewyn-davis-2013": "42022",
+  "la-ballade-de-buster-scruggs-2018": "42301"
  },
- "familles_ordre": "esthetique,sombre,frisson,reflexion,relations (dixièmes, total 10)"
+ "familles_ordre": "esthetique,sombre,frisson,reflexion,relations (dixièmes, total 10)",
+ "corrections": {
+  "le-feu-follet-1963": {
+   "mv": "modernite-europeenne"
+  }
+ }
 }

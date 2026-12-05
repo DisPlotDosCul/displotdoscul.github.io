@@ -329,13 +329,13 @@ a.chip{display:inline-block;text-decoration:none;}
 .cform :focus-visible{outline-color:var(--k-b-0E7490);}
 .c-in{flex:1 1 7em;min-width:0;font:15px var(--font);color:var(--ink);background:var(--paper);border:1.5px solid var(--k-b-7DBBC9);border-radius:99px;padding:8px 12px;}
 .cform .c-ok{background:var(--k-s-CBE7EC);border-color:var(--k-b-5FA7B6);color:var(--k-s-0B4F5E);}
-.cmts{display:grid;gap:3px;margin-top:5px;}
-.cmt{display:flex;align-items:flex-start;gap:6px;font-size:13.5px;line-height:1.35;color:var(--k-s-0B4F5E);background:var(--k-s-EAF5F6);border-radius:10px;padding:5px 8px;}
-.cmt-t{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.cmts{display:grid;gap:4px;margin-top:6px;}
+.cmt{display:flex;align-items:flex-start;gap:6px;font-size:13.5px;line-height:1.4;color:var(--k-s-0B4F5E);background:var(--k-s-EAF5F6);border-left:3px solid var(--k-b-5FA7B6);border-radius:3px 10px 10px 3px;padding:4px 6px 4px 8px;}
+.cmt-t{flex:1;min-width:0;overflow-wrap:anywhere;}
 .cmt-t b{font-weight:700;}
-.cmt.wait{background:var(--k-s-F5F0E2);color:var(--k-s-5E4D3A);}
+.cmt-q{color:var(--ink);}
+.cmt.wait{background:var(--k-s-F5F0E2);border-left-color:var(--k-b-C8963A);color:var(--k-s-5E4D3A);}
 .cmt.wait small{flex:none;font-size:11.5px;color:var(--k-s-6B5A46);}
-.cmt-more{font-size:12.5px;color:var(--k-s-0B4F5E);}
 .cmt-x{flex:none;border:0;background:transparent;color:var(--k-s-0B4F5E);font:600 13px/1 var(--font);cursor:pointer;padding:2px 4px;}
 .pmot{flex-basis:100%;display:grid;gap:6px;margin-top:4px;padding-top:8px;border-top:1px dashed var(--k-b-E2B98A);}
 .pm-who{font-size:14px;font-weight:700;color:var(--k-s-6B3A0E);}
@@ -547,7 +547,7 @@ html,body{margin:0;}
 .why,.ctx,.rs-p,.plm,.cmt-t,.s-head p{word-spacing:-0.09em;}
 .ctx{font-size:14px;max-width:none;}
 .plw,.plm{font-size:14px;}
-.cmt{font-size:15px;}
+.cmt{font-size:13.5px;}
 .estp,.ro{font-size:13.5px;}
 .estp b,.ro b{font-size:15px;}
 .seg button{font-size:14.5px;}
@@ -970,6 +970,11 @@ html.aff-grand .rime-grid{grid-template-columns:1fr;}
 .mrow,.mfilm{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;font:500 15px/1.25 var(--font);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;}
 .mrow span,.mfilm small{color:var(--muted);font-size:13px;}
 .mfilm b{flex:none;font-size:13.5px;color:var(--k-s-2C6660);}
+.mfami{max-width:100%;white-space:normal;text-align:left;}
+.mfchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;}
+.mfchip{display:inline-flex;align-items:center;gap:4px;font:600 14px/1.2 var(--font);color:var(--k-s-0B4F5E);background:var(--k-s-EAF5F6);border:1.5px solid var(--k-b-7DBBC9);border-radius:99px;padding:3px 3px 3px 12px;}
+.mfchip small{font-weight:500;color:var(--muted);}
+.mfchip button{flex:none;min-width:36px;min-height:36px;border:0;background:transparent;color:inherit;font:700 14px/1 var(--font);cursor:pointer;border-radius:99px;}
 .mview{width:100%;margin:2px 0 4px;}
 .mh{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:6px;}
 
@@ -2026,7 +2031,7 @@ header.top .nuitb.aab{top:4px;}
     var sg = otherSig();
     if (sg !== SIG) { SIG = sg; CC.hooks.forEach(function(f){ try { f(); } catch (e) {} }); }
     if (firstLoad && CC.me) listenCom();
-    if (!$("msheet").hidden) renderCom();
+    comRefresh();
     var pv = $("ccPriv"); if (pv && !$("lsheet").hidden) pv.innerHTML = privHtml();
     if (CC.me) { migrate(); syncVis(); syncStats(); amiSync(); if (CC.comSync) CC.comSync(); if (CC.autoLink) CC.autoLink(); }
   }
@@ -2482,7 +2487,8 @@ header.top .nuitb.aab{top:4px;}
         var af = !hid && u !== CC.uid && CC.me && CC.taste && !P[u].bulle && !me().bulle ? CC.taste.compare(me().rep || {}, r).pct : null;
         var info = st ? st.vus + ' vu' + (st.vus > 1 ? "s" : "") + ' · ' + st.notes + ' noté' + (st.notes > 1 ? "s" : "") : "🔒 carnet privé";
         return '<button type="button" class="mrow" data-msel="' + esc(u) + '"><b>' + esc(P[u].pseudo) + (u === CC.uid ? " (toi)" : "") + (u !== CC.uid && CC.isAmi(u) ? ' <i class="mrow-f" title="Ami">👫</i>' : "") + '</b><span>' + (af != null ? '<i class="mrow-a">' + af + ' %</i> · ' : "") + info + '</span></button>';
-      }).join("") + '</div>' + (CC.invite && CC.me ? '<div class="plf-b"><button type="button" class="plf-ok" data-invite="1">✉️ Inviter quelqu\'un à se comparer à moi</button></div><p class="sh-note">Ton ami répond à quelques films en deux minutes, sans inscription, et découvre votre affinité.</p>' : "");
+      }).join("") + '</div>' + (CC.invite && CC.me ? '<div class="plf-b"><button type="button" class="plf-ok" data-invite="1">✉️ Inviter quelqu\'un à se comparer à moi</button></div><p class="sh-note">Ton ami répond à quelques films en deux minutes, sans inscription, et découvre votre affinité.</p>' : "") +
+        (CC.me ? '<div class="plf-b"><button type="button" class="plf-ok" data-multiconseil="1">🎬 Conseiller des films à quelqu\'un</button></div><p class="sh-note">À un membre du Ciné-club, ou à un ami qui n\'y est pas : tu choisis les films, il les reçoit.</p>' : "");
     } else {
       var p = P[MSEL], rep = p.rep || {}, ids2 = Object.keys(rep).filter(function(id){ return rep[id] && rep[id].etat; });
       ids2.sort(function(a, b){ return ((rep[b].note10 || 0) - (rep[a].note10 || 0)) || String(rep[a].titre || a).localeCompare(String(rep[b].titre || b), "fr"); });
@@ -2491,6 +2497,7 @@ header.top .nuitb.aab{top:4px;}
       h = '<button type="button" class="plf-no" data-msel="">‹ Tous les membres</button><h3>' + esc(p.pseudo) + '</h3>' +
         (MSEL !== CC.uid && MSEL !== CC.view && !(p.cache && p.cache.rep) ? '<button type="button" class="plf-ok mview" data-mview="' + esc(MSEL) + '">📖 Ouvrir le carnet ' + (/^[aeiouyéèêh]/i.test(p.pseudo) ? "d'" : "de ") + esc(p.pseudo) + '</button>' : "") +
         (CC.view && MSEL === CC.uid ? '<button type="button" class="plf-ok mview" data-mback="1">📖 Revenir à mon carnet</button>' : "") +
+        (MSEL !== CC.uid && CC.me ? '<button type="button" class="plf-no mview" data-multiconseil="' + esc(MSEL) + '">🎬 Lui conseiller des films</button>' : "") +
         amiBtns(MSEL) + hiddenNote(p) +
         profileExtra(MSEL) +
         (CC.admin && MSEL !== CC.uid ? linkHtml(MSEL) : "") +
@@ -2555,7 +2562,25 @@ header.top .nuitb.aab{top:4px;}
   // Avis de recherche : un film dont on a oublié le titre, décrit à tout le monde ; les réponses arrivent comme des conseils.
   function isAvis(x){ return x.type === "avis" || x.type === "avis-rep"; }
   function unreadOf(av){ return Object.keys(MSG).filter(function(k){ var x = MSG[k]; return x.to === CC.uid && !x.lu && isAvis(x) === av && !CC.hidden("msg", x.id, x.from) && (!isAmiMsg(x) || x.type === "ami-dem"); }).length; }
-  function comRefresh(){ if (!$("msheet").hidden) renderCom(); }
+  // Mise à jour en direct : pendant qu'on écrit dans un champ de la fenêtre, on ne la redessine pas (le champ perdrait le curseur et
+  // le clavier se fermerait). Elle se met à jour dès qu'on a fini d'écrire ; ce qui était tapé ailleurs est gardé.
+  var COM_LATE = false, COM_T = null;
+  function comTyping(){
+    var a = document.activeElement, b = $("msheetBody");
+    return !!(a && b && b.contains(a) && /^(TEXTAREA|INPUT|SELECT)$/.test(a.tagName) && a.type !== "checkbox" && a.type !== "radio");
+  }
+  function comRefresh(){
+    if ($("msheet").hidden) return;
+    if (comTyping()) { COM_LATE = true; return; }
+    var kept = {}; Array.prototype.forEach.call($("msheetBody").querySelectorAll("textarea[id], input[id]"), function(f){ if (f.type !== "checkbox" && f.type !== "radio" && f.value) kept[f.id] = f.value; });
+    renderCom();
+    Object.keys(kept).forEach(function(id){ var f = $(id); if (f && f.value !== kept[id]) f.value = kept[id]; });
+  }
+  document.addEventListener("focusout", function(){
+    if (!COM_LATE) return;
+    clearTimeout(COM_T);
+    COM_T = setTimeout(function(){ if (COM_LATE && !comTyping()) comRefresh(); }, 700);
+  });
 
   // Fils de conversation : un par film et par personne.
   function threads(){
@@ -2566,7 +2591,7 @@ header.top .nuitb.aab{top:4px;}
       if (isAvis(x) || isAmiMsg(x)) return;
       if (x.to === "*" && x.from !== CC.uid && (inBulle(x.from) || me().bulle)) return;
       if (CC.hidden("msg", x.id, x.from === CC.uid ? "" : x.from)) return;
-      var key = x.film + "|" + other, t = T[key] = T[key] || { key:key, film:x.film, titre:x.titre, annee:x.annee, other:other, list:[], last:"" };
+      var key = (x.film || "t:" + String(x.titre || "").toLowerCase()) + "|" + other, t = T[key] = T[key] || { key:key, film:x.film, titre:x.titre, annee:x.annee, other:other, list:[], last:"" };
       t.list.push(x); if (String(x.ajout) > t.last) t.last = String(x.ajout);
     });
     return Object.keys(T).map(function(k){ var t = T[k]; t.list.sort(function(a, b){ return String(a.ajout).localeCompare(String(b.ajout)); }); return t; })
@@ -2709,6 +2734,8 @@ header.top .nuitb.aab{top:4px;}
   function avisNote(id, m){ var n = $(id); if (n) n.textContent = m; }
   document.addEventListener("input", function(ev){
     var t = ev.target; if (!t || !t.id) return;
+    if (t.id === "ccMfQ" && SEND && SEND.multi) { SEND.q = t.value; var rb = $("ccMfRes"); if (rb) rb.innerHTML = mfResults(); return; }
+    if (t.id === "ccSendTxt" && SEND) { SEND.mot = t.value; return; }
     if (t.id === "avTxt") { AV.texte = t.value; clearTimeout(AV_T); AV_T = setTimeout(function(){ var b = $("avSugg"); if (b) b.innerHTML = avisSugg(); }, 300); }
     else if (t.id === "avRepT") AV.t = t.value; else if (t.id === "avRepY") AV.y = t.value; else if (t.id === "avRepMot") AV.mot = t.value;
   });
@@ -2754,7 +2781,65 @@ header.top .nuitb.aab{top:4px;}
       return '<button type="button" class="mfilm fil" data-mfilm="' + esc(x.titre) + '"><span>' + esc(txt) + '</span><small>' + esc(ago(x.iso)) + '</small></button>';
     }).join("") + '</div>';
   }
+  function pickRows(ids){
+    var P = CC.profils;
+    return ids.map(function(u){
+      // Son réglage « Qui peut m'envoyer des conseils » : tout le monde, ses amis, ou personne.
+      var bul = inBulle(u) || (P[u].bloques || []).indexOf(CC.uid) >= 0, rc = P[u].recoit || "tous";
+      var ferme = !bul && (rc === "moi" || (rc === "amis" && (P[u].amis || []).indexOf(CC.uid) < 0));
+      var no = bul || ferme, on = SEND.tos.indexOf(u) >= 0;
+      return '<button type="button" class="mrow" role="checkbox" data-sendto="' + esc(u) + '" aria-checked="' + on + '"' + (no ? ' disabled' : '') + '><b>' + esc(P[u].pseudo) + '</b><span>' + (bul ? "préfère rester dans sa bulle" : ferme ? (rc === "amis" ? "reçoit les conseils de ses amis seulement" : "ne reçoit pas de conseils") : on ? "✓ choisi" : "") + '</span></button>';
+    }).join("");
+  }
+  // Conseiller plusieurs films d'un coup : à des membres (un message par film et par personne) et/ou à un ami qui n'a pas de compte
+  // (un message à coller ou à partager). Les films se cherchent dans le catalogue ; un titre hors catalogue peut s'ajouter tel quel.
+  var MF_MAX = 10;
+  function mfResults(){
+    var q = String((SEND && SEND.q) || "").trim(); if (q.length < 2) return "";
+    if (SEND.films.length >= MF_MAX) return '<p class="sh-note">' + MF_MAX + ' films au plus par envoi.</p>';
+    var have = SEND.films.map(function(f){ return f.k; }), r = (CC.searchFilms ? CC.searchFilms(q, 6) : []).filter(function(f){ return have.indexOf(f.id) < 0; });
+    return '<div class="mlist" role="group" aria-label="Films trouvés">' + r.map(function(f){
+      return '<button type="button" class="mfilm" data-mfadd="' + esc(f.id) + '"><span>' + esc(f.t) + (f.y ? ' <small>' + esc(f.y) + '</small>' : "") + (f.d ? ' <small>' + esc(f.d) + '</small>' : "") + '</span><b>＋</b></button>'; }).join("") +
+      (r.length ? "" : '<p class="sh-note">Aucun film du catalogue ne correspond.</p><button type="button" class="mfilm" data-mfraw="1"><span>' + esc(q.slice(0, 80)) + ' <small>hors catalogue : l\'ajouter tel quel</small></span><b>＋</b></button>') + '</div>';
+  }
+  function renderMulti(){
+    var P = CC.profils, ids = Object.keys(P).filter(function(u){ return u !== CC.uid && P[u] && P[u].pseudo && !isBlocked(u); })
+      .sort(function(a, b){ return String(P[a].pseudo).localeCompare(String(P[b].pseudo), "fr"); });
+    var nf = SEND.films.length, nt = SEND.tos.length;
+    return '<h3>Conseiller des films</h3>' + (SEND.done ? '<p class="sh-note ok">' + esc(SEND.done) + '</p>' : "") +
+      '<div class="mh">À qui ?</div>' + (ids.length ? '<div class="mlist" role="group" aria-label="Membres du Ciné-club">' + pickRows(ids) + '</div>' : '<p class="sh-note">Pas encore d\'autre membre.</p>') +
+      '<div class="plf-b"><button type="button" class="chip mfami" data-mfami="1" aria-pressed="' + !!SEND.ami + '">' + (SEND.ami ? "✓ " : "") + '👤 Un ami qui n\'est pas dans le Ciné-club</button></div>' +
+      (SEND.ami ? '<p class="sh-note">Il n\'a pas de compte : tu lui envoies un message prêt à coller (ou à partager) avec la liste des films.</p>' : "") +
+      '<div class="mh">Quels films ?</div>' +
+      (nf ? '<div class="mfchips">' + SEND.films.map(function(f){ return '<span class="mfchip"><span>' + esc(f.t) + (f.y ? ' <small>' + esc(f.y) + '</small>' : "") + '</span><button type="button" data-mfdel="' + esc(f.k) + '" aria-label="Retirer ' + esc(f.t) + '">✕</button></span>'; }).join("") + '</div>' : "") +
+      '<label class="ccl"><span>' + (nf ? "Ajouter un autre film" : "Chercher un film") + '</span><input id="ccMfQ" class="ccin" type="search" autocomplete="off" maxlength="80" placeholder="Le titre, ou le cinéaste" value="' + esc(SEND.q || "") + '"></label>' +
+      '<div id="ccMfRes">' + mfResults() + '</div>' +
+      '<label class="ccl"><span>Un mot (facultatif)</span><textarea id="ccSendTxt" class="ccin" maxlength="200" rows="3" placeholder="Pourquoi ces films ? 200 caractères au plus">' + esc(SEND.mot || "") + '</textarea></label>' +
+      '<div class="plf-b">' + (nt ? '<button type="button" class="plf-ok" id="ccMultiGo"' + (nf ? "" : " disabled") + '>' + (nt > 1 ? "Envoyer à " + nt + " personnes" : "Envoyer à " + esc(pseudoOf(SEND.tos[0]))) + '</button>' : "") +
+        (SEND.ami ? '<button type="button" class="plf-ok" id="ccFriendGo"' + (nf ? "" : " disabled") + '>📤 Message pour mon ami</button>' : "") +
+        '<button type="button" class="plf-no" data-sendno="1">' + (SEND.done ? "Fermer" : "Annuler") + '</button></div>' +
+      (!nt && !SEND.ami ? '<p class="sh-note">Choisis au moins une personne.</p>' : !nf ? '<p class="sh-note">Choisis au moins un film.</p>' : "") +
+      '<p class="sh-note" id="ccSendNote"></p>';
+  }
+  function friendText(){
+    var L = SEND.films.map(function(f){ return "• " + f.t + (f.y ? " (" + f.y + ")" : "") + (f.d ? " — " + f.d : ""); });
+    return "Salut ! " + (L.length > 1 ? "Voici " + L.length + " films que je te conseille" : "Voici un film que je te conseille") + " :\n" + L.join("\n") + (SEND.mot ? "\n« " + SEND.mot + " »" : "") +
+      "\n\nOn en parle sur le Ciné-club : " + location.origin + location.pathname;
+  }
+  function friendShare(btn){
+    SEND.mot = String(($("ccSendTxt") || {}).value || "").trim().slice(0, 200);
+    var txt = friendText(), n = $("ccSendNote");
+    var said = function(m){ if (n) { n.textContent = m; n.className = "sh-note ok"; } };
+    var box = function(){
+      if (!$("ccFriendTxt")) btn.parentNode.insertAdjacentHTML("afterend", '<textarea id="ccFriendTxt" class="ccin" readonly rows="7" aria-label="Message pour ton ami"></textarea>');
+      var ta = $("ccFriendTxt"); ta.value = txt; ta.focus(); ta.select();
+    };
+    if (navigator.share) { navigator.share({ title:"Des films pour toi", text:txt }).then(function(){ said("✓ Message partagé."); }, function(e){ if (!e || e.name !== "AbortError") { box(); said("Copie le message ci-dessous."); } }); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function(){ said("✓ Message copié : colle-le dans une conversation avec ton ami."); }, function(){ box(); said("Copie le message ci-dessous."); }); return; }
+    box(); said("Copie le message ci-dessous.");
+  }
   function renderSend(){
+    if (SEND.multi) return renderMulti();
     var P = CC.profils, ids = Object.keys(P).filter(function(u){ return u !== CC.uid && P[u] && P[u].pseudo && !isBlocked(u); })
       .sort(function(a, b){ return String(P[a].pseudo).localeCompare(String(P[b].pseudo), "fr"); });
     var ok = SEND.pub || SEND.tos.length;
@@ -2763,13 +2848,7 @@ header.top .nuitb.aab{top:4px;}
       '<button type="button" class="chip" role="radio" data-aud="some" aria-checked="' + !SEND.pub + '" aria-pressed="' + !SEND.pub + '">👤 À certaines personnes</button></div>' +
       '<p class="sh-note">' + (SEND.pub ? "Le conseil apparaît dans le fil de tous les membres." : "Les personnes choisies le reçoivent dans « Pour moi ». Il reste visible dans le fil des autres membres.") + '</p>' +
       (SEND.pub ? "" : !ids.length ? '<p class="sh-note">Pas encore d\'autre membre. Envoie le lien de la page à un ami pour qu\'il te rejoigne.</p>' :
-      '<div class="mlist" role="group" aria-label="Personnes choisies">' + ids.map(function(u){
-        // Son réglage « Qui peut m'envoyer des conseils » : tout le monde, ses amis, ou personne.
-        var bul = inBulle(u) || (P[u].bloques || []).indexOf(CC.uid) >= 0, rc = P[u].recoit || "tous";
-        var ferme = !bul && (rc === "moi" || (rc === "amis" && (P[u].amis || []).indexOf(CC.uid) < 0));
-        var no = bul || ferme, on = SEND.tos.indexOf(u) >= 0;
-        return '<button type="button" class="mrow" role="checkbox" data-sendto="' + esc(u) + '" aria-checked="' + on + '"' + (no ? ' disabled' : '') + '><b>' + esc(P[u].pseudo) + '</b><span>' + (bul ? "préfère rester dans sa bulle" : ferme ? (rc === "amis" ? "reçoit les conseils de ses amis seulement" : "ne reçoit pas de conseils") : on ? "✓ choisi" : "") + '</span></button>';
-      }).join("") + '</div>') +
+      '<div class="mlist" role="group" aria-label="Personnes choisies">' + pickRows(ids) + '</div>') +
       '<label class="ccl"><span>Un mot (facultatif)</span><textarea id="ccSendTxt" class="ccin" maxlength="200" rows="3" placeholder="Pourquoi ce film ? 200 caractères au plus">' + esc(SEND.mot || "") + '</textarea></label>' +
       '<div class="plf-b"><button type="button" class="plf-ok" id="ccSendGo"' + (ok ? "" : " disabled") + '>' + (SEND.pub ? "Conseiller à tout le monde" : SEND.tos.length > 1 ? "Envoyer à " + SEND.tos.length + " personnes" : "Envoyer le conseil") + '</button><button type="button" class="plf-no" data-sendno="1">Annuler</button></div>' +
       '<p class="sh-note" id="ccSendNote"></p>';
@@ -2811,7 +2890,7 @@ header.top .nuitb.aab{top:4px;}
     }).join("") + '</div><p class="sh-note">Des films qu\'aucun de vous n\'a vus. Le chiffre est l\'estimation du site pour chacun, sur 10.</p>';
   }
   function renderCom(){
-    var h;
+    var h; COM_LATE = false;
     if (SEND && !SEND.reply) h = renderSend();
     else if (REPORT) h = renderReport();
     else {
@@ -2904,6 +2983,41 @@ header.top .nuitb.aab{top:4px;}
     var ct = t.closest("[data-ctab]"); if (ct) { TAB = ct.dataset.ctab; MSEL = ""; renderCom(); return; }
     var so = t.closest("[data-soi]"); if (so && !so.disabled) { var u1 = so.dataset.soi, k1 = SOI.indexOf(u1); if (k1 >= 0) SOI.splice(k1, 1); else SOI.push(u1); renderCom(); return; }
     var iv = t.closest("[data-invite]"); if (iv && CC.invite) { CC.invite(iv); return; }
+    var mc = t.closest("[data-multiconseil]");
+    if (mc) { var who0 = mc.dataset.multiconseil; SEND = { multi:true, films:[], tos:who0 && who0 !== "1" ? [who0] : [], ami:false, mot:"", q:"", done:"" }; REPORT = null; renderCom(); $("msheet").scrollTop = 0; return; }
+    if (SEND && SEND.multi) {
+      var mfa = t.closest("[data-mfadd]");
+      if (mfa) {
+        var fi = CC.filmInfo ? CC.filmInfo(mfa.dataset.mfadd) : null;
+        if (fi && SEND.films.length < MF_MAX && !SEND.films.some(function(f){ return f.k === mfa.dataset.mfadd; })) SEND.films.push({ k:mfa.dataset.mfadd, id:mfa.dataset.mfadd, t:fi.t, y:fi.y || "", d:fi.d || "" });
+        SEND.q = ""; SEND.done = ""; SEND.mot = ($("ccSendTxt") || {}).value || SEND.mot; renderCom(); var qi = $("ccMfQ"); if (qi) qi.focus(); return;
+      }
+      if (t.closest("[data-mfraw]")) {
+        var tt = String(SEND.q || "").trim().slice(0, 80), kk = "t:" + norm(tt);
+        if (tt && SEND.films.length < MF_MAX && !SEND.films.some(function(f){ return f.k === kk; })) SEND.films.push({ k:kk, id:"", t:tt, y:"", d:"" });
+        SEND.q = ""; SEND.done = ""; SEND.mot = ($("ccSendTxt") || {}).value || SEND.mot; renderCom(); var qj = $("ccMfQ"); if (qj) qj.focus(); return;
+      }
+      var mfd = t.closest("[data-mfdel]");
+      if (mfd) { SEND.films = SEND.films.filter(function(f){ return f.k !== mfd.dataset.mfdel; }); SEND.mot = ($("ccSendTxt") || {}).value || SEND.mot; renderCom(); return; }
+      if (t.closest("[data-mfami]")) { SEND.ami = !SEND.ami; SEND.mot = ($("ccSendTxt") || {}).value || SEND.mot; renderCom(); return; }
+      var fg = t.closest("#ccFriendGo"); if (fg) { friendShare(fg); return; }
+      if (t.closest("#ccMultiGo")) {
+        var mot2 = String(($("ccSendTxt") || {}).value || "").trim().slice(0, 200), sn2 = $("ccSendNote"), go2 = $("ccMultiGo"); SEND.mot = mot2;
+        if (!SEND.films.length || !SEND.tos.length) return;
+        go2.disabled = true; sn2.textContent = "Envoi…";
+        var nbf = SEND.films.length, per = SEND.tos.map(function(u){
+          return Promise.all(SEND.films.map(function(f){ return sendMsg(u, f.id, f.t, f.y, mot2, "conseil"); })).then(function(){ return { u:u, ok:true }; }, function(e){ return { u:u, ok:false, e:e }; });
+        });
+        Promise.all(per).then(function(rs){
+          var ok = rs.filter(function(r){ return r.ok; }).map(function(r){ return pseudoOf(r.u); }), ko = rs.filter(function(r){ return !r.ok; });
+          SEND.tos = ko.map(function(r){ return r.u; });
+          SEND.done = ok.length ? nbf + " film" + (nbf > 1 ? "s" : "") + " conseillé" + (nbf > 1 ? "s" : "") + " à " + ok.join(", ") + "." : "";
+          renderCom(); $("msheet").scrollTop = 0;
+          if (ko.length) { var sn3 = $("ccSendNote"); if (sn3) { sn3.className = "sh-note err"; sn3.textContent = (ko[0].e && ko[0].e.code === "permission-denied" ? "Pas envoyé à " + ko.map(function(r){ return pseudoOf(r.u); }).join(", ") + " : cette personne préfère rester dans sa bulle, ou les nouvelles règles de la base ne sont pas encore publiées." : "Pas envoyé à " + ko.map(function(r){ return pseudoOf(r.u); }).join(", ") + ", réessaie dans un instant."); } }
+        });
+        return;
+      }
+    }
     if (t.closest("[data-ccimport]")) { sheetOpen(""); if (CC.openImport) CC.openImport(); return; }
     var cs = t.closest("[data-cconseil]"); if (cs) { CC.sendFilm(cs.dataset.cconseil); return; }
     var au = t.closest("[data-aud]"); if (au && SEND) { SEND.mot = ($("ccSendTxt") || {}).value || SEND.mot; SEND.pub = au.dataset.aud === "pub"; renderCom(); return; }
@@ -3778,7 +3892,19 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
 
   // Les autres membres qui ont répondu pour ce film (leur note, ou vu / pas vu).
   function ccSendBtn(f){ return window.CC && CC.me && !GUEST ? '<button type="button" class="chip cc-send" data-cconseil="' + esc(f.id) + '">📣 Le conseiller…</button>' : ""; }
-  if (window.CC) CC.filmInfo = function(id){ var f = films[id]; return f ? { t:f.t, y:f.y } : null; };
+  if (window.CC) CC.filmInfo = function(id){ var f = films[id]; return f ? { t:f.t, y:f.y, d:f.d || "" } : null; };
+  // Choisir des films à conseiller : le titre (sans accents ni article) ou le cinéaste, les plus proches d'abord.
+  if (window.CC) CC.searchFilms = function(q, n){
+    var k = tkey(q), raw = norm(q).replace(/\s+/g, " ").trim(); if (raw.length < 2) return [];
+    var out = [];
+    Object.keys(films).forEach(function(id){
+      var f = films[id]; if (!f || !f.t) return;
+      var tk = tkey(f.t), dn = norm(f.d || "");
+      var sc = tk === k ? 100 : tk.indexOf(k) === 0 ? 80 : k && tk.indexOf(k) >= 0 ? 60 : raw.length >= 3 && (" " + dn).indexOf(" " + raw) >= 0 ? 30 : /^[0-9]{4}$/.test(raw) && +f.y === +raw ? 20 : 0;
+      if (sc) out.push({ id:id, t:f.t, y:f.y, d:f.d || "", sc:sc + (f.e || 0) / 100 });
+    });
+    return out.sort(function(a, b){ return b.sc - a.sc; }).slice(0, n || 8);
+  };
   // Avis de recherche : les films du catalogue qui ressemblent à ce que la personne raconte.
   var CLUE_STOP = "dans avec pour film films serie series dont elle elles etait etaient avait avaient plus comme mais tout tous toute tres cette leur leurs quand alors apres avant entre sans sous souviens souvient rappelle rappelais personnage personnages histoire scene scenes jeune jeunes femme homme hommes femmes enfant enfants quelqu chose choses vers fois aussi encore deja bien vraiment peut etre pense crois sais savoir titre annee annees vieux ancien episode documentaire".split(" ");
   if (window.CC) CC.findByClues = function(text){
@@ -6530,14 +6656,15 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   var COMS = {}, comCol = null, OPEN_COM = "", NOM_KEY = "carnetNomV1" + CCK;
   function comsHtml(f){
     var all = (COMS[f.id] || []).filter(function(c){ return !(window.CC && CC.hidden && CC.hidden("com", c.id, c.uid)); });
-    var l = all.slice(-3), more = all.length - l.length, mine = ROLE === "proprio" && !GUEST && CCA();
+    var mine = ROLE === "proprio" && !GUEST && CCA();
     var pend = ROLE === "lecteur" ? ENVOI.filter(function(x){ return x.kind === "com" && x.id === f.id; }) : [];
-    if (!l.length && !pend.length) return "";
-    return '<div class="cmts">' + (more > 0 ? '<div class="cmt-more">💬 ' + more + ' commentaire' + (more > 1 ? "s" : "") + ' plus ancien' + (more > 1 ? "s" : "") + '</div>' : "") +
-      l.map(function(c){ var cn = (window.CC && c.uid && CC.profils[c.uid] && CC.profils[c.uid].pseudo) || c.nom || c.prenom; return '<div class="cmt"><span class="cmt-t"><b>' + esc(cn) + '</b> ' + esc(c.texte) + '</span>' +
+    if (!all.length && !pend.length) return "";
+    // Tous les commentaires, en entier (plus de coupure ni de « plus anciens ») : un 💬, le nom, puis le texte entre guillemets.
+    return '<div class="cmts" role="list" aria-label="Commentaires sur ' + esc(f.t) + '">' +
+      all.map(function(c){ var cn = (window.CC && c.uid && CC.profils[c.uid] && CC.profils[c.uid].pseudo) || c.nom || c.prenom; return '<div class="cmt" role="listitem"><span class="cmt-t"><span aria-hidden="true">💬</span> <b>' + esc(cn) + '</b> <span class="cmt-q">« ' + esc(c.texte) + ' »</span></span>' +
         (window.CC && CC.me && c.uid && c.uid !== CC.uid ? '<button type="button" class="ccflag" data-report="com|' + esc(c.id) + '|' + esc(c.uid) + '" data-extrait="' + esc(c.texte) + '" aria-label="Signaler ce commentaire" title="Signaler">⚑</button>' : "") +
         (mine || (window.CC && CC.uid && c.uid === CC.uid) ? '<button type="button" class="cmt-x" data-cdel="' + esc(c.id) + '" aria-label="Supprimer ce commentaire" title="Supprimer">✕</button>' : "") + '</div>'; }).join("") +
-      pend.map(function(x){ return '<div class="cmt wait"><span class="cmt-t"><b>' + esc(x.nom) + '</b> ' + esc(x.com) + '</span><small>à valider</small></div>'; }).join("") + '</div>';
+      pend.map(function(x){ return '<div class="cmt wait" role="listitem"><span class="cmt-t"><span aria-hidden="true">💬</span> <b>' + esc(x.nom) + '</b> <span class="cmt-q">« ' + esc(x.com) + ' »</span></span><small>à valider</small></div>'; }).join("") + '</div>';
   }
   function comForm(f){
     if (OPEN_COM !== f.sid + "|" + f.id) return "";
@@ -6577,6 +6704,28 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       OPEN_COM = ""; refreshFilm(id); setStatus("Commentaire ajouté");
     }, function(e){ if (e && e.code === "invalid_argument") { denied(); viaForm(); } else setStatus("Commentaire pas enregistré, réessaie dans un instant.", true); });
   }
+  // Une mise à jour venue d'un autre membre ne redessine pas la liste pendant qu'on écrit (commentaire, mot, prénom) :
+  // le champ perdrait le curseur. La liste se met à jour dès qu'on a fini.
+  var LIVE_LATE = false;
+  function typingMain(){ var a = document.activeElement; return !!(a && a.closest && a.closest("#main") && /^(INPUT|TEXTAREA)$/.test(a.tagName) && /(^| )(c-in|c-nom|pm-in|np-in)( |$)/.test(a.className)); }
+  function renderLive(){
+    if (typingMain()) { LIVE_LATE = true; return; }
+    LIVE_LATE = false;
+    // Un formulaire de commentaire resté ouvert garde ce qui y était écrit.
+    var kept = {}; Array.prototype.forEach.call(document.querySelectorAll("#main .film .cform"), function(fm){
+      var row = fm.closest(".film"), c = fm.querySelector(".c-in"), n = fm.querySelector(".c-nom"), s = fm.querySelector(".c-who");
+      if (row && c) kept[row.dataset.id] = { c:c.value, n:n ? n.value : "", s:s ? s.value : "" };
+    });
+    var anc = anchors(null); renderAll(); restore(anc);
+    Object.keys(kept).forEach(function(id){
+      var row = document.querySelector('#main .film[data-id="' + CSS.escape(id) + '"]'), fm = row && row.querySelector(".cform"); if (!fm) return;
+      var c = fm.querySelector(".c-in"), n = fm.querySelector(".c-nom"), s = fm.querySelector(".c-who");
+      if (c && kept[id].c) c.value = kept[id].c;
+      if (n && kept[id].n) n.value = kept[id].n;
+      if (s && kept[id].s && Array.prototype.some.call(s.options, function(o){ return o.value === kept[id].s; })) s.value = kept[id].s;
+    });
+  }
+  document.addEventListener("focusout", function(){ if (LIVE_LATE) setTimeout(function(){ if (LIVE_LATE && !typingMain()) renderLive(); }, 700); });
   function toast(msg){ var t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(TOAST_T); TOAST_T = setTimeout(function(){ t.hidden = true; }, 5200); }
   // Une nouvelle personne conseille un film : on crée sa playlist (si elle n'existe pas), puis on y ajoute le film.
   var NEWP = "";
@@ -8241,7 +8390,10 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       if (x.fiches) {
         Object.keys(x.fiches).forEach(function(id){
           // Les compléments apportent les champs absents ; Firebase garde la priorité, même pour une valeur vide.
-          FICHE[id] = d.id === "fiches-complements" ? Object.assign({}, x.fiches[id], FICHE[id] || {}) : Object.assign({}, FICHE[id] || {}, x.fiches[id]);
+          // Deux exceptions : un résumé vide ne remplace jamais un résumé existant, et les « corrections » (dernier document) passent devant la base.
+          var prev = FICHE[id] || {};
+          FICHE[id] = d.id === "fiches-complements" ? Object.assign({}, x.fiches[id], prev) : Object.assign({}, prev, x.fiches[id]);
+          if (!FICHE[id].p && prev.p) FICHE[id].p = prev.p;
         });
         if (x.envies) envs = x.envies;
         if (x.familles) fams = x.familles;
@@ -8321,13 +8473,9 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       else if (s.auto === "conseils") { if (s.prenom) PEOPLE.push({ id:String(s.prenom), label:s.titre || String(s.prenom), sid:s.id }); }
       else if (s.auto) { s.pool = s.films; AUTO[s.auto] = 1; }
     });
-    // Description d'un film : sa fiche, sinon la première note descriptive d'une autre section (hors « Pour toi »).
+    // Description d'un film : son résumé (fiche). La petite note d'une liste ne sert JAMAIS de résumé : elle s'affiche dessous (idées 19 et 20 du 1er décembre).
     DESC = {};
     Object.keys(FICHE).forEach(function(id){ if (FICHE[id].p) DESC[id] = FICHE[id].p; });
-    sections.forEach(function(s){
-      if (s.auto || s.id === "s00-pour-toi") return;
-      s.films.forEach(function(f){ var r = f.r || ""; if (!DESC[f.id] && r.length >= 45 && r.indexOf("Dans ton historique MUBI") !== 0) DESC[f.id] = r; });
-    });
     renderAll();
     if (!skyEl.hidden) { skyMembers(); skyModel(); skySchedule(); }
     if (typeof PEND !== "undefined" && Object.keys(PEND).length && col) resendPend();
@@ -8443,7 +8591,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       var nb = ENVOI.length;
       ENVOI = ENVOI.filter(function(x){ return x.kind !== "com" || !(next[x.id] || []).some(function(c){ return c.texte === x.com; }); });
       if (ENVOI.length !== nb) { keepEnvoi(); renderEnv(); }
-      var anc = anchors(null); renderAll(); restore(anc);
+      renderLive();
       if (window.CC && CC.comSync) CC.comSync();
     }
     comCol.limit(2000).onSnapshot(function(snap){
@@ -8495,7 +8643,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       });
       var changed = propSig(next) !== propSig(PROPS);
       PROPS = next;
-      if (changed) { var anc = anchors(null); renderAll(); restore(anc); }
+      if (changed) renderLive();
     }, function(e){ if (window.CC && CC.uid) loadErr("les propositions", e); });
     listCol.limit(1000).onSnapshot(function(snap){
       var next = {};
@@ -8531,6 +8679,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       });
       // Nouvelles listes qui n'existent pas encore dans la base.
       Object.keys(S).forEach(function(id){ if (!seen[id] && S[id].titre) out.push({ id:id, data:function(){ return JSON.parse(JSON.stringify(S[id])); } }); });
+      // Corrections de fiches (mouvement, pays…) : elles passent devant la base, qui garde sinon la priorité.
+      if (COMP.corrections) out.push({ id:"fiches-corrections", data:function(){ return { fiches:COMP.corrections }; } });
       return out;
     }
     // Films ajoutés directement par les membres (collection « ajouts ») : une liste de plus, « Films ajoutés par les membres ».
