@@ -416,3 +416,27 @@ Idées de la liste de Licia du 5 décembre, ajoutées dans `complements.json`. L
 - Un film des compléments déjà présent dans la base sous un autre identifiant prend l'identifiant de la base (pas de doublon).
 
 Vérifié par `tests/cineclub_catalogue.py`.
+
+## 8 décembre 2026 : quatre thèmes, musique acoustique, K-drama et Korean Boys Love, séries
+
+Notes de Licia du 8 décembre (partie rapide), dans `complements.json`. Les films ajoutés ont été vérifiés sur TMDB
+(identifiant, année, durée, pays, cinéaste, affiche) ; la clé `tmdb` des compléments donne le bon film ou la bonne série
+pour les images et « Où le voir ».
+
+| Liste | Films | Ajoutés |
+|---|---|---|
+| `s63-second-degre` Humour au second degré | 24 | Y a-t-il un pilote dans l'avion ?, La Cité de la peur, La Classe américaine, Kung Fury, The Rocky Horror Picture Show, Priscilla folle du désert, The Room |
+| `s64-desert` Dans le désert | 20 | Gerry, El Topo, Fata Morgana, Bagdad Café |
+| `s65-policier` Policiers et enquêtes | 35 | aucun (films du catalogue) |
+| `s66-surnaturel` Surnaturel | 38 | aucun (films du catalogue) |
+| Musique de film › Musique acoustique | 11 | — |
+
+- Courants : « K-drama » et « Korean Boys Love (KBL) » rejoignent « Cinéma d'Asie » (clé `mouvements_ajouts`).
+  K-drama : My Mister, Reply 1988, Signal, Kingdom, Squid Game, Move to Heaven, Crash Landing on You, Nevertheless.
+  KBL : Semantic Error, Unintentional Love Story, Light on Me, The 8th Sense. Ils sont aussi dans « Cinéma coréen ».
+- Séries : Blade Runner 2099 (2026), La Quatrième Dimension (1959, noir et blanc) et La Cinquième Dimension (1985, couleur).
+- Clé `ajouts_masques` : trois ajouts des membres ne s'affichent plus : `the-eight-sense-2023` (doublon de
+  `film-2023`), `la-quatrieme-dimension-sans-annee` (reconnu comme un court métrage de 1936) et
+  `the-twilight-zone-sans-annee` (reconnu comme un épisode spécial de Noël). Ils restent dans la base Firebase.
+
+Vérifié par `tests/cineclub_fiches.py` et `tests/cineclub_notes_8_decembre.py`.

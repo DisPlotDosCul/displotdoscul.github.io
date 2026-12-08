@@ -994,7 +994,17 @@
   "Changer de langue": "ভাষা বদলাও",
   "Retour": "ফেরো",
   "Mes meilleures suggestions": "আমার সেরা প্রস্তাব",
-  "Tous les films que tu n'as pas encore vus, du 10/10 estimé au plus bas.": "এখনও না-দেখা সব ছবি, অনুমিত ১০/১০ থেকে সবচেয়ে কম পর্যন্ত।"
+  "Tous les films que tu n'as pas encore vus, du 10/10 estimé au plus bas.": "এখনও না-দেখা সব ছবি, অনুমিত ১০/১০ থেকে সবচেয়ে কম পর্যন্ত।",
+  "+ À voir": "+ আমার তালিকা",
+  "✓ À voir": "✓ আমার তালিকা",
+  "Ma liste à voir, mes notes": "আমার তালিকা, আমার রেটিং",
+  "Mes notes, ma liste à voir et mes stats": "আমার রেটিং, আমার তালিকা আর আমার পরিসংখ্যান",
+  "Ta liste à voir est vide. Clique sur « + À voir » sous un film pour le mettre de côté ici.": "তোমার তালিকা খালি। কোনো ছবির নিচে «+ আমার তালিকা» চাপলে সেটা এখানে রাখা থাকবে।",
+  "Retirer de ma liste à voir": "আমার তালিকা থেকে সরাও",
+  "Ajouter à ma liste à voir": "আমার তালিকায় যোগ করো",
+  "Dans ma liste à voir": "আমার তালিকায়",
+  ": ajouté à ma liste à voir": ": আমার তালিকায় যোগ হলো",
+  ": retiré de ma liste à voir": ": আমার তালিকা থেকে সরানো হলো"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} উত্তর দেওয়া",

@@ -994,7 +994,17 @@
   "Changer de langue": "غيّر اللغة",
   "Retour": "رجوع",
   "Mes meilleures suggestions": "أفضل اقتراحاتي",
-  "Tous les films que tu n'as pas encore vus, du 10/10 estimé au plus bas.": "كل الأفلام التي لم تشاهدها بعد، من التقدير 10/10 إلى الأدنى."
+  "Tous les films que tu n'as pas encore vus, du 10/10 estimé au plus bas.": "كل الأفلام التي لم تشاهدها بعد، من التقدير 10/10 إلى الأدنى.",
+  "+ À voir": "+ قائمتي",
+  "✓ À voir": "✓ قائمتي",
+  "Ma liste à voir, mes notes": "قائمتي، تقييماتي",
+  "Mes notes, ma liste à voir et mes stats": "تقييماتي وقائمتي وإحصاءاتي",
+  "Ta liste à voir est vide. Clique sur « + À voir » sous un film pour le mettre de côté ici.": "قائمتك فارغة. انقر «+ قائمتي» تحت أي فيلم لتحتفظ به هنا.",
+  "Retirer de ma liste à voir": "أزل من قائمتي",
+  "Ajouter à ma liste à voir": "أضف إلى قائمتي",
+  "Dans ma liste à voir": "في قائمتي",
+  ": ajouté à ma liste à voir": ": أُضيف إلى قائمتي",
+  ": retiré de ma liste à voir": ": أُزيل من قائمتي"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} مُجاب",

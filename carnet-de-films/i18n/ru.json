@@ -994,7 +994,17 @@
   "Changer de langue": "Сменить язык",
   "Retour": "Назад",
   "Mes meilleures suggestions": "Мои лучшие предложения",
-  "Tous les films que tu n'as pas encore vus, du 10/10 estimé au plus bas.": "Все фильмы, которые ты ещё не видел(а), от прогноза 10/10 до самого низкого."
+  "Tous les films que tu n'as pas encore vus, du 10/10 estimé au plus bas.": "Все фильмы, которые ты ещё не видел(а), от прогноза 10/10 до самого низкого.",
+  "+ À voir": "+ Мой список",
+  "✓ À voir": "✓ Мой список",
+  "Ma liste à voir, mes notes": "Мой список, мои оценки",
+  "Mes notes, ma liste à voir et mes stats": "Мои оценки, мой список и моя статистика",
+  "Ta liste à voir est vide. Clique sur « + À voir » sous un film pour le mettre de côté ici.": "Твой список пуст. Нажми «+ Мой список» под фильмом, чтобы отложить его сюда.",
+  "Retirer de ma liste à voir": "Убрать из моего списка",
+  "Ajouter à ma liste à voir": "Добавить в мой список",
+  "Dans ma liste à voir": "В моём списке",
+  ": ajouté à ma liste à voir": ": добавлен в мой список",
+  ": retiré de ma liste à voir": ": убран из моего списка"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} отвечено",

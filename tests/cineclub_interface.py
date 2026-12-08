@@ -48,14 +48,17 @@ def run():
             ready(page)
             assert page.evaluate("CC.auth.languageCode") == "fr"
             assert page.locator('label[for="q"]').is_hidden(), "l'aide au-dessus de la recherche est retirée"
-            assert page.locator(".nbulbs i").count() == 13
+            assert page.locator(".nbulbs i").count() == 7  # 8 décembre : sept ampoules partout
             assert page.locator(".nbulbs .dead").count() == 1
             assert page.locator("#ccRanger").is_hidden(), "Le rangement reste réservé à l'administratrice"
             if device == "telephone":
                 # Communauté et Mon compte sur une rangée ; dessous, « Autres façons de choisir » ouvre Express, Boussole,
                 # Dérive et Ciel, chacun avec une phrase d'explication (12 novembre) ; chaque libellé tient sur une ligne.
-                account = [page.locator(f"#{bid}").bounding_box() for bid in ("ccMbr", "ccMe")]
+                # 8 décembre (notes 45-46) : Communauté, Quoi de neuf et Mon carnet ensemble ; Mon compte à côté des Réglages.
+                account = [page.locator(f"#{bid}").bounding_box() for bid in ("ccMbr", "ccCarnet")]
                 assert len({round(box["y"]) for box in account}) == 1, account
+                compte = [page.locator(f"#{bid}").bounding_box() for bid in ("ccMe", "aab")]
+                assert len({round(box["y"]) for box in compte}) == 1 and compte[0]["x"] + compte[0]["width"] <= compte[1]["x"], compte
                 assert page.locator("#ccMore").is_hidden() and page.locator("#ccMoreB").bounding_box()["y"] > account[0]["y"]
                 open_more(page)
                 exploration = [page.locator(f"#{bid}").bounding_box() for bid in ("ccQuiz", "skyToggle", "drToggle")]

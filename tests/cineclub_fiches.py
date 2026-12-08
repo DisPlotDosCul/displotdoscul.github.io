@@ -126,8 +126,13 @@ def browser_checks():
             page.wait_for_function("document.querySelector('#main .film:not(.lz) .t')?.textContent === 'A History of Violence'")
             row.locator('[data-a="vu"]').click()
             row = page.locator('#main .film[data-id="a-history-of-violence-2005"]')
-            row.locator('[data-n="9"]').click()
+            # 8 décembre (note 25) : le bord droit d'une étoile donne la note entière, le reste de l'étoile les dixièmes.
+            row.locator('[data-n="9"]').click(position={"x": 24, "y": 12})
             page.wait_for_function("__fixture.profils['test-membre'].rep['a-history-of-violence-2005'].note10 === 9")
+            row = page.locator('#main .film[data-id="a-history-of-violence-2005"]')
+            row.locator('[data-n="8"]').click(position={"x": 11, "y": 12})
+            page.wait_for_function("__fixture.profils['test-membre'].rep['a-history-of-violence-2005'].note10 === 7.4")
+            assert page.locator('#main .film[data-id="a-history-of-violence-2005"] .stars button.part').count() == 1
             assert page.evaluate("__fixtureWrites.every(w => w.collection === 'profils' && w.id === 'test-membre')")
             assert_no_overflow(page)
 

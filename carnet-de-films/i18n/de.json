@@ -994,7 +994,17 @@
   "Changer de langue": "Sprache wechseln",
   "Retour": "Zurück",
   "Mes meilleures suggestions": "Meine besten Vorschläge",
-  "Tous les films que tu n'as pas encore vus, du 10/10 estimé au plus bas.": "Alle Filme, die du noch nicht gesehen hast, von geschätzten 10/10 bis zum niedrigsten Wert."
+  "Tous les films que tu n'as pas encore vus, du 10/10 estimé au plus bas.": "Alle Filme, die du noch nicht gesehen hast, von geschätzten 10/10 bis zum niedrigsten Wert.",
+  "+ À voir": "+ Meine Liste",
+  "✓ À voir": "✓ Meine Liste",
+  "Ma liste à voir, mes notes": "Meine Liste, meine Bewertungen",
+  "Mes notes, ma liste à voir et mes stats": "Meine Bewertungen, meine Liste und meine Statistik",
+  "Ta liste à voir est vide. Clique sur « + À voir » sous un film pour le mettre de côté ici.": "Deine Liste ist leer. Klicke unter einem Film auf „+ Meine Liste“, um ihn hier aufzuheben.",
+  "Retirer de ma liste à voir": "Von meiner Liste entfernen",
+  "Ajouter à ma liste à voir": "Zu meiner Liste hinzufügen",
+  "Dans ma liste à voir": "In meiner Liste",
+  ": ajouté à ma liste à voir": ": zu meiner Liste hinzugefügt",
+  ": retiré de ma liste à voir": ": von meiner Liste entfernt"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} beantwortet",
