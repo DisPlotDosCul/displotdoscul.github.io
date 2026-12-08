@@ -4455,7 +4455,16 @@ header.top #ccMe.acctb.ico::before{content:"👤";font-size:19px;line-height:1;}
     return OUV_P[id];
   }
   // Les plateformes du membre connecté (Mon compte) passent en premier, marquées d'un ✓, avec une phrase quand le film est dans son abonnement.
-  function ouvInner(r){
+  // 8 décembre : pour qui a coché Stremio dans Mon compte, un lien qui cherche le film dans Stremio (TMDB ne connaît pas Stremio).
+  function ouvStremio(id){
+    var f = films[id]; if (!f || !(window.CC && CC.pfMine && CC.pfMine("Stremio"))) return "";
+    var q = String(f.t || "").replace(/\s*\((série|série, \d{4})\)$/, "");
+    return '<div class="ouv-g"><b>Avec Stremio</b><a class="ouv-p mine" href="https://web.stremio.com/#/search?search=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">▶ Chercher « ' + esc(q) + ' » dans Stremio</a></div>';
+  }
+  function ouvInner(r, id){
+    var st = id ? ouvStremio(id) : "";
+    if (st && r && !r.none && !r.groups.length) return st + '<p class="fimg-n">Sur aucune autre plateforme en France pour l\'instant.</p>';
+    if (st && r && r.none) return st;
     if (!r) return '<p class="fimg-n">La recherche ne répond pas, réessaie dans un instant.</p>';
     if (r.none) return '<p class="fimg-n">Film introuvable sur TMDB.</p>';
     if (!r.groups.length) return '<p class="fimg-n">Sur aucune plateforme en France pour l\'instant (cinémathèque, médiathèque ou DVD).</p>';
@@ -4466,11 +4475,11 @@ header.top #ccMe.acctb.ico::before{content:"👤";font-size:19px;line-height:1;}
       if (g[0] !== "Location" && g[0] !== "Achat") l.forEach(function(x){ if (x.m && now.indexOf(x.p.n) < 0) now.push(x.p.n); });
       return '<div class="ouv-g"><b>' + esc(g[0]) + '</b>' + l.map(function(x){
         return '<a class="ouv-p' + (x.m ? " mine" : "") + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + (x.p.logo ? '<img src="https://image.tmdb.org/t/p/w92' + esc(x.p.logo) + '" alt="" loading="lazy">' : "") + (x.m ? "✓ " : "") + esc(x.p.n) + '</a>'; }).join("") + '</div>'; }).join("");
-    return (now.length ? '<p class="ouv-mine">✓ Tu peux le regarder sur ' + esc(now.join(", ")) + '</p>' : "") + out +
+    return (now.length ? '<p class="ouv-mine">✓ Tu peux le regarder sur ' + esc(now.join(", ")) + '</p>' : "") + out + st +
       '<a class="fimg-s" href="' + esc(href) + '" target="_blank" rel="noopener" title="Données JustWatch, via TMDB">En France · source : JustWatch</a>';
   }
   if (window.CC) { CC.ouvInfo = ouvFetch; CC.ouvCached = ouvFresh; }
-  function ouvBoxHtml(id){ var c = ouvFresh(id); return '<div class="ouv" data-ouvbox="' + esc(id) + '" aria-live="polite">' + (c ? ouvInner(c) : '<p class="fimg-n">Recherche des plateformes…</p>') + '</div>'; }
+  function ouvBoxHtml(id){ var c = ouvFresh(id); return '<div class="ouv" data-ouvbox="' + esc(id) + '" aria-live="polite">' + (c ? ouvInner(c, id) : '<p class="fimg-n">Recherche des plateformes…</p>') + '</div>'; }
   function ouvBtn(id, t){ return '<button type="button" class="fimg-b" data-ouv="' + esc(id) + '" aria-expanded="' + !!OUV_OPEN[id] + '" aria-label="Où voir ' + esc(t || "") + '">📺 ' + (OUV_OPEN[id] ? "Masquer où le voir" : "Où le voir") + '</button>' + (OUV_OPEN[id] ? ouvBoxHtml(id) : ""); }
   document.addEventListener("click", function(ev){
     var t = ev.target.closest && ev.target.closest("[data-ouv]"); if (!t) return;
@@ -4479,7 +4488,7 @@ header.top #ccMe.acctb.ico::before{content:"👤";font-size:19px;line-height:1;}
     var box = t.nextElementSibling && t.nextElementSibling.classList.contains("ouv") ? t.nextElementSibling : null;
     if (!OUV_OPEN[id]) { if (box) box.remove(); return; }
     if (!box) { t.insertAdjacentHTML("afterend", ouvBoxHtml(id)); box = t.nextElementSibling; }
-    if (!ouvFresh(id)) ouvFetch(id).then(function(r){ document.querySelectorAll('.ouv[data-ouvbox="' + CSS.escape(id) + '"]').forEach(function(b){ b.innerHTML = ouvInner(r); }); });
+    if (!ouvFresh(id)) ouvFetch(id).then(function(r){ document.querySelectorAll('.ouv[data-ouvbox="' + CSS.escape(id) + '"]').forEach(function(b){ b.innerHTML = ouvInner(r, id); }); });
   });
   function imgBoxHtml(id){ return '<div class="fimg" data-imgbox="' + esc(id) + '" aria-live="polite">' + (IMG_C[id] ? imgInner(id, IMG_C[id]) : '<p class="fimg-n">Images du film…</p>') + '</div>'; }
   function tmdbFind(f){
