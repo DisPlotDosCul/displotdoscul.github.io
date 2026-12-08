@@ -3919,7 +3919,14 @@ header.top #ccMe.acctb.ico::before{content:"👤";font-size:19px;line-height:1;}
     f._rf = out; return out;
   }
   function rQuiz(){ var p = typeof ctxProfile === "function" ? ctxProfile() : null; return p && p.quiz || null; }
+  // Lenteur (8 décembre, notes 51-52) : estOf appelait rBuild pour chaque film, et rBuild recalculait à chaque fois la liste
+  // des notes pour vérifier si rien n'avait changé. On ne vérifie plus qu'une fois par geste (les notes ne changent pas
+  // au milieu d'un dessin), et le calcul lui-même garde ses vecteurs d'un passage à l'autre.
+  var RECO_TICK = false;
+  ["click", "input", "keydown", "change"].forEach(function(t){ document.addEventListener(t, function(){ RECO_TICK = false; }, true); });
   function rBuild(){
+    if (RECO_TICK) return;
+    RECO_TICK = true; Promise.resolve().then(function(){ RECO_TICK = false; });
     var ids = Object.keys(answers).filter(function(id){ return answers[id] && answers[id].note10 && films[id]; }).sort();
     var q = rQuiz(), sig = ids.map(function(id){ return id + ":" + answers[id].note10; }).join(",") + "|" + JSON.stringify(q || 0) + "|" + Object.keys(films).length + "|" + (window.CC && CC.view || "");
     if (sig === RECO.sig) return;
@@ -3944,19 +3951,19 @@ header.top #ccMe.acctb.ico::before{content:"👤";font-size:19px;line-height:1;}
       var m = ks.reduce(function(s, id){ return s + rp[id].note10; }, 0) / ks.length;
       ks.forEach(function(id){ C[id] = (C[id] || 0) + rp[id].note10 - m; CN[id] = (CN[id] || 0) + 1; });
     });
-    var vec = function(f){ var v = {}; rFeats(f).forEach(function(x){ var g = x.split("|")[0]; v[x] = (v[x] || 0) + RGW2[g]; }); return v; };
-    var rated = ids.slice(-300).map(function(id){ return { v:vec(films[id]), r:answers[id].note10 - mu }; });
+    var vec = function(f){ if (f._rv) return f._rv; var v = {}, s = 0; rFeats(f).forEach(function(x){ var g = x.split("|")[0]; v[x] = (v[x] || 0) + RGW2[g]; s += RGW2[g]; }); Object.defineProperty(v, "_s", { value:s }); f._rv = v; return v; };
+    var rated = ids.slice(-300).map(function(id){ var v = vec(films[id]); return { v:v, sb:v._s, r:answers[id].note10 - mu }; });
     Object.keys(films).forEach(function(id){
       var a = answers[id]; if (a && a.note10) return;
       var f = films[id], fs0 = rFeats(f), num = 0, den = 0;
       fs0.forEach(function(x){ var g = x.split("|")[0]; den += RGW[g]; if (W[x] != null) num += RGW[g] * (1 - Math.exp(-N[x] / 2)) * W[x] / (N[x] + 2); });
       var d1 = den ? num / den * 3 : 0, vf = vec(f), sims = [];
-      rated.forEach(function(o){
-        var inter = 0, sa = 0, sb = 0;
-        for (var x in vf) { sa += vf[x]; if (o.v[x]) inter += Math.min(vf[x], o.v[x]); }
-        for (var y in o.v) sb += o.v[y];
-        var s = inter / (sa + sb - inter || 1); if (s > 0) sims.push([s, o.r]);
-      });
+      var vk = Object.keys(vf), sa = vf._s;
+      for (var ri = 0; ri < rated.length; ri++) {
+        var o = rated[ri], ov = o.v, inter = 0;
+        for (var xi = 0; xi < vk.length; xi++) { var ox = ov[vk[xi]]; if (ox) { var fx = vf[vk[xi]]; inter += fx < ox ? fx : ox; } }
+        if (inter > 0) sims.push([inter / (sa + o.sb - inter || 1), o.r]);
+      }
       sims.sort(function(a, b){ return b[0] - a[0]; }); sims = sims.slice(0, 10);
       var sn = 0, sd = 1; sims.forEach(function(s){ sn += s[0] * s[1]; sd += s[0]; });
       var d2 = 1.5 * sn / sd, cm = CN[id] ? C[id] / (CN[id] + 2) : 0;
