@@ -3801,14 +3801,19 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
   setInterval(rangAuto, 10000); setTimeout(rangAuto, 4000);
   window.addEventListener("online", function(){ RANG_LAST = 0; rangAuto(); });
   // Applique le rangement tout de suite (sans attendre la base), puis l'enregistre un peu plus tard.
-  function applyRang(){
+  // 9 décembre : pendant le rangement, seul le sommaire se redessine tout de suite (instantané) ; le reste de la page
+  // (plus de 1 000 films) suit une seconde après la dernière flèche, ou en sortant du rangement.
+  var RANG_RT = null;
+  function rangFull(){ clearTimeout(RANG_RT); RANG_RT = null; var anc = anchors(null); renderAll(); restore(anc); }
+  function applyRang(light){
     RANG.maj = new Date().toISOString(); RANG_PEND = RANG; keepRang(); rangNote();
     FAMS = rankBy(FAMS, RANG && Array.isArray(RANG.familles) ? RANG.familles : FORDER_DEF);
     MOUVS = rankBy(MOUVS, RANG && RANG.listes && RANG.listes.mouvements);
     ENVIES = rankBy(ENVIES, RANG && RANG.listes && RANG.listes.envies);
     sections.sort(secCmp);
     PEOPLE.sort(function(a, b){ return sections.findIndex(function(s){ return s.id === a.sid; }) - sections.findIndex(function(s){ return s.id === b.sid; }); });
-    var anc = anchors(null); renderAll(); restore(anc);
+    if (light) { renderToc(); clearTimeout(RANG_RT); RANG_RT = setTimeout(rangFull, 1200); }
+    else rangFull();
     clearTimeout(RANG_T); RANG_T_ON = true;
     RANG_T = setTimeout(function(){ RANG_T_ON = false; sendRang(); }, 700);
   }
@@ -9060,14 +9065,17 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var rg = ev.target.closest("[data-ranger],[data-rgdone],[data-rgf],[data-rgs],[data-rgretry]");
     if (rg) {
       if (rg.dataset.rgretry) { RANG_LAST = 0; sendRang(); return; }
-      if (rg.dataset.ranger || rg.dataset.rgdone) { RANGER = rg.dataset.ranger ? !RANGER : false; renderToc(); return; }
+      if (rg.dataset.ranger || rg.dataset.rgdone) { RANGER = rg.dataset.ranger ? !RANGER : false; if (RANG_RT) rangFull(); else renderToc(); return; }
+      var y0 = rg.getBoundingClientRect().top;
       var dir = +rg.dataset.dir, f0 = tocFams().filter(function(x){ return x.id === TAB; })[0]; if (!f0) return;
       RANG = RANG ? JSON.parse(JSON.stringify(RANG)) : {}; RANG.listes = RANG.listes || {};
       if (rg.dataset.rgf) { var ids = tocFams().filter(function(x){ return x.id !== "playlists"; }).map(function(x){ return x.id; }); ids.push("playlists"); if (!moveIn(ids, rg.dataset.rgf, dir)) return; RANG.familles = ids; }
       else { var key = famKey(f0), sids = rangItems(f0).map(function(x){ return x.id; }); if (!moveIn(sids, rg.dataset.rgs, dir)) return; RANG.listes[key] = sids; }
       var sel = '[data-' + (rg.dataset.rgf ? "rgf" : "rgs") + '="' + CSS.escape(rg.dataset.rgf || rg.dataset.rgs) + '"][data-dir="' + dir + '"]';
-      applyRang();
-      var again = $("toc").querySelector(sel); if (again && !again.disabled) refocus(again);
+      applyRang(true);
+      // La flèche touchée reste sous le doigt : l'écran suit la catégorie déplacée au lieu de sauter.
+      var again = $("toc").querySelector(sel) || $("toc").querySelector('[data-' + (rg.dataset.rgf ? "rgf" : "rgs") + '="' + CSS.escape(rg.dataset.rgf || rg.dataset.rgs) + '"]');
+      if (again) { window.scrollBy(0, again.getBoundingClientRect().top - y0); if (!again.disabled) refocus(again); }
       return;
     }
     var t = ev.target.closest("[data-tile]");
