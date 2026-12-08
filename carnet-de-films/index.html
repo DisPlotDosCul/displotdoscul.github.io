@@ -2092,6 +2092,7 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
 
   // Profils : un document par personne (pseudo, réponses « rep », liste « liste »), lu par tous les membres connectés.
   var meCbs = [];
+  CC.onMeChange = function(f){ meCbs.push(f); if (CC.meLoaded) { try { f(); } catch (e) {} } };
   function otherSig(){
     var o = {}; Object.keys(CC.profils).forEach(function(u){ if (u !== CC.uid) o[u] = [CC.profils[u].pseudo, CC.profils[u].rep]; });
     return JSON.stringify(o) + "|" + ((CC.me || {}).pseudo || "") + "|" + JSON.stringify((CC.me || {}).bloques || []);
@@ -5652,7 +5653,40 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // ---------- Carnet de notes de Licia : un onglet sur le bord droit, visible par elle seule ----------
   var NOTES_KEY = "ccNotesLiciaV1", NOTES = [];
   try { NOTES = JSON.parse(localStorage.getItem(NOTES_KEY) || "[]"); if (!Array.isArray(NOTES)) NOTES = []; } catch (e) { NOTES = []; }
-  function keepNotes(){ try { localStorage.setItem(NOTES_KEY, JSON.stringify(NOTES)); } catch (e) {} }
+  // 8 décembre (note 51) : les notes ne restaient que sur l'appareil où on les écrivait. Elles sont maintenant rangées dans les
+  // réglages privés du compte (lisibles par soi seul), et se retrouvent sur le téléphone comme sur l'ordinateur.
+  // La première fois, chaque appareil fusionne ses notes locales avec celles du compte ; ensuite, le compte fait foi.
+  var NOTES_SYNC = "ccNotesSyncV1", NOTES_T = 0, NOTES_SIG = "";
+  function notesSig(L){ return JSON.stringify(L || []); }
+  function keepNotes(){
+    try { localStorage.setItem(NOTES_KEY, JSON.stringify(NOTES)); } catch (e) {}
+    clearTimeout(NOTES_T);
+    NOTES_T = setTimeout(function(){
+      if (!(window.CC && CC.me && CC.setPrive) || CC.view) return;
+      NOTES_SIG = notesSig(NOTES);
+      CC.setPrive("notesSite", NOTES.slice(-200)).catch(function(){ if (typeof ntSay === "function") ntSay("Notes gardées sur cet appareil : l'envoi vers ton compte a échoué, réessaie plus tard.", true); });
+    }, 600);
+  }
+  function notesFromAccount(){
+    if (!(window.CC && CC.me) || CC.view) return;
+    var srv = ((CC.me.reglages || {}).notesSite);
+    var first = false; try { first = !localStorage.getItem(NOTES_SYNC); } catch (e) {}
+    if (!Array.isArray(srv)) { if (first && NOTES.length) keepNotes(); try { localStorage.setItem(NOTES_SYNC, "1"); } catch (e) {} return; }
+    if (notesSig(srv) === NOTES_SIG) return;
+    var next = srv.slice();
+    if (first) {
+      var have = {}; next.forEach(function(n){ have[n.d + "|" + n.t] = 1; });
+      NOTES.forEach(function(n){ if (!have[n.d + "|" + n.t]) next.push(n); });
+      next.sort(function(a, b){ return String(a.d).localeCompare(String(b.d)); });
+      try { localStorage.setItem(NOTES_SYNC, "1"); } catch (e) {}
+    }
+    var changed = notesSig(next) !== notesSig(NOTES);
+    NOTES = next; NOTES_SIG = notesSig(srv);
+    try { localStorage.setItem(NOTES_KEY, JSON.stringify(NOTES)); } catch (e) {}
+    if (first && notesSig(next) !== notesSig(srv)) keepNotes();
+    if (changed && NT_EDIT < 0 && typeof ntPaint === "function" && $("ntPanel") && !$("ntPanel").hidden) ntPaint(false);
+  }
+  if (window.CC && CC.onMeChange) CC.onMeChange(notesFromAccount);
   function notesWhere(){
     var de = document.documentElement, amb = ["jour", "crep", "neon"].filter(function(x){ return de.classList.contains("th-" + x); })[0] || "";
     var q = $("q") && $("q").value ? " · recherche « " + $("q").value.slice(0, 40) + " »" : "";
