@@ -42,7 +42,7 @@ def ouvrir(browser, ua, dictee=True, ajouts=False):
     context = browser.new_context(service_workers="block", viewport={"width": 1280, "height": 800}, user_agent=ua)
     unexpected = install_routes(context, fixture=fixture)
     # Le panneau « Mes idées » est réservé à l'administratrice : on se fait passer pour elle.
-    html = (ROOT / "carnet-de-films/index.html").read_text().replace("CC.admin = !!(u && uh[1] === ADMIN_SHA);", "CC.admin = true;")
+    html = (ROOT / "carnet-de-films/index.html").read_text().replace("CC.admin = !!(u && u.emailVerified && uh[1] === ADMIN_SHA);", "CC.admin = true;")
     context.route("https://cineclub.test/carnet-de-films/", lambda r: r.fulfill(content_type="text/html", body=html))
     context.route("https://api.themoviedb.org/**", lambda r: r.fulfill(content_type="application/json", body='{"results":[]}'))
     context.add_init_script("localStorage.setItem('carnetAmbianceV1','neon'); window.__fixtureDeny = [];")

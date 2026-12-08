@@ -16,7 +16,7 @@ CLE = "carnetRangEnAttenteV1"
 def contexte(browser, fixture=None, avant=""):
     context = browser.new_context(service_workers="block", viewport={"width": 360, "height": 800}, has_touch=True, is_mobile=True)
     unexpected = install_routes(context, fixture=fixture or catalogue_fixture())
-    html = (ROOT / "carnet-de-films/index.html").read_text().replace("CC.admin = !!(u && uh[1] === ADMIN_SHA);", "CC.admin = true;")
+    html = (ROOT / "carnet-de-films/index.html").read_text().replace("CC.admin = !!(u && u.emailVerified && uh[1] === ADMIN_SHA);", "CC.admin = true;")
     context.route("https://cineclub.test/carnet-de-films/", lambda r: r.fulfill(content_type="text/html", body=html))
     context.add_init_script("localStorage.getItem('carnetAmbianceV1') || localStorage.setItem('carnetAmbianceV1','crep');" + avant)
     return context, unexpected
