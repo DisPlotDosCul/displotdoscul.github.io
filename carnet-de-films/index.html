@@ -2326,7 +2326,7 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
     var g = $("gpill"); if (g && CC.view) g.textContent = "📖 Carnet de " + CC.viewName + " · Revenir au mien";
     var tx = function(k, d){ return window.CCTX ? CCTX(k, d) : d; };
     b.textContent = !CC.uid ? "👤 Se connecter" : CC.me ? tx("btn.compte", "👤 Mon compte") : "👤 Choisir mon pseudo";
-    var n = typeof unread === "function" && CC.me && !CC.me.bulle ? unread() : 0, nc = typeof chatNews === "function" ? chatNews() : 0;
+    var n = (typeof unread === "function" && CC.me && !CC.me.bulle ? unread() : 0) + (CC.dmUnread && CC.me && !CC.me.bulle ? CC.dmUnread() : 0), nc = typeof chatNews === "function" ? chatNews() : 0;
     m.textContent = tx("btn.communaute", "👥 Communauté") + (n + nc ? " · " + (n + nc) : "");
     m.setAttribute("aria-label", "Communauté" + (n ? ", " + n + " conseil" + (n > 1 ? "s" : "") + " non lu" + (n > 1 ? "s" : "") : "") + (nc ? ", " + nc + " message" + (nc > 1 ? "s" : "") + " du chat non lu" + (nc > 1 ? "s" : "") : ""));
     m.hidden = !CC.uid || !CC.me;
@@ -2799,6 +2799,7 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
         (MSEL !== CC.uid && MSEL !== CC.view && !(p.cache && p.cache.rep) ? '<button type="button" class="plf-ok mview" data-mview="' + esc(MSEL) + '">📖 Ouvrir le carnet ' + (/^[aeiouyéèêh]/i.test(p.pseudo) ? "d'" : "de ") + esc(p.pseudo) + '</button>' : "") +
         (CC.view && MSEL === CC.uid ? '<button type="button" class="plf-ok mview" data-mback="1">📖 Revenir à mon carnet</button>' : "") +
         (MSEL !== CC.uid && CC.me ? '<button type="button" class="plf-no mview" data-multiconseil="' + esc(MSEL) + '">🎬 Lui conseiller des films</button>' : "") +
+        (MSEL !== CC.uid && CC.me && dmCan(MSEL) ? '<button type="button" class="plf-ok mview" data-dmopen="' + esc(MSEL) + '">✉️ Lui écrire</button>' : "") +
         amiBtns(MSEL) + hiddenNote(p) +
         profileExtra(MSEL) +
         (CC.admin && MSEL !== CC.uid ? linkHtml(MSEL) : "") +
@@ -2838,7 +2839,7 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
   // Écoutes : conseils reçus et envoyés, contenus masqués, signalements (administratrice).
   function listenCom(){
     if (!CC.uid || !CC.me) return;
-    if (!CC.me.bulle) listenChat();
+    if (!CC.me.bulle) { listenChat(); listenDM(); }
     var mine = function(){
       [["to", 0], ["from", 1]].forEach(function(q){
         fs.collection("messages").where(q[0], "==", CC.uid).onSnapshot(function(s){
@@ -2950,6 +2951,8 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
     var t = [["membres", "Membres"], ["pourmoi", "Pour moi" + (n && !bulle ? " · " + n : "")]];
     if (!bulle) t.push(["fil", "Fil"]);
     if (!bulle) t.push(["chat", "💬 Chat" + (nc ? " · " + nc : "")]);
+    var nd = bulle ? 0 : dmUnread();
+    if (!bulle) t.push(["prives", "✉️ Messages" + (nd ? " · " + nd : "")]);
     if (!bulle) t.push(["avis", "🔎 Avis de recherche" + (na ? " · " + na : "")]);
     // 8 décembre (note 41) : plus d'onglet « Playlists » dans la Communauté ; elles restent dans la catégorie Playlists de l'accueil.
     if (CC.soiree) t.push(["soiree", "Soirée ciné"]);
@@ -3270,6 +3273,7 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
       h = tabsHtml();
       if (TAB === "pourmoi") { h += renderPourMoi(); markRead(); }
       else if (TAB === "fil") h += renderFil();
+      else if (TAB === "prives") { listenDM(); h += renderDMs(); }
       else if (TAB === "avis") { h += renderAvis(); markRead(true); }
       else if (TAB === "soiree") h += renderSoiree();
       else if (TAB === "playlists") h += renderPlaylists();
@@ -3299,10 +3303,52 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
   // Collection « chat » : { uid, texte (1000 au plus), ajout, film?, titre?, annee? }. On lit les 200 derniers messages, en direct.
   // Le chat a sa propre fenêtre : la liste se redessine à chaque nouveau message sans toucher à la zone où l'on écrit (le clavier reste ouvert).
   // Signalement, blocage et masquage passent par les mêmes outils que les commentaires ; chacun retire ses propres messages.
+  // 8 décembre (note 52) : messagerie privée. La fenêtre du chat sert aussi aux conversations à deux (CHAT_DM : l'autre membre).
+  // Les messages privés vont dans la collection « prives », que seuls l'expéditeur et le destinataire peuvent lire.
+  var CHAT_DM = "", DM = {}, DMQ = [{}, {}], DMERR = null, DM_ON = false;
+  function listenDM(){
+    if (DM_ON || !CC.uid || !CC.me) return; DM_ON = true;
+    [["to", 0], ["from", 1]].forEach(function(q){
+      fs.collection("prives").where(q[0], "==", CC.uid).onSnapshot(function(s){
+        var m = {}; s.docs.forEach(function(d){ var x = d.data() || {}; if (x[q[0]] === CC.uid) m[d.id] = Object.assign({ id:d.id }, x); });
+        DMQ[q[1]] = m; DM = Object.assign({}, DMQ[0], DMQ[1]); DMERR = null;
+        if (CHAT_DM && chatIsOpen()) dmMarkRead(CHAT_DM);
+        paintBar(); chatRefresh(); comRefresh();
+      }, function(e){ DMERR = e || {}; comRefresh(); });
+    });
+  }
+  function dmList(u){
+    return Object.keys(DM).map(function(k){ return DM[k]; }).filter(function(x){ return (x.from === u && x.to === CC.uid) || (x.to === u && x.from === CC.uid); })
+      .filter(function(x){ return !CC.hidden("prive", x.id, x.from === CC.uid ? "" : x.from); })
+      .sort(function(a, b){ var x = String(a.ajout), y = String(b.ajout); return x < y ? -1 : x > y ? 1 : 0; });
+  }
+  function dmUnread(u){ return Object.keys(DM).filter(function(k){ var x = DM[k]; return x.to === CC.uid && !x.lu && (!u || x.from === u) && !CC.hidden("prive", x.id, x.from); }).length; }
+  CC.dmUnread = function(){ return dmUnread(); };
+  function dmMarkRead(u){
+    Object.keys(DM).forEach(function(k){ var x = DM[k]; if (x.to === CC.uid && x.from === u && !x.lu) { x.lu = true; fs.collection("prives").doc(x.id).update({ lu:true }).catch(function(){}); } });
+    paintBar();
+  }
+  function dmConvs(){
+    var C = {};
+    Object.keys(DM).forEach(function(k){ var x = DM[k], o = x.from === CC.uid ? x.to : x.from; if (!C[o] || String(x.ajout) > String(C[o].ajout)) C[o] = x; });
+    return Object.keys(C).map(function(o){ return { u:o, last:C[o] }; }).sort(function(a, b){ return String(b.last.ajout).localeCompare(String(a.last.ajout)); });
+  }
+  function dmCan(u){ var p = CC.profils[u] || {}; return !!u && u !== CC.uid && !p.bulle && !me().bulle && (p.bloques || []).indexOf(CC.uid) < 0; }
+  function renderDMs(){
+    if (DMERR) return '<p class="sh-note">La messagerie privée n\'est pas encore activée : Licia doit publier les nouvelles règles de la base (fichier « firestore.rules »).</p>';
+    var L = dmConvs();
+    var h = '<p class="sh-note">Des conversations à deux, que personne d\'autre ne peut lire. Pour écrire à quelqu\'un : onglet « Membres », touche son nom, puis « ✉️ Lui écrire ».</p>';
+    if (!L.length) return h + '<p class="sh-note">Aucune conversation pour l\'instant.</p>';
+    return h + '<div class="mlist">' + L.map(function(c){
+      var n = dmUnread(c.u), x = c.last;
+      return '<button type="button" class="mrow dmrow' + (n ? " new" : "") + '" data-dmopen="' + esc(c.u) + '"><b>' + esc(pseudoOf(c.u)) + (n ? ' <i class="dm-n">' + n + ' nouveau' + (n > 1 ? "x" : "") + '</i>' : "") + '</b><span>' + (x.from === CC.uid ? "Toi : " : "") + esc(String(x.texte || "").slice(0, 80)) + ' · ' + esc(ago(x.ajout)) + '</span></button>';
+    }).join("") + '</div>';
+  }
+  CC.openDM = function(u){ if (!dmCan(u)) return; listenDM(); CHAT_DM = u; if (history.state && history.state.com) { comClose(); setTimeout(function(){ chatOpenLater(0); }, 60); } else chatOpen(); };
   var CHAT = [], CHATERR = null, CHAT_ON = false, CHAT_FILM = null, CHAT_FIND = false, CHAT_Q = "", CHAT_ASK = "", CHAT_AT = null, CHAT_BACK = false, CHAT_SEEN = null, CHAT_STICK = true, CHAT_MAX = 1000;
   function chatKey(){ return "ccChatVuV1-" + CC.uid; }
   function chatHidden(m){ return !!(CC.hidden("chat", m.id, m.uid) || (m.uid !== CC.uid && inBulle(m.uid))); }
-  function chatShown(){ return (CHAT || []).filter(function(m){ return !chatHidden(m); }); }
+  function chatShown(){ if (CHAT_DM) return dmList(CHAT_DM).map(function(x){ return Object.assign({}, x, { uid:x.from, dm:1 }); }); return (CHAT || []).filter(function(m){ return !chatHidden(m); }); }
   function chatSeenAt(){ if (CHAT_SEEN === null) CHAT_SEEN = ls(chatKey()) || ""; return CHAT_SEEN; }
   function chatNews(){
     if (!CC.me || me().bulle || !CHAT) return 0;
@@ -3342,13 +3388,13 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
       (mine ? "" : '<b class="chat-n">' + esc(pseudoOf(m.uid)) + '</b>') +
       '<div class="chat-t">' + esc(m.texte) + '</div>' +
       (m.titre ? '<button type="button" class="chat-f" data-mfilm="' + esc(m.titre) + '" aria-label="Voir le film ' + esc(m.titre) + '">🎬 ' + esc(m.titre) + (m.annee ? ' <small>' + esc(m.annee) + '</small>' : "") + '</button>' : "") +
-      '<span class="chat-s"><small>' + esc(chatHM(m.ajout)) + '</small>' + flagBtn("chat", m.id, m.uid, m.texte) +
-      (del ? '<button type="button" class="chat-x' + (sure ? " sure" : "") + '" data-chatdel="' + esc(m.id) + '"' + (sure ? ' aria-label="Confirmer : retirer ce message"' : "") + '>' + (sure ? "Confirmer" : "Retirer") + '</button>' : "") + '</span></div>';
+      '<span class="chat-s"><small>' + esc(chatHM(m.ajout)) + (m.dm && mine && m.lu ? " · lu" : "") + '</small>' + flagBtn(m.dm ? "prive" : "chat", m.id, m.uid, m.texte) +
+      ((m.dm ? mine : del) ? '<button type="button" class="chat-x' + (sure ? " sure" : "") + '" data-chatdel="' + esc(m.id) + '"' + (sure ? ' aria-label="Confirmer : retirer ce message"' : "") + '>' + (sure ? "Confirmer" : "Retirer") + '</button>' : "") + '</span></div>';
   }
   function chatListHtml(){
     if (CHATERR) return '<p class="sh-note">Le chat n\'est pas encore activé : Licia doit publier les nouvelles règles de la base (fichier « firestore.rules »).</p>';
     var L = chatShown(), day = null;
-    if (!L.length) return '<p class="sh-note">Aucun message pour l\'instant. Écris le premier (tous les membres le verront) : parle d\'un film que tu as aimé.</p>';
+    if (!L.length) return CHAT_DM ? '<p class="sh-note">Votre conversation commence ici. Seuls ' + esc(pseudoOf(CHAT_DM)) + ' et toi pourrez la lire.</p>' : '<p class="sh-note">Aucun message pour l\'instant. Écris le premier (tous les membres le verront) : parle d\'un film que tu as aimé.</p>';
     return L.map(function(m){
       var d = chatDay(m.ajout), h = d !== day ? '<div class="chat-d">' + esc(d) + '</div>' : ""; day = d;
       return h + chatMsgHtml(m);
@@ -3415,8 +3461,12 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
     listenChat();
     var p = $("chatPanel") || chatMake();
     sheetOpen(""); CHAT_STICK = true; CHAT_BACK = false;
+    var hb = p.querySelector(".nt-h b"); if (hb) hb.textContent = CHAT_DM ? "✉️ Avec " + pseudoOf(CHAT_DM) : "💬 Chat";
+    p.setAttribute("aria-label", CHAT_DM ? "Conversation privée avec " + pseudoOf(CHAT_DM) : "Chat du Ciné-club");
+    var ta0 = $("chatTxt"); if (ta0) ta0.placeholder = CHAT_DM ? "Écris à " + pseudoOf(CHAT_DM) + "…" : "Écris un message…";
+    if (CHAT_DM) { listenDM(); dmMarkRead(CHAT_DM); }
     p.hidden = false; chatViewport();
-    chatToolsPaint(); chatGrow(); chatNote(""); chatPaintList(); chatMarkSeen();
+    chatToolsPaint(); chatGrow(); chatNote(""); chatPaintList(); if (!CHAT_DM) chatMarkSeen();
     var t = $("chatTxt"); if (t && window.matchMedia && matchMedia("(pointer:fine)").matches) t.focus({ preventScroll:true });
   }
   // Depuis la fenêtre « Communauté » : on la referme d'abord (une étape de l'historique), puis on ouvre le chat.
@@ -3424,16 +3474,18 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
     if (history.state && history.state.com && (n || 0) < 12) { setTimeout(function(){ chatOpenLater((n || 0) + 1); }, 40); return; }
     chatOpen();
   }
-  CC.openChat = chatOpen;
+  CC.openChat = function(){ CHAT_DM = ""; chatOpen(); };
   function chatSendGo(){
     var ta = $("chatTxt"); if (!ta) return;
     var txt = String(ta.value || "").trim().slice(0, CHAT_MAX); if (!txt) return;
     if (!CC.me || me().bulle) { chatNote("Dans ta bulle, tu ne peux pas écrire dans le chat.", true); return; }
-    var d = { uid:CC.uid, texte:txt, ajout:new Date().toISOString() }, kf = CHAT_FILM;
+    var dmTo = CHAT_DM;
+    if (dmTo && !dmCan(dmTo)) { chatNote(pseudoOf(dmTo) + " ne reçoit pas de messages pour l'instant.", true); return; }
+    var d = dmTo ? { from:CC.uid, to:dmTo, texte:txt, ajout:new Date().toISOString(), lu:false } : { uid:CC.uid, texte:txt, ajout:new Date().toISOString() }, kf = CHAT_FILM;
     if (kf) { d.film = String(kf.id || "").slice(0, 120); d.titre = String(kf.t || "").slice(0, 200); d.annee = kf.y ? String(kf.y).slice(0, 12) : ""; }
     // Le message apparaît tout de suite ; si l'envoi échoue, le texte revient dans la zone d'écriture.
     ta.value = ""; CHAT_FILM = null; CHAT_FIND = false; CHAT_STICK = true; chatToolsPaint(); chatGrow(); chatNote(""); ta.focus({ preventScroll:true });
-    fs.collection("chat").add(d).then(function(){ chatNote(""); }, function(e){
+    fs.collection(dmTo ? "prives" : "chat").add(d).then(function(){ chatNote(""); }, function(e){
       var t = $("chatTxt"); if (t && !t.value) { t.value = txt; CHAT_FILM = kf; chatToolsPaint(); chatGrow(); }
       chatNote(e && e.code === "permission-denied" ? "Pas envoyé : le chat n'est pas encore activé (Licia doit publier les nouvelles règles de la base)." : "Pas envoyé, réessaie dans un instant.", true);
     });
@@ -3470,7 +3522,7 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
       var id = cd.dataset.chatdel;
       if (CHAT_ASK !== id) { CHAT_ASK = id; clearTimeout(CHAT_AT); CHAT_AT = setTimeout(function(){ CHAT_ASK = ""; chatRefresh(); }, 4000); chatRefresh(); return; }
       clearTimeout(CHAT_AT); CHAT_ASK = ""; chatRefresh();
-      fs.collection("chat").doc(id).delete().then(function(){ chatNote(""); }, function(){ chatNote("Pas retiré, réessaie dans un instant.", true); });
+      fs.collection(CHAT_DM ? "prives" : "chat").doc(id).delete().then(function(){ chatNote(""); }, function(){ chatNote("Pas retiré, réessaie dans un instant.", true); });
       return;
     }
     // Un film cité : on ferme le chat, la recherche du carnet s'ouvre sur ce film (c'est le geste habituel des boutons « Voir le film »).
@@ -3550,7 +3602,9 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
     if (t.closest("[data-mback]")) { CC.exitView(); return; }
     var mb = t.closest("[data-mbr]"); if (mb) { CC.openMembers(mb.dataset.mbr); return; }
     var ct = t.closest("[data-ctab]");
-    if (ct && ct.dataset.ctab === "chat") { comClose(); setTimeout(function(){ chatOpenLater(0); }, 60); return; }
+    var dmo = t.closest && t.closest("[data-dmopen]");
+    if (dmo) { CC.openDM(dmo.dataset.dmopen); return; }
+    if (ct && ct.dataset.ctab === "chat") { CHAT_DM = ""; comClose(); setTimeout(function(){ chatOpenLater(0); }, 60); return; }
     if (ct) { TAB = ct.dataset.ctab; MSEL = ""; renderCom(); return; }
     var so = t.closest("[data-soi]"); if (so && !so.disabled) { var u1 = so.dataset.soi, k1 = SOI.indexOf(u1); if (k1 >= 0) SOI.splice(k1, 1); else SOI.push(u1); renderCom(); return; }
     var iv = t.closest("[data-invite]"); if (iv && CC.invite) { CC.invite(iv); return; }

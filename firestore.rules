@@ -6,6 +6,7 @@ rules_version = '2';
 // Mise à jour du 3 décembre 2026 : l'administratrice peut LIRE (jamais modifier) tous les carnets et tous les commentaires
 // réservés, pour la sauvegarde complète du Ciné-club (bouton « 💾 Tout sauvegarder ») : sans cela, une panne ferait perdre les carnets privés.
 // Mise à jour du 5 décembre 2026 : le chat commun des membres (collection « chat »).
+// Mise à jour du 8 décembre 2026 : la messagerie privée (collection « prives »).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -145,6 +146,28 @@ service cloud.firestore {
         && request.resource.data.get('annee', '') is string && request.resource.data.get('annee', '').size() <= 12
         && profil(request.auth.uid).get('bulle', false) != true;
       allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+
+    // Messagerie privée (8 décembre 2026) : une conversation à deux. Lue seulement par l'expéditeur et le destinataire
+    // (l'administratrice ne la lit pas ; un message signalé lui parvient par le signalement). 1000 caractères au plus,
+    // jamais vers quelqu'un qui reste dans sa bulle ou qui a bloqué l'expéditeur, ni depuis sa propre bulle.
+    // Le destinataire peut seulement le marquer « lu » ; l'expéditeur peut le retirer.
+    match /prives/{id} {
+      allow read: if signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.from == request.auth.uid
+        && request.resource.data.keys().hasOnly(['from', 'to', 'texte', 'ajout', 'lu', 'film', 'titre', 'annee'])
+        && request.resource.data.to is string && request.resource.data.to != request.auth.uid
+        && request.resource.data.texte is string && request.resource.data.texte.size() > 0 && request.resource.data.texte.size() <= 1000
+        && request.resource.data.lu == false
+        && request.resource.data.get('film', '') is string && request.resource.data.get('film', '').size() <= 120
+        && request.resource.data.get('titre', '') is string && request.resource.data.get('titre', '').size() <= 200
+        && request.resource.data.get('annee', '') is string && request.resource.data.get('annee', '').size() <= 12
+        && profil(request.auth.uid).get('bulle', false) != true
+        && profil(request.resource.data.to).get('bulle', false) != true
+        && !(request.auth.uid in profil(request.resource.data.to).get('bloques', []));
+      allow update: if signedIn() && resource.data.to == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lu']);
+      allow delete: if signedIn() && resource.data.from == request.auth.uid;
     }
 
     // Signalements : créés par un membre connecté, lus et traités par l'administratrice seulement.
