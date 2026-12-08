@@ -3812,7 +3812,8 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
     ENVIES = rankBy(ENVIES, RANG && RANG.listes && RANG.listes.envies);
     sections.sort(secCmp);
     PEOPLE.sort(function(a, b){ return sections.findIndex(function(s){ return s.id === a.sid; }) - sections.findIndex(function(s){ return s.id === b.sid; }); });
-    if (light) { renderToc(); clearTimeout(RANG_RT); RANG_RT = setTimeout(rangFull, 1200); }
+    // Pendant le rangement, le reste de la page attend « Terminé » (ou 8 secondes sans toucher) : rien ne clignote sous les flèches.
+    if (light) { renderToc(); clearTimeout(RANG_RT); RANG_RT = setTimeout(rangFull, 8000); }
     else rangFull();
     clearTimeout(RANG_T); RANG_T_ON = true;
     RANG_T = setTimeout(function(){ RANG_T_ON = false; sendRang(); }, 700);
@@ -9079,6 +9080,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       return;
     }
     var t = ev.target.closest("[data-tile]");
+    if (t && RANG_RT) rangFull();
     if (t) {
       var was0 = TAB, keep = $("toc").getBoundingClientRect().top;
       TAB = TAB === t.dataset.tile ? "" : t.dataset.tile; if (!TAB) RANGER = false; renderToc();
@@ -10858,6 +10860,14 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       }
     }, function(){});
     db.collection("catalogue").onSnapshot(function(snap){
+      // 9 décembre : quand seul le document « rangement » change et qu'il n'est pas plus récent que l'ordre déjà affiché
+      // (c'est notre propre enregistrement qui revient), on ne reconstruit pas toute la page : plus de clignotement ni de saut.
+      var chs = LASTCAT && snap.docChanges ? snap.docChanges() : [];
+      if (chs.length && chs.every(function(ch){ return ch.doc.id === "rangement" && ch.type === "modified"; })) {
+        var rx = chs[chs.length - 1].doc.data() || {};
+        LASTCAT = snap.docs;
+        if (RANG && RANG.maj && (!rx.maj || String(rx.maj) <= String(RANG.maj))) return;
+      }
       LASTCAT = snap.docs;
       var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc);
       xpWelcome(); lotReconcile();
