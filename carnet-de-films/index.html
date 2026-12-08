@@ -1844,6 +1844,10 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
 .cl-l{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:4px;}
 .cl-f{width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:8px 11px;font:400 14.5px/1.3 var(--font);cursor:pointer;}
 .cl-f small{opacity:.75;}
+/* Administratrice à vérifier (8 décembre) */
+.aa-adm{display:grid;gap:6px;padding:10px 12px;border-radius:12px;border:1.5px solid #E2A93B;margin:0 0 6px;}
+.aa-adm p{margin:0;font:400 13px/1.35 var(--font);}
+.aa-adm button{justify-content:center;text-align:center;}
 /* Notifications (8 décembre) */
 .aa-ntf{display:grid;gap:6px;}
 .aa-ntf button{justify-content:center;text-align:center;}
@@ -2084,11 +2088,25 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
       });
     });
   }).then(function(u){
-    return (u && u.email && u.emailVerified ? sha(String(u.email).toLowerCase()) : Promise.resolve("")).then(function(h){ return [u, h]; });
+    // 8 décembre (note 40) : l'adresse de l'administratrice compte seulement si elle est vérifiée (les règles de la base l'exigent aussi).
+    // Si c'est bien son adresse mais pas encore vérifiée, on le lui dit et on propose l'e-mail de vérification.
+    return (u && u.email ? sha(String(u.email).toLowerCase()) : Promise.resolve("")).then(function(h){ return [u, h]; });
   }).then(function(uh){
     var u = uh[0];
     CC.uid = u ? u.uid : ""; CC.user = u || null;
-    CC.admin = !!(u && uh[1] === ADMIN_SHA);
+    CC.admin = !!(u && u.emailVerified && uh[1] === ADMIN_SHA);
+    CC.adminAVerifier = !!(u && !u.emailVerified && uh[1] === ADMIN_SHA);
+    if (CC.adminAVerifier) setTimeout(function(){
+      var m = document.getElementById("aamenu"), h0 = m && m.querySelector(".aa-h"); if (!h0 || document.getElementById("admV")) return;
+      h0.insertAdjacentHTML("beforebegin", '<div class="aa-adm" id="admV"><b>🔐 Ton adresse n\'est pas encore vérifiée</b><p>Sans cela, ton compte n\'est pas reconnu comme administratrice (ranger les catégories, modifier les fiches…).</p>' +
+        '<button type="button" id="admVsend">📧 M\'envoyer l\'e-mail de vérification</button><button type="button" id="admVok">✓ J\'ai cliqué sur le lien</button><p id="admVn" role="status"></p></div>');
+      m.addEventListener("click", function(ev){
+        var b = ev.target.closest && ev.target.closest("#admVsend,#admVok"); if (!b) return; ev.stopPropagation();
+        var n = document.getElementById("admVn"), cu = firebase.auth().currentUser; if (!cu) return;
+        if (b.id === "admVsend") cu.sendEmailVerification().then(function(){ n.textContent = "E-mail envoyé à " + cu.email + " (regarde aussi les indésirables). Clique sur le lien, puis reviens ici."; }, function(){ n.textContent = "Pas envoyé, réessaie dans quelques minutes."; });
+        else cu.reload().then(function(){ return cu.getIdToken(true); }).then(function(){ if (firebase.auth().currentUser.emailVerified) location.reload(); else n.textContent = "Pas encore vérifiée : clique d'abord sur le lien de l'e-mail."; });
+      });
+    }, 300);
     // Chaque compte a sa propre mémoire locale : on recharge une fois si elle ne correspond pas.
     if ((ls("ccUid") || "") !== CC.uid) { ls("ccUid", CC.uid); location.reload(); return new Promise(function(){}); }
     if (CC.view && !CC.uid) { CC.exitView(); return new Promise(function(){}); }
@@ -3819,7 +3837,13 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
   }
   function adminErr(what, e){
     var code = (e && e.code) || "";
-    if (/permission/.test(code)) return what + " : Firebase refuse l'écriture. Les règles publiées dans la console Firebase ne reconnaissent pas ce compte comme administratrice (code " + code + ").";
+    if (/permission/.test(code)) {
+      // 8 décembre (note 40) : dire précisément pourquoi le compte n'est pas reconnu.
+      var cu = window.CC && CC.user, em = cu && cu.email ? cu.email : "aucune adresse";
+      if (CC.adminAVerifier) return what + " : ton adresse " + em + " n'est pas encore vérifiée. Ouvre ⚙️ Réglages › « 📧 M'envoyer l'e-mail de vérification ».";
+      if (!CC.admin) return what + " : tu es connectée avec « " + em + " », qui n'est pas l'adresse administratrice. Déconnecte-toi (👤 Mon compte) et reconnecte-toi avec ton adresse habituelle.";
+      return what + " : Firebase refuse l'écriture. Publie les dernières règles (firestore.rules) dans la console Firebase (code " + code + ").";
+    }
     return what + ", réessaie dans un instant" + (code ? " (code " + code + ")" : "") + ".";
   }
   function famKey(f){ return f.mouvements ? "mouvements" : f.envies ? "envies" : f.id; }

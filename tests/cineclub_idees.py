@@ -20,7 +20,7 @@ def open_page(browser, admin):
     unexpected = cf.install_routes(context, fixture=fixture)
     if admin:
         html = (cf.ROOT / "carnet-de-films/index.html").read_text().replace(
-            "CC.admin = !!(u && uh[1] === ADMIN_SHA);", "CC.admin = true;")
+            "CC.admin = !!(u && u.emailVerified && uh[1] === ADMIN_SHA);", "CC.admin = true;")
         context.route("https://cineclub.test/carnet-de-films/", lambda r: r.fulfill(content_type="text/html", body=html))
     context.add_init_script("localStorage.setItem('carnetAmbianceV1','neon');")
     # Dictée simulée : on décide nous-mêmes de ce que le « micro » entend, comme le ferait un téléphone Android.
