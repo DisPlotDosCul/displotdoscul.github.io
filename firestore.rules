@@ -6,7 +6,7 @@ rules_version = '2';
 // Mise à jour du 3 décembre 2026 : l'administratrice peut LIRE (jamais modifier) tous les carnets et tous les commentaires
 // réservés, pour la sauvegarde complète du Ciné-club (bouton « 💾 Tout sauvegarder ») : sans cela, une panne ferait perdre les carnets privés.
 // Mise à jour du 5 décembre 2026 : le chat commun des membres (collection « chat »).
-// Mise à jour du 8 décembre 2026 : la messagerie privée (collection « prives »).
+// Mise à jour du 8 décembre 2026 : la messagerie privée (collection « prives ») et les notifications (collection « abonnements »).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -168,6 +168,12 @@ service cloud.firestore {
       allow update: if signedIn() && resource.data.to == request.auth.uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lu']);
       allow delete: if signedIn() && resource.data.from == request.auth.uid;
+    }
+
+    // Notifications (8 décembre 2026) : les appareils inscrits d'un compte, lus et écrits par ce compte seulement.
+    // Le robot GitHub qui envoie les notifications passe par une clé de service (hors de ces règles).
+    match /abonnements/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
     }
 
     // Signalements : créés par un membre connecté, lus et traités par l'administratrice seulement.

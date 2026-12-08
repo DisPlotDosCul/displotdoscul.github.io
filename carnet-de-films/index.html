@@ -1844,6 +1844,11 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
 .cl-l{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:4px;}
 .cl-f{width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:8px 11px;font:400 14.5px/1.3 var(--font);cursor:pointer;}
 .cl-f small{opacity:.75;}
+/* Notifications (8 décembre) */
+.aa-ntf{display:grid;gap:6px;}
+.aa-ntf button{justify-content:center;text-align:center;}
+.aa-ntf-n{margin:0;font:400 13px/1.35 var(--font);opacity:.85;}
+.aa-ntf-n.err{color:#C0392B;opacity:1;}
 /* Note 54 : taille du texte, de 90 % à 135 %. */
 .aa-tz{display:flex;align-items:center;gap:8px;}
 .aa-tz button{flex:1 1 0;justify-content:center;text-align:center;}
@@ -11247,4 +11252,68 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   }
 })();
 </script>
-</body></html>
+<script>
+// ---------- 8 décembre 2026 : notifications sur le téléphone ----------
+// Chaque appareil qui les accepte s'inscrit dans « abonnements/{compte} » (lisible par soi seul). Le robot GitHub
+// « notifications » passe toutes les 10 minutes et prévient : conseil reçu, message privé, demande d'ami, réponse à un avis.
+(function(){
+  var VAPID = "BPhQKHNjvYi5mxY85qGLNSf9g74KDa99AnxuO1B6Ssl0ln7mQRcY70bAjVdPuOis0ur1cpSfddvULP38ArnSF7k";
+  function $(id){ return document.getElementById(id); }
+  function ok(){ return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window; }
+  var IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || ""), STANDALONE = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone;
+  function key(b){ var p = "=".repeat((4 - b.length % 4) % 4), s = atob((b + p).replace(/-/g, "+").replace(/_/g, "/")), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+  function idOf(ep){ var h = 0; for (var i = 0; i < ep.length; i++) { h = (h * 31 + ep.charCodeAt(i)) | 0; } return "a" + (h >>> 0).toString(36); }
+  function ref(){ return window.CC && CC.uid && window.firebase ? firebase.firestore().collection("abonnements").doc(CC.uid) : null; }
+  function appareil(){ var u = navigator.userAgent || ""; return /Android/i.test(u) ? "Android" : /iPhone|iPad/i.test(u) ? "iPhone" : /Windows/i.test(u) ? "Windows" : /Mac/i.test(u) ? "Mac" : "Appareil"; }
+  var STATE = "?";
+  function current(){
+    if (!ok()) return Promise.resolve(null);
+    return navigator.serviceWorker.getRegistration().then(function(r){ return r ? r.pushManager.getSubscription() : null; }).catch(function(){ return null; });
+  }
+  function paint(msg, err){
+    var b = $("ntfB"), n = $("ntfN"); if (!b) return;
+    b.textContent = STATE === "on" ? "🔕 Ne plus recevoir de notifications ici" : "🔔 Recevoir les notifications sur cet appareil";
+    b.setAttribute("aria-pressed", STATE === "on" ? "true" : "false");
+    if (n) { n.textContent = msg || (STATE === "on" ? "Activées : conseils reçus, messages privés, demandes d'ami et réponses à tes avis de recherche." : ""); n.className = "aa-ntf-n" + (err ? " err" : ""); n.hidden = !n.textContent; }
+  }
+  function refresh(){ current().then(function(s){ STATE = s ? "on" : "off"; paint(); }); }
+  function turnOn(){
+    if (!(window.CC && CC.me)) { paint("Connecte-toi d'abord à ton compte.", true); return; }
+    if (IOS && !STANDALONE) { paint("Sur iPhone : touche Partager › « Sur l'écran d'accueil », ouvre le Ciné-club depuis son icône, puis reviens ici.", true); return; }
+    if (!ok()) { paint("Ce navigateur ne sait pas recevoir de notifications.", true); return; }
+    paint("Un instant…");
+    Notification.requestPermission().then(function(p){
+      if (p !== "granted") { paint("Notifications refusées. Autorise-les dans les réglages du navigateur pour ce site, puis réessaie.", true); return; }
+      return navigator.serviceWorker.ready.then(function(r){ return r.pushManager.getSubscription().then(function(s){ return s || r.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:key(VAPID) }); }); })
+        .then(function(s){
+          var j = s.toJSON(), o = { uid:CC.uid, inscrit:new Date().toISOString(), appareils:{} };
+          o.appareils[idOf(j.endpoint)] = { endpoint:j.endpoint, p256dh:j.keys.p256dh, auth:j.keys.auth, nom:appareil(), ajout:new Date().toISOString() };
+          return ref().set(o, { merge:true }).then(function(){ STATE = "on"; paint(); });
+        });
+    }).catch(function(){ paint("L'inscription n'a pas marché, réessaie dans un instant.", true); });
+  }
+  function turnOff(){
+    current().then(function(s){
+      if (!s) { STATE = "off"; paint(); return; }
+      var id = idOf(s.endpoint), r = ref(), up = {};
+      up["appareils." + id] = firebase.firestore.FieldValue.delete();
+      return s.unsubscribe().then(function(){ return r ? r.update(up).catch(function(){}) : null; }).then(function(){ STATE = "off"; paint("Plus de notifications sur cet appareil."); });
+    });
+  }
+  var menu = $("aamenu"), firstH = menu && menu.querySelector(".aa-h");
+  if (menu && firstH) {
+    firstH.insertAdjacentHTML("beforebegin", '<p class="aa-h">Notifications</p><div class="aa-ntf"><button type="button" id="ntfB" aria-pressed="false">🔔 Recevoir les notifications sur cet appareil</button><p class="aa-ntf-n" id="ntfN" role="status" hidden></p></div>');
+    menu.addEventListener("click", function(ev){ var b = ev.target.closest && ev.target.closest("#ntfB"); if (!b) return; ev.stopPropagation(); if (STATE === "on") turnOff(); else turnOn(); });
+    refresh();
+  }
+  // Une notification touchée ouvre le bon endroit : #com=pourmoi, #com=prives, #dm=<compte>.
+  function goHash(n){
+    var h = location.hash || ""; if (!/^#(com|dm)=/.test(h)) return;
+    if (!(window.CC && CC.me && CC.openCom)) { if ((n || 0) < 80) setTimeout(function(){ goHash((n || 0) + 1); }, 150); return; }
+    var v = decodeURIComponent(h.split("=")[1] || "");
+    try { history.replaceState(history.state, "", location.pathname); } catch (e) {}
+    if (/^#dm=/.test(h) && CC.openDM) CC.openDM(v); else CC.openCom(v || "pourmoi");
+  }
+  goHash(0); window.addEventListener("hashchange", function(){ goHash(0); });
+})();
+</script></body></html>

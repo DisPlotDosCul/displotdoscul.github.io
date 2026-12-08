@@ -1,7 +1,7 @@
 // Ciné-club, appli installable : la page et ses fichiers restent disponibles sans réseau.
 // Toujours la version en ligne d'abord (les mises à jour arrivent tout de suite) ; la copie gardée sert seulement hors connexion.
 // Les données (Firebase) et les images de films ne passent pas par ici.
-var CACHE = "cineclub-v3";
+var CACHE = "cineclub-v4";
 var CORE = ["./", "complements.json", "canon.html", "canon.js", "canon-donnees.js", "manifest.webmanifest", "icones/icone-192.png", "icones/icone-512.png", "icones/apple-touch-icon.png", "icones/favicon-48.png"];
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(CORE); }).catch(function(){}).then(function(){ return self.skipWaiting(); }));
@@ -22,5 +22,23 @@ self.addEventListener("fetch", function(e){
     return res;
   }).catch(function(){
     return caches.match(key, { ignoreSearch:true }).then(function(m){ return m || (page ? caches.match("./") : Response.error()); });
+  }));
+});
+
+// 8 décembre 2026 : notifications sur le téléphone (envoyées par le robot GitHub « notifications », toutes les 10 minutes).
+self.addEventListener("push", function(e){
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body:e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.title || "Ciné-club", {
+    body:d.body || "Du nouveau au Ciné-club", icon:"icones/icone-192.png", badge:"icones/favicon-48.png",
+    tag:d.tag || "cineclub", renotify:true, data:{ url:d.url || "./" }
+  }));
+});
+self.addEventListener("notificationclick", function(e){
+  e.notification.close();
+  var url = new URL((e.notification.data && e.notification.data.url) || "./", self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type:"window", includeUncontrolled:true }).then(function(L){
+    for (var i = 0; i < L.length; i++) if (L[i].url.indexOf(self.registration.scope) === 0 && "focus" in L[i]) { L[i].navigate(url).catch(function(){}); return L[i].focus(); }
+    return self.clients.openWindow(url);
   }));
 });
