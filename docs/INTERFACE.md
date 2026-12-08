@@ -304,3 +304,26 @@ Tant que ce n'est pas publié, le chat affiche « Le chat n'est pas encore activ
 
 Vérifié par `tests/cineclub_chat.py` (écrire, citer un film, signaler, bloquer, masquer, retirer, non lus, bulle, petit écran,
 touche Entrée, Échap et Retour) et par `tests/regles_firestore.mjs` (89 cas dans l'émulateur Firestore, dont 17 pour le chat).
+
+## Notes du 8 décembre 2026 (partie rapide)
+
+- En haut : « Communauté », « Quoi de neuf » et « 📒 Mon carnet » ensemble ; « Mon compte » à côté des « Réglages »
+  (réduit à son icône 👤 sur un petit téléphone quand « ← Retour » est affiché).
+- Réglages : « Taille du texte » (A− / A+, de 90 % à 135 %, gardée sur l'appareil). Un nouvel arrivant commence en néon.
+- Sept ampoules dans toutes les ambiances.
+- Fiche : on note directement sur les étoiles, au dixième près selon l'endroit touché (le bord droit donne la note entière) ;
+  « Vu » se coche tout seul et s'allume une seconde. Cinéaste, pays et compositeur se touchent pour chercher leurs autres films.
+  « Images du film » devient un vrai bouton. Sur ordinateur, la colonne des boutons ne dépasse plus 440 px (plus de
+  commentaires à trois lettres par ligne).
+- Commentaires : l'auteur les modifie (✎) ; « (modifié) » s'affiche ensuite.
+- « Ma liste » devient « Ma liste à voir » (« + À voir » sous les films).
+- Une playlist personnelle : « ＋ Ajouter des films » cherche un titre et le range sans quitter la playlist.
+- Mon carnet : « Affiner ma boussole » ouvre « Départager mes films ».
+- Partager un film : par défaut le titre et un seul lien qui ouvre sa fiche (`#film=…`) ; le lien mène au site GitHub.
+- Avis de recherche : le texte d'abord, puis « Vous cherchez… » (avec « Je ne sais pas, je ne me souviens plus »), puis
+  « Publier », et un message 🍾 de confirmation.
+- Communauté : plus d'onglet « Playlists ».
+- Réalisateurs : une liste « De A à Z » en plus du classement par région.
+- Plateformes : Viki, GagaOOLala, iQIYI et Stremio.
+- Un merci 🙏 s'affiche après chaque film ajouté par un membre.
+- Visibilité : « Public » devient « Tous les membres » (rien n'est visible sans compte).

@@ -510,6 +510,84 @@
      "y": 2017,
      "d": "Bong Joon-ho",
      "r": "Bong Joon-ho entre Séoul et New York : une fable sur la cause animale, drôle puis glaçante."
+    },
+    {
+     "id": "my-mister-serie-2018",
+     "t": "My Mister (série)",
+     "y": 2018,
+     "d": "Série de Park Hae-young et Kim Won-suk"
+    },
+    {
+     "id": "reply-1988-serie-2015",
+     "t": "Reply 1988 (série)",
+     "y": 2015,
+     "d": "Série de Shin Won-ho et Lee Woo-jung"
+    },
+    {
+     "id": "signal-serie-2016",
+     "t": "Signal (série)",
+     "y": 2016,
+     "d": "Série de Kim Eun-hee et Kim Won-suk"
+    },
+    {
+     "id": "kingdom-serie-2019",
+     "t": "Kingdom (série)",
+     "y": 2019,
+     "d": "Série de Kim Eun-hee et Kim Seong-hun"
+    },
+    {
+     "id": "squid-game-serie-2021",
+     "t": "Squid Game (série)",
+     "y": 2021,
+     "d": "Série de Hwang Dong-hyeok"
+    },
+    {
+     "id": "move-to-heaven-serie-2021",
+     "t": "Move to Heaven (série)",
+     "y": 2021,
+     "d": "Série de Kim Sung-ho"
+    },
+    {
+     "id": "crash-landing-on-you-serie-2019",
+     "t": "Crash Landing on You (série)",
+     "y": 2019,
+     "d": "Série de Park Ji-eun et Lee Jung-hyo"
+    },
+    {
+     "id": "nevertheless-2021",
+     "t": "Nevertheless",
+     "y": 2021,
+     "d": "Série de Kim Ga-ram",
+     "p": "Le charme enivrant d'un camarade de son école d'art entraîne une jeune fille qui ne croit pas à l'amour dans une relation amis-amants.",
+     "c": "Corée du Sud",
+     "r": "Une étudiante aux Beaux-Arts tombe pour un garçon qui ne veut pas d'histoire sérieuse."
+    },
+    {
+     "id": "semantic-error-serie-2022",
+     "t": "Semantic Error (série)",
+     "y": 2022,
+     "d": "Série de Kim Soo-jung"
+    },
+    {
+     "id": "unintentional-love-story-serie-2023",
+     "t": "Unintentional Love Story (série)",
+     "y": 2023,
+     "d": "Série de Jang Eui-soon"
+    },
+    {
+     "id": "light-on-me-serie-2021",
+     "t": "Light on Me (série)",
+     "y": 2021,
+     "d": "Série de Lee Ji-eum"
+    },
+    {
+     "id": "film-2023",
+     "t": "여덟 번째 감각",
+     "y": 2023,
+     "d": "Série de Inu Baek",
+     "p": "A rural freshman and a returning vet face a new kind of challenge: finding meaning in a crowded, fast-moving world.",
+     "c": "Corée du Sud",
+     "r": "Un étudiant venu de province et un camarade revenu de l'armée : premiers pas à l'université, et premier amour."
     }
    ],
    "parties": [
@@ -573,6 +651,30 @@
       "past-lives-2023",
       "the-king-and-the-clown-2005",
       "incoherence-1994"
+     ]
+    },
+    {
+     "titre": "K-drama (séries)",
+     "aide": "Les grandes séries coréennes : mélodrame, enquête, zombies ou romance",
+     "ids": [
+      "my-mister-serie-2018",
+      "reply-1988-serie-2015",
+      "signal-serie-2016",
+      "kingdom-serie-2019",
+      "squid-game-serie-2021",
+      "move-to-heaven-serie-2021",
+      "crash-landing-on-you-serie-2019",
+      "nevertheless-2021"
+     ]
+    },
+    {
+     "titre": "Korean Boys Love (séries)",
+     "aide": "Des histoires d'amour entre garçons, en séries courtes",
+     "ids": [
+      "semantic-error-serie-2022",
+      "unintentional-love-story-serie-2023",
+      "light-on-me-serie-2021",
+      "film-2023"
      ]
     }
    ]
@@ -6850,6 +6952,55 @@
      "y": 2013,
      "d": "Joel et Ethan Coen",
      "r": "T Bone Burnett produit le folk de 1961, chanté en direct par les acteurs."
+    },
+    {
+     "id": "paris-texas-1984",
+     "t": "Paris, Texas",
+     "y": 1984,
+     "d": "Wim Wenders",
+     "r": "La guitare slide de Ry Cooder, une seule corde qui pleure dans le désert."
+    },
+    {
+     "id": "into-the-wild-2007",
+     "t": "Into the Wild",
+     "y": 2007,
+     "d": "Sean Penn",
+     "r": "La guitare et la voix d'Eddie Vedder."
+    },
+    {
+     "id": "le-secret-de-brokeback-mountain-2005",
+     "t": "Le Secret de Brokeback Mountain",
+     "y": 2005,
+     "d": "Ang Lee",
+     "r": "Quelques notes de guitare de Gustavo Santaolalla."
+    },
+    {
+     "id": "little-miss-sunshine-2006",
+     "t": "Little Miss Sunshine",
+     "y": 2006,
+     "d": "Jonathan Dayton et Valerie Faris",
+     "r": "DeVotchKa et Mychael Danna : cordes, guitare, accordéon."
+    },
+    {
+     "id": "le-fabuleux-destin-d-amelie-poulain-2001",
+     "t": "Le Fabuleux Destin d'Amélie Poulain",
+     "y": 2001,
+     "d": "Jean-Pierre Jeunet",
+     "r": "Yann Tiersen : piano, accordéon, toy piano."
+    },
+    {
+     "id": "gerry-2002",
+     "t": "Gerry",
+     "y": 2002,
+     "d": "Gus Van Sant",
+     "r": "« Spiegel im Spiegel » d'Arvo Pärt : un piano, un violon."
+    },
+    {
+     "id": "bagdad-cafe-1987",
+     "t": "Bagdad Café",
+     "y": 1987,
+     "d": "Percy Adlon",
+     "r": "« Calling You », une voix et un piano."
     }
    ],
    "notes": {
@@ -7553,6 +7704,23 @@
       "challengers-2024",
       "dahomey-2024",
       "je-suis-toujours-la-2024"
+     ]
+    },
+    {
+     "titre": "Musique acoustique",
+     "aide": "Guitare, piano, accordéon, voix : des instruments joués à la main, sans électricité ni grand orchestre",
+     "ids": [
+      "paris-texas-1984",
+      "into-the-wild-2007",
+      "le-secret-de-brokeback-mountain-2005",
+      "babel-2006",
+      "inside-llewyn-davis-2013",
+      "o-brother-2000",
+      "little-miss-sunshine-2006",
+      "la-lecon-de-piano-1993",
+      "le-fabuleux-destin-d-amelie-poulain-2001",
+      "gerry-2002",
+      "bagdad-cafe-1987"
      ]
     }
    ]
@@ -16238,6 +16406,1018 @@
      "y": 1982,
      "d": "Martin Rosen",
      "r": "Deux chiens s'échappent d'un laboratoire d'expériences : un film d'animation très dur, par le réalisateur de Watership Down."
+    }
+   ]
+  },
+  "s63-second-degre": {
+   "famille": "themes",
+   "ordre": 1.3704,
+   "titre": "Humour au second degré",
+   "sous_titre": "Des films et des séries qui jouent le premier degré à fond, ou qu'on regarde avec un sourire en coin : parodies, kitsch assumé, nanars cultes et romances trop belles pour être vraies.",
+   "parties": [
+    {
+     "titre": "Parodies qui se prennent au sérieux",
+     "aide": "Des acteurs impassibles au milieu de l'absurde",
+     "ids": [
+      "y-a-t-il-un-pilote-dans-l-avion-1980",
+      "la-cite-de-la-peur-1994",
+      "la-classe-americaine-1993",
+      "oss-117-le-caire-nid-d-espions-2006",
+      "oss-117-rio-ne-repond-plus-2009",
+      "oss-117-alerte-rouge-en-afrique-noire-2021",
+      "kung-fury-2015"
+     ]
+    },
+    {
+     "titre": "Kitsch et paillettes assumés",
+     "aide": "Couleurs criardes, costumes et chansons : plus c'est trop, mieux c'est",
+     "ids": [
+      "the-rocky-horror-picture-show-1975",
+      "barbie-2023",
+      "the-love-witch-2016",
+      "house-1977",
+      "pepi-luci-bom-et-les-autres-filles-du-quartier-1980",
+      "priscilla-folle-du-desert-1994",
+      "h2o-2006"
+     ]
+    },
+    {
+     "titre": "Nanars cultes",
+     "aide": "Le premier degré total, et ceux qui l'ont filmé",
+     "ids": [
+      "the-room-2003",
+      "ed-wood-1994"
+     ]
+    },
+    {
+     "titre": "Romances à savourer au second degré",
+     "aide": "Clichés, ralentis et regards appuyés : on y croit, et on en rit un peu",
+     "ids": [
+      "film-2026",
+      "crash-landing-on-you-serie-2019",
+      "semantic-error-serie-2022"
+     ]
+    },
+    {
+     "titre": "L'absurde sans un sourire",
+     "aide": "Personne ne rit à l'écran, c'est ce qui fait rire",
+     "ids": [
+      "wrong-cops-2013",
+      "au-poste-2018",
+      "mandibules-2020",
+      "beetlejuice-1988",
+      "shining-vale-serie-2022"
+     ]
+    }
+   ],
+   "films": [
+    {
+     "id": "y-a-t-il-un-pilote-dans-l-avion-1980",
+     "t": "Y a-t-il un pilote dans l'avion ?",
+     "y": 1980,
+     "d": "Jim Abrahams et David Zucker et Jerry Zucker"
+    },
+    {
+     "id": "la-cite-de-la-peur-1994",
+     "t": "La Cité de la peur",
+     "y": 1994,
+     "d": "Alain Berbérian"
+    },
+    {
+     "id": "la-classe-americaine-1993",
+     "t": "La Classe américaine",
+     "y": 1993,
+     "d": "Michel Hazanavicius et Dominique Mézerette"
+    },
+    {
+     "id": "oss-117-le-caire-nid-d-espions-2006",
+     "t": "OSS 117 : Le Caire, nid d'espions",
+     "y": 2006,
+     "d": "Michel Hazanavicius"
+    },
+    {
+     "id": "oss-117-rio-ne-repond-plus-2009",
+     "t": "OSS 117 : Rio ne répond plus",
+     "y": 2009,
+     "d": "Michel Hazanavicius"
+    },
+    {
+     "id": "oss-117-alerte-rouge-en-afrique-noire-2021",
+     "t": "OSS 117 : Alerte rouge en Afrique noire",
+     "y": 2021,
+     "d": "Nicolas Bedos"
+    },
+    {
+     "id": "kung-fury-2015",
+     "t": "Kung Fury",
+     "y": 2015,
+     "d": "David Sandberg"
+    },
+    {
+     "id": "the-rocky-horror-picture-show-1975",
+     "t": "The Rocky Horror Picture Show",
+     "y": 1975,
+     "d": "Jim Sharman"
+    },
+    {
+     "id": "barbie-2023",
+     "t": "Barbie",
+     "y": 2023,
+     "d": "Greta Gerwig",
+     "r": "Rose bonbon et crise existentielle : la poupée découvre le monde réel."
+    },
+    {
+     "id": "the-love-witch-2016",
+     "t": "The Love Witch",
+     "y": 2016,
+     "d": "Anna Biller"
+    },
+    {
+     "id": "house-1977",
+     "t": "House",
+     "y": 1977,
+     "d": "Nobuhiko Ōbayashi"
+    },
+    {
+     "id": "pepi-luci-bom-et-les-autres-filles-du-quartier-1980",
+     "t": "Pepi, Luci, Bom et les autres filles du quartier",
+     "y": 1980,
+     "d": "Pedro Almodóvar"
+    },
+    {
+     "id": "priscilla-folle-du-desert-1994",
+     "t": "Priscilla, folle du désert",
+     "y": 1994,
+     "d": "Stephan Elliott"
+    },
+    {
+     "id": "h2o-2006",
+     "t": "H2O",
+     "y": 2006,
+     "d": "Série de Jonathan M. Shiff",
+     "p": "Trois lycéennes de la Gold Coast, en Australie, s'aventurent un soir de pleine lune dans une grotte d'une île mystérieuse. Le lendemain, une goutte d'eau suffit à les transformer en sirènes, chacune avec un pouvoir sur l'eau. Elles doivent garder le secret. Série culte des années 2000.",
+     "c": "Australie",
+     "r": "Trois lycéennes australiennes deviennent sirènes au contact de l'eau : le kitsch des années 2000 qu'on revoit avec tendresse."
+    },
+    {
+     "id": "the-room-2003",
+     "t": "The Room",
+     "y": 2003,
+     "d": "Tommy Wiseau"
+    },
+    {
+     "id": "ed-wood-1994",
+     "t": "Ed Wood",
+     "y": 1994,
+     "d": "Tim Burton",
+     "r": "Tim Burton filme avec amour « le pire cinéaste de tous les temps »."
+    },
+    {
+     "id": "film-2026",
+     "t": "รักสุดใจนายแฟนบอย",
+     "y": 2026,
+     "d": "Série thaïlandaise",
+     "p": "Wan, fan inconditionnel d'un acteur, décroche un petit rôle dans une série Boys Love aux côtés de son idole. Sur le tournage, entre admiration et vrai trouble, il ne sait plus ce qui relève du jeu. Série thaïlandaise de 2026.",
+     "c": "Thaïlande",
+     "r": "Un fan inconditionnel décroche un rôle dans une série Boys Love aux côtés de son idole : la romance BL qui se moque gentiment d'elle-même."
+    },
+    {
+     "id": "crash-landing-on-you-serie-2019",
+     "t": "Crash Landing on You (série)",
+     "y": 2019,
+     "d": "Série de Park Ji-eun et Lee Jung-hyo"
+    },
+    {
+     "id": "semantic-error-serie-2022",
+     "t": "Semantic Error (série)",
+     "y": 2022,
+     "d": "Série de Kim Soo-jung"
+    },
+    {
+     "id": "wrong-cops-2013",
+     "t": "Wrong Cops",
+     "y": 2013,
+     "d": "Quentin Dupieux"
+    },
+    {
+     "id": "au-poste-2018",
+     "t": "Au poste !",
+     "y": 2018,
+     "d": "Quentin Dupieux"
+    },
+    {
+     "id": "mandibules-2020",
+     "t": "Mandibules",
+     "y": 2020,
+     "d": "Quentin Dupieux"
+    },
+    {
+     "id": "beetlejuice-1988",
+     "t": "Beetlejuice",
+     "y": 1988,
+     "d": "Tim Burton"
+    },
+    {
+     "id": "shining-vale-serie-2022",
+     "t": "Shining Vale (série)",
+     "y": 2022,
+     "d": "Jeff Astrof et Sharon Horgan"
+    }
+   ]
+  },
+  "s64-desert": {
+   "famille": "themes",
+   "ordre": 1.3705,
+   "titre": "Dans le désert",
+   "sous_titre": "Sable, sel et chaleur : des histoires qui se perdent, se cherchent ou se transforment dans le désert. Le décor y devient un personnage, parfois une hallucination.",
+   "parties": [
+    {
+     "titre": "Errances et traversées",
+     "aide": "Marcher, rouler, se perdre",
+     "ids": [
+      "gerry-2002",
+      "paris-texas-1984",
+      "zabriskie-point-1970",
+      "lawrence-d-arabie-1962",
+      "le-patient-anglais-1996",
+      "moi-capitaine-2023",
+      "thelma-et-louise-1991"
+     ]
+    },
+    {
+     "titre": "Transes, cactus et visions",
+     "aide": "Le désert comme voyage intérieur",
+     "ids": [
+      "sirat-2025",
+      "crystal-fairy-the-magical-cactus-2013",
+      "el-topo-1970",
+      "fata-morgana-1971"
+     ]
+    },
+    {
+     "titre": "Mondes de sable",
+     "aide": "Planètes, fins du monde et pièges de dunes",
+     "ids": [
+      "dune-2021",
+      "mad-max-fury-road-2015",
+      "la-femme-des-sables-1964",
+      "rubber-2010",
+      "capricorn-one-1977"
+     ]
+    },
+    {
+     "titre": "Oasis et refuges",
+     "aide": "Des rencontres au milieu de nulle part",
+     "ids": [
+      "bagdad-cafe-1987",
+      "priscilla-folle-du-desert-1994",
+      "timbuktu-2014",
+      "nostalgie-de-la-lumiere-2010"
+     ]
+    }
+   ],
+   "films": [
+    {
+     "id": "gerry-2002",
+     "t": "Gerry",
+     "y": 2002,
+     "d": "Gus Van Sant"
+    },
+    {
+     "id": "paris-texas-1984",
+     "t": "Paris, Texas",
+     "y": 1984,
+     "d": "Wim Wenders"
+    },
+    {
+     "id": "zabriskie-point-1970",
+     "t": "Zabriskie Point",
+     "y": 1970,
+     "d": "Michelangelo Antonioni"
+    },
+    {
+     "id": "lawrence-d-arabie-1962",
+     "t": "Lawrence d'Arabie",
+     "y": 1962,
+     "d": "David Lean"
+    },
+    {
+     "id": "le-patient-anglais-1996",
+     "t": "Le Patient anglais",
+     "y": 1996,
+     "d": "Anthony Minghella"
+    },
+    {
+     "id": "moi-capitaine-2023",
+     "t": "Moi capitaine",
+     "y": 2023,
+     "d": "Matteo Garrone"
+    },
+    {
+     "id": "thelma-et-louise-1991",
+     "t": "Thelma et Louise",
+     "y": 1991,
+     "d": "Ridley Scott",
+     "r": "Deux amies en fuite sur les routes du Sud-Ouest, jusqu'au Grand Canyon."
+    },
+    {
+     "id": "sirat-2025",
+     "t": "Sirāt",
+     "y": 2025,
+     "d": "Oliver Laxe",
+     "r": "Une rave au fond du désert marocain, et un père qui cherche sa fille."
+    },
+    {
+     "id": "crystal-fairy-the-magical-cactus-2013",
+     "t": "Crystal Fairy & the Magical Cactus",
+     "y": 2013,
+     "d": "Sebastián Silva",
+     "r": "Au Chili, une virée vers la mer pour goûter un cactus hallucinogène."
+    },
+    {
+     "id": "el-topo-1970",
+     "t": "El Topo",
+     "y": 1970,
+     "d": "Alejandro Jodorowsky"
+    },
+    {
+     "id": "fata-morgana-1971",
+     "t": "Fata Morgana",
+     "y": 1971,
+     "d": "Werner Herzog"
+    },
+    {
+     "id": "dune-2021",
+     "t": "Dune",
+     "y": 2021,
+     "d": "Denis Villeneuve"
+    },
+    {
+     "id": "mad-max-fury-road-2015",
+     "t": "Mad Max: Fury Road",
+     "y": 2015,
+     "d": "George Miller"
+    },
+    {
+     "id": "la-femme-des-sables-1964",
+     "t": "La Femme des sables",
+     "y": 1964,
+     "d": "Hiroshi Teshigahara"
+    },
+    {
+     "id": "rubber-2010",
+     "t": "Rubber",
+     "y": 2010,
+     "d": "Quentin Dupieux"
+    },
+    {
+     "id": "capricorn-one-1977",
+     "t": "Capricorn One",
+     "y": 1977,
+     "d": "Peter Hyams"
+    },
+    {
+     "id": "bagdad-cafe-1987",
+     "t": "Bagdad Café",
+     "y": 1987,
+     "d": "Percy Adlon"
+    },
+    {
+     "id": "priscilla-folle-du-desert-1994",
+     "t": "Priscilla, folle du désert",
+     "y": 1994,
+     "d": "Stephan Elliott"
+    },
+    {
+     "id": "timbuktu-2014",
+     "t": "Timbuktu",
+     "y": 2014,
+     "d": "Abderrahmane Sissako"
+    },
+    {
+     "id": "nostalgie-de-la-lumiere-2010",
+     "t": "Nostalgie de la lumière",
+     "y": 2010,
+     "d": "Patricio Guzmán"
+    }
+   ]
+  },
+  "s65-policier": {
+   "famille": "themes",
+   "ordre": 1.3706,
+   "titre": "Policiers et enquêtes",
+   "sous_titre": "Des flics, des détectives et des enquêteurs du dimanche face à des affaires qui les dépassent. Le polar sous toutes ses formes, du chef-d'œuvre noir à la comédie.",
+   "parties": [
+    {
+     "titre": "Sur la piste d'un tueur",
+     "aide": "L'enquête qui obsède",
+     "ids": [
+      "memories-of-murder-2003",
+      "zodiac-2007",
+      "seven-1995",
+      "le-silence-des-agneaux-1991",
+      "cure-1997",
+      "the-chaser-2008",
+      "prisoners-2013",
+      "copycat-1995",
+      "signal-serie-2016",
+      "twin-peaks-serie-1990"
+     ]
+    },
+    {
+     "titre": "Flics à la dérive",
+     "aide": "Le policier perd pied, ou franchit la ligne",
+     "ids": [
+      "la-soif-du-mal-1958",
+      "heat-1995",
+      "hard-day-2014",
+      "cruising-1980",
+      "hana-bi-1997",
+      "sueurs-froides-1958",
+      "decision-to-leave-2022",
+      "volte-face-1997"
+     ]
+    },
+    {
+     "titre": "Interrogatoires et huis clos",
+     "aide": "Tout se joue dans une pièce",
+     "ids": [
+      "garde-a-vue-1981",
+      "au-poste-2018"
+     ]
+    },
+    {
+     "titre": "Détectives et enquêteurs",
+     "aide": "Privés, juges, journalistes ou mères : ceux qui cherchent la vérité",
+     "ids": [
+      "chinatown-1974",
+      "la-dame-du-lac-1947",
+      "sang-pour-sang-1984",
+      "fargo-1996",
+      "dans-ses-yeux-2009",
+      "mississippi-burning-1988",
+      "z-1969",
+      "i-comme-icare-1979",
+      "mother-2009",
+      "fenetre-sur-cour-1954",
+      "the-strangers-2016",
+      "the-wicker-man-1973"
+     ]
+    },
+    {
+     "titre": "Polars pour rire",
+     "aide": "L'enquête comme prétexte",
+     "ids": [
+      "wrong-cops-2013",
+      "sherlock-junior-1924",
+      "kung-fury-2015"
+     ]
+    }
+   ],
+   "films": [
+    {
+     "id": "memories-of-murder-2003",
+     "t": "Memories of Murder",
+     "y": 2003,
+     "d": "Bong Joon-ho"
+    },
+    {
+     "id": "zodiac-2007",
+     "t": "Zodiac",
+     "y": 2007,
+     "d": "David Fincher"
+    },
+    {
+     "id": "seven-1995",
+     "t": "Seven",
+     "y": 1995,
+     "d": "David Fincher"
+    },
+    {
+     "id": "le-silence-des-agneaux-1991",
+     "t": "Le Silence des agneaux",
+     "y": 1991,
+     "d": "Jonathan Demme"
+    },
+    {
+     "id": "cure-1997",
+     "t": "Cure",
+     "y": 1997,
+     "d": "Kiyoshi Kurosawa"
+    },
+    {
+     "id": "the-chaser-2008",
+     "t": "The Chaser",
+     "y": 2008,
+     "d": "Na Hong-jin"
+    },
+    {
+     "id": "prisoners-2013",
+     "t": "Prisoners",
+     "y": 2013,
+     "d": "Denis Villeneuve"
+    },
+    {
+     "id": "copycat-1995",
+     "t": "Copycat",
+     "y": 1995,
+     "d": "Jon Amiel"
+    },
+    {
+     "id": "signal-serie-2016",
+     "t": "Signal (série)",
+     "y": 2016,
+     "d": "Série de Kim Eun-hee et Kim Won-suk"
+    },
+    {
+     "id": "twin-peaks-serie-1990",
+     "t": "Twin Peaks (série)",
+     "y": 1990,
+     "d": "David Lynch et Mark Frost"
+    },
+    {
+     "id": "la-soif-du-mal-1958",
+     "t": "La Soif du mal",
+     "y": 1958,
+     "d": "Orson Welles"
+    },
+    {
+     "id": "heat-1995",
+     "t": "Heat",
+     "y": 1995,
+     "d": "Michael Mann"
+    },
+    {
+     "id": "hard-day-2014",
+     "t": "Hard Day",
+     "y": 2014,
+     "d": "Kim Seong-hun"
+    },
+    {
+     "id": "cruising-1980",
+     "t": "Cruising",
+     "y": 1980,
+     "d": "William Friedkin"
+    },
+    {
+     "id": "hana-bi-1997",
+     "t": "Hana-bi",
+     "y": 1997,
+     "d": "Takeshi Kitano"
+    },
+    {
+     "id": "sueurs-froides-1958",
+     "t": "Sueurs froides",
+     "y": 1958,
+     "d": "Alfred Hitchcock"
+    },
+    {
+     "id": "decision-to-leave-2022",
+     "t": "Decision to Leave",
+     "y": 2022,
+     "d": "Park Chan-wook"
+    },
+    {
+     "id": "volte-face-1997",
+     "t": "Volte/Face",
+     "y": 1997,
+     "d": "John Woo"
+    },
+    {
+     "id": "garde-a-vue-1981",
+     "t": "Garde à vue",
+     "y": 1981,
+     "d": "Claude Miller"
+    },
+    {
+     "id": "au-poste-2018",
+     "t": "Au poste !",
+     "y": 2018,
+     "d": "Quentin Dupieux"
+    },
+    {
+     "id": "chinatown-1974",
+     "t": "Chinatown",
+     "y": 1974,
+     "d": "Roman Polanski"
+    },
+    {
+     "id": "la-dame-du-lac-1947",
+     "t": "La Dame du lac",
+     "y": 1947,
+     "d": "Robert Montgomery"
+    },
+    {
+     "id": "sang-pour-sang-1984",
+     "t": "Sang pour sang",
+     "y": 1984,
+     "d": "Joel et Ethan Coen"
+    },
+    {
+     "id": "fargo-1996",
+     "t": "Fargo",
+     "y": 1996,
+     "d": "Joel et Ethan Coen"
+    },
+    {
+     "id": "dans-ses-yeux-2009",
+     "t": "Dans ses yeux",
+     "y": 2009,
+     "d": "Juan José Campanella"
+    },
+    {
+     "id": "mississippi-burning-1988",
+     "t": "Mississippi Burning",
+     "y": 1988,
+     "d": "Alan Parker"
+    },
+    {
+     "id": "z-1969",
+     "t": "Z",
+     "y": 1969,
+     "d": "Costa-Gavras"
+    },
+    {
+     "id": "i-comme-icare-1979",
+     "t": "I… comme Icare",
+     "y": 1979,
+     "d": "Henri Verneuil"
+    },
+    {
+     "id": "mother-2009",
+     "t": "Mother",
+     "y": 2009,
+     "d": "Bong Joon-ho"
+    },
+    {
+     "id": "fenetre-sur-cour-1954",
+     "t": "Fenêtre sur cour",
+     "y": 1954,
+     "d": "Alfred Hitchcock"
+    },
+    {
+     "id": "the-strangers-2016",
+     "t": "The Strangers",
+     "y": 2016,
+     "d": "Na Hong-jin"
+    },
+    {
+     "id": "the-wicker-man-1973",
+     "t": "The Wicker Man",
+     "y": 1973,
+     "d": "Robin Hardy"
+    },
+    {
+     "id": "wrong-cops-2013",
+     "t": "Wrong Cops",
+     "y": 2013,
+     "d": "Quentin Dupieux"
+    },
+    {
+     "id": "sherlock-junior-1924",
+     "t": "Sherlock Junior",
+     "y": 1924,
+     "d": "Buster Keaton"
+    },
+    {
+     "id": "kung-fury-2015",
+     "t": "Kung Fury",
+     "y": 2015,
+     "d": "David Sandberg"
+    }
+   ]
+  },
+  "s66-surnaturel": {
+   "famille": "themes",
+   "ordre": 1.3707,
+   "titre": "Surnaturel",
+   "sous_titre": "Fantômes, démons, vampires et sorcières : quand quelque chose d'inexplicable entre dans la vie des personnages. Pour avoir peur, ou pour rêver.",
+   "parties": [
+    {
+     "titre": "Fantômes et maisons hantées",
+     "aide": "Les morts ne sont pas partis",
+     "ids": [
+      "les-innocents-1961",
+      "les-autres-2001",
+      "shining-1980",
+      "kwaidan-1964",
+      "ring-1998",
+      "sixieme-sens-1999",
+      "l-aventure-de-mme-muir-1947",
+      "les-contes-de-la-lune-vague-apres-la-pluie-1953",
+      "oncle-boonmee-celui-qui-se-souvient-de-ses-vies-anterieures-2010",
+      "atlantique-2019",
+      "la-quatrieme-dimension-serie-1959"
+     ]
+    },
+    {
+     "titre": "Possessions, démons et malédictions",
+     "aide": "Quelque chose s'empare des corps",
+     "ids": [
+      "l-exorciste-1973",
+      "rosemary-s-baby-1968",
+      "exhuma-2024",
+      "the-strangers-2016",
+      "it-follows-2014",
+      "mister-babadook-2014",
+      "onibaba-1964",
+      "le-dernier-exorcisme-2010",
+      "conjuring-3-sous-l-emprise-du-diable-2021"
+     ]
+    },
+    {
+     "titre": "Vampires et créatures",
+     "aide": "Ils vivent la nuit, parmi nous",
+     "ids": [
+      "nosferatu-le-vampire-1922",
+      "nosferatu-2024",
+      "morse-2008",
+      "thirst-ceci-est-mon-sang-2009",
+      "only-lovers-left-alive-2013",
+      "kingdom-serie-2019",
+      "the-lure-2015"
+     ]
+    },
+    {
+     "titre": "Sorcières et pactes",
+     "aide": "Magie noire, diable et vieilles légendes",
+     "ids": [
+      "suspiria-1977",
+      "suspiria-remake-2018",
+      "the-witch-2015",
+      "the-love-witch-2016",
+      "les-sorcieres-1990",
+      "faust-une-legende-allemande-1926",
+      "the-green-knight-2021",
+      "house-1977"
+     ]
+    },
+    {
+     "titre": "Esprits bienveillants",
+     "aide": "Le surnaturel qui console",
+     "ids": [
+      "le-voyage-de-chihiro-2001",
+      "beetlejuice-1988",
+      "fanny-et-alexandre-1982"
+     ]
+    }
+   ],
+   "films": [
+    {
+     "id": "les-innocents-1961",
+     "t": "Les Innocents",
+     "y": 1961,
+     "d": "Jack Clayton"
+    },
+    {
+     "id": "les-autres-2001",
+     "t": "Les Autres",
+     "y": 2001,
+     "d": "Alejandro Amenábar"
+    },
+    {
+     "id": "shining-1980",
+     "t": "Shining",
+     "y": 1980,
+     "d": "Stanley Kubrick"
+    },
+    {
+     "id": "kwaidan-1964",
+     "t": "Kwaidan",
+     "y": 1964,
+     "d": "Masaki Kobayashi"
+    },
+    {
+     "id": "ring-1998",
+     "t": "Ring",
+     "y": 1998,
+     "d": "Hideo Nakata"
+    },
+    {
+     "id": "sixieme-sens-1999",
+     "t": "Sixième Sens",
+     "y": 1999,
+     "d": "M. Night Shyamalan"
+    },
+    {
+     "id": "l-aventure-de-mme-muir-1947",
+     "t": "L'Aventure de Mme Muir",
+     "y": 1947,
+     "d": "Joseph L. Mankiewicz",
+     "p": "Au début du XXe siècle, Lucy, une jeune veuve londonienne, quitte les bords de la Tamise pour louer un cottage dans une station balnéaire de Whitecliff. Sa fille et sa gouvernante l’accompagnent. Là, Lucy va faire connaissance avec le fantôme de l’ex-maître des lieux : un vieil officier de marine, grognon, turbulent. Étrangement attachant aussi.",
+     "c": "United States"
+    },
+    {
+     "id": "les-contes-de-la-lune-vague-apres-la-pluie-1953",
+     "t": "Les Contes de la lune vague après la pluie",
+     "y": 1953,
+     "d": "Kenji Mizoguchi"
+    },
+    {
+     "id": "oncle-boonmee-celui-qui-se-souvient-de-ses-vies-anterieures-2010",
+     "t": "Oncle Boonmee, celui qui se souvient de ses vies antérieures",
+     "y": 2010,
+     "d": "Apichatpong Weerasethakul"
+    },
+    {
+     "id": "atlantique-2019",
+     "t": "Atlantique",
+     "y": 2019,
+     "d": "Mati Diop"
+    },
+    {
+     "id": "la-quatrieme-dimension-serie-1959",
+     "t": "La Quatrième Dimension (série, 1959)",
+     "y": 1959,
+     "d": "Rod Serling"
+    },
+    {
+     "id": "l-exorciste-1973",
+     "t": "L'Exorciste",
+     "y": 1973,
+     "d": "William Friedkin"
+    },
+    {
+     "id": "rosemary-s-baby-1968",
+     "t": "Rosemary's Baby",
+     "y": 1968,
+     "d": "Roman Polanski"
+    },
+    {
+     "id": "exhuma-2024",
+     "t": "Exhuma",
+     "y": 2024,
+     "d": "Jang Jae-hyun"
+    },
+    {
+     "id": "the-strangers-2016",
+     "t": "The Strangers",
+     "y": 2016,
+     "d": "Na Hong-jin"
+    },
+    {
+     "id": "it-follows-2014",
+     "t": "It Follows",
+     "y": 2014,
+     "d": "David Robert Mitchell"
+    },
+    {
+     "id": "mister-babadook-2014",
+     "t": "Mister Babadook",
+     "y": 2014,
+     "d": "Jennifer Kent"
+    },
+    {
+     "id": "onibaba-1964",
+     "t": "Onibaba",
+     "y": 1964,
+     "d": "Kaneto Shindō"
+    },
+    {
+     "id": "le-dernier-exorcisme-2010",
+     "t": "Le Dernier Exorcisme",
+     "y": 2010,
+     "d": "Daniel Stamm"
+    },
+    {
+     "id": "conjuring-3-sous-l-emprise-du-diable-2021",
+     "t": "Conjuring 3 : Sous l'emprise du diable",
+     "y": 2021,
+     "d": "Michael Chaves"
+    },
+    {
+     "id": "nosferatu-le-vampire-1922",
+     "t": "Nosferatu le vampire",
+     "y": 1922,
+     "d": "F. W. Murnau"
+    },
+    {
+     "id": "nosferatu-2024",
+     "t": "Nosferatu",
+     "y": 2024,
+     "d": "Robert Eggers"
+    },
+    {
+     "id": "morse-2008",
+     "t": "Morse",
+     "y": 2008,
+     "d": "Tomas Alfredson"
+    },
+    {
+     "id": "thirst-ceci-est-mon-sang-2009",
+     "t": "Thirst, ceci est mon sang",
+     "y": 2009,
+     "d": "Park Chan-wook"
+    },
+    {
+     "id": "only-lovers-left-alive-2013",
+     "t": "Only Lovers Left Alive",
+     "y": 2013,
+     "d": "Jim Jarmusch"
+    },
+    {
+     "id": "kingdom-serie-2019",
+     "t": "Kingdom (série)",
+     "y": 2019,
+     "d": "Série de Kim Eun-hee et Kim Seong-hun"
+    },
+    {
+     "id": "the-lure-2015",
+     "t": "The Lure",
+     "y": 2015,
+     "d": "Agnieszka Smoczyńska"
+    },
+    {
+     "id": "suspiria-1977",
+     "t": "Suspiria",
+     "y": 1977,
+     "d": "Dario Argento"
+    },
+    {
+     "id": "suspiria-remake-2018",
+     "t": "Suspiria (remake)",
+     "y": 2018,
+     "d": "Luca Guadagnino"
+    },
+    {
+     "id": "the-witch-2015",
+     "t": "The Witch",
+     "y": 2015,
+     "d": "Robert Eggers"
+    },
+    {
+     "id": "the-love-witch-2016",
+     "t": "The Love Witch",
+     "y": 2016,
+     "d": "Anna Biller"
+    },
+    {
+     "id": "les-sorcieres-1990",
+     "t": "Les Sorcières",
+     "y": 1990,
+     "d": "Nicolas Roeg"
+    },
+    {
+     "id": "faust-une-legende-allemande-1926",
+     "t": "Faust, une légende allemande",
+     "y": 1926,
+     "d": "F. W. Murnau"
+    },
+    {
+     "id": "the-green-knight-2021",
+     "t": "The Green Knight",
+     "y": 2021,
+     "d": "David Lowery"
+    },
+    {
+     "id": "house-1977",
+     "t": "House",
+     "y": 1977,
+     "d": "Nobuhiko Ōbayashi"
+    },
+    {
+     "id": "le-voyage-de-chihiro-2001",
+     "t": "Le Voyage de Chihiro",
+     "y": 2001,
+     "d": "Hayao Miyazaki"
+    },
+    {
+     "id": "beetlejuice-1988",
+     "t": "Beetlejuice",
+     "y": 1988,
+     "d": "Tim Burton"
+    },
+    {
+     "id": "fanny-et-alexandre-1982",
+     "t": "Fanny et Alexandre",
+     "y": 1982,
+     "d": "Ingmar Bergman"
+    }
+   ]
+  },
+  "s67-series-ajoutees": {
+   "famille": "themes",
+   "ordre": 9,
+   "titre": "Séries ajoutées le 8 décembre",
+   "cache": true,
+   "films": [
+    {
+     "id": "blade-runner-2099-serie-2026",
+     "t": "Blade Runner 2099 (série)",
+     "y": 2026,
+     "d": "Série de Silka Luisa"
+    },
+    {
+     "id": "la-quatrieme-dimension-serie-1959",
+     "t": "La Quatrième Dimension (série, 1959)",
+     "y": 1959,
+     "d": "Rod Serling"
+    },
+    {
+     "id": "la-cinquieme-dimension-serie-1985",
+     "t": "La Cinquième Dimension (série, 1985)",
+     "y": 1985,
+     "d": "Rod Serling (création)"
     }
    ]
   }
@@ -33141,6 +34321,619 @@
     "chaos"
    ],
    "fiab": "à vérifier"
+  },
+  "gerry-2002": {
+   "p": "Deux amis qui s'appellent tous deux Gerry (Casey Affleck et Matt Damon) laissent leur voiture au bord d'une piste pour une courte balade dans le désert. Ils se perdent, marchent des jours entre dunes, plaines de sel et rochers, presque sans parler. À la fin, épuisé, l'un étrangle l'autre, puis aperçoit une route à quelques mètres.",
+   "c": "Argentine, Suisse, États-Unis",
+   "k": [
+    "contemplatif",
+    "marginaux",
+    "malaise"
+   ],
+   "mv": "independant-americain",
+   "e": 7,
+   "duree": 103,
+   "av": [],
+   "th": [
+    "errance",
+    "amitié",
+    "survie"
+   ],
+   "fiab": "à vérifier"
+  },
+  "el-topo-1970": {
+   "p": "Un pistolero vêtu de noir traverse le désert avec son fils nu, venge un village massacré, puis défie les quatre maîtres du désert pour l'amour d'une femme. Trahi et laissé pour mort, il renaît en saint parmi des infirmes enfermés dans une grotte, avant de tout brûler. Western mystique et sanglant, le premier « midnight movie ».",
+   "c": "Mexique",
+   "k": [
+    "reve",
+    "violence",
+    "absurde",
+    "marginaux"
+   ],
+   "mv": "midnight-movies",
+   "e": 7,
+   "duree": 125,
+   "av": [
+    "violence explicite",
+    "violence sexuelle",
+    "images choquantes",
+    "maltraitance"
+   ],
+   "th": [
+    "spiritualité",
+    "rédemption",
+    "violence"
+   ],
+   "fiab": "à vérifier"
+  },
+  "fata-morgana-1971": {
+   "p": "Werner Herzog filme le Sahara comme une planète lointaine : mirages qui tremblent, carcasses d'avions et de bêtes, villages au bord du désert, un duo de musiciens dans un bordel. Une voix récite un mythe maya de la création ; Leonard Cohen chante par-dessus. Ni documentaire ni fiction, un poème d'images.",
+   "c": "Allemagne",
+   "k": [
+    "contemplatif",
+    "reve",
+    "musique"
+   ],
+   "mv": "experimental",
+   "e": 7,
+   "duree": 76,
+   "av": [
+    "maltraitance"
+   ],
+   "th": [
+    "mirage",
+    "genèse",
+    "colonisation"
+   ],
+   "fiab": "à vérifier"
+  },
+  "bagdad-cafe-1987": {
+   "p": "Abandonnée par son mari au bord d'une route du désert Mojave, Jasmin, Bavaroise corsetée, échoue dans un motel délabré tenu par Brenda, épuisée et furieuse contre tout le monde. Elle range, fait des tours de magie, pose pour un peintre, et le motel devient peu à peu un cabaret plein de vie. « Calling You » flotte au-dessus des sables.",
+   "c": "Allemagne",
+   "k": [
+    "doux",
+    "heroines",
+    "marginaux",
+    "couleurs"
+   ],
+   "mv": "auteur-europeen",
+   "e": 8,
+   "duree": 104,
+   "av": [],
+   "th": [
+    "amitié",
+    "solitude",
+    "renaissance"
+   ],
+   "fiab": "à vérifier"
+  },
+  "priscilla-folle-du-desert-1994": {
+   "p": "Deux drag-queens et une femme trans quittent Sydney à bord d'un vieux bus rebaptisé Priscilla pour un spectacle à Alice Springs. Plumes, paillettes et ABBA au milieu du bush australien, rencontres hostiles et tendres. Au bout de la route, Mitzi présente à son fils de huit ans ce qu'il est vraiment.",
+   "c": "Australie, États-Unis",
+   "k": [
+    "comedie",
+    "couleurs",
+    "marginaux",
+    "musique"
+   ],
+   "mv": "auteur-monde",
+   "e": 7,
+   "duree": 104,
+   "av": [],
+   "th": [
+    "identité",
+    "amitié",
+    "voyage"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-cite-de-la-peur-1994": {
+   "p": "Au festival de Cannes, l'attachée de presse Odile Deray veut faire parler de « Red is Dead », un navet d'horreur, quand un tueur au marteau et à la faucille se met à abattre les projectionnistes. Elle engage un garde du corps, Serge Karamazov. Les Nuls enchaînent parodies, jeux de mots et la danse de la Carioca.",
+   "c": "France",
+   "k": [
+    "comedie",
+    "humour-absurde"
+   ],
+   "mv": "comedie-francaise",
+   "e": 8,
+   "duree": 99,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "parodie",
+    "cinéma",
+    "Cannes"
+   ],
+   "fiab": "à vérifier"
+  },
+  "y-a-t-il-un-pilote-dans-l-avion-1980": {
+   "p": "Ted Striker, ancien pilote traumatisé, monte dans un avion pour reconquérir son amie hôtesse. Le poisson du menu intoxique l'équipage, et c'est lui qui doit poser l'appareil. Toutes les phrases sont prises au pied de la lettre, et les acteurs jouent le plus sérieusement du monde : la parodie la plus citée qui soit.",
+   "c": "États-Unis",
+   "k": [
+    "comedie",
+    "humour-absurde"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 8,
+   "duree": 88,
+   "av": [],
+   "th": [
+    "parodie",
+    "catastrophe",
+    "absurde"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-classe-americaine-1993": {
+   "p": "Un téléfilm entièrement fait d'extraits de films de la Warner (John Wayne, Dustin Hoffman, Robert Redford…), redoublés en français avec un tout autre scénario : George Abitbol, l'homme le plus classe du monde, meurt en disant « Monde de merde », et trois journalistes enquêtent sur ces derniers mots. Culte absolu du détournement.",
+   "c": "France",
+   "k": [
+    "comedie",
+    "humour-absurde"
+   ],
+   "mv": "comedie-francaise",
+   "e": 8,
+   "duree": 72,
+   "av": [],
+   "th": [
+    "détournement",
+    "parodie",
+    "cinéma"
+   ],
+   "fiab": "à vérifier"
+  },
+  "the-rocky-horror-picture-show-1975": {
+   "p": "Une nuit d'orage, Brad et Janet, jeunes fiancés coincés, frappent au château du docteur Frank-N-Furter, « travesti de Transsexual, Transylvanie », qui donne vie à Rocky, un homme musclé. Chansons rock, corsets et science-fiction de série B : le film qu'on va voir en salle depuis cinquante ans en dansant le « Time Warp ».",
+   "c": "Royaume-Uni, États-Unis",
+   "k": [
+    "comedie",
+    "musique",
+    "couleurs",
+    "marginaux"
+   ],
+   "mv": "midnight-movies",
+   "e": 7,
+   "duree": 100,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "désir",
+    "libération",
+    "série B"
+   ],
+   "fiab": "à vérifier"
+  },
+  "the-room-2003": {
+   "p": "Johnny, banquier généreux, va épouser Lisa, qui le trompe avec son meilleur ami Mark. Tommy Wiseau a écrit, produit, réalisé et joué ce drame au premier degré total : répliques sans queue ni tête, scènes qui se répètent, ballon de football entre hommes en smoking. Le nanar le plus aimé du monde, qu'on regarde en lançant des cuillères en plastique.",
+   "c": "États-Unis",
+   "k": [
+    "comedie",
+    "absurde",
+    "malaise"
+   ],
+   "mv": "independant-americain",
+   "e": 5,
+   "duree": 99,
+   "av": [
+    "suicide"
+   ],
+   "th": [
+    "nanar",
+    "trahison",
+    "amitié"
+   ],
+   "fiab": "à vérifier"
+  },
+  "kung-fury-2015": {
+   "p": "Miami, 1985 : Kung Fury, flic et maître de kung-fu, remonte le temps pour tuer « Kung Führer » Hitler, croise des Vikings, un dinosaure policier et Thor. Trente minutes financées par les internautes, pastiche total des années 80 avec chanson de David Hasselhoff.",
+   "c": "Suède, États-Unis",
+   "k": [
+    "comedie",
+    "humour-absurde",
+    "neons",
+    "court"
+   ],
+   "mv": "auteur-europeen",
+   "e": 7,
+   "duree": 31,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "années 80",
+    "parodie",
+    "voyage temporel"
+   ],
+   "fiab": "à vérifier"
+  },
+  "reply-1988-serie-2015": {
+   "p": "Dans une ruelle de Séoul en 1988, l'année des Jeux olympiques, cinq familles voisines et leurs enfants (une lycéenne, ses trois amis d'enfance et un jeune champion de go) partagent repas, disputes et premiers amours. Qui épousera Deok-sun ? La réponse attend le dernier épisode. 20 épisodes d'environ 1 h 30.",
+   "c": "Corée du Sud",
+   "k": [
+    "doux",
+    "famille",
+    "amour",
+    "retro",
+    "serie"
+   ],
+   "mv": "k-drama",
+   "e": 8,
+   "duree": 90,
+   "av": [],
+   "th": [
+    "amitié",
+    "famille",
+    "nostalgie"
+   ],
+   "fiab": "à vérifier",
+   "duree_episode": true
+  },
+  "my-mister-serie-2018": {
+   "p": "Ji-an, 21 ans, criblée de dettes et harcelée, accepte d'espionner un ingénieur quadragénaire pour le faire tomber. En l'écoutant à son insu, elle découvre un homme lui aussi abîmé, et chacun devient pour l'autre la seule personne qui le comprenne. Le K-drama le plus sobre et le plus bouleversant. 16 épisodes.",
+   "c": "Corée du Sud",
+   "k": [
+    "larmes",
+    "marginaux",
+    "societe",
+    "serie"
+   ],
+   "mv": "k-drama",
+   "e": 9,
+   "duree": 90,
+   "av": [
+    "violence explicite",
+    "maltraitance"
+   ],
+   "th": [
+    "solitude",
+    "consolation",
+    "dette"
+   ],
+   "fiab": "à vérifier",
+   "duree_episode": true
+  },
+  "signal-serie-2016": {
+   "p": "Un profileur de 2015 trouve un vieux talkie-walkie qui le relie, chaque nuit à 23 h 23, à un inspecteur de 1989. Ensemble, à travers le temps, ils rouvrent des affaires non résolues inspirées de vrais crimes coréens, quitte à changer le passé. 16 épisodes.",
+   "c": "Corée du Sud",
+   "k": [
+    "suspense",
+    "temps",
+    "serie"
+   ],
+   "mv": "k-drama",
+   "e": 8,
+   "duree": 70,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "enquête",
+    "justice",
+    "temps"
+   ],
+   "fiab": "à vérifier",
+   "duree_episode": true
+  },
+  "kingdom-serie-2019": {
+   "p": "Corée, dynastie Joseon : le roi est mort, mais une étrange maladie le maintient en vie. Le prince héritier, accusé de trahison, découvre qu'une plante ressuscite les morts en créatures affamées, pendant que le clan de la reine complote. Zombies, famine et intrigues de cour en costumes splendides. 2 saisons.",
+   "c": "Corée du Sud",
+   "k": [
+    "horreur",
+    "histoire",
+    "violence",
+    "serie"
+   ],
+   "mv": "k-drama",
+   "e": 8,
+   "duree": 50,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "pouvoir",
+    "épidémie",
+    "famine"
+   ],
+   "fiab": "à vérifier",
+   "duree_episode": true
+  },
+  "squid-game-serie-2021": {
+   "p": "456 personnes couvertes de dettes acceptent de participer à des jeux d'enfants (un, deux, trois, soleil ; le jeu des billes…) pour un prix énorme. Mais chaque perdant est tué sur place. Gi-hun, joueur compulsif au grand cœur, gagne à la fin, et revient pour faire tomber l'organisation. 3 saisons.",
+   "c": "Corée du Sud",
+   "k": [
+    "violence",
+    "societe",
+    "suspense",
+    "couleurs",
+    "serie"
+   ],
+   "mv": "k-drama",
+   "e": 8,
+   "duree": 55,
+   "av": [
+    "violence explicite",
+    "suicide",
+    "images choquantes"
+   ],
+   "th": [
+    "argent",
+    "inégalités",
+    "survie"
+   ],
+   "fiab": "à vérifier",
+   "duree_episode": true
+  },
+  "move-to-heaven-serie-2021": {
+   "p": "Geu-ru, jeune homme autiste, range avec son père les affaires des personnes mortes seules et rend à leurs proches ce qu'elles ont laissé. À la mort de son père, il doit travailler avec un oncle qu'il ne connaît pas, tout juste sorti de prison. Chaque épisode, une vie racontée par ses objets. 10 épisodes.",
+   "c": "Corée du Sud",
+   "k": [
+    "larmes",
+    "famille",
+    "doux",
+    "serie"
+   ],
+   "mv": "k-drama",
+   "e": 8,
+   "duree": 52,
+   "av": [
+    "suicide"
+   ],
+   "th": [
+    "deuil",
+    "autisme",
+    "transmission"
+   ],
+   "fiab": "à vérifier",
+   "duree_episode": true
+  },
+  "crash-landing-on-you-serie-2019": {
+   "p": "Une riche héritière sud-coréenne, emportée par une tornade en parapente, atterrit en Corée du Nord, dans les bras d'un capitaine de l'armée. Il la cache dans son village, au milieu des voisines curieuses et des soldats attachants, et ils tombent amoureux de part et d'autre d'une frontière infranchissable. 16 épisodes.",
+   "c": "Corée du Sud",
+   "k": [
+    "amour",
+    "comedie",
+    "serie"
+   ],
+   "mv": "k-drama",
+   "e": 7,
+   "duree": 80,
+   "av": [],
+   "th": [
+    "amour impossible",
+    "frontière",
+    "Corée"
+   ],
+   "fiab": "à vérifier",
+   "duree_episode": true
+  },
+  "semantic-error-serie-2022": {
+   "p": "Sang-woo, étudiant en informatique rigide comme un programme, exclut d'un travail de groupe un camarade qui n'a rien fait. Ce camarade était l'ami du flamboyant Jae-young, designer qui décide de lui rendre la vie impossible. La guerre tourne à l'attirance. Huit épisodes courts, le Korean Boys Love le plus aimé.",
+   "c": "Corée du Sud",
+   "k": [
+    "amour",
+    "comedie",
+    "serie"
+   ],
+   "mv": "kbl",
+   "e": 7,
+   "duree": 23,
+   "av": [],
+   "th": [
+    "amour",
+    "rivalité",
+    "université"
+   ],
+   "fiab": "à vérifier",
+   "duree_episode": true
+  },
+  "light-on-me-serie-2021": {
+   "p": "Tae-kyung, lycéen solitaire, entre au conseil des élèves et se retrouve entre le président, doux et protecteur, et le vice-président, froid et cassant. Première série coréenne entièrement Boys Love diffusée en long format : premiers émois et timidité adolescente. 16 épisodes.",
+   "c": "Corée du Sud",
+   "k": [
+    "amour",
+    "enfance",
+    "serie"
+   ],
+   "mv": "kbl",
+   "e": 6,
+   "duree": 26,
+   "av": [],
+   "th": [
+    "premier amour",
+    "solitude",
+    "lycée"
+   ],
+   "fiab": "à vérifier",
+   "duree_episode": true
+  },
+  "unintentional-love-story-serie-2023": {
+   "p": "Yoon Tae-joon, ancien héritier tombé en disgrâce, vit à la campagne où il fabrique de la poterie. L'ami qu'il a quitté sans un mot, Han Jae-won, ressurgit pour un projet d'art. Les souvenirs reviennent, les malentendus aussi. Dix épisodes de Korean Boys Love à la mise en scène soignée.",
+   "c": "Corée du Sud",
+   "k": [
+    "amour",
+    "contemplatif",
+    "serie"
+   ],
+   "mv": "kbl",
+   "e": 7,
+   "duree": 37,
+   "av": [],
+   "th": [
+    "seconde chance",
+    "art",
+    "famille"
+   ],
+   "fiab": "à vérifier",
+   "duree_episode": true
+  },
+  "blade-runner-2099-serie-2026": {
+   "p": "En 2099, cinquante ans après « Blade Runner 2049 », Olwen, une Réplicante dont la vie touche à sa fin, fait équipe avec Cora, fugitive devenue chasseuse, pour retrouver un fugitif dans une Los Angeles renaissante, et découvrent un complot qui touche aux origines des Réplicants. Avec Michelle Yeoh.",
+   "c": "États-Unis",
+   "k": [
+    "sf",
+    "neons",
+    "suspense",
+    "serie"
+   ],
+   "mv": "series",
+   "e": 7,
+   "duree": 50,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "humanité",
+    "mort",
+    "mémoire"
+   ],
+   "fiab": "à vérifier",
+   "duree_episode": true
+  },
+  "la-quatrieme-dimension-serie-1959": {
+   "p": "La série d'anthologie culte en noir et blanc : à chaque épisode, un homme ordinaire bascule « dans une autre dimension » (le dernier survivant sur Terre qui casse ses lunettes, une femme défigurée qu'on opère, un monstre sur l'aile d'un avion), et une chute finale vertigineuse. Rod Serling présente chaque histoire. 156 épisodes.",
+   "c": "États-Unis",
+   "k": [
+    "sf",
+    "noir-et-blanc",
+    "chute",
+    "paranoia",
+    "serie"
+   ],
+   "mv": "series",
+   "e": 9,
+   "duree": 25,
+   "av": [],
+   "th": [
+    "peur",
+    "solitude",
+    "morale"
+   ],
+   "fiab": "à vérifier",
+   "duree_episode": true
+  },
+  "la-cinquieme-dimension-serie-1985": {
+   "p": "La reprise en couleur de « La Quatrième Dimension », dans les années 1980 : nouvelles histoires et remakes, signés par des réalisateurs comme Wes Craven, William Friedkin ou Joe Dante, avec la même chute finale à chaque épisode. Trois saisons.",
+   "c": "Royaume-Uni, États-Unis, Canada",
+   "k": [
+    "sf",
+    "chute",
+    "serie"
+   ],
+   "mv": "series",
+   "e": 7,
+   "duree": 30,
+   "av": [],
+   "th": [
+    "peur",
+    "étrange",
+    "morale"
+   ],
+   "fiab": "à vérifier",
+   "duree_episode": true
+  },
+  "h2o-2006": {
+   "p": "Trois lycéennes de la Gold Coast, en Australie, s'aventurent un soir de pleine lune dans une grotte d'une île mystérieuse. Le lendemain, une goutte d'eau suffit à les transformer en sirènes, chacune avec un pouvoir sur l'eau. Elles doivent garder le secret. Trois saisons, culte des années 2000.",
+   "c": "Australie",
+   "k": [
+    "sirenes",
+    "ocean",
+    "heroines",
+    "serie"
+   ],
+   "mv": "series",
+   "e": 6,
+   "duree": 24,
+   "av": [],
+   "th": [
+    "amitié",
+    "secret",
+    "adolescence"
+   ],
+   "duree_episode": true,
+   "fiab": "à vérifier"
+  },
+  "film-2026": {
+   "p": "Wan, fan inconditionnel d'un acteur, décroche un petit rôle dans une série Boys Love aux côtés de son idole. Sur le tournage, entre admiration et vrai trouble, il ne sait plus ce qui relève du jeu. Série thaïlandaise de 2026.",
+   "c": "Thaïlande",
+   "k": [
+    "amour",
+    "comedie",
+    "serie"
+   ],
+   "mv": "auteur-monde",
+   "e": 6,
+   "duree": 45,
+   "av": [],
+   "th": [
+    "fans",
+    "amour",
+    "tournage"
+   ],
+   "duree_episode": true,
+   "fiab": "à vérifier"
+  },
+  "film-2023": {
+   "p": "Ji-hyun, étudiant venu de province, découvre Séoul, ses foules et sa solitude. Il rencontre Jae-won, qui revient de l'armée et reprend ses études : entre eux naît une amitié, puis un amour, pour lequel il n'existe pas de « huitième sens ». Série coréenne de Korean Boys Love, huit épisodes.",
+   "c": "Corée du Sud",
+   "k": [
+    "amour",
+    "contemplatif",
+    "serie"
+   ],
+   "mv": "kbl",
+   "e": 7,
+   "duree": 40,
+   "av": [],
+   "th": [
+    "premier amour",
+    "solitude",
+    "université"
+   ],
+   "duree_episode": true,
+   "fiab": "à vérifier"
+  },
+  "nevertheless-2021": {
+   "p": "Na-bi, étudiante en sculpture blessée par une rupture, ne croit plus à l'amour. Elle tombe pourtant sous le charme de Jae-eon, camarade séduisant qui refuse toute relation sérieuse, et ils s'enferment dans une histoire « ni amis ni amants ». Dix épisodes.",
+   "c": "Corée du Sud",
+   "k": [
+    "amour",
+    "serie"
+   ],
+   "mv": "k-drama",
+   "e": 6,
+   "duree": 60,
+   "av": [],
+   "th": [
+    "désir",
+    "art",
+    "attachement"
+   ],
+   "duree_episode": true,
+   "fiab": "à vérifier"
+  },
+  "l-aventure-de-mme-muir-1947": {
+   "p": "Au début du XXe siècle, Lucy Muir, jeune veuve, s'installe avec sa fille dans une maison au bord de la mer, hantée par le fantôme bourru de son ancien propriétaire, le capitaine Gregg. Il lui dicte ses mémoires de marin, qu'elle publie pour vivre, et un amour impossible naît entre eux. À sa mort, des années plus tard, il vient la chercher.",
+   "c": "États-Unis",
+   "k": [
+    "amour",
+    "conte",
+    "noir-et-blanc",
+    "ocean"
+   ],
+   "mv": "hollywood-classique",
+   "e": 8,
+   "duree": 104,
+   "av": [],
+   "th": [
+    "deuil",
+    "amour",
+    "solitude"
+   ],
+   "fiab": "à vérifier"
   }
  },
  "familles": {
@@ -34303,12 +36096,47 @@
   "willy-wonka-et-la-chocolaterie-1971": "62110",
   "l-histoire-sans-fin-1984": "42211",
   "watership-down-1978": "42301",
-  "gremlins-1984": "30502"
+  "gremlins-1984": "30502",
+  "gerry-2002": "52120",
+  "el-topo-1970": "33310",
+  "fata-morgana-1971": "71020",
+  "bagdad-cafe-1987": "40024",
+  "priscilla-folle-du-desert-1994": "40015",
+  "la-cite-de-la-peur-1994": "10306",
+  "y-a-t-il-un-pilote-dans-l-avion-1980": "10306",
+  "la-classe-americaine-1993": "30205",
+  "the-rocky-horror-picture-show-1975": "40303",
+  "the-room-2003": "11206",
+  "kung-fury-2015": "50005",
+  "reply-1988-serie-2015": "20008",
+  "my-mister-serie-2018": "15013",
+  "signal-serie-2016": "04420",
+  "kingdom-serie-2019": "24400",
+  "squid-game-serie-2021": "14320",
+  "move-to-heaven-serie-2021": "20017",
+  "crash-landing-on-you-serie-2019": "20017",
+  "semantic-error-serie-2022": "20026",
+  "light-on-me-serie-2021": "20017",
+  "unintentional-love-story-serie-2023": "30016",
+  "blade-runner-2099-serie-2026": "43210",
+  "la-quatrieme-dimension-serie-1959": "23410",
+  "la-cinquieme-dimension-serie-1985": "23410",
+  "h2o-2006": "20017",
+  "film-2026": "20017",
+  "film-2023": "30016",
+  "nevertheless-2021": "20017",
+  "l-aventure-de-mme-muir-1947": "30016"
  },
  "familles_ordre": "esthetique,sombre,frisson,reflexion,relations (dixièmes, total 10)",
  "corrections": {
   "le-feu-follet-1963": {
    "mv": "modernite-europeenne"
+  },
+  "nevertheless-2021": {
+   "mv": "k-drama"
+  },
+  "film-2023": {
+   "mv": "kbl"
   }
  },
  "realisateurs": {
@@ -34540,6 +36368,7 @@
  "au-poste-2018": ["Keep an Eye Out"],
  "au-revoir-la-haut-2017": ["See You Up There"],
  "aupres-de-moi-toujours-2010": ["Never Let Me Go"],
+ "bagdad-cafe-1987": ["Out of Rosenheim"],
  "bande-de-filles-2014": ["Girlhood"],
  "barbaque-2021": ["Some Like It Rare"],
  "bebe-colere-2020": ["Baby Anger"],
@@ -34547,6 +36376,7 @@
  "being-john-malkovich-1999": ["Dans la peau de John Malkovich"],
  "bienvenue-mister-chance-1979": ["Being There"],
  "birdman-2014": ["Birdman or (The Unexpected Virtue of Ignorance)"],
+ "blade-runner-2099-serie-2026": ["Blade Runner 2099"],
  "blood-island-2010": ["Bedevilled"],
  "border-2018": ["Gräns"],
  "breve-histoire-d-amour-1988": ["Krótki film o miłości", "A Short Film About Love"],
@@ -34568,6 +36398,7 @@
  "conversation-secrete-1974": ["The Conversation"],
  "coupez-2022": ["Final Cut"],
  "cours-lola-cours-1998": ["Lola rennt", "Run Lola Run"],
+ "crash-landing-on-you-serie-2019": ["Love's Crash Landing", "사랑의 불시착"],
  "creatures-celestes-1994": ["Heavenly Creatures"],
  "cruising-1980": ["Cruising : La Chasse"],
  "crystal-fairy-the-magical-cactus-2013": ["Crystal Fairy y el cactus mágico"],
@@ -34604,6 +36435,7 @@
  "fenetre-secrete-2004": ["Secret Window"],
  "fenetre-sur-cour-1954": ["Rear Window"],
  "festen-1998": ["The Celebration"],
+ "film-2023": ["The 8th Sense", "The Eighth Sense", "Le Huitième Sens"],
  "flash-rag-doll-2018": ["Flash"],
  "flow-2024": ["Flow, le chat qui n'avait plus peur de l'eau", "Straume"],
  "four-lions-2010": ["We are Four Lions"],
@@ -34617,6 +36449,7 @@
  "garde-a-vue-1981": ["The Inquisitor"],
  "gattaca-1997": ["Bienvenue à Gattaca"],
  "gen-d-hiroshima-1983": ["Barefoot Gen"],
+ "gerry-2002": ["Gerry (Gus Van Sant)"],
  "ghost-dog-la-voie-du-samourai-1999": ["Ghost Dog: The Way of the Samurai"],
  "goodnight-mommy-2014": ["Ich seh, Ich seh"],
  "grave-2016": ["Raw"],
@@ -34650,6 +36483,7 @@
  "jusqu-au-bout-du-monde-1991": ["Bis ans Ende der Welt", "Until the End of the World"],
  "kagemusha-1980": ["Kagemusha"],
  "kill-bill-volume-1-2003": ["Kill Bill: Vol. 1"],
+ "kingdom-serie-2019": ["킹덤"],
  "l-accident-de-piano-2025": ["The Piano Accident"],
  "l-adversaire-2002": ["The Adversary"],
  "l-an-01-1973": ["The Year 01"],
@@ -34705,8 +36539,10 @@
  "la-casa-muda-2010": ["The Silent House"],
  "la-chasse-2012": ["Jagten", "The Hunt"],
  "la-chute-de-la-maison-usher-1928": ["The Fall of the House of Usher"],
+ "la-cinquieme-dimension-serie-1985": ["The Twilight Zone (1985)", "Twilight Zone", "The Twilight Zone"],
  "la-cite-de-dieu-2002": ["Cidade de Deus", "City of God"],
  "la-cite-des-enfants-perdus-1995": ["The City of Lost Children"],
+ "la-classe-americaine-1993": ["Le Grand Détournement"],
  "la-classe-ouvriere-va-au-paradis-1971": ["La classe operaia va in paradiso", "The Working Class Goes to Heaven"],
  "la-corde-1948": ["Rope"],
  "la-couleur-de-la-grenade-1969": ["Sayat Nova : La Couleur de la grenade", "The Color of Pomegranates"],
@@ -34745,6 +36581,7 @@
  "la-piel-que-habito-2011": ["The Skin I Live In"],
  "la-planete-sauvage-1973": ["Fantastic Planet"],
  "la-prise-de-pouvoir-par-louis-xiv-1966": ["The Taking of Power by Louis XIV"],
+ "la-quatrieme-dimension-serie-1959": ["The Twilight Zone", "Twilight Zone"],
  "la-regle-du-jeu-1939": ["The Rules of the Game"],
  "la-reine-margot-1994": ["Queen Margot"],
  "la-rose-pourpre-du-caire-1985": ["The Purple Rose of Cairo"],
@@ -34911,6 +36748,7 @@
  "les-valeurs-de-la-famille-addams-1993": ["Addams Family Values"],
  "les-yeux-sans-visage-1960": ["Eyes Without a Face"],
  "liaison-fatale-1987": ["Fatal Attraction"],
+ "light-on-me-serie-2021": ["새빛남고 학생회"],
  "locataires-2004": ["3-Iron"],
  "loin-d-elle-2006": ["Away from Her"],
  "loin-du-paradis-2002": ["Far from Heaven"],
@@ -34935,8 +36773,10 @@
  "montreal-vu-par-1991": ["Montreal Stories"],
  "moon-2024": ["Mond"],
  "morse-2008": ["Låt den rätte komma in", "Let the Right One In"],
+ "move-to-heaven-serie-2021": ["무브 투 헤븐", "무브 투 헤븐: 나는 유품정리사입니다"],
  "mr-jones-1993": ["Mister Jones"],
  "mr-wolff-2016": ["The Accountant"],
+ "my-mister-serie-2018": ["My Ajusshi", "나의 아저씨"],
  "n-attendez-pas-trop-de-la-fin-du-monde-2023": ["Nu Aștepta Prea Mult de la Sfârșitul Lumii", "Do Not Expect Too Much from the End of the World"],
  "naissance-d-une-nation-1915": ["The Birth of a Nation"],
  "naissance-des-pieuvres-2007": ["Water Lilies"],
@@ -34980,6 +36820,7 @@
  "premier-contact-2016": ["Arrival"],
  "princes-et-princesses-2000": ["Princes and Princesses"],
  "princesse-mononoke-1997": ["Princess Mononoke"],
+ "priscilla-folle-du-desert-1994": ["The Adventures of Priscilla, Queen of the Desert"],
  "psychose-1960": ["Psycho"],
  "pur-sang-2017": ["Thoroughbreds"],
  "qu-est-il-arrive-a-baby-jane-1962": ["What Ever Happened to Baby Jane?"],
@@ -34990,6 +36831,7 @@
  "rambo-1982": ["First Blood"],
  "realite-2014": ["Reality"],
  "rencontres-du-troisieme-type-1977": ["Close Encounters of the Third Kind"],
+ "reply-1988-serie-2015": ["Answer Me 1988", "응답하라 1988"],
  "requiem-pour-un-massacre-1985": ["Come and See"],
  "retour-vers-le-futur-1985": ["Back to the Future"],
  "reviens-moi-2007": ["Atonement"],
@@ -35004,10 +36846,12 @@
  "satantango-1994": ["Le Tango de Satan"],
  "scary-stories-2019": ["Scary Stories to Tell in the Dark"],
  "seize-bougies-pour-sam-1984": ["Sixteen Candles"],
+ "semantic-error-serie-2022": ["시맨틱 에러"],
  "seul-contre-tous-1998": ["I Stand Alone"],
  "seven-1995": ["Se7en"],
  "sexe-mensonges-et-video-1989": ["Sexe, mensonges & vidéo", "sex, lies, and videotape"],
  "sherlock-junior-1924": ["Sherlock Jr."],
+ "signal-serie-2016": ["시그널"],
  "simple-simon-2010": ["I rymden finns inga känslor"],
  "sixieme-sens-1999": ["The Sixth Sense"],
  "snow-therapy-2014": ["Turist", "Force Majeure"],
@@ -35015,6 +36859,7 @@
  "souvenirs-du-futur-1970": ["Les Extraterrestres. Sur les traces de l'étrange", "Erinnerungen an die Zukunft", "Chariots of the Gods"],
  "soy-cuba-1964": ["I Am Cuba"],
  "speak-no-evil-2022": ["Ne dis rien"],
+ "squid-game-serie-2021": ["오징어 게임"],
  "strange-way-of-life-2023": ["Extraña forma de vida"],
  "studio-54-2018": ["Studio 54 - Un lieu de liberté et d’excès"],
  "sueurs-froides-1958": ["Vertigo"],
@@ -35077,6 +36922,7 @@
  "une-histoire-vraie-1999": ["The Straight Story"],
  "une-vie-cachee-2019": ["A Hidden Life"],
  "une-vie-volee-1999": ["Girl, Interrupted"],
+ "unintentional-love-story-serie-2023": ["비의도적 연애담"],
  "utoya-22-juillet-2018": ["Utøya 22. juli", "Utøya: July 22"],
  "v-pour-vendetta-2005": ["V for Vendetta"],
  "valerie-au-pays-des-merveilles-1970": ["Valerie a týden divů", "Valerie and Her Week of Wonders"],
@@ -35098,6 +36944,7 @@
  "woman-at-war-2018": ["Kona fer í stríð"],
  "x-files-compressions-et-le-retour-de-tooms-1993": ["X-Files : Aux frontières du réel", "The X-Files"],
  "x-files-episode-eve-1993": ["X-Files : Aux frontières du réel", "The X-Files"],
+ "y-a-t-il-un-pilote-dans-l-avion-1980": ["Airplane!"],
  "zero-de-conduite-1933": ["Zéro de conduite : Jeunes diables au collège", "Zero for Conduct"]
  },
  "affiches": {
@@ -35177,6 +37024,7 @@
  "aviator-2004": "/8J1W3R6ai8JabP54Igx0Ed2RLJf.jpg",
  "babel-2006": "/c2wjEwMF4K81X24CsaBukVuHvBx.jpg",
  "babylon-2022": "/vxlBfQANmzReZqtpE2tad9gokf.jpg",
+ "bagdad-cafe-1987": "/cpLWhkh0FW1AXDuQv99sdzC1k2h.jpg",
  "bait-2019": "/kM9uIcRIgG9dmZF3Zf7yMR2zftt.jpg",
  "bamako-2006": "/kV6kKrPJblEMCQcYXYwXUSaIke2.jpg",
  "bambi-1942": "/mQaTaFMu8fr4Y6w8fCfoRU49BVn.jpg",
@@ -35210,6 +37058,7 @@
  "blackfish-2013": "/kCk4mDFE96Mn1AYfEcbxkIiw7ND.jpg",
  "blade-1998": "/1E1y8stLqgLEdvT3bEQscL1kiFf.jpg",
  "blade-runner-1982": "/zHKWxyG4j404HVeSYHNH4niUpkW.jpg",
+ "blade-runner-2099-serie-2026": "/w5ORXfoCNFVI2wbkgObzLjpq9kY.jpg",
  "blancanieves-2012": "/64vBklpYgksumhSwrJdTvHeySfS.jpg",
  "blood-island-2010": "/uvygM7EZYuPGLjT3Bh9fsDxL31Q.jpg",
  "blow-out-1981": "/zgyVsJNBdFbUgUUPTWiYBenBTKq.jpg",
@@ -35278,6 +37127,7 @@
  "cours-lola-cours-1998": "/fb8HzJ12yAm19JzJYbJJ3oJBZbk.jpg",
  "cow-2021": "/yIfLWpD8snhJU4jk28OkYgIDEfg.jpg",
  "crash-1996": "/1BmzdzhfeXJ4rxRLSSp2X1FrySa.jpg",
+ "crash-landing-on-you-serie-2019": "/7QOlzF1ofNSSVuMrPHjk34PzGgl.jpg",
  "creatures-celestes-1994": "/7zazDDWwd6unDa8FSdH0Zk3rPJf.jpg",
  "creep-2014": "/qn53D574tT0YRyLgirEFHQwGUXw.jpg",
  "cruising-1980": "/5jdSvbuvyr8RJkxisqC9kB9yWF9.jpg",
@@ -35330,6 +37180,7 @@
  "eddington-2025": "/8yA7esHh0L3vOl60Qyf4mfBTmMh.jpg",
  "eden-2014": "/9Cy49FxqqcW4ybj1EWtTaahRIRv.jpg",
  "edward-aux-mains-d-argent-1990": "/tMCj9KY70NasF2KsiXWpg0m7smK.jpg",
+ "el-topo-1970": "/xbLuribLPD6oeyYYtlv5JWN4PFw.jpg",
  "elephant-2003": "/ygkfkGkIDoQLvRK83nNsw3DxLNu.jpg",
  "elephant-man-1980": "/zf9GBMbvU2KA8dDpZ2MaApUsFX8.jpg",
  "elle-s-appelle-sabine-2007": "/eS3ABCNpR9Pbnj0mB50V2lezhGp.jpg",
@@ -35356,6 +37207,7 @@
  "fanny-et-alexandre-1982": "/gp9NfTcj6R0lqXXzuagDnyYQWrR.jpg",
  "fantastique-2025": "/9is4Cw24R9Hz77szyKQM1uJ7fwx.jpg",
  "fargo-1996": "/pvpLgOyk9SllaHv5N2Lokhdz2Me.jpg",
+ "fata-morgana-1971": "/6g3RXXGpkOtzTDoWL2DPJewGpTj.jpg",
  "faust-une-legende-allemande-1926": "/2boJJQhfHGnaqPCStOgjCJTiVLh.jpg",
  "faux-semblants-1988": "/a4ResYjnG0hkezItTaKdHS3JPfi.jpg",
  "fellini-satyricon-1969": "/1QX2iVakp3upWmyVaiWs4b4XpBw.jpg",
@@ -35391,6 +37243,7 @@
  "gattaca-1997": "/a9KIIpkR6sXGHLJiXse9A7p7l9k.jpg",
  "gen-d-hiroshima-1983": "/xGvShyJAhuCMEiBR0PNTqXgRDi2.jpg",
  "genghis-blues-1999": "/tEwdvxK2ntu6LGBPqCNFkXnwO1B.jpg",
+ "gerry-2002": "/tbekSse7MkXQsOkrnuX30zXYjNR.jpg",
  "get-out-2017": "/8WzjAhgc4HvpN3Y6LLCc6AbpIhF.jpg",
  "ghost-dog-la-voie-du-samourai-1999": "/x9Sqqfo41qz8C30BHCQSnox0339.jpg",
  "ghost-in-the-shell-1995": "/692vdwjxZpk3ibwDqOGxZLRYgvy.jpg",
@@ -35493,8 +37346,10 @@
  "killers-of-the-flower-moon-2023": "/t51ReMWxWcAOqKrGKw29OK2WhNz.jpg",
  "kinds-of-kindness-2024": "/lOc5v1hrUoIvPE1RywR0ff3ABsa.jpg",
  "kinetta-2005": "/rRSR2kprxGHMJsoiTUitAI3TGNe.jpg",
+ "kingdom-serie-2019": "/wkuSBTbtj9nSALZLgp3yyjuyoG1.jpg",
  "kon-tiki-2012": "/aUVo5De8YjNaQCHwPM9TWTHq3E7.jpg",
  "koyaanisqatsi-1982": "/2L4flxVWybKj0k3nMD5MoljrDMZ.jpg",
+ "kung-fury-2015": "/f1QpIlCqlFXp1hjnLplXb5irxip.jpg",
  "kwaidan-1964": "/xUy8WpmKGyGCliskCwrC1a5KE4I.jpg",
  "l-accident-de-piano-2025": "/euF099slkcbX6CoYvUvfIp0uHdP.jpg",
  "l-adversaire-2002": "/rBOgljR7mU1FsvlYiznI7ItIwHq.jpg",
@@ -35555,8 +37410,11 @@
  "la-chasse-2012": "/rWvp8PaWrieqoUTgEwRMo7RsELj.jpg",
  "la-chinoise-1967": "/aQacTbz1S0EwTmrx4CxobALHlEr.jpg",
  "la-chute-de-la-maison-usher-1928": "/iXkiBAggUFbPqhSOMx1gyePSAO2.jpg",
+ "la-cinquieme-dimension-serie-1985": "/nPFaN9JOWjVgKocj2YiXrhtwW8U.jpg",
  "la-cite-de-dieu-2002": "/spDjXAphJ4RwOmU4HLioPRYCzvU.jpg",
+ "la-cite-de-la-peur-1994": "/jBzDbxsEiCUCiYcpDLpvbQ6kN2U.jpg",
  "la-cite-des-enfants-perdus-1995": "/9hXbsM3Of273RwXkQp74mVD0Gcm.jpg",
+ "la-classe-americaine-1993": "/iQKZwYLsaJIATKeS5t4yVoKzMxV.jpg",
  "la-classe-ouvriere-va-au-paradis-1971": "/3falKERwTGOESdro499fyXXIizM.jpg",
  "la-commune-paris-1871-2000": "/rz39nFOxbeHAHx56ac4ao27OJbw.jpg",
  "la-corde-1948": "/3RPGC82EQVY3syzvD6ECeZCg39w.jpg",
@@ -35600,6 +37458,7 @@
  "la-piel-que-habito-2011": "/hahFicGQgNGeN7wZ3GpWkQ9L2tN.jpg",
  "la-planete-sauvage-1973": "/jOxKv64pJtybPj5wkhE7wYBImvS.jpg",
  "la-prise-de-pouvoir-par-louis-xiv-1966": "/c4fHxg38wGrupmQRKlHlOjSahgU.jpg",
+ "la-quatrieme-dimension-serie-1959": "/7badiWr2ZL7WmM7aQbNiV2ANOnr.jpg",
  "la-regle-du-jeu-1939": "/gnzyKsVlGleP2sDpj9u3t4NXSql.jpg",
  "la-reine-margot-1994": "/6lGTDkWbd1ETg10xOV0OueH3x8a.jpg",
  "la-rose-pourpre-du-caire-1985": "/xMdHaSskIG9XhB89CzfwBWDXcxL.jpg",
@@ -35786,6 +37645,7 @@
  "licorice-pizza-2021": "/pGrVtvGNFmDqyNTMOru7VYQW3al.jpg",
  "life-animated-2016": "/dAbgluMr621IDx0fvyzVOYtAhEX.jpg",
  "life-is-sweet-1990": "/zdkKNQzzwyciP9vAohAPFZdujlA.jpg",
+ "light-on-me-serie-2021": "/7MV2yrUSIYQ3rCn5kBaxh4aLfcy.jpg",
  "lincoln-2012": "/l1uSUwhdNym9utiz1aTDOeEaehA.jpg",
  "lions-love-1969": "/mAjc9FrY2aLMKNArp01luSBeYST.jpg",
  "liquid-sky-1982": "/yMRvaqt0oUImW1Z91RXHTvkH6DE.jpg",
@@ -35860,6 +37720,7 @@
  "morse-2008": "/riaynrmURRDKwR1a7Bkugtprd4r.jpg",
  "mother-2009": "/mz5Rf5J56tvYmvVYFUPugjcQCV.jpg",
  "moulin-rouge-2001": "/3xXftdp7OTQpebMheHGIrg6Nxj.jpg",
+ "move-to-heaven-serie-2021": "/drEK6iGpzQBzFCmiT5KiG3s8ktO.jpg",
  "mr-jones-1993": "/qfUi4ZIwizUX7zlgPDfICe4Lbej.jpg",
  "mr-nobody-2009": "/aEvRQX3X6xCaB45zPr6rIj4inou.jpg",
  "mr-robot-serie-2015": "/kv1nRqgebSsREnd7vdC2pSGjpLo.jpg",
@@ -35867,6 +37728,7 @@
  "mr-wolff-2016": "/o7073AlEoBqltpsRBRDI6b5CyM6.jpg",
  "mulholland-drive-2001": "/d5gefer4mHnL5kOmlOP5rGumdM7.jpg",
  "mustang-2015": "/vmjjJCsGSuLoF4G6UGDirjOipsN.jpg",
+ "my-mister-serie-2018": "/aPjpO3UBZ8v4rmj1RmMS1CkypDq.jpg",
  "mystic-river-2003": "/1z7IwJBQSKVY7BPLYOOS3ZNWM53.jpg",
  "n-attendez-pas-trop-de-la-fin-du-monde-2023": "/2GDSAhkgJkKlunuButJTGAxQqs2.jpg",
  "naissance-d-une-nation-1915": "/5TshYdY9pQvsjyv0QY2yKb1UOfp.jpg",
@@ -35952,6 +37814,7 @@
  "princes-et-princesses-2000": "/asTmnoW5Ic3f0KiIIguFAkDxuo2.jpg",
  "princesse-mononoke-1997": "/1AfSDxBTYYtQRVY2V1ISgxXNPVx.jpg",
  "pripyat-1999": "/yWUggVeLmMonCXsFZsXMIZ0kKQj.jpg",
+ "priscilla-folle-du-desert-1994": "/rNZxBYf259nfSrmmvd45cwWrSi8.jpg",
  "prisoners-2013": "/fUk1f0iOAezl5PZ7gQW6nrguOXk.jpg",
  "psychose-1960": "/lzF8b44dAvXFagQnB1UZa2AF87q.jpg",
  "pulp-fiction-1994": "/4TBdF7nFw2aKNM0gPOlDNq3v3se.jpg",
@@ -35974,6 +37837,7 @@
  "rec-2007": "/cA4EJPDUCcbpI6gteKYGZlHRZl5.jpg",
  "relic-2020": "/3vv9lvHkgncRjfjvuNPQg4IXqtd.jpg",
  "rencontres-du-troisieme-type-1977": "/jznNbJ80WvvlbLdGEjNsvwycDZC.jpg",
+ "reply-1988-serie-2015": "/lZo7G1kEU70PHP1dCe46I0cUKiF.jpg",
  "repulsion-1965": "/em67mEr1MbB7PLwbt4aVapTQNlW.jpg",
  "requiem-for-a-dream-2000": "/e5X9gv7uzULhVT43qRjx7iGiFFq.jpg",
  "requiem-pour-un-massacre-1985": "/aT7fV0q7mbsN0HCrcC41NeYQoCU.jpg",
@@ -36007,6 +37871,7 @@
  "second-tour-2023": "/2wJiy33aGfeKjbt5vAvyQF5vX99.jpg",
  "seize-bougies-pour-sam-1984": "/mO9YeBEmJgJfY49jcvj59K56PoM.jpg",
  "selma-2014": "/aKBahLQPb8aJKSiD5HMcf5b1DN0.jpg",
+ "semantic-error-serie-2022": "/zUv0ivZTwsiJLyKVpcLT1ZfPhzH.jpg",
  "separation-2021": "/3nTiQ7isjPL00YxyQ7nAFErLHbg.jpg",
  "seraphine-2008": "/66FrIctMbbHMozKFVSj58zu2P8U.jpg",
  "serie-noire-1979": "/1NUWLFB9QwwxCDHgdaYw8fcV84q.jpg",
@@ -36023,6 +37888,7 @@
  "shutter-island-2010": "/fQ0vGVTtxjCdAJnxwPZ88O3Wzrh.jpg",
  "sicario-2015": "/uYMvoFiatbs1G3ybN8Wd8VpJWxn.jpg",
  "signal-8-2019": "/5D4m0QinqAC0lH27N0UgOhwKhUc.jpg",
+ "signal-serie-2016": "/6mCLwzHAO9c1LJeTudJnIrhPtRn.jpg",
  "silvia-prieto-1999": "/kWOThUu0VF3quJRHFCvsxywy0Fb.jpg",
  "simple-simon-2010": "/mcdiokqaoCna87d85GmQ3mOA5vq.jpg",
  "sirat-2025": "/iFQMigHWNFJR3390y1E5dn0ineC.jpg",
@@ -36043,6 +37909,7 @@
  "spider-2002": "/yyPZJHUtOXvXn2p6C3l0R3ntPCX.jpg",
  "split-2016": "/jkT4ML7hV0ghOumyPmxJ3b3GCuw.jpg",
  "spring-breakers-2012": "/phaTpivsnY1LbXjy0DVwOJPkzHc.jpg",
+ "squid-game-serie-2021": "/heV89pC6pv5fz1plikfyQxYuE4L.jpg",
  "stalker-1979": "/dMnfize1bUFzHUwSoayGJmvrzYZ.jpg",
  "stand-clear-of-the-closing-doors-2013": "/oKFywm0BSOBVYkSpW7JmXVM8SDo.jpg",
  "steak-2007": "/IugtyTSEBusqT9F8nIcc3tD6hN.jpg",
@@ -36128,6 +37995,8 @@
  "the-pretty-one-2013": "/rIYgspS4xulnonEUG2Xh3VXfDt0.jpg",
  "the-reason-i-jump-2020": "/2GuGm2ofYnCfdSTqLoUvv1f6H3t.jpg",
  "the-revenant-2015": "/AsDto68FNWNXD15Ov0yMXASJiSB.jpg",
+ "the-rocky-horror-picture-show-1975": "/3WdFJj8ofDoNx6iHWcyqR003Fo8.jpg",
+ "the-room-2003": "/9QscHN4pXj6Ja1k7e1ZT4vWDGnr.jpg",
  "the-servant-1963": "/dNGX02OYJGlJ4NjrezYUCBWPcZA.jpg",
  "the-strangers-2016": "/qmWlSdvzGp4tyJpI76JrEEmU0F2.jpg",
  "the-substance-2024": "/5Jfj6LqxOludXg454Vxef8dCJln.jpg",
@@ -36205,6 +38074,7 @@
  "une-separation-2011": "/lwv5ZaZhe4YNEswGnSPXduFJOxw.jpg",
  "une-vie-cachee-2019": "/dKpUUhKccnIgqP9AyHHp8wUQ4dA.jpg",
  "une-vie-volee-1999": "/mgzBwR2yMBU1OsBVJR61F1JsMZ7.jpg",
+ "unintentional-love-story-serie-2023": "/vutwxdg5cJKQ3NUVAhtx3xVssUc.jpg",
  "upstream-color-2013": "/2T0HNGYXAWc9wqvY130UwLg6Ty7.jpg",
  "us-2019": "/5l4UPVn98JCL4oeIpDRHf6M5n3y.jpg",
  "usual-suspects-1995": "/h06jDZB4Y9YQJiSGTcUwbhuiUrB.jpg",
@@ -36250,6 +38120,7 @@
  "x-files-compressions-et-le-retour-de-tooms-1993": "/eP4OS57gbqiOIvVAnCs8T4rz5t4.jpg",
  "x-files-episode-eve-1993": "/eP4OS57gbqiOIvVAnCs8T4rz5t4.jpg",
  "xala-1975": "/jenxPA7EPk7i1W0paW72sEtZDvA.jpg",
+ "y-a-t-il-un-pilote-dans-l-avion-1980": "/7pH55GUezP1isKGo16ehbmRB1pK.jpg",
  "y-tu-mama-tambien-2001": "/99eRV6tjlowL84D2hO6xdEVzmWe.jpg",
  "yannick-2023": "/azwfHg1QCOWZha7uAbYIwTdSs2L.jpg",
  "yi-yi-2000": "/fRmKe3M69gkAy3UPobRqVSqrDD1.jpg",
@@ -36328,6 +38199,7 @@
  "aviator-2004": ["Howard Shore"],
  "babel-2006": ["Gustavo Santaolalla"],
  "babylon-2022": ["Justin Hurwitz"],
+ "bagdad-cafe-1987": ["Bob Telson"],
  "bait-2019": ["Mark Jenkin"],
  "bambi-1942": ["Frank Churchill", "Edward H. Plumb"],
  "bananas-1971": ["Marvin Hamlisch"],
@@ -36358,6 +38230,7 @@
  "blackfish-2013": ["Jeff Beal"],
  "blade-1998": ["Mark Isham"],
  "blade-runner-1982": ["Vangelis"],
+ "blade-runner-2099-serie-2026": ["Leopold Ross"],
  "blancanieves-2012": ["Alfonso Vilallonga"],
  "blood-island-2010": ["김태성"],
  "blow-out-1981": ["Pino Donaggio"],
@@ -36418,6 +38291,7 @@
  "coupez-2022": ["Alexandre Desplat"],
  "cours-lola-cours-1998": ["Tom Tykwer", "Johnny Klimek", "Reinhold Heil"],
  "crash-1996": ["Howard Shore"],
+ "crash-landing-on-you-serie-2019": ["Nam Hye-seung"],
  "creatures-celestes-1994": ["Peter Dasent"],
  "creep-2014": ["Eric Andrew Kuhn", "Kyle Field"],
  "cruising-1980": ["Jack Nitzsche"],
@@ -36462,6 +38336,7 @@
  "ed-wood-1994": ["Howard Shore"],
  "eddington-2025": ["Daniel Pemberton", "Bobby Krlic"],
  "edward-aux-mains-d-argent-1990": ["Danny Elfman"],
+ "el-topo-1970": ["Alejandro Jodorowsky"],
  "elephant-man-1980": ["John Morris"],
  "elle-s-appelle-sabine-2007": ["Jefferson Lembeye"],
  "en-chair-et-en-os-1997": ["Alberto Iglesias"],
@@ -36485,6 +38360,7 @@
  "family-life-1971": ["Marc Wilkinson"],
  "fanny-et-alexandre-1982": ["Benjamin Britten", "Frans Helmerson", "Robert Schumann"],
  "fargo-1996": ["Carter Burwell"],
+ "fata-morgana-1971": ["Leonard Cohen", "François Couperin", "Georg Friedrich Händel"],
  "faust-une-legende-allemande-1926": ["Werner R. Heymann"],
  "faux-semblants-1988": ["Howard Shore"],
  "fellini-satyricon-1969": ["Tod Dockstader", "Ilhan Mimaroglu", "Nino Rota"],
@@ -36515,6 +38391,7 @@
  "garde-a-vue-1981": ["Georges Delerue"],
  "gattaca-1997": ["Michael Nyman"],
  "gen-d-hiroshima-1983": ["羽田健太郎"],
+ "gerry-2002": ["Arvo Pärt"],
  "get-out-2017": ["Michael Abels"],
  "ghost-dog-la-voie-du-samourai-1999": ["RZA"],
  "ghost-in-the-shell-1995": ["Kenji Kawai"],
@@ -36603,8 +38480,10 @@
  "kill-list-2011": ["Jim Williams"],
  "killers-of-the-flower-moon-2023": ["Robbie Robertson"],
  "kinds-of-kindness-2024": ["Jerskin Fendrix"],
+ "kingdom-serie-2019": ["Dalpalan"],
  "kon-tiki-2012": ["Johan Söderqvist"],
  "koyaanisqatsi-1982": ["Philip Glass"],
+ "kung-fury-2015": ["Patrik Öberg", "Lost Years", "Johan Bengtsson"],
  "kwaidan-1964": ["Toru Takemitsu"],
  "l-accident-de-piano-2025": ["Quentin Dupieux"],
  "l-adversaire-2002": ["Angelo Badalamenti"],
@@ -36617,6 +38496,7 @@
  "l-assassinat-de-jesse-james-2007": ["Warren Ellis", "Nick Cave"],
  "l-atalante-1934": ["Maurice Jaubert"],
  "l-aurore-1927": ["Hugo Riesenfeld"],
+ "l-aventure-de-mme-muir-1947": ["Bernard Herrmann"],
  "l-aveu-1970": ["Giovanni Fusco"],
  "l-avventura-1960": ["Giovanni Fusco"],
  "l-echange-2008": ["Clint Eastwood"],
@@ -36657,7 +38537,9 @@
  "la-chasse-2012": ["Nikolaj Egelund"],
  "la-chinoise-1967": ["Michel Legrand"],
  "la-cite-de-dieu-2002": ["Ed Cortês", "Antonio Pinto"],
+ "la-cite-de-la-peur-1994": ["Philippe Chany"],
  "la-cite-des-enfants-perdus-1995": ["Angelo Badalamenti"],
+ "la-classe-americaine-1993": ["Laurent Petitgirard"],
  "la-classe-ouvriere-va-au-paradis-1971": ["Ennio Morricone"],
  "la-corde-1948": ["Leo F. Forbstein"],
  "la-couleur-de-la-grenade-1969": ["Տիգրան Մանսուրյան"],
@@ -36923,6 +38805,7 @@
  "morse-2008": ["Johan Söderqvist"],
  "mother-2009": ["이병우"],
  "moulin-rouge-2001": ["Craig Armstrong"],
+ "move-to-heaven-serie-2021": ["Dalpalan"],
  "mr-jones-1993": ["Maurice Jarre"],
  "mr-nobody-2009": ["Pierre van Dormael"],
  "mr-robot-serie-2015": ["Mac Quayle"],
@@ -36930,6 +38813,7 @@
  "mr-wolff-2016": ["Mark Isham"],
  "mulholland-drive-2001": ["Angelo Badalamenti"],
  "mustang-2015": ["Warren Ellis"],
+ "my-mister-serie-2018": ["Park Seong-il"],
  "mystic-river-2003": ["Clint Eastwood"],
  "n-attendez-pas-trop-de-la-fin-du-monde-2023": ["Jura Ferina", "Pavao Miholjević"],
  "naissance-d-une-nation-1915": ["Jon Mirsalis", "D.W. Griffith"],
@@ -37006,6 +38890,7 @@
  "premier-contact-2016": ["Jóhann Jóhannsson"],
  "pride-2014": ["Christopher Nightingale"],
  "princesse-mononoke-1997": ["Joe Hisaishi"],
+ "priscilla-folle-du-desert-1994": ["Guy Gross"],
  "prisoners-2013": ["Jóhann Jóhannsson"],
  "psychose-1960": ["Bernard Herrmann"],
  "punch-drunk-love-2002": ["Jon Brion"],
@@ -37089,6 +38974,7 @@
  "spider-2002": ["Howard Shore"],
  "split-2016": ["West Dylan Thordson"],
  "spring-breakers-2012": ["Cliff Martinez", "Skrillex"],
+ "squid-game-serie-2021": ["Jung Jae-il", "Park Min-joo", "Kim Sungsoo"],
  "stalker-1979": ["Эдуард Артемьев"],
  "steak-2007": ["Sebastian Akchoté"],
  "still-alice-2014": ["Ilan Eshkeri"],
@@ -37165,6 +39051,8 @@
  "the-pretty-one-2013": ["Julian Wass"],
  "the-reason-i-jump-2020": ["Nainita Desai"],
  "the-revenant-2015": ["Ryuichi Sakamoto", "Alva Noto"],
+ "the-rocky-horror-picture-show-1975": ["Richard Hartley"],
+ "the-room-2003": ["Mladen Milicevic"],
  "the-servant-1963": ["John Dankworth"],
  "the-strangers-2016": ["Dalpalan", "Jang Young-gyu"],
  "the-substance-2024": ["Raffertie"],
@@ -37274,11 +39162,57 @@
  "x-files-compressions-et-le-retour-de-tooms-1993": ["Mark Snow"],
  "x-files-episode-eve-1993": ["Mark Snow"],
  "xala-1975": ["Samba Diabare Samb"],
+ "y-a-t-il-un-pilote-dans-l-avion-1980": ["Elmer Bernstein"],
  "yi-yi-2000": ["Kai-Li Peng"],
  "z-1969": ["Μίκης Θεοδωράκης"],
  "zabriskie-point-1970": ["Jerry Garcia", "David Gilmour", "Nick Mason"],
  "zardoz-1974": ["David Munrow"],
  "zero-de-conduite-1933": ["Maurice Jaubert"],
  "zodiac-2007": ["David Shire"]
- }
+ },
+ "tmdb": {
+  "gerry-2002": 1956,
+  "el-topo-1970": 13041,
+  "fata-morgana-1971": 55624,
+  "bagdad-cafe-1987": 3543,
+  "priscilla-folle-du-desert-1994": 2759,
+  "la-cite-de-la-peur-1994": 15097,
+  "y-a-t-il-un-pilote-dans-l-avion-1980": 813,
+  "la-classe-americaine-1993": 16130,
+  "the-rocky-horror-picture-show-1975": 36685,
+  "the-room-2003": 17473,
+  "kung-fury-2015": 251516,
+  "reply-1988-serie-2015": "tv/64010",
+  "my-mister-serie-2018": "tv/76662",
+  "signal-serie-2016": "tv/64840",
+  "kingdom-serie-2019": "tv/70593",
+  "squid-game-serie-2021": "tv/93405",
+  "move-to-heaven-serie-2021": "tv/96571",
+  "crash-landing-on-you-serie-2019": "tv/94796",
+  "semantic-error-serie-2022": "tv/157208",
+  "light-on-me-serie-2021": "tv/128002",
+  "unintentional-love-story-serie-2023": "tv/220951",
+  "blade-runner-2099-serie-2026": "tv/171802",
+  "la-quatrieme-dimension-serie-1959": "tv/6357",
+  "la-cinquieme-dimension-serie-1985": "tv/1918"
+ },
+ "mouvements_ajouts": {
+  "asie": [
+   {
+    "id": "k-drama",
+    "label": "K-drama",
+    "aide": "Les séries coréennes : romance, mélodrame, thriller ou zombies, en seize épisodes et avec beaucoup d'émotion"
+   },
+   {
+    "id": "kbl",
+    "label": "Korean Boys Love (KBL)",
+    "aide": "Des séries coréennes qui racontent des histoires d'amour entre garçons, souvent courtes et tendres"
+   }
+  ]
+ },
+ "ajouts_masques": [
+  "la-quatrieme-dimension-sans-annee",
+  "the-eight-sense-2023",
+  "the-twilight-zone-sans-annee"
+ ]
 }

@@ -45,7 +45,7 @@ function chips(id){
   if (inImg[id]) h += '<span class="chip c-img">Image ' + (inImg[id].rank ? inImg[id].rank : "sélection") + "</span>";
   if (inCut[id]) h += '<span class="chip c-cut">Montage ' + inCut[id].rank + "</span>";
   if (inNyt[id]) h += '<span class="chip c-new">Depuis 2000 ' + inNyt[id] + "</span>";
-  if (CC[id]) h += '<a class="chip c-cc" href="./#film=' + encodeURIComponent(CC[id]) + '">Fiche ↗</a>';
+  if (CC[id]) h += '<a class="chip c-cc" href="./#film=' + encodeURIComponent(CC[id]) + '&from=canon">Fiche ↗</a>';
   return h;
 }
 function nLists(id){ return (inDir[id]?1:0) + (inImg[id]?1:0) + (inCut[id]?1:0) + (inNyt[id]?1:0); }
@@ -125,7 +125,7 @@ function render(){
   function rowHtml(r){
     var f = F[r.id];
     var alt = f[1] ? ' · <i>' + esc(f[1]) + '</i>' : "";
-    var title = CC[r.id] ? '<a href="./#film=' + encodeURIComponent(CC[r.id]) + '">' + esc(f[0]) + '</a>' : esc(f[0]);
+    var title = CC[r.id] ? '<a href="./#film=' + encodeURIComponent(CC[r.id]) + '&from=canon">' + esc(f[0]) + '</a>' : esc(f[0]);
     return '<li class="' + (seen[r.id] ? "is-seen" : "") + '">' +
       '<div class="rank' + (r.small ? " small" : "") + '">' + esc(r.rank) + '</div>' +
       '<div><div class="t">' + title + ' <span class="y">' + f[2] + '</span></div>' +

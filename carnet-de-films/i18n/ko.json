@@ -994,7 +994,17 @@
   "Changer de langue": "언어 바꾸기",
   "Retour": "돌아가기",
   "Mes meilleures suggestions": "나를 위한 최고의 제안",
-  "Tous les films que tu n'as pas encore vus, du 10/10 estimé au plus bas.": "아직 안 본 모든 영화를, 예상 10/10부터 가장 낮은 순으로."
+  "Tous les films que tu n'as pas encore vus, du 10/10 estimé au plus bas.": "아직 안 본 모든 영화를, 예상 10/10부터 가장 낮은 순으로.",
+  "+ À voir": "+ 내 목록",
+  "✓ À voir": "✓ 내 목록",
+  "Ma liste à voir, mes notes": "내 목록, 내 평점",
+  "Mes notes, ma liste à voir et mes stats": "내 평점, 내 목록, 내 통계",
+  "Ta liste à voir est vide. Clique sur « + À voir » sous un film pour le mettre de côté ici.": "네 목록이 비어 있어. 영화 아래의 「+ 내 목록」을 누르면 여기에 담아 둘 수 있어.",
+  "Retirer de ma liste à voir": "내 목록에서 빼기",
+  "Ajouter à ma liste à voir": "내 목록에 추가",
+  "Dans ma liste à voir": "내 목록에 있음",
+  ": ajouté à ma liste à voir": ": 내 목록에 추가됨",
+  ": retiré de ma liste à voir": ": 내 목록에서 뺌"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} 답함",

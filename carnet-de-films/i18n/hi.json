@@ -994,7 +994,17 @@
   "Changer de langue": "भाषा बदलो",
   "Retour": "वापस",
   "Mes meilleures suggestions": "मेरे सबसे अच्छे सुझाव",
-  "Tous les films que tu n'as pas encore vus, du 10/10 estimé au plus bas.": "वे सारी फ़िल्में जो तुमने अभी नहीं देखीं, अनुमानित 10/10 से सबसे कम तक।"
+  "Tous les films que tu n'as pas encore vus, du 10/10 estimé au plus bas.": "वे सारी फ़िल्में जो तुमने अभी नहीं देखीं, अनुमानित 10/10 से सबसे कम तक।",
+  "+ À voir": "+ मेरी सूची",
+  "✓ À voir": "✓ मेरी सूची",
+  "Ma liste à voir, mes notes": "मेरी सूची, मेरी रेटिंग",
+  "Mes notes, ma liste à voir et mes stats": "मेरी रेटिंग, मेरी सूची और मेरे आँकड़े",
+  "Ta liste à voir est vide. Clique sur « + À voir » sous un film pour le mettre de côté ici.": "तुम्हारी सूची ख़ाली है। किसी फ़िल्म के नीचे «+ मेरी सूची» दबाओ और उसे यहाँ रख लो।",
+  "Retirer de ma liste à voir": "मेरी सूची से हटाओ",
+  "Ajouter à ma liste à voir": "मेरी सूची में जोड़ो",
+  "Dans ma liste à voir": "मेरी सूची में",
+  ": ajouté à ma liste à voir": ": मेरी सूची में जोड़ी गई",
+  ": retiré de ma liste à voir": ": मेरी सूची से हटाई गई"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} जवाब दिए",

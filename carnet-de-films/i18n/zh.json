@@ -994,7 +994,17 @@
   "Changer de langue": "切换语言",
   "Retour": "返回",
   "Mes meilleures suggestions": "我的最佳推荐",
-  "Tous les films que tu n'as pas encore vus, du 10/10 estimé au plus bas.": "所有你还没看过的电影，从预估 10/10 到最低分。"
+  "Tous les films que tu n'as pas encore vus, du 10/10 estimé au plus bas.": "所有你还没看过的电影，从预估 10/10 到最低分。",
+  "+ À voir": "+ 我的清单",
+  "✓ À voir": "✓ 我的清单",
+  "Ma liste à voir, mes notes": "我的清单，我的评分",
+  "Mes notes, ma liste à voir et mes stats": "我的评分、清单和统计",
+  "Ta liste à voir est vide. Clique sur « + À voir » sous un film pour le mettre de côté ici.": "你的清单是空的。在电影下方点“+ 我的清单”，就能把它存到这里。",
+  "Retirer de ma liste à voir": "从我的清单移除",
+  "Ajouter à ma liste à voir": "加入我的清单",
+  "Dans ma liste à voir": "在我的清单里",
+  ": ajouté à ma liste à voir": "：已加入我的清单",
+  ": retiré de ma liste à voir": "：已从我的清单移除"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} 已回答",
