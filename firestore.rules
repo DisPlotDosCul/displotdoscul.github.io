@@ -3,6 +3,8 @@ rules_version = '2';
 // Version du 12 novembre 2026 : carnets privés (public, privé, personnalisé, bulle), amis, films ajoutés par les membres,
 // chacun modifie sa propre playlist et seulement la sienne. Pas de limite de longueur ajoutée aux textes.
 // L'administratrice est reconnue par l'empreinte SHA-256 de son adresse e-mail vérifiée : l'adresse n'est pas écrite ici.
+// 8 décembre 2026 : l'empreinte est comparée en hexadécimal. En base64, Firebase utilise la variante « base64url » (- et _ au lieu de + et /),
+// si bien que l'ancienne comparaison ne reconnaissait jamais l'administratrice.
 // Mise à jour du 3 décembre 2026 : l'administratrice peut LIRE (jamais modifier) tous les carnets et tous les commentaires
 // réservés, pour la sauvegarde complète du Ciné-club (bouton « 💾 Tout sauvegarder ») : sans cela, une panne ferait perdre les carnets privés.
 // Mise à jour du 5 décembre 2026 : le chat commun des membres (collection « chat »).
@@ -12,7 +14,7 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function isAdmin() {
       return signedIn() && request.auth.token.get('email_verified', false) == true
-        && hashing.sha256(request.auth.token.get('email', '').lower()).toBase64() == 'ZceI5qzxvNBqyoj9L/XQV9safr6QBBnC2uw+Ncd2c6I=';
+        && hashing.sha256(request.auth.token.get('email', '').lower()).toHexString().lower() == '65c788e6acf1bcd06aca88fd2ff5d057db1a7ebe900419c2daec3e35c77673a2';
     }
     function perso(col) { return col in ['commentaires', 'idees', 'propositions']; }
     function profil(uid) { return get(/databases/$(database)/documents/profils/$(uid)).data; }
