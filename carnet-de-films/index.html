@@ -1833,6 +1833,17 @@ html.th-crep:not(.aff-calme) header.top #ccMe.acctb{background:transparent;color
 @media (max-width:640px){ header.top #ccMe.acctb{font-size:13.5px;padding:0 10px;} }
 header.top #ccMe.acctb.ico{font-size:0;width:44px;padding:0;justify-content:center;}
 header.top #ccMe.acctb.ico::before{content:"👤";font-size:19px;line-height:1;}
+/* Notes 42-43 : bandeau des conseils reçus sur l'accueil, listes dans « Pour moi ». */
+.bar .ccbar #ccNotif{grid-column:1/-1!important;}
+.ccnotif{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;box-sizing:border-box;margin:2px 0;padding:11px 14px;border-radius:14px;cursor:pointer;text-align:left;
+  border:1.5px solid var(--k-b-C8963A);background:var(--k-s-F9E3A8);color:var(--k-s-4A3300);font:500 15px/1.35 var(--font);}
+.ccnotif[hidden]{display:none;}
+.ccnotif .ccn-go{margin-left:auto;font-weight:700;}
+html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-color:#FF6ACB;color:#FFE9F7;box-shadow:0 0 16px -6px #FF6ACB;}
+.cl-h{margin:14px 0 6px;font:700 15px/1.3 var(--font);}
+.cl-l{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:4px;}
+.cl-f{width:100%;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);padding:8px 11px;font:400 14.5px/1.3 var(--font);cursor:pointer;}
+.cl-f small{opacity:.75;}
 /* Note 54 : taille du texte, de 90 % à 135 %. */
 .aa-tz{display:flex;align-items:center;gap:8px;}
 .aa-tz button{flex:1 1 0;justify-content:center;text-align:center;}
@@ -1884,7 +1895,7 @@ header.top #ccMe.acctb.ico::before{content:"👤";font-size:19px;line-height:1;}
 </header>
 
   <div class="bar">
-    <div class="ccbar"><button type="button" class="chip ccb" id="ccMbr" hidden>👥 Communauté</button><button type="button" class="chip ccb feedchip" id="feedCard" title="Les derniers films notés, conseillés et cherchés par les membres" hidden>📰 Quoi de neuf<span class="fc-n" id="feedN" hidden></span></button><button type="button" class="chip ccb" id="ccCarnet" title="Mes notes, ma liste à voir, mes playlists et mes chiffres">📒 Mon carnet</button><button type="button" class="chip ccb" id="ccQuiz" data-tx="btn.boussole" aria-label="Boussole cinéma" hidden>🧭 Boussole</button></div>
+    <div class="ccbar"><button type="button" class="chip ccb" id="ccMbr" hidden>👥 Communauté</button><button type="button" class="chip ccb feedchip" id="feedCard" title="Les derniers films notés, conseillés et cherchés par les membres" hidden>📰 Quoi de neuf<span class="fc-n" id="feedN" hidden></span></button><button type="button" class="chip ccb" id="ccCarnet" title="Mes notes, ma liste à voir, mes playlists et mes chiffres">📒 Mon carnet</button><button type="button" class="ccnotif" id="ccNotif" hidden></button><button type="button" class="chip ccb" id="ccQuiz" data-tx="btn.boussole" aria-label="Boussole cinéma" hidden>🧭 Boussole</button></div>
     <label class="hint hint-q" for="q"><span class="fl" aria-hidden="true">↓</span> <span data-tx="recherche.aide">Chercher un film, un cinéaste ou un thème</span></label>
     <div class="row-tools">
       <div class="qwrap"><div class="qsug" id="qSug" role="listbox" aria-label="Suggestions de films" hidden></div><input type="search" id="q" data-txph="recherche.champ" placeholder="Film, cinéaste, thème…" aria-label="Chercher un film, un·e cinéaste ou un thème"><button type="button" class="qx" id="qx" aria-label="Effacer la recherche" hidden>✕</button></div>
@@ -2318,6 +2329,23 @@ header.top #ccMe.acctb.ico::before{content:"👤";font-size:19px;line-height:1;}
     m.textContent = tx("btn.communaute", "👥 Communauté") + (n + nc ? " · " + (n + nc) : "");
     m.setAttribute("aria-label", "Communauté" + (n ? ", " + n + " conseil" + (n > 1 ? "s" : "") + " non lu" + (n > 1 ? "s" : "") : "") + (nc ? ", " + nc + " message" + (nc > 1 ? "s" : "") + " du chat non lu" + (nc > 1 ? "s" : "") : ""));
     m.hidden = !CC.uid || !CC.me;
+    // 8 décembre (note 42) : sur l'accueil, un bandeau quand un membre t'a conseillé un film rien qu'à toi.
+    var nf = $("ccNotif");
+    if (nf) {
+      var mine = typeof mesConseils === "function" && CC.me && !CC.me.bulle ? mesConseils().filter(function(x){ return !x.lu; }) : [];
+      nf.hidden = !mine.length;
+      if (mine.length) {
+        var x0 = mine[0], more = mine.length - 1;
+        nf.innerHTML = '<span aria-hidden="true">🎁</span> <b>' + esc(pseudoOf(x0.from)) + '</b> t\'a conseillé « ' + esc(x0.titre || "un film") + ' »' + (more ? ' <small>et ' + more + ' autre' + (more > 1 ? "s" : "") + ' conseil' + (more > 1 ? "s" : "") + '</small>' : "") + '<span class="ccn-go">Voir →</span>';
+      }
+    }
+  }
+  // Les films conseillés rien qu'à moi (pas ceux conseillés à tout le monde), du plus récent au plus ancien.
+  document.addEventListener("click", function(ev){ if (ev.target.closest && ev.target.closest("#ccNotif")) CC.openCom("pourmoi"); });
+  function mesConseils(){
+    return Object.keys(MSG).map(function(k){ return MSG[k]; }).filter(function(x){
+      return x.to === CC.uid && x.from !== CC.uid && (x.film || x.titre) && !isAvis(x) && !isAmiMsg(x) && !x.ref && !CC.hidden("msg", x.id, x.from);
+    }).sort(function(a, b){ return String(b.ajout).localeCompare(String(a.ajout)); });
   }
   function sheetOpen(id){ ["lsheet", "msheet"].forEach(function(k){ var s = $(k); if (s) s.hidden = k !== id; }); }
   function openLogin(){ renderLogin(); sheetOpen("lsheet"); var i = $("lsheet").querySelector("input"); if (i) setTimeout(function(){ i.focus(); }, 50); }
@@ -2947,10 +2975,24 @@ header.top #ccMe.acctb.ico::before{content:"👤";font-size:19px;line-height:1;}
 
   function renderPourMoi(){
     if (MSGERR) return '<p class="sh-note">Les conseils privés ne sont pas encore activés : Licia doit publier les nouvelles règles de la base (fichier « firestore.rules »).</p>';
-    var T = threads(), AR = amiReqHtml();
-    if (AR) return AR + (T.length ? renderThreads(T) : "");
+    var T = threads(), AR = amiReqHtml(), CL = conseilsListes();
+    if (AR) return AR + CL + (T.length ? renderThreads(T) : "");
+    if (CL) return CL + (T.length ? '<p class="cl-h">Les conversations</p>' + renderThreads(T) : "");
     if (!T.length) return '<p class="sh-note">Aucun conseil pour l\'instant. Pour en envoyer un : sous un film, touche « ♡ Conseiller », puis « Le conseiller… », à tout le monde ou à certaines personnes.</p>';
     return renderThreads(T);
+  }
+  // 8 décembre (notes 42-43) : tous les films qu'on m'a conseillés (rien qu'à moi), et ceux que mes amis conseillent à tout le monde.
+  function conseilsListes(){
+    var seen = {}, mine = mesConseils().filter(function(x){ var k = x.film || x.titre; if (seen[k]) return false; seen[k] = 1; return true; });
+    var amis = (me().amis || []), seen2 = {};
+    var dAmis = Object.keys(MSG).map(function(k){ return MSG[k]; }).filter(function(x){
+      return x.to === "*" && amis.indexOf(x.from) >= 0 && (x.film || x.titre) && !isAvis(x) && !x.ref && !CC.hidden("msg", x.id, x.from);
+    }).sort(function(a, b){ return String(b.ajout).localeCompare(String(a.ajout)); }).filter(function(x){ var k = x.film || x.titre; if (seen2[k]) return false; seen2[k] = 1; return true; });
+    var li = function(x){ return '<li><button type="button" class="cl-f" data-mfilm="' + esc(x.titre || x.film) + '"><b>' + esc(x.titre || x.film) + '</b>' + (x.annee ? " <small>(" + esc(x.annee) + ")</small>" : "") + '<small> · de ' + esc(pseudoOf(x.from)) + '</small></button></li>'; };
+    var h = "";
+    if (mine.length) h += '<p class="cl-h">🎁 Les films qu\'on m\'a conseillés · ' + mine.length + '</p><ul class="cl-l">' + mine.map(li).join("") + '</ul>';
+    if (dAmis.length) h += '<p class="cl-h">👥 Conseillés par mes amis à tout le monde · ' + dAmis.length + '</p><ul class="cl-l">' + dAmis.slice(0, 40).map(li).join("") + '</ul>';
+    return h;
   }
   function renderThreads(T){
     return T.map(function(t){
