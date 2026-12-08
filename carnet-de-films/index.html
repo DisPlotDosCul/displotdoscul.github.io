@@ -2937,6 +2937,11 @@ header.top #ccMe.acctb.ico::before{content:"👤";font-size:19px;line-height:1;}
   // Page entière : une étape dans l'historique, pour que Retour (bouton, navigateur, téléphone) ferme la communauté.
   function comPush(){ try { if (!(history.state && history.state.com)) history.pushState(Object.assign({}, history.state || {}, { com:1 }), ""); } catch (e) {} }
   function comClose(){ if (history.state && history.state.com) history.back(); else sheetOpen(""); }
+  // 8 décembre (note 40) : revenir avec Retour sur la Communauté qu'on avait quittée pour voir un film (avis de recherche, fil…),
+  // au même onglet et au même endroit.
+  var COM_Y = 0;
+  CC.comReopen = function(){ renderCom(); sheetOpen("msheet"); $("msheet").scrollTop = COM_Y; };
+  CC.comLeave = function(){ COM_Y = $("msheet").scrollTop; };
   function filmBtn(fid, titre){ return '<button type="button" class="plf-no ccsm" data-mfilm="' + esc(titre || fid) + '">Voir le film</button>'; }
   function flagBtn(type, id, author, extrait){ return author && author !== CC.uid ? '<button type="button" class="ccflag" data-report="' + esc(type + "|" + id + "|" + author) + '" data-extrait="' + esc(String(extrait || "").slice(0, 140)) + '" aria-label="Signaler" title="Signaler">⚑</button>' : ""; }
 
@@ -3594,7 +3599,7 @@ header.top #ccMe.acctb.ico::before{content:"👤";font-size:19px;line-height:1;}
     if (t.closest("[data-gskip]")) { guideEnd(); return; }
     if (t.closest("[data-guide]")) { var am = $("aamenu"); if (am) { am.hidden = true; var ab = $("aab"); if (ab) ab.setAttribute("aria-expanded", "false"); } CC.startGuide(); return; }
     var mf = t.closest("[data-mfilm]");
-    if (mf) { sheetOpen(""); var q = $("q"); if (q) { q.value = mf.dataset.mfilm; q.dispatchEvent(new Event("input", { bubbles:true })); q.scrollIntoView({ block:"center" }); } }
+    if (mf) { if (CC.comLeave && !$("msheet").hidden) CC.comLeave(); sheetOpen(""); var q = $("q"); if (q) { q.value = mf.dataset.mfilm; q.dispatchEvent(new Event("input", { bubbles:true })); q.scrollIntoView({ block:"center" }); } }
   });
   document.addEventListener("change", function(ev){
     if (ev.target && ev.target.id === "ccFile") importFile(ev.target.files[0]);
@@ -5340,7 +5345,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       navPaint(); return;
     }
     if (navSig(cur) === navSig(st)) return;
-    var now = Date.now(), typing = cur.q !== st.q && navSig(Object.assign({}, cur, { q:"" })) === navSig(Object.assign({}, st, { q:"" }));
+    // Une étape de la Communauté (com) n'est jamais remplacée par une recherche : Retour doit pouvoir y revenir.
+    var now = Date.now(), typing = !cur.com && cur.q !== st.q && navSig(Object.assign({}, cur, { q:"" })) === navSig(Object.assign({}, st, { q:"" }));
     try {
       // Pendant qu'on tape une recherche, on remplace l'étape au lieu d'en empiler une par lettre.
       if (typing && NAV.q && now - NAV.t < 1500) { st.i = NAV.i; st.max = NAV.max = NAV.i; st.y = cur.y; history.replaceState(st, ""); }
@@ -5381,6 +5387,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     renderAll();
     clearTimeout(NAV_Y); navScroll(NAVY[NAV.i] != null ? NAVY[NAV.i] : (+st.y || 0));
     navPaint();
+    if (st.com && msh && msh.hidden && CC.comReopen) CC.comReopen();
   });
   $("navBack").addEventListener("click", function(){ if (NAV.i > 0) history.back(); });
   $("topBack").addEventListener("click", function(){ if (NAV.i > 0) history.back(); });
