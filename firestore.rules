@@ -9,6 +9,7 @@ rules_version = '2';
 // réservés, pour la sauvegarde complète du Ciné-club (bouton « 💾 Tout sauvegarder ») : sans cela, une panne ferait perdre les carnets privés.
 // Mise à jour du 5 décembre 2026 : le chat commun des membres (collection « chat »).
 // Mise à jour du 8 décembre 2026 : la messagerie privée (collection « prives ») et les notifications (collection « abonnements »).
+// Mise à jour du 10 décembre 2026 : les notes pour Claude, chiffrées (collection « pourclaude »).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -24,6 +25,14 @@ service cloud.firestore {
       return p.get('pid', p.get('slug', ''));
     }
     function audience(v) { return v in ['tous', 'amis', 'proches', 'moi']; }
+
+    // 10 décembre 2026 : notes de l'administratrice pour Claude (« Mes idées pour le site »), chiffrées dans le navigateur
+    // avec la clé publique de la tâche du soir : tout le monde peut lire, mais seul Claude peut déchiffrer.
+    match /pourclaude/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && request.resource.data.keys().hasOnly(['k', 'iv', 'c', 'd', 'maj', 'v']);
+      allow delete: if isAdmin();
+    }
 
     // Catalogue : lu par tous (même sans compte), écrit par l'administratrice seulement.
     match /films/{id} {

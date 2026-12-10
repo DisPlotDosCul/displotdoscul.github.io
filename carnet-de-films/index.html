@@ -5747,6 +5747,27 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // La première fois, chaque appareil fusionne ses notes locales avec celles du compte ; ensuite, le compte fait foi.
   var NOTES_SYNC = "ccNotesSyncV1", NOTES_T = 0, NOTES_SIG = "";
   function notesSig(L){ return JSON.stringify(L || []); }
+  // 10 décembre 2026 : chaque note de l'administratrice est aussi transmise à la tâche du soir de Claude, qui applique
+  // ce qu'elle peut sans aide et envoie un récapitulatif. La note est chiffrée dans le navigateur avec la clé publique de
+  // cette tâche (RSA-OAEP + AES-GCM) : la collection « pourclaude » est lisible, mais seul Claude peut la déchiffrer.
+  var NT_PUB = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArJESfsUHe1ATNP38BsWoY3eFK3OV1GnGAm1sOr8V7uc5e99lqimRFvK/xHYcbdJAOauzE6L0e3TpxbHLC009IzFlyiW1hvSFuepg9aMF1je2nnQ1HFP5e4J/25U2djoiEGU9eN8bA4Eh8G/eKgF059tjK1SXN0LZQr7AKnVv42mARghdDoVLRSX8ybxpgqCQrv7OAZWDDc9Xh/qE5Djs1fAB0uk3a8Ol8BxjZIu1TjiF5w9tekPNf9A1E/cxrCOV6SgGkxjvW5Hfv/1Vzr2t327XPYOegoaSQZeV5BOov+SWarrpPPujvsjOqRIehQJkSszXYNbbUlnvHx+vKZEiVwIDAQAB", NT_PUBK = null;
+  function ntB64(buf){ var s = "", a = new Uint8Array(buf); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+  function ntToClaude(n){
+    try {
+      if (!n || !(window.crypto && crypto.subtle && window.TextEncoder && window.CC && CC.fs && CC.me) || CC.view || ROLE !== "proprio" || GUEST) return Promise.resolve(false);
+      if (!NT_PUBK) NT_PUBK = crypto.subtle.importKey("spki", Uint8Array.from(atob(NT_PUB), function(c){ return c.charCodeAt(0); }), { name:"RSA-OAEP", hash:"SHA-256" }, false, ["encrypt"]);
+      var iv = crypto.getRandomValues(new Uint8Array(12)), aes;
+      return crypto.subtle.generateKey({ name:"AES-GCM", length:256 }, true, ["encrypt"]).then(function(k){ aes = k;
+        return crypto.subtle.encrypt({ name:"AES-GCM", iv:iv }, k, new TextEncoder().encode(JSON.stringify({ t:n.t, w:n.w || "", d:n.d })));
+      }).then(function(c){ return Promise.all([c, crypto.subtle.exportKey("raw", aes), NT_PUBK]); }).then(function(r){
+        return crypto.subtle.encrypt({ name:"RSA-OAEP" }, r[2], r[1]).then(function(k){ return [r[0], k]; });
+      }).then(function(r){
+        var id = "n_" + String(n.d || "").replace(/\D/g, "");
+        return CC.fs.collection("pourclaude").doc(id).set({ k:ntB64(r[1]), iv:ntB64(iv), c:ntB64(r[0]), d:String(n.d || ""), maj:new Date().toISOString(), v:1 });
+      }).then(function(){ return true; }, function(){ return false; });
+    } catch (e) { return Promise.resolve(false); }
+  }
+  function ntSent(ok){ if (typeof ntSay === "function") ntSay(ok ? "✓ Notée et transmise à Claude (il s'en occupe ce soir)." : "Notée, mais pas transmise à Claude : vérifie que tu es connectée.", !ok); }
   function keepNotes(){
     try { localStorage.setItem(NOTES_KEY, JSON.stringify(NOTES)); } catch (e) {}
     clearTimeout(NOTES_T);
@@ -5960,11 +5981,12 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (t.closest("[data-ntadd]")) {
       ntMicStop(true); NT_MSG = "";
       var v = ($("ntTxt").value || "").trim(); if (!v) { $("ntTxt").focus(); return; }
-      NOTES.push({ t:v.slice(0, 1000), d:new Date().toISOString(), w:notesWhere() }); keepNotes(); NT_DRAFT = ""; ntPaint(); return;
+      var nn = { t:v.slice(0, 1000), d:new Date().toISOString(), w:notesWhere() };
+      NOTES.push(nn); keepNotes(); NT_DRAFT = ""; ntPaint(); ntToClaude(nn).then(ntSent); return;
     }
     var ne = t.closest("[data-ntedit]"); if (ne) { NT_EDIT = +ne.dataset.ntedit; ntPaint("ntEd"); return; }
     if (t.closest("[data-ntcancel]")) { NT_EDIT = -1; ntPaint(false); return; }
-    var ns = t.closest("[data-ntsave]"); if (ns) { var i0 = +ns.dataset.ntsave, v0 = (($("ntEd") || {}).value || "").trim(); if (NOTES[i0] && v0) { NOTES[i0].t = v0.slice(0, 1000); keepNotes(); } NT_EDIT = -1; ntPaint(false); return; }
+    var ns = t.closest("[data-ntsave]"); if (ns) { var i0 = +ns.dataset.ntsave, v0 = (($("ntEd") || {}).value || "").trim(); if (NOTES[i0] && v0) { NOTES[i0].t = v0.slice(0, 1000); keepNotes(); ntToClaude(NOTES[i0]).then(ntSent); } NT_EDIT = -1; ntPaint(false); return; }
     var dl = t.closest("[data-ntdel]"); if (dl) { NOTES.splice(+dl.dataset.ntdel, 1); keepNotes(); NT_EDIT = -1; ntPaint(false); return; }
     if (t.closest("[data-ntclear]")) {
       if (!NT_CLEAR) { NT_CLEAR = true; t.closest("[data-ntclear]").textContent = "Vraiment tout effacer ?"; return; }
