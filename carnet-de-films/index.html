@@ -4490,12 +4490,40 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
         (f.k || []).map(function(t){ return LABEL_OF[t] || ""; }).join(" "), (f.th || []).join(" "), (MV_INFO[f.mv] || {}).label || "", tkey(f.t), (ALT_T[f.id] || []).concat(ALTX[f.id] || []).join(" "), (COMPO[f.id] || []).join(" ")].join(" "));
       var hay = f._h;
       // « douze » trouve aussi « 12 », et l'inverse.
-      var words = query.split(/\s+/).map(function(w){ return NUMW[w] || w; });
-      for (var i = 0; i < words.length; i++) if (words[i] && hay.indexOf(words[i]) < 0) return false;
+      var words = query.split(/\s+/).map(function(w){ return NUMW[w] || w; }), alts = fuzzAlts(query);
+      for (var i = 0; i < words.length; i++) if (words[i] && hay.indexOf(words[i]) < 0 && !(alts[words[i]] && hay.indexOf(alts[words[i]]) >= 0)) return false;
     }
     return true;
   }
 
+  // 10 décembre (note 42) : un nom de cinéaste mal orthographié le trouve quand même (« Cohen » → Coen, « Kubrik » → Kubrick) :
+  // chaque mot de 4 lettres ou plus qui n'est pas un nom de cinéaste cherche aussi le nom le plus proche (une lettre de différence,
+  // deux pour les mots longs). Le mot tapé reste cherché tel quel.
+  var FUZ_V = null, FUZ_C = {};
+  function lev(a, b, max){
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur = [i]; var best = i;
+      for (j = 1; j <= b.length; j++) { cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (cur[j] < best) best = cur[j]; }
+      if (best > max) return max + 1;
+      prev = cur;
+    }
+    return prev[b.length];
+  }
+  function fuzzAlts(q){
+    if (FUZ_C[q]) return FUZ_C[q];
+    if (!FUZ_V) { FUZ_V = {}; Object.keys(films).forEach(function(id){ norm(films[id].d || "").split(/[^a-z0-9'-]+/).forEach(function(w){ if (w.length >= 4) FUZ_V[w] = 1; }); }); }
+    var out = {};
+    q.split(/\s+/).forEach(function(w){
+      if (w.length < 4 || FUZ_V[w]) return;
+      var max = w.length >= 7 ? 2 : 1, best = "", bd = max + 1;
+      Object.keys(FUZ_V).forEach(function(v){ var d = lev(w, v, max); if (d < bd) { bd = d; best = v; } });
+      if (best) out[w] = best;
+    });
+    return (FUZ_C[q] = out);
+  }
   var MORE = {}, SEC_AUTO = {};
   // Images du film : quatre images tirées du film, venues de TMDB (The Movie Database), affichées dans la fiche.
   // Mémoire des images : version 2 depuis le meilleur choix des films (les anciens choix, parfois faux, sont oubliés).
@@ -10464,6 +10492,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   }
 
   function setSections(docs){
+    FUZ_V = null; FUZ_C = {};
     FICHE = {}; VIE_C = {}; var envs = null, fams = null, mouvs = null, secDocs = [], mvPlus = null;
     RANG = null;
     docs.forEach(function(d){
