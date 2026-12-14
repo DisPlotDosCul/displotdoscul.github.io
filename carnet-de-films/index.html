@@ -1851,6 +1851,23 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
 .aa-adm{display:grid;gap:6px;padding:10px 12px;border-radius:12px;border:1.5px solid #E2A93B;margin:0 0 6px;}
 .aa-adm p{margin:0;font:400 13px/1.35 var(--font);}
 .aa-adm button{justify-content:center;text-align:center;}
+/* Podium (14 décembre) */
+.pod-bg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;}
+.pod-bg[hidden]{display:none;}
+.pod-in{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:18px;padding:16px;display:grid;gap:12px;box-sizing:border-box;}
+.pod-in h2{margin:0;font:700 18px/1.25 var(--font);}
+.pod{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;}
+.pod-m{display:grid;gap:4px;align-content:end;justify-items:center;text-align:center;border:1.5px solid var(--line);border-radius:14px 14px 4px 4px;background:var(--bg);color:var(--ink);padding:10px 6px 0;cursor:pointer;font:400 13px/1.25 var(--font);overflow:hidden;}
+.pod-m b{font-size:14px;overflow-wrap:anywhere;}
+.pod-m small{opacity:.75;}
+.pod-r{font-size:26px;line-height:1;}
+.pod-e{font-weight:700;}
+.pod-s{display:grid;place-items:center;align-self:stretch;width:calc(100% + 12px);margin:4px -6px 0;font:800 22px/1 var(--font);font-style:normal;background:var(--k-s-F9E3A8);color:var(--k-s-4A3300);}
+.pod-1 .pod-s{height:84px;}
+.pod-2 .pod-s{height:56px;}
+.pod-3 .pod-s{height:36px;}
+.pod-1{border-color:#E3A12F;}
+html.th-neon:not(.aff-calme) .pod-1{border-color:#FFD27A;box-shadow:0 0 18px -6px #FFD27A;}
 /* Fil (14 décembre) */
 .fil-new{display:grid;gap:6px;}
 .fil-hi{justify-self:start;}
@@ -1930,7 +1947,7 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
       <button class="chip" data-f="seen" data-tx="filtre.seen" aria-pressed="false" title="Films déjà vus">Vus</button>
       <button class="chip" data-f="no" data-tx="filtre.no" aria-pressed="false">À voir</button>
     </div></div>
-      <button type="button" class="dice" id="dice" aria-label="Un film au hasard" title="Un film au hasard" aria-haspopup="dialog"><span class="dico">🎲</span></button>
+      <button type="button" class="dice" id="dice" aria-label="Un film au hasard" title="Un film au hasard" aria-haspopup="dialog"><span class="dico">🎲</span></button><button type="button" class="dice podb" id="podB" aria-label="Les films qu'on me recommande le plus" title="Les films qu'on me recommande le plus" aria-haspopup="dialog"><span class="dico">⭐</span></button>
     </div>
     <div class="chips" id="envies" role="group" aria-label="Rechercher par envies" hidden></div>
     <p class="mvinfo" id="mvinfo" hidden></p>
@@ -9662,6 +9679,32 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     noteLater(id, prev, null);
   });
   $("dice").addEventListener("click", function(){ pickRandom(null); });
+  // 14 décembre (note 31) : ⭐ « Les films qu'on me recommande le plus » : un podium des 3 films pas encore vus qui ont
+  // le plus de chances de plaire (même calcul que les estimations des fiches). Toucher une marche ouvre la fiche.
+  function podium(){
+    var box = $("podSheet");
+    if (!box) { document.body.insertAdjacentHTML("beforeend", '<div class="pod-bg" id="podSheet" role="dialog" aria-modal="true" aria-labelledby="podH" hidden><div class="pod-in"><h2 id="podH">⭐ Les films qu\'on me recommande le plus</h2><div id="podBody"></div><button type="button" class="plf-no" id="podX">Fermer</button></div></div>'); box = $("podSheet"); }
+    var nNotes = Object.keys(answers).filter(function(id){ return answers[id] && answers[id].note10; }).length, h;
+    if (!(window.CC && CC.uid) || !isMine()) h = '<p class="sh-note">Connecte-toi à ton compte : le podium se calcule d\'après tes notes.</p>';
+    else if (nNotes < 5) h = '<p class="sh-note">Note encore ' + (5 - nNotes) + ' film' + (5 - nNotes > 1 ? "s" : "") + ' (⚡ Express) pour que le podium te connaisse.</p>';
+    else {
+      var L = Object.keys(films).map(function(id){ var a = answers[id] || {}; return a.etat ? null : { id:id, e:estOf(films[id]) }; })
+        .filter(function(x){ return x && x.e > 0; }).sort(function(a, b){ return b.e - a.e; }).slice(0, 3);
+      if (!L.length) h = '<p class="sh-note">Pas encore d\'estimation : note quelques films de plus.</p>';
+      else {
+        var marche = function(x, rang){ var f = films[x.id]; return '<button type="button" class="pod-m pod-' + rang + '" data-podf="' + esc(x.id) + '"><span class="pod-r">' + ["🥇", "🥈", "🥉"][rang - 1] + '</span><b>' + esc(f.t) + '</b><small>' + esc([f.y, f.d].filter(Boolean).join(" · ")) + '</small><span class="pod-e">' + String(x.e).replace(".", ",") + '/10</span><i class="pod-s">' + rang + '</i></button>'; };
+        h = '<div class="pod">' + (L[1] ? marche(L[1], 2) : "") + marche(L[0], 1) + (L[2] ? marche(L[2], 3) : "") + '</div><p class="sh-note">D\'après tes ' + nNotes + ' notes. Plus tu notes, plus le podium est juste.</p>';
+      }
+    }
+    $("podBody").innerHTML = h; box.hidden = false; $("podX").focus();
+  }
+  $("podB").addEventListener("click", podium);
+  document.addEventListener("click", function(ev){
+    var t = ev.target; if (!t.closest) return;
+    if (t.closest("#podX") || t.id === "podSheet") { $("podSheet").hidden = true; return; }
+    var m = t.closest("[data-podf]"); if (m) { $("podSheet").hidden = true; pickRandom({ ids:[m.dataset.podf], label:"podium" }); $("rsK").textContent = "⭐ Sur ton podium"; $("rsAgain").hidden = true; }
+  });
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && $("podSheet") && !$("podSheet").hidden) $("podSheet").hidden = true; });
   $("rsAgain").addEventListener("click", function(){ pickRandom("again"); });
   $("rsClose").addEventListener("click", function(){ $("rsheet").hidden = true; $("dice").focus({ preventScroll:true }); });
   $("rsGo").addEventListener("click", function(){
