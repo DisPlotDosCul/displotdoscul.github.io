@@ -1882,6 +1882,10 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
 @media (prefers-reduced-motion:reduce){.rs-n.rs-invite{animation:none;}}
 /* Demander un conseil (14 décembre) */
 .chat-rep{justify-self:start;margin-top:4px;font-size:13px;}
+/* Titre original et titre français (14 décembre) */
+.tvo{font-size:13px;line-height:1.35;opacity:.8;margin:-2px 0 4px;overflow-wrap:anywhere;}
+.tvo i{font-style:italic;}
+#rsVo .tvo{margin:0 0 4px;}
 /* Fil (14 décembre) */
 .fil-new{display:grid;gap:6px;}
 .fil-hi{justify-self:start;}
@@ -4118,7 +4122,17 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
   // Mon estimation ne s'affiche que pour les films « Pas vu », « Oublié » et « Pas fini ».
   // Un film pas encore répondu en a une aussi, sauf s'il vient de ton historique MUBI (déjà vu, oublié ou pas fini).
   var RECO = { sig:"", P:{} }, RECO_MIN = 10, RECO_MIN_QUIZ = 5, FAM5 = {}, FAM5_K = ["esthetique", "sombre", "frisson", "reflexion", "relations"], REAL_SPEC = {},
-    ALT_T = {}, ALTX = {}, ALTQ = {}, AFF_D = {}, COMPO = {};
+    ALT_T = {}, ALTX = {}, ALTQ = {}, AFF_D = {}, COMPO = {}, TVO = {};
+  // 14 décembre : titre original et titre français (TMDB, complements.json « titres_vo » : [original, français]).
+  // On n'affiche que ce qui diffère du titre de la fiche, sans tenir compte des accents ni de la ponctuation.
+  function voKey(s){ return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]+/gu, ""); }
+  function voHtml(f){
+    var v = f && TVO[f.id]; if (!v) return "";
+    var t = voKey(String(f.t || "").replace(/\s*\(série\)$/, "")), L = [];
+    if (v[0] && voKey(v[0]) !== t) L.push('<span' + (v[2] ? ' lang="' + esc(v[2]) + '"' : "") + '>Titre original : <i>' + esc(v[0]) + '</i></span>');
+    if (v[1] && voKey(v[1]) !== t && voKey(v[1]) !== voKey(v[0])) L.push('<span>En français : <i>' + esc(v[1]) + '</i></span>');
+    return L.length ? '<div class="tvo">' + L.join(" · ") + '</div>' : "";
+  }
   // Part de chaque famille dans un film (dixièmes, total 10), analysée film par film ; à défaut, d'après ses mots-clés, à parts égales.
   function famW(f){
     var w = FAM5[f.id];
@@ -5002,7 +5016,7 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
     var ajn = ajx && !ajx.verif && !ajx.ok ? '<div class="ajnote">Tu as ajouté ce film : est-ce le bon ? <button type="button" class="chip" data-ajyes="' + esc(f.id) + '">✓ Oui</button><button type="button" class="chip" data-ajgo="' + esc(f.id) + '">✗ Non, à corriger</button></div>' : "";
     return '<div class="info"><div class="th"><div class="t">' + esc(f.t) + '</div>' +
 est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
-      '</div>' +
+      '</div>' + voHtml(f) +
       (!cmp && meta.length ? '<div class="m">' + meta.join(" · ") + '</div>' : "") + (!cmp ? mus : "") + ajn + (!cmp ? av : "") +
       // Le résumé reste visible sur toutes les fiches ; seule « Mes films notés » le replie derrière « plus… ».
       (!cmp ? text : "") +
@@ -9667,6 +9681,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var f = films[RND] || {}, a = answers[RND] || {}, mine = isMine();
     var etat = !mine && a.note10 ? "noté " + fmtN(a.note10) + "/10 par " + VN() : "";
     $("rsM").textContent = [f.y, f.d, f.c, dureeTexte(f), etat].filter(function(x){ return x; }).join(" · ");
+    var vo = voHtml(f), rv = $("rsVo"); if (!rv) { $("rsM").insertAdjacentHTML("beforebegin", '<div id="rsVo"></div>'); rv = $("rsVo"); } rv.innerHTML = vo; rv.hidden = !vo;
     var ev = mine && RND ? estOf(f) : 0;
     $("rsE").hidden = !ev; $("rsE").innerHTML = ev ? "Estimé <b>" + ev + "</b>/10" : "";
   }
@@ -11017,7 +11032,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     CC.ajouts = function(){ return AJ; };
     fetch("complements.json", { cache:"no-cache" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
       if (!j) return; COMP = j; FAM5 = j.familles || {}; REAL_SPEC = j.realisateurs || {};
-      ALT_T = j.titres || {}; AFF_D = Object.assign({}, j.affiches || {}); COMPO = j.compositeurs || {};
+      ALT_T = j.titres || {}; TVO = j.titres_vo || {};
+      Object.keys(TVO).forEach(function(k){ var a = ALT_T[k] = (ALT_T[k] || []).slice(); TVO[k].slice(0, 2).forEach(function(x){ if (x && a.indexOf(x) < 0) a.push(x); }); }); AFF_D = Object.assign({}, j.affiches || {}); COMPO = j.compositeurs || {};
       // 8 décembre : le bon film ou la bonne série sur TMDB pour les ajouts des compléments (images et « Où le voir »).
       if (j.tmdb && typeof TMDB_FIXE === "object") Object.keys(j.tmdb).forEach(function(k){ if (!TMDB_FIXE[k]) TMDB_FIXE[k] = j.tmdb[k]; });
       if (LASTCAT) { var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc); }
