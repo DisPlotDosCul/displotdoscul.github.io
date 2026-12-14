@@ -1868,6 +1868,14 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
 .pod-3 .pod-s{height:36px;}
 .pod-1{border-color:#E3A12F;}
 html.th-neon:not(.aff-calme) .pod-1{border-color:#FFD27A;box-shadow:0 0 18px -6px #FFD27A;}
+/* Côté obscur (14 décembre) */
+.pod-tg{justify-self:center;border:1.5px solid #B3261E;background:transparent;color:inherit;border-radius:999px;padding:8px 16px;font:600 14px/1.2 var(--font);cursor:pointer;}
+.pod-bg.noir .pod-in{background:#1A0608;color:#F6D9D6;box-shadow:0 0 40px -8px #E0322A;}
+.pod-bg.noir .pod-m{background:#2A0B0E;color:#F6D9D6;border-color:#7A1C1C;}
+.pod-bg.noir .pod-s{background:#7A1C1C;color:#FFE3E0;}
+html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
+.pod-bg.noir .pod-tg{border-color:#FFD27A;}
+.pod-bg.noir .plf-no{background:#2A0B0E;color:#F6D9D6;border-color:#7A1C1C;}
 /* Fil (14 décembre) */
 .fil-new{display:grid;gap:6px;}
 .fil-hi{justify-self:start;}
@@ -9681,28 +9689,33 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   $("dice").addEventListener("click", function(){ pickRandom(null); });
   // 14 décembre (note 31) : ⭐ « Les films qu'on me recommande le plus » : un podium des 3 films pas encore vus qui ont
   // le plus de chances de plaire (même calcul que les estimations des fiches). Toucher une marche ouvre la fiche.
+  var POD_NOIR = false;
   function podium(){
     var box = $("podSheet");
-    if (!box) { document.body.insertAdjacentHTML("beforeend", '<div class="pod-bg" id="podSheet" role="dialog" aria-modal="true" aria-labelledby="podH" hidden><div class="pod-in"><h2 id="podH">⭐ Les films qu\'on me recommande le plus</h2><div id="podBody"></div><button type="button" class="plf-no" id="podX">Fermer</button></div></div>'); box = $("podSheet"); }
+    if (!box) { document.body.insertAdjacentHTML("beforeend", '<div class="pod-bg" id="podSheet" role="dialog" aria-modal="true" aria-labelledby="podH" hidden><div class="pod-in"><h2 id="podH"></h2><div id="podBody"></div><button type="button" class="pod-tg" id="podTg"></button><button type="button" class="plf-no" id="podX">Fermer</button></div></div>'); box = $("podSheet"); }
     var nNotes = Object.keys(answers).filter(function(id){ return answers[id] && answers[id].note10; }).length, h;
     if (!(window.CC && CC.uid) || !isMine()) h = '<p class="sh-note">Connecte-toi à ton compte : le podium se calcule d\'après tes notes.</p>';
     else if (nNotes < 5) h = '<p class="sh-note">Note encore ' + (5 - nNotes) + ' film' + (5 - nNotes > 1 ? "s" : "") + ' (⚡ Express) pour que le podium te connaisse.</p>';
     else {
       var L = Object.keys(films).map(function(id){ var a = answers[id] || {}; return a.etat ? null : { id:id, e:estOf(films[id]) }; })
-        .filter(function(x){ return x && x.e > 0; }).sort(function(a, b){ return b.e - a.e; }).slice(0, 3);
+        .filter(function(x){ return x && x.e > 0; }).sort(function(a, b){ return POD_NOIR ? a.e - b.e : b.e - a.e; }).slice(0, 3);
       if (!L.length) h = '<p class="sh-note">Pas encore d\'estimation : note quelques films de plus.</p>';
       else {
         var marche = function(x, rang){ var f = films[x.id]; return '<button type="button" class="pod-m pod-' + rang + '" data-podf="' + esc(x.id) + '"><span class="pod-r">' + ["🥇", "🥈", "🥉"][rang - 1] + '</span><b>' + esc(f.t) + '</b><small>' + esc([f.y, f.d].filter(Boolean).join(" · ")) + '</small><span class="pod-e">' + String(x.e).replace(".", ",") + '/10</span><i class="pod-s">' + rang + '</i></button>'; };
-        h = '<div class="pod">' + (L[1] ? marche(L[1], 2) : "") + marche(L[0], 1) + (L[2] ? marche(L[2], 3) : "") + '</div><p class="sh-note">D\'après tes ' + nNotes + ' notes. Plus tu notes, plus le podium est juste.</p>';
+        h = '<div class="pod">' + (L[1] ? marche(L[1], 2) : "") + marche(L[0], 1) + (L[2] ? marche(L[2], 3) : "") + '</div><p class="sh-note">' + (POD_NOIR ? "Les films qui te ressemblent le moins, d'après tes " + nNotes + " notes. À tes risques et périls 😈" : "D'après tes " + nNotes + " notes. Plus tu notes, plus le podium est juste.") + '</p>';
       }
     }
+    $("podH").textContent = POD_NOIR ? "🌑 Le côté obscur : les films qui ne me ressemblent pas" : "⭐ Les films qu'on me recommande le plus";
+    $("podTg").textContent = POD_NOIR ? "⭐ Revenir au podium" : "🌑 Passer du côté obscur";
+    box.classList.toggle("noir", POD_NOIR);
     $("podBody").innerHTML = h; box.hidden = false; $("podX").focus();
   }
-  $("podB").addEventListener("click", podium);
+  $("podB").addEventListener("click", function(){ POD_NOIR = false; podium(); });
   document.addEventListener("click", function(ev){
     var t = ev.target; if (!t.closest) return;
     if (t.closest("#podX") || t.id === "podSheet") { $("podSheet").hidden = true; return; }
-    var m = t.closest("[data-podf]"); if (m) { $("podSheet").hidden = true; pickRandom({ ids:[m.dataset.podf], label:"podium" }); $("rsK").textContent = "⭐ Sur ton podium"; $("rsAgain").hidden = true; }
+    if (t.closest("#podTg")) { POD_NOIR = !POD_NOIR; podium(); return; }
+    var m = t.closest("[data-podf]"); if (m) { $("podSheet").hidden = true; pickRandom({ ids:[m.dataset.podf], label:"podium" }); $("rsK").textContent = POD_NOIR ? "🌑 Du côté obscur" : "⭐ Sur ton podium"; $("rsAgain").hidden = true; }
   });
   document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && $("podSheet") && !$("podSheet").hidden) $("podSheet").hidden = true; });
   $("rsAgain").addEventListener("click", function(){ pickRandom("again"); });
