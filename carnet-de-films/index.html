@@ -1851,6 +1851,13 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
 .aa-adm{display:grid;gap:6px;padding:10px 12px;border-radius:12px;border:1.5px solid #E2A93B;margin:0 0 6px;}
 .aa-adm p{margin:0;font:400 13px/1.35 var(--font);}
 .aa-adm button{justify-content:center;text-align:center;}
+/* Films commentés (14 décembre) */
+.cmf-l{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.cmf{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper);}
+.cmf-t{display:flex;align-items:baseline;gap:6px;width:100%;border:0;background:transparent;color:var(--ink);text-align:left;padding:2px 0;font:400 15px/1.3 var(--font);cursor:pointer;}
+.cmf-t .cmf-n{margin-left:auto;font-size:13px;opacity:.8;white-space:nowrap;}
+.cmf-c{margin:4px 0 0;font:400 13.5px/1.35 var(--font);overflow-wrap:break-word;}
+.cmf-c small{opacity:.65;}
 /* Notifications (8 décembre) */
 .aa-ntf{display:grid;gap:6px;}
 .aa-ntf button{justify-content:center;text-align:center;}
@@ -2961,6 +2968,24 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
     return out.sort(function(a, b){ return b.t - a.t; }).slice(0, 40);
   }
 
+  // 14 décembre (note 35 du 6 décembre) : les films commentés par les membres, du plus récemment commenté au plus ancien,
+  // avec le nombre de commentaires et les deux derniers. Toucher le titre ouvre le film (et tous ses commentaires).
+  function renderCommentes(){
+    var C = CC.coms || {}, L = [];
+    Object.keys(C).forEach(function(fid){
+      var cs = (C[fid] || []).filter(function(c){ return c.texte && (!c.uid || c.uid === CC.uid || (!inBulle(c.uid) && CC.lets(c.uid, "fil"))) && !CC.hidden("com", c.id, c.uid); })
+        .sort(function(a, b){ return String(b.ajout).localeCompare(String(a.ajout)); });
+      if (cs.length) L.push({ fid:fid, cs:cs, last:cs[0].ajout || "" });
+    });
+    if (!L.length) return '<p class="sh-note">Aucun commentaire pour l\'instant. Ouvre un film et touche 💬 pour écrire le premier.</p>';
+    L.sort(function(a, b){ return String(b.last).localeCompare(String(a.last)); });
+    return '<p class="sh-note">' + L.length + ' films commentés. Touche un titre pour l\'ouvrir avec tous ses commentaires.</p><ul class="cmf-l">' + L.slice(0, 60).map(function(x){
+      var info = (CC.filmInfo && CC.filmInfo(x.fid)) || {}, titre = info.t || x.cs[0].titre || x.fid.replace(/-(\d{4}|sans-annee)$/, "").replace(/-/g, " ");
+      return '<li class="cmf"><button type="button" class="cmf-t" data-mfilm="' + esc(titre) + '"><b>' + esc(titre) + '</b>' + (info.y ? ' <small>(' + esc(info.y) + ')</small>' : "") + '<span class="cmf-n">💬 ' + x.cs.length + '</span></button>' +
+        x.cs.slice(0, 2).map(function(c){ var who = c.uid ? pseudoOf(c.uid) : (c.nom || c.prenom || "Un membre"); return '<p class="cmf-c"><b>' + esc(who) + '</b> « ' + esc(c.texte) + ' » <small>' + esc(ago(c.ajout)) + '</small></p>'; }).join("") + '</li>';
+    }).join("") + '</ul>';
+  }
+
   // Ressemblance des goûts : 100 % moins 10 % par point d'écart moyen sur les films notés tous les deux (au moins 3).
   function common(u){
     var a = me().rep || {}, b = (CC.profils[u] || {}).rep || {}, seen = 0, n = 0, d = 0;
@@ -2976,6 +3001,7 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
     var n = unreadOf(false), na = unreadOf(true), bulle = me().bulle, nc = chatNews();
     var t = [["membres", "Membres"], ["pourmoi", "Pour moi" + (n && !bulle ? " · " + n : "")]];
     if (!bulle) t.push(["fil", "Fil"]);
+    if (!bulle) t.push(["commentes", "🗨️ Commentés"]);
     if (!bulle) t.push(["chat", "💬 Chat" + (nc ? " · " + nc : "")]);
     var nd = bulle ? 0 : dmUnread();
     if (!bulle) t.push(["prives", "✉️ Messages" + (nd ? " · " + nd : "")]);
@@ -3299,6 +3325,7 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
       h = tabsHtml();
       if (TAB === "pourmoi") { h += renderPourMoi(); markRead(); }
       else if (TAB === "fil") h += renderFil();
+      else if (TAB === "commentes") h += renderCommentes();
       else if (TAB === "prives") { listenDM(); h += renderDMs(); }
       else if (TAB === "avis") { h += renderAvis(); markRead(true); }
       else if (TAB === "soiree") h += renderSoiree();
