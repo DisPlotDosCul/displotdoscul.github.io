@@ -97,6 +97,10 @@ td .near{display:block;font-size:12px;color:var(--muted)}
 .visB{margin:6px 0 10px;display:grid;gap:6px}.vis{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.visT{all:unset;cursor:pointer;display:block;font-size:14px}.visT[disabled]{cursor:default}.visD{display:block;font-size:12px;color:var(--muted);margin-top:2px}.visD a{color:inherit}
 .visF{font-size:13px;margin:4px 0 8px}
 .socF{line-height:1.45}.socF small{color:var(--muted)}
+.alF{display:grid;gap:6px;margin:4px 0 10px;font-size:13.5px;line-height:1.4}.alF p{margin:0;padding:7px 9px;border-radius:7px;background:var(--surface-2)}
+.alF p.bad{border-left:4px solid var(--bad)}.alF p.warn{border-left:4px solid var(--mid)}.alF p.ok{border-left:4px solid var(--accent)}.alF a{color:var(--accent)}
+.alF details summary{cursor:pointer;font-weight:700;color:var(--ink-2)}.alF details label{display:flex;gap:8px;align-items:flex-start;margin:6px 0}.alF details input{margin-top:3px}
+.alF .dl{display:flex;flex-wrap:wrap;gap:6px 12px}
 .bulk{margin:4px 0 10px;display:grid;gap:4px}.bulk .btn{justify-self:start}#bulkS{flex:none}#bulkS[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}#bulk.on{position:sticky;top:48px;z-index:5;background:var(--card,var(--bg,#fff));padding:6px 0;box-shadow:0 6px 8px -8px rgba(0,0,0,.3)}#rank.pick .pos{font-size:20px;line-height:1;color:var(--accent);align-self:center}.bulk .l{margin:0;font-size:12px}
 .cmpW{overflow-x:auto;margin:0 -4px}.cmp{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px;line-height:1.3}.cmp td,.cmp th{overflow-wrap:anywhere;hyphens:auto;white-space:normal!important}.cmp th,.cmp td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}.cmp th{font-size:12px}.cmp td.k{color:var(--muted);font-weight:600}.cmp col.k{width:21%}.cmp .best{font-weight:700;color:var(--ok,#2f7a4a)}.cmp a{color:inherit}.cmp th button{all:unset;cursor:pointer;font-weight:700;text-decoration:underline}
 .edited{border-color:var(--mid)!important}
@@ -117,6 +121,8 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 .nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:8px 0 6px;background:var(--bg)}
 .nav button{flex:1;font:inherit;font-size:13.5px;font-weight:600;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
 .nav button[data-v="carte"]{flex:0 0 auto;padding:7px 3px}
+.nav button[data-v="vis"]{display:none}
+@media (max-width:520px){.nav{overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{flex:0 0 auto;padding:7px 7px}.nav button.nv2{flex:0 0 auto}}
 .nav button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .nav button:disabled{opacity:.45;cursor:default}
 .msg{margin:0;padding:6px 10px;border-radius:9px;background:var(--accent-soft);font-size:13px}
@@ -253,6 +259,7 @@ button.fav.podT{font-size:16px}button.fav.podT[aria-pressed="false"]{filter:gray
   <h3 id="h-det"></h3>
   <p id="visF" class="visF" hidden></p>
   <p id="socF" class="visF socF" hidden></p>
+  <div id="alF" class="alF" hidden></div>
    <a id="openA" class="open" target="_blank" rel="noopener" hidden></a>
    <div id="lienF" class="infos" hidden><input type="text" id="nom" placeholder="Nom de l'annonce" aria-label="Nom de l'annonce"><input type="url" id="lien" placeholder="Colle le lien de l'annonce (https://…)" aria-label="Lien de l'annonce"><div class="row" style="gap:6px;flex-wrap:nowrap"><input type="text" id="adrA" placeholder="Adresse exacte, pour les trajets" aria-label="Adresse du logement" autocomplete="off"><button type="button" class="btn" id="adrAB">Calculer</button></div></div>
   <div class="head">
@@ -893,12 +900,43 @@ function renderQ(a){const p=a.p,nb=x=>String(n(x)).replace(".",","),ch=c=>c==="e
  $("qB").innerHTML=Q.map(([k,q,kn,old])=>k==="#"?(q?`<tr><th colspan="2" scope="rowgroup" style="padding-top:12px">${esc(q)}</th></tr>`:""):`<tr><td>${esc(q)}${kn?`<span class="kn">${esc(kn)}</span>`:""}</td><td><textarea data-q="${k}"${old?` data-old="${old.join(",")}"`:""} rows="2" placeholder=" " aria-label="${esc(q)}">${esc(val(k,old))}</textarea></td></tr>`).join("");
  $("qB").querySelectorAll("textarea").forEach(t=>t.addEventListener("input",()=>{const e=S.edits[a.id]=S.edits[a.id]||{};e.q=e.q||{};if(t.value)e.q[t.dataset.q]=t.value;else delete e.q[t.dataset.q];(t.dataset.old||"").split(",").filter(Boolean).forEach(o=>delete e.q[o]);save()}))}
 function renderDet(){try{renderDet0()}catch(e){console.error(e);$("det").hidden=false;$("detail").innerHTML=`<span>Erreur d'affichage : ${esc(e&&e.message||e)}</span><span></span>`}}
+/* ---------- Alertes de la fiche : DPE, encadrement des loyers, arnaques, dossier ---------- */
+const SIMU_ENC="https://www.service-public.gouv.fr/simulateur/calcul/encadrementDesLoyers",DRIHL="http://www.referenceloyer.drihl.ile-de-france.developpement-durable.gouv.fr/";
+const normC=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z]+/g," ").trim();
+const ENC=[["Paris","https://teleservices.paris.fr/encadrementdesloyers/",["paris"]],
+ ["Est Ensemble",DRIHL+"est-ensemble/",["bagnolet","bobigny","bondy","le pre saint gervais","les lilas","montreuil","noisy le sec","pantin","romainville"]],
+ ["Plaine Commune",DRIHL+"plaine-commune/",["aubervilliers","epinay sur seine","l ile saint denis","la courneuve","pierrefitte sur seine","saint denis","saint ouen","stains","villetaneuse"]],
+ ["Lille",SIMU_ENC,["lille","hellemmes","lomme"]],["Lyon et Villeurbanne",SIMU_ENC,["lyon","villeurbanne"]],["Montpellier",SIMU_ENC,["montpellier"]],["Bordeaux",SIMU_ENC,["bordeaux"]]];
+const ENC_L=ENC.flatMap(([z,u,L])=>L.map(c=>[c,z,u])).sort((x,y)=>y[0].length-x[0].length);
+function encOf(txt){const s=" "+normC(txt)+" ";for(const [c,z,u] of ENC_L)if(s.includes(" "+c+" "))return {z,u};return null}
+const ARN=[["avance","On me demande de l'argent avant la visite ou la signature (frais de dossier, caution, « réservation »)"],
+ ["visite","Pas de visite possible : propriétaire « à l'étranger », clés envoyées par la poste…"],
+ ["paiement","Paiement par mandat, carte prépayée, crypto, ou vers un compte à l'étranger"],
+ ["papiers","On me réclame mes papiers ou mon RIB par message, avant tout rendez-vous"],
+ ["prix","Le loyer est bien plus bas que les autres annonces du quartier"],
+ ["pression","On me presse : « beaucoup de demandes, décide aujourd'hui »"]];
+function renderAl(a){const F=$("alF");if(a.g==="s"){F.hidden=true;return}
+ const p=a.p||{},mine=S.added.find(x=>x.id===a.id),ed=S.edits[a.id]||{},adr=(mine&&mine.adr)||ed.adr||a.adr||"",arn=((S.arn||{})[a.id])||[],out=[];
+ if(arn.length)out.push(`<p class="bad"><b>Risque d'arnaque</b> (${arn.length} signal${arn.length>1?"s":""}). Ne verse jamais d'argent avant d'avoir visité et signé le bail. En cas de doute, signale l'annonce au site et sur <a href="https://www.internet-signalement.gouv.fr/" target="_blank" rel="noopener">Pharos</a>.</p>`);
+ if(p.dpe==="G")out.push(`<p class="bad"><b>DPE G</b> : ce logement ne peut plus être proposé à la location depuis le 1<sup>er</sup> janvier 2025 (il n'est pas considéré comme décent). <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2042" target="_blank" rel="noopener">Tes droits</a></p>`);
+ else if(p.dpe==="F")out.push(`<p class="warn"><b>DPE F</b> (passoire énergétique) : le loyer ne peut pas être augmenté, et la location sera interdite à partir de 2028.</p>`);
+ else if(p.dpe==="E")out.push(`<p class="warn"><b>DPE E</b> : location interdite à partir de 2034.</p>`);
+ const e=encOf(adr+" "+a.name+" "+(a.sub||""));
+ if(e){let m=`<b>Loyer encadré</b> (${esc(e.z)}) : le loyer hors charges ne doit pas dépasser un plafond fixé selon le quartier, l'époque de construction, le nombre de pièces et si c'est meublé.`;
+  if(n(p.loyer)&&n(p.surface))m+=` Ici : <b>${(n(p.loyer)/n(p.surface)).toLocaleString("fr-FR",{maximumFractionDigits:1})} €/m²</b> hors charges.`;
+  m+=` <a href="${e.u}" target="_blank" rel="noopener">Comparer au plafond ↗</a> · <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1314" target="_blank" rel="noopener">recours gratuits ↗</a>`;
+  if(p.dpe==="F"||p.dpe==="G")m+=`<br>Avec un DPE ${p.dpe}, aucun « complément de loyer » n'est permis.`;out.push(`<p class="ok">${m}</p>`)}
+ out.push(`<details${arn.length?" open":""}><summary>🛡️ Vérifier l'annonce (arnaques)</summary>${ARN.map(([k,l])=>`<label><input type="checkbox" data-arn="${k}"${arn.includes(k)?" checked":""}><span>${l}</span></label>`).join("")}</details>`);
+ out.push(`<details><summary>📁 Le dossier qui passe devant</summary><div class="dl"><a href="https://www.dossierfacile.logement.gouv.fr/" target="_blank" rel="noopener">DossierFacile ↗</a><a href="https://www.visale.fr/" target="_blank" rel="noopener">Visale (garant gratuit) ↗</a><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/R2972" target="_blank" rel="noopener">Simuler l'APL ↗</a><a href="https://www.demande-logement-social.gouv.fr/" target="_blank" rel="noopener">Demande de logement social ↗</a></div></details>`);
+ const h=out.join("");if(F.dataset.h!==h){const op=[...F.querySelectorAll("details")].map(d=>d.open);F.innerHTML=h;F.dataset.h=h;F.querySelectorAll("details").forEach((d,i)=>{if(op[i])d.open=true})}F.hidden=false}
+document.addEventListener("change",ev=>{const k=ev.target&&ev.target.dataset&&ev.target.dataset.arn;if(!k||!S.sel)return;S.arn=S.arn||{};const s=new Set(S.arn[S.sel]||[]);ev.target.checked?s.add(k):s.delete(k);S.arn[S.sel]=[...s];save();renderDet()});
 function renderDet0(){
  const a=S.sel&&ann(S.sel);$("det").hidden=!a||S.view!=="fiche";if(!a)return;
  $("h-det").textContent=a.name;{const v=visDe(a.id),F=$("visF");F.hidden=!v;if(v)F.innerHTML=`📅 <b>Visite ${esc(visQuand(v))}</b>${v.qui?" · "+esc(v.qui):""}${v.tel?` · <a href="tel:${esc(v.tel.replace(/ /g,""))}">${esc(v.tel)}</a>`:""}${v.lien?` · <a href="${esc(v.lien)}" target="_blank" rel="noopener">${esc(v.lienT||"Lien")}</a>`:""}${v.note?"<br>"+esc(v.note):""}`}$("openA").hidden=!a.url;if(a.url){$("openA").href=a.url;$("openA").textContent=/mail\.google/.test(a.url)?"Ouvrir le mail de l'annonce ↗":"Ouvrir l'annonce ↗"}
  {const F=$("socF");F.hidden=a.g!=="s"||!a.adr;if(!F.hidden){const st=CSTAT[a.com];let L=`📍 <b>${esc(a.adr)}</b> · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.adr)}" target="_blank" rel="noopener">carte ↗</a>`;if(a.info)L+="<br>"+esc(a.info).replace(/\n/g,"<br>");
   if(st){const hs=st.p.map(v=>heures({t:Object.fromEntries(KX.map((k,i)=>[k,v[i]]))})).filter(x=>x!=null).sort((x,y)=>x-y);const nom=a.com.replace(/^Paris (\d+)(er|e) Arrondissement$/,"le $1$2");if(hs.length===3)L+=`<br>Dans tout ${esc(nom)} : ${st.n1.toLocaleString("fr-FR")} studios et ${st.n2.toLocaleString("fr-FR")} T2 sociaux · de ${Math.round(hs[0])} à ${Math.round(hs[2])} h de trajet par mois selon l'adresse (8 logements sur 10)`}
   L+=`<br><small>${esc(a.src||"")}${a.srcUrl?` · <a href="${esc(a.srcUrl)}" target="_blank" rel="noopener">source ↗</a>`:""}</small>`;F.innerHTML=L}}
+ renderAl(a);
  $("delOne").hidden=a.g!=="a";$("delOne").title="Supprimer cette annonce";if($("delOne").dataset.armed!==a.id){$("delOne").textContent="🗑";delete $("delOne").dataset.armed}
   {const mine=S.added.find(x=>x.id===a.id),ok=mine||a.g==="a";$("lienF").hidden=!ok;$("nom").hidden=!mine;if(ok){if(document.activeElement!==$("lien"))$("lien").value=a.url||"";if(mine&&document.activeElement!==$("nom"))$("nom").value=a.name||"";if(document.activeElement!==$("adrA")||$("adrA").dataset.for!==a.id){const ed=S.edits[a.id]||{};$("adrA").value=(mine&&mine.adr)||ed.adr||"";$("adrA").dataset.for=a.id;hideSug()}}}
  document.querySelectorAll("#tab button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===S.tab));
