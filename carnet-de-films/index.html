@@ -1880,6 +1880,8 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
 .rs-n.rs-invite{border-radius:12px;outline:2px solid #FFD27A;outline-offset:4px;animation:rsInv 1.6s ease-in-out 3;}
 @keyframes rsInv{50%{outline-color:transparent;}}
 @media (prefers-reduced-motion:reduce){.rs-n.rs-invite{animation:none;}}
+/* Demander un conseil (14 décembre) */
+.chat-rep{justify-self:start;margin-top:4px;font-size:13px;}
 /* Fil (14 décembre) */
 .fil-new{display:grid;gap:6px;}
 .fil-hi{justify-self:start;}
@@ -3473,11 +3475,15 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
     var J = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"], M = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
     return J[d.getDay()] + " " + d.getDate() + " " + M[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "");
   }
+  // 14 décembre : demander un conseil aux membres. Le message commence par « 🙋 » (pas de nouveau champ : les règles
+  // de la base ne changent pas) ; chez les autres, il porte un bouton pour répondre avec un film.
+  var CHAT_DEM = /^🙋/, CHAT_DEM_TXT = "🙋 Je cherche un conseil : un film ";
   function chatMsgHtml(m){
     var mine = m.uid === CC.uid, del = mine || CC.admin, sure = CHAT_ASK === m.id;
     return '<div class="chat-m' + (mine ? " mine" : "") + '" data-cid="' + esc(m.id) + '">' +
       (mine ? "" : '<b class="chat-n">' + esc(pseudoOf(m.uid)) + '</b>') +
       '<div class="chat-t">' + esc(m.texte) + '</div>' +
+      (!m.dm && !mine && CHAT_DEM.test(m.texte || "") ? '<button type="button" class="chip chat-rep" data-chatrep="' + esc(m.uid) + '">💡 Lui conseiller un film</button>' : "") +
       (m.titre ? '<button type="button" class="chat-f" data-mfilm="' + esc(m.titre) + '" aria-label="Voir le film ' + esc(m.titre) + '">🎬 ' + esc(m.titre) + (m.annee ? ' <small>' + esc(m.annee) + '</small>' : "") + '</button>' : "") +
       '<span class="chat-s"><small>' + esc(chatHM(m.ajout)) + (m.dm && mine && m.lu ? " · lu" : "") + '</small>' + flagBtn(m.dm ? "prive" : "chat", m.id, m.uid, m.texte) +
       ((m.dm ? mine : del) ? '<button type="button" class="chat-x' + (sure ? " sure" : "") + '" data-chatdel="' + esc(m.id) + '"' + (sure ? ' aria-label="Confirmer : retirer ce message"' : "") + '>' + (sure ? "Confirmer" : "Retirer") + '</button>' : "") + '</span></div>';
@@ -3516,7 +3522,8 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
     f.hidden = !CHAT_FIND || !!CHAT_FILM;
     b.innerHTML = CHAT_FILM
       ? '<span class="mfchip"><span>🎬 ' + esc(CHAT_FILM.t) + (CHAT_FILM.y ? ' <small>' + esc(CHAT_FILM.y) + '</small>' : "") + '</span><button type="button" data-chatfilmx="1" aria-label="Ne plus citer ce film">✕</button></span>'
-      : '<button type="button" class="chip" data-chatfilm="1" aria-pressed="' + !!CHAT_FIND + '">🎬 Parler d\'un film</button>';
+      : '<button type="button" class="chip" data-chatfilm="1" aria-pressed="' + !!CHAT_FIND + '">🎬 Parler d\'un film</button>' +
+        (CHAT_DM ? "" : '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button>');
     var r = $("chatRes"); if (r && CHAT_FIND) r.innerHTML = chatResHtml();
     chatRepin(pin);
   }
@@ -3595,6 +3602,19 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
     var t = ev.target.closest ? ev.target : null; if (!t) return;
     if (t.closest("[data-chatclose]")) { chatHide(); return; }
     if (t.closest("#chatSend")) { chatSendGo(); return; }
+    if (t.closest("[data-chatdem]")) {
+      var td = $("chatTxt"); if (!td) return;
+      if (!CHAT_DEM.test(td.value)) td.value = CHAT_DEM_TXT + String(td.value || "").replace(/^\s+/, "");
+      td.focus({ preventScroll:true }); try { td.setSelectionRange(td.value.length, td.value.length); } catch (e) {} chatGrow(); return;
+    }
+    var rp = t.closest("[data-chatrep]");
+    if (rp) {
+      var tr = $("chatTxt"); if (!tr) return;
+      var at = "@" + pseudoOf(rp.dataset.chatrep) + " ";
+      if (tr.value.indexOf(at) !== 0) tr.value = at + "je te conseille ";
+      CHAT_FILM = null; CHAT_FIND = true; chatToolsPaint(); chatGrow();
+      var qr = $("chatQ"); if (qr) qr.focus(); return;
+    }
     if (t.closest("[data-chatfilm]")) { CHAT_FIND = !CHAT_FIND; chatToolsPaint(); if (CHAT_FIND) { var q = $("chatQ"); if (q) q.focus(); } return; }
     if (t.closest("[data-chatfilmx]")) { CHAT_FILM = null; chatToolsPaint(); return; }
     var pk = t.closest("[data-chatpick]");

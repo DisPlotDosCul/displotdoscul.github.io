@@ -86,7 +86,7 @@ def run():
         page.locator("#ccMbr").click()
         page.locator("[data-ctab='chat']").wait_for(state="visible")
         tabs = page.evaluate("() => [...document.querySelectorAll('#msheetBody .ctabs [data-ctab]')].map(b => b.textContent)")
-        assert "💬 Chat" in tabs and tabs.index("💬 Chat") == tabs.index("Fil") + 1, tabs
+        assert "💬 Chat" in tabs and tabs.index("💬 Chat") == tabs.index("🗨️ Commentés") + 1, tabs
         page.locator("[data-ctab='chat']").click()
         page.locator("#chatPanel").wait_for(state="visible")
         page.wait_for_function("() => document.querySelector('#msheet').hidden")
@@ -276,6 +276,27 @@ def run():
         assert page.locator("#chatTxt").input_value() == "Je suis en train d'écrire"
         shots = Path("/tmp/verif/shots"); shots.mkdir(parents=True, exist_ok=True)
         page.screenshot(path=str(shots / "chat-360.png"))
+        assert not errors, errors
+        context.close()
+
+        # ---- Demander un conseil aux membres (14 décembre) ----
+        fixture = cf.catalogue_fixture()
+        fixture["chat"] = {"dem1": {"uid": "test-autre", "texte": "🙋 Je cherche un conseil : un film qui fait peur sans gore", "ajout": iso(minutes=-5)}}
+        context, page, errors, unexpected = new_page(browser, deny=[], fixture=fixture)
+        ready(page)
+        open_chat(page)
+        page.locator("[data-chatrep]").wait_for(state="visible")
+        page.locator("[data-chatrep]").click()
+        assert page.locator("#chatTxt").input_value().startswith("@"), page.locator("#chatTxt").input_value()
+        assert page.locator("#chatFind").is_visible()
+        page.locator("#chatTxt").fill("")
+        page.locator("[data-chatdem]").click()
+        page.locator("#chatTxt").type("drôle et triste à la fois")
+        page.locator("#chatSend").click()
+        page.wait_for_function("() => __fixtureWrites.some(w => w.collection === 'chat')")
+        w = writes(page)
+        assert w[-1]["value"]["texte"] == "🙋 Je cherche un conseil : un film drôle et triste à la fois", w
+        assert page.locator(".chat-m.mine [data-chatrep]").count() == 0
         assert not errors, errors
         context.close()
 
