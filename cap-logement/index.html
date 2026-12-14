@@ -237,13 +237,14 @@ button.fav.podT{font-size:16px}button.fav.podT[aria-pressed="false"]{filter:gray
 
 <section class="card me" id="v-me" aria-label="Mon espace" hidden>
   <div class="hd"><span class="av big" id="meAv2" aria-hidden="true">👤</span><div><h2 id="meH">Mon espace</h2><p class="l" style="margin:0" id="meSub"></p></div></div>
+  <div class="blk" id="acc"><h3>🔐 Mon compte</h3><div id="accB"></div></div>
   <div class="blk"><h3>👤 Qui es-tu ?</h3>
     <label class="l" for="mePre" style="margin:0">Ton prénom</label>
     <div class="row" style="gap:6px;flex-wrap:nowrap"><input type="text" id="mePre" maxlength="30" autocomplete="given-name" placeholder="Camille"><button type="button" class="btn pri" id="mePreOk">Enregistrer</button></div>
     <div class="chips" role="group" aria-label="Tu es"><button type="button" class="chip" data-st="etu">🎓 Étudiant·e</button><button type="button" class="chip" data-st="job">💼 Je travaille</button><button type="button" class="chip" data-st="autre">🌱 Autre</button></div>
   </div>
-  <div class="blk"><h3>🔑 Se connecter / changer de profil</h3>
-    <p class="l" style="margin:0">Pas de mot de passe : chaque profil reste sur cet appareil, personne d'autre n'y a accès. Touche un profil pour y aller.</p>
+  <div class="blk"><h3>👥 Profils sur cet appareil</h3>
+    <p class="l" style="margin:0">Pour partager un téléphone ou tester comme un nouvel utilisateur. Touche un profil pour y aller.</p>
     <div class="prof" id="meProfs"></div>
     <label class="l" for="meNew" style="margin:0">Ajouter un autre profil (autre personne, ou pour tester comme un nouvel utilisateur)</label>
     <div class="row" style="gap:6px;flex-wrap:nowrap"><input type="text" id="meNew" maxlength="30" placeholder="Nouveau profil" autocomplete="off"><button type="button" class="btn" id="meNewOk">Créer</button></div>
@@ -474,7 +475,7 @@ const profNom=p=>p==="public"?"Mon profil":p;
 function setProf(p,list){try{localStorage.setItem("caplog-profil",p);if(list)localStorage.setItem("caplog-profils",JSON.stringify(list))}catch(e){}location.reload()}
 const KEY="caplog-calc-"+PROF;
 const S=Object.assign({glob:{prud:false,regul:false},added:[],edits:{},freq:null,dest:null,group:"a",sort:"both",tab:"prix",sel:null,view:"list",lim:{}},store.get(KEY)||{});
-const save=()=>store.set(KEY,S);
+const save=()=>{S.upd=Date.now();store.set(KEY,S);cloudPush()};
 /* Première ouverture : page vierge */
 if(true&&!S.vierge1){["added","edits","hid","fav","sent","visit","prof","styles","style","dest","freq","moved","crit","home"].forEach(k=>delete S[k]);S.added=[];S.edits={};S.glob={prud:false,regul:false};S.sort="both";S.sel=null;S.vierge1=1;store.set(KEY,S)}
 /* Étiquette « Nouveau » : annonces ajoutées depuis les mails, en tête jusqu'au clic sur OK */
@@ -1113,7 +1114,7 @@ function renderProf(){const B=$("profB");if(!B)return;const L=PROFILS();
  $("profDel").addEventListener("click",e=>{const b=e.currentTarget;if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Touche encore pour confirmer";setTimeout(()=>{b.dataset.armed="";renderProf()},3000);return}
   try{localStorage.removeItem(KEY)}catch(x){}const R=L.filter(p=>p!==PROF);setProf(R[0]||"public",R.length?R:["public"])})}
 const ME=()=>S.me||{};
-const meNom=()=>ME().prenom||(PROF!=="public"?PROF:"");
+const meNom=()=>ME().prenom||(PROF!=="public"?PROF:"")||(CU&&((CU.displayName||CU.email||"").split(/[ @]/)[0]))||"";
 function setME(o){S.me=Object.assign({},S.me,o);save();renderAll()}
 function renderChip(root){root.querySelectorAll("[data-st]").forEach(b=>b.setAttribute("aria-pressed",String(ME().st===b.dataset.st)))}
 function renderHome(){const nA=base().filter(a=>a.g==="a").length,nV=visAVenir().length,nm=meNom(),hasD=dests().some(d=>d.c||GEO[d.id]);
@@ -1137,7 +1138,7 @@ function renderHome(){const nA=base().filter(a=>a.g==="a").length,nV=visAVenir()
  if(q("hVis"))q("hVis").addEventListener("click",()=>go("vis"));
  if(q("hAdd2"))q("hAdd2").addEventListener("click",()=>go("add"))}
 function renderTop(){const nm=meNom();$("meNm").textContent=nm||"Me connecter";$("meAv").textContent=nm?nm[0].toUpperCase():"👤"}
-function renderMe(){const nm=meNom();$("meAv2").textContent=nm?nm[0].toUpperCase():"👤";$("meH").textContent=nm?"Salut "+nm+" 👋":"Bienvenue 👋";
+function renderMe(){renderAcc();const nm=meNom();$("meAv2").textContent=nm?nm[0].toUpperCase():"👤";$("meH").textContent=nm?"Salut "+nm+" 👋":"Bienvenue 👋";
  $("meSub").textContent="Profil actuel : "+profNom(PROF);$("mePre").value=ME().prenom||"";renderChip($("v-me"));
  const L=PROFILS();$("meProfs").innerHTML=L.map(p=>`<button type="button" class="chip" data-p="${esc(p)}" aria-pressed="${p===PROF}">👤 ${esc(profNom(p))}</button>`).join("");
  $("meProfs").querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.p!==PROF)setProf(b.dataset.p,L)}))}
@@ -1276,6 +1277,35 @@ document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",(
 $("profAdd").addEventListener("click",()=>{const n=$("profN").value.trim().slice(0,30);if(!n)return;const L=PROFILS();if(!L.includes(n))L.push(n);setProf(n,L)});
 $("profN").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("profAdd").click()}});
 
+/* ---------- Compte (même projet Firebase que le Ciné-club) ---------- */
+var CU=null,cauth=null,cdb=null,cTm=null,cSync=false;
+const CFG={apiKey:"AIzaSyAjvzP8i2UYZxJqfJUygmCq1jo3sSoVZys",authDomain:"cineclub-displotdoscul.firebaseapp.com",projectId:"cineclub-displotdoscul",appId:"1:638647051579:web:32ea9cf25fb3ece88e431e"};
+function cloudPush(){if(!CU||!cdb||!cSync)return;clearTimeout(cTm);cTm=setTimeout(()=>{try{const d=JSON.stringify(S);if(d.length>900000)return;cdb.collection("caplog").doc(CU.uid).set({p:{[PROF]:{d,t:Date.now()}}},{merge:true}).catch(()=>{})}catch(e){}},1500)}
+async function cloudSync(){try{const ref=cdb.collection("caplog").doc(CU.uid),sn=await ref.get(),rec=((sn.data()||{}).p||{})[PROF];
+ if(rec&&rec.d){const o=JSON.parse(rec.d);if((o.upd||0)>(S.upd||0)){localStorage.setItem(KEY,rec.d);cSync=true;location.reload();return}}
+ cSync=true;cloudPush();accMsg("☁️ Synchronisé")}catch(e){cSync=false;accMsg("Synchronisation impossible pour l'instant (hors ligne ou compte pas encore autorisé).")}}
+function accMsg(t){const m=$("accM");if(m)m.textContent=t||""}
+function renderAcc(){const B=$("accB");if(!B)return;
+ if(!window.firebase){B.innerHTML='<p class="l" style="margin:0">Le compte n\'est pas disponible pour l\'instant. Tout reste sur ton appareil.</p>';return}
+ if(CU){B.innerHTML=`<p style="margin:0">Connecté·e : <b>${esc(CU.email||CU.displayName||"")}</b></p><p class="l" style="margin:0" id="accM"></p><p class="l" style="margin:0">Tes logements, visites et réglages se retrouvent sur tous tes appareils.</p><div class="row" style="gap:8px"><button type="button" class="btn" id="accOut">Me déconnecter</button><button type="button" class="btn" id="accDel">Supprimer mon compte</button></div>`;
+  $("accOut").addEventListener("click",async()=>{await cauth.signOut();say("Déconnecté·e")});
+  $("accDel").addEventListener("click",async e=>{const b=e.currentTarget;if(b.dataset.a!=="1"){b.dataset.a="1";b.textContent="Touche encore : tout sera effacé";setTimeout(()=>{b.dataset.a="";b.textContent="Supprimer mon compte"},4000);return}
+   try{await cdb.collection("caplog").doc(CU.uid).delete();await CU.delete();say("Compte et données en ligne supprimés. Les données de cet appareil restent.")}catch(x){accMsg("Pour des raisons de sécurité, reconnecte-toi puis réessaie.")}})}
+ else{B.innerHTML=`<p class="l" style="margin:0">Crée ton compte en 10 secondes : tu retrouves tout sur ton téléphone et ton ordinateur, sans mot de passe à retenir. Sans compte, ça marche aussi : tout reste sur cet appareil.</p>
+  <button type="button" class="btn pri" id="accG">Continuer avec Google</button>
+  <label class="l" for="accE" style="margin:0">Ou par e-mail (je t'envoie un lien)</label>
+  <div class="row" style="gap:6px;flex-wrap:nowrap"><input type="text" id="accE" inputmode="email" autocomplete="email" placeholder="ton@email.fr"><button type="button" class="btn" id="accL">Envoyer</button></div><p class="l" style="margin:0" id="accM"></p>
+  <p class="l" style="margin:0">En te connectant, tes données sont stockées en ligne chez Google (Firebase), visibles par toi seul·e. <a href="/a-propos/#confidentialite">En savoir plus</a></p>`;
+  $("accG").addEventListener("click",()=>{const p=new firebase.auth.GoogleAuthProvider();cauth.signInWithPopup(p).catch(e=>{if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment"))cauth.signInWithRedirect(p);else if(!(e&&e.code==="auth/popup-closed-by-user"))accMsg("La connexion Google n'a pas marché, essaie par e-mail.")})});
+  $("accL").addEventListener("click",()=>{const em=$("accE").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){accMsg("Cette adresse e-mail ne semble pas complète.");return}accMsg("Envoi du lien…");
+   cauth.sendSignInLinkToEmail(em,{url:location.origin+location.pathname,handleCodeInApp:true}).then(()=>{try{localStorage.setItem("caplog-email",em)}catch(x){}accMsg("C'est envoyé à "+em+". Ouvre l'e-mail sur cet appareil et touche le lien (regarde dans les indésirables si besoin).")},e=>accMsg(e&&e.code==="auth/quota-exceeded"?"Trop de liens envoyés aujourd'hui : utilise Google ou réessaie demain.":"Le lien n'a pas pu partir. Vérifie l'adresse."))})}}
+function cloudInit(){if(!window.firebase||!firebase.initializeApp){renderAcc();return}
+ try{firebase.initializeApp(CFG);cauth=firebase.auth();cdb=firebase.firestore()}catch(e){renderAcc();return}
+ const fin=()=>cauth.onAuthStateChanged(u=>{CU=u;renderTop();if(S.view==="me")renderMe();else renderAcc();if(u)cloudSync();else cSync=false});
+ if(cauth.isSignInWithEmailLink(location.href)){let em="";try{em=localStorage.getItem("caplog-email")||""}catch(e){}if(!em)em=window.prompt("Pour terminer la connexion, écris ton adresse e-mail :")||"";
+  (em?cauth.signInWithEmailLink(em.trim(),location.href).then(()=>{try{localStorage.removeItem("caplog-email")}catch(e){}},()=>{alert("Ce lien ne marche plus (déjà utilisé ou expiré). Demande-en un nouveau.")}):Promise.resolve()).then(()=>{history.replaceState(null,"",location.pathname);fin()})}else fin()}
+cloudInit();
+
 $("logoB").addEventListener("click",()=>go("home"));
 $("meB").addEventListener("click",()=>go("me"));
 $("meSet").addEventListener("click",()=>go("set"));
@@ -1393,6 +1423,9 @@ $("adrF").addEventListener("submit",async e=>{e.preventDefault();const q=$("adr"
 S.view="home";renderFreq();renderAll();
 })();
 </script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="/logement/design.js?v=3"></script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
 </body></html>
