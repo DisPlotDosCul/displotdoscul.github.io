@@ -97,6 +97,19 @@ td .near{display:block;font-size:12px;color:var(--muted)}
 .visB{margin:6px 0 10px;display:grid;gap:6px}.vis{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.visT{all:unset;cursor:pointer;display:block;font-size:14px}.visT[disabled]{cursor:default}.visD{display:block;font-size:12px;color:var(--muted);margin-top:2px}.visD a{color:inherit}
 .visF{font-size:13px;margin:4px 0 8px}
 .socF{line-height:1.45}.socF small{color:var(--muted)}
+.hm{display:grid;gap:10px}.hm h1{margin:2px 0 0;font:600 1.35rem var(--display)}.hm .hsub{margin:0 0 4px;color:var(--muted);font-size:14px}
+.hbtn{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;min-height:76px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.hbtn:hover,.hbtn:focus-visible{border-color:var(--accent)}.hbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hbtn .ic{font-size:30px;text-align:center;line-height:1}.hbtn b{display:block;font:600 1.1rem var(--display);line-height:1.2}.hbtn span.d{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.hbtn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.hbtn.main span.d{color:inherit;opacity:.85}
+.hbtn .n{display:inline-block;margin-left:6px;padding:0 8px;border-radius:999px;background:var(--accent-soft);color:var(--ink);font:600 12.5px var(--body);vertical-align:2px}
+details.plus{border:1px solid var(--line);border-radius:14px;padding:4px 10px;background:var(--surface)}details.plus>summary{cursor:pointer;font:600 1rem var(--display);padding:10px 2px;color:var(--ink-2)}
+details.plus .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 0 10px}
+details.plus .hbtn{grid-template-columns:1fr;min-height:64px;gap:2px;padding:10px 12px;border-radius:12px}details.plus .hbtn .ic{text-align:left;font-size:22px}details.plus .hbtn b{font-size:1rem}
+@media (max-width:400px){details.plus .grid2{grid-template-columns:1fr}}
+.vForm{border:1px solid var(--line);border-radius:10px;padding:6px 10px;margin:4px 0 10px}.vForm summary{cursor:pointer;font-weight:700;color:var(--ink-2)}
+.vForm .g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.vForm .g .full{grid-column:1/-1}
+.vForm input,.vForm textarea{width:100%;font:inherit;font-size:16px;padding:6px 8px;border:1.5px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink)}
 .alF{display:grid;gap:6px;margin:4px 0 10px;font-size:13.5px;line-height:1.4}.alF p{margin:0;padding:7px 9px;border-radius:7px;background:var(--surface-2)}
 .alF p.bad{border-left:4px solid var(--bad)}.alF p.warn{border-left:4px solid var(--mid)}.alF p.ok{border-left:4px solid var(--accent)}.alF a{color:var(--accent)}
 .alF details summary{cursor:pointer;font-weight:700;color:var(--ink-2)}.alF details label{display:flex;gap:8px;align-items:flex-start;margin:6px 0}.alF details input{margin-top:3px}
@@ -121,7 +134,6 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
 .nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:8px 0 6px;background:var(--bg)}
 .nav button{flex:1;font:inherit;font-size:13.5px;font-weight:600;padding:7px 4px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;white-space:nowrap}
 .nav button[data-v="carte"]{flex:0 0 auto;padding:7px 3px}
-.nav button[data-v="vis"]{display:none}
 @media (max-width:520px){.nav{overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{flex:0 0 auto;padding:7px 7px}.nav button.nv2{flex:0 0 auto}}
 .nav button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
 .nav button:disabled{opacity:.45;cursor:default}
@@ -160,10 +172,28 @@ button.fav.podT{font-size:16px}button.fav.podT[aria-pressed="false"]{filter:gray
 </style></head><body>
 <div class="wrap">
 
-<nav class="nav" id="nav" aria-label="Parties"><button type="button" data-v="list">Classement</button><button type="button" data-v="vis">Visites</button><button type="button" data-v="mois" class="nv2">★ Budget et<br>comparatifs</button><button type="button" data-v="chg">📈 Chances</button><button type="button" data-v="fiche">Fiche</button><button type="button" data-v="carte" aria-label="Carte" title="Carte">🗺</button><button type="button" data-v="add" aria-label="Ajouter" title="Ajouter">＋</button><button type="button" data-v="set" aria-label="Réglages" title="Réglages">⚙︎</button></nav>
+<nav class="nav" id="nav" aria-label="Parties" hidden><button type="button" data-v="home">🏠 Accueil</button><button type="button" data-v="list">Classement</button><button type="button" data-v="vis">Visites</button><button type="button" data-v="fiche">Fiche</button><button type="button" data-v="add" aria-label="Ajouter un logement" title="Ajouter un logement">＋</button></nav>
 <p class="msg" id="adrMsg" role="status" hidden></p>
 
-<section class="card" id="v-list" aria-label="Classement">
+<section class="card hm" id="v-home" aria-label="Accueil">
+  <h1>Cap Logement</h1>
+  <p class="hsub" id="hProf" hidden></p>
+  <p class="hsub">Trouve un logement qui te convient vraiment : coût réel, trajets, visites. Gratuit, sans compte, tout reste sur ton téléphone.</p>
+  <button type="button" class="hbtn main" data-go="add"><span class="ic">＋</span><span><b>Ajouter un logement</b><span class="d">Colle le lien d'une annonce, ou entre le loyer et l'adresse</span></span></button>
+  <button type="button" class="hbtn" data-go="list" data-grp="a"><span class="ic">📋</span><span><b>Comparer mes logements<span class="n" id="hnA" hidden></span></b><span class="d">Le classement par coût réel et temps de trajet</span></span></button>
+  <button type="button" class="hbtn" data-go="vis"><span class="ic">📅</span><span><b>Mes visites<span class="n" id="hnV" hidden></span></b><span class="d">Les dates, les contacts, et la comparaison après visite</span></span></button>
+  <button type="button" class="hbtn" data-go="list" data-grp="s"><span class="ic">🏘️</span><span><b>Logement social</b><span class="d">Tes chances par secteur, d'après l'offre et la demande</span></span></button>
+  <details class="plus"><summary>Plus d'outils</summary><div class="grid2">
+   <button type="button" class="hbtn" data-go="mois"><span class="ic">★</span><span><b>Budget</b><span class="d">Le mois complet : courses, sorties, transports</span></span></button>
+   <button type="button" class="hbtn" data-go="chg"><span class="ic">📈</span><span><b>Chances dans le temps</b><span class="d">Logement social, mois par mois</span></span></button>
+   <button type="button" class="hbtn" data-go="carte"><span class="ic">🗺</span><span><b>Carte</b><span class="d">Les logements et les secteurs</span></span></button>
+   <button type="button" class="hbtn" data-go="set"><span class="ic">⚙︎</span><span><b>Lieux, réglages, profil</b><span class="d">Où tu vas, chauffage, APL, changer de profil</span></span></button>
+   <a class="hbtn" href="/cout-reel/"><span class="ic">⚡</span><span><b>Calcul rapide</b><span class="d">Comparer 2 ou 3 logements en 1 minute</span></span></a>
+   <button type="button" class="hbtn" id="hInst" hidden><span class="ic">📲</span><span><b>Installer l'appli</b><span class="d">Sur l'écran d'accueil du téléphone</span></span></button>
+  </div></details>
+</section>
+
+<section class="card" id="v-list" aria-label="Classement" hidden>
   <div class="head">
     <div class="seg" role="group" aria-label="Quels logements" id="grp"><button type="button" data-g="a">Annonces</button><button type="button" data-g="s">Logement social</button></div>
     <div class="seg" role="group" aria-label="Trier par" id="sort"><button type="button" data-o="prix">Prix</button><button type="button" data-o="traj">Trajets</button><button type="button" data-o="m2">m²</button><button type="button" data-o="ch">Chances</button><button type="button" data-o="stu" title="Le plus de studios et T1 sociaux à l'adresse d'abord">Studios</button><button type="button" data-o="soon" title="Livraisons neuves datées dans la commune, les plus proches d'abord">Bientôt</button><button type="button" data-o="mois" title="Budget total par mois : logement + courses, sorties, Navigo…">Budget</button></div>
@@ -229,6 +259,10 @@ button.fav.podT{font-size:16px}button.fav.podT[aria-pressed="false"]{filter:gray
 
 <section class="card" id="v-carte" aria-label="Carte" hidden style="padding:0;overflow:hidden"><iframe id="carteF" title="Carte architecturale de Paris" style="display:block;width:100%;height:calc(100dvh - 130px);min-height:420px;border:0"></iframe></section>
 <section class="card" id="v-set" aria-label="Réglages" hidden>
+  <p class="sect">👤 Profil sur cet appareil</p>
+  <div class="row" id="profB" style="gap:6px;flex-wrap:wrap"></div>
+  <div class="row" style="gap:6px;flex-wrap:nowrap;margin-top:6px"><input type="text" id="profN" placeholder="Nouveau profil (ex. Camille)" maxlength="30" autocomplete="off"><button type="button" class="btn" id="profAdd">Créer</button></div>
+  <p class="l">Chaque profil a ses propres logements, visites et réglages, comme un autre compte. Pratique pour tester l'appli comme un nouvel utilisateur, ou pour partager un téléphone.</p>
   <p class="sect">Pour toutes les annonces</p>
   <div class="row" style="gap:14px"><label class="tog"><input type="checkbox" id="gPrud"> APL −20 %</label><label class="tog"><input type="checkbox" id="gRegul"> Charges +15 %</label></div>
   <p class="sect">Ma stratégie chauffage <span class="l" style="font-weight:400">· électrique individuel seulement</span></p>
@@ -260,6 +294,7 @@ button.fav.podT{font-size:16px}button.fav.podT[aria-pressed="false"]{filter:gray
   <p id="visF" class="visF" hidden></p>
   <p id="socF" class="visF socF" hidden></p>
   <div id="alF" class="alF" hidden></div>
+  <details id="vForm" class="vForm" hidden><summary id="vSum">📅 Visite</summary><div class="g"><div class="full"><label class="l" for="vD">Date et heure</label><input type="datetime-local" id="vD" data-vk="d"></div><div><label class="l" for="vQ">Contact</label><input type="text" id="vQ" data-vk="qui" placeholder="Nom"></div><div><label class="l" for="vT">Téléphone</label><input type="tel" id="vT" data-vk="tel" inputmode="tel"></div><div class="full"><label class="l" for="vN">Notes</label><textarea id="vN" rows="2" data-vk="note" placeholder="Pièces à apporter, questions, impressions…"></textarea></div><div class="full"><button type="button" class="btn" id="vX">Retirer la visite</button></div></div></details>
    <a id="openA" class="open" target="_blank" rel="noopener" hidden></a>
    <div id="lienF" class="infos" hidden><input type="text" id="nom" placeholder="Nom de l'annonce" aria-label="Nom de l'annonce"><input type="url" id="lien" placeholder="Colle le lien de l'annonce (https://…)" aria-label="Lien de l'annonce"><div class="row" style="gap:6px;flex-wrap:nowrap"><input type="text" id="adrA" placeholder="Adresse exacte, pour les trajets" aria-label="Adresse du logement" autocomplete="off"><button type="button" class="btn" id="adrAB">Calculer</button></div></div>
   <div class="head">
@@ -370,7 +405,12 @@ const GK=["opt","pan","sdb","nuit","iso","offre","cheque","rid","mur","refl","b5
 const CONF={seuil:800,aplAuto:false,chaud:false,dest:[],ann:LICIA};
 
 /* ---------- État local (cet appareil) ---------- */
-const KEY="caplog-calc-"+SID;
+/* Profils sur cet appareil : chacun ses logements, visites et réglages (comme un autre compte). « public » = le profil d'origine. */
+let PROF="public";try{PROF=localStorage.getItem("caplog-profil")||"public"}catch(e){}
+const PROFILS=()=>{let a=[];try{a=JSON.parse(localStorage.getItem("caplog-profils"))||[]}catch(e){}if(!a.includes("public"))a.unshift("public");if(!a.includes(PROF))a.push(PROF);return a};
+const profNom=p=>p==="public"?"Mon profil":p;
+function setProf(p,list){try{localStorage.setItem("caplog-profil",p);if(list)localStorage.setItem("caplog-profils",JSON.stringify(list))}catch(e){}location.reload()}
+const KEY="caplog-calc-"+PROF;
 const S=Object.assign({glob:{prud:false,regul:false},added:[],edits:{},freq:null,dest:null,group:"a",sort:"both",tab:"prix",sel:null,view:"list",lim:{}},store.get(KEY)||{});
 const save=()=>store.set(KEY,S);
 /* Première ouverture : page vierge */
@@ -486,15 +526,16 @@ function rows(){
  return L.sort((p,q)=>(nv.has(q)-nv.has(p))||sc(p)-sc(q));
 }
 /* ---------- Visites prévues ---------- */
-const VISITES=[];
-const visOk=()=>false;
-const visAVenir=()=>visOk()?VISITES.filter(v=>!v.f||new Date(v.f)>new Date()):[];
+/* Visites : chacun note les siennes sur la fiche (date, contact, note) ; elles restent sur cet appareil. */
+function visAll(){const V=S.vis||{};return Object.keys(V).filter(id=>V[id]&&V[id].d&&ann(id)).map(id=>{const v=V[id],a=ann(id),m=S.added.find(x=>x.id===id);const d=new Date(v.d);return {id,nom:a.name,adr:(m&&m.adr)||(S.edits[id]&&S.edits[id].adr)||"",d:v.d,f:isNaN(d)?"":new Date(d.getTime()+36e5).toISOString(),qui:v.qui||"",tel:v.tel||"",note:v.note||"",lien:a.url||"",lienT:"Annonce"}}).sort((x,y)=>x.d<y.d?-1:1)}
+const visOk=()=>true;
+const visAVenir=()=>visAll().filter(v=>!v.f||new Date(v.f)>new Date());
 const visDe=id=>visAVenir().find(v=>v.id===id);
 const visQuand=v=>{if(!v.d)return "en attente d'un créneau";const t=new Date(v.d);return t.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"numeric"})+" à "+t.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})};
 function renderCmp(){
- const L=visOk()?VISITES.filter(v=>v.d&&v.id&&ann(v.id)):[];
+ const L=visAll();
  const R=L.map(v=>{const a=ann(v.id),r=prix(a.p);return {v,a,r,h:heures(a),fait:new Date(v.f||v.d)<new Date()}}).sort((x,y)=>(x.r?x.r.total:1e9)-(y.r?y.r.total:1e9));
- if(!R.length){$("cmpT").innerHTML='<tr><td class="empty">Aucune visite.</td></tr>';return}
+ if(!R.length){$("cmpT").innerHTML='<tr><td class="empty">Aucune visite pour l\'instant. Ouvre un logement (onglet Fiche), puis « 📅 Visite » pour noter la date : ici, tu compareras tes visites côte à côte.</td></tr>';return}
  const ch=c=>c==="elec"?"électrique":c==="coll"?"collectif":c==="gaz"?"gaz":"?";
  const mn=f=>{const xs=R.map(f).filter(x=>x!=null);return xs.length?Math.min(...xs):null};
  const bT=mn(o=>o.r?o.r.total:null),bH=mn(o=>o.h),bE=mn(o=>o.r?o.r.elec+o.r.gaz:null),bS=-mn(o=>-n(o.a.p.surface));
@@ -930,13 +971,19 @@ function renderAl(a){const F=$("alF");if(a.g==="s"){F.hidden=true;return}
  out.push(`<details><summary>📁 Le dossier qui passe devant</summary><div class="dl"><a href="https://www.dossierfacile.logement.gouv.fr/" target="_blank" rel="noopener">DossierFacile ↗</a><a href="https://www.visale.fr/" target="_blank" rel="noopener">Visale (garant gratuit) ↗</a><a href="https://www.service-public.gouv.fr/particuliers/vosdroits/R2972" target="_blank" rel="noopener">Simuler l'APL ↗</a><a href="https://www.demande-logement-social.gouv.fr/" target="_blank" rel="noopener">Demande de logement social ↗</a></div></details>`);
  const h=out.join("");if(F.dataset.h!==h){const op=[...F.querySelectorAll("details")].map(d=>d.open);F.innerHTML=h;F.dataset.h=h;F.querySelectorAll("details").forEach((d,i)=>{if(op[i])d.open=true})}F.hidden=false}
 document.addEventListener("change",ev=>{const k=ev.target&&ev.target.dataset&&ev.target.dataset.arn;if(!k||!S.sel)return;S.arn=S.arn||{};const s=new Set(S.arn[S.sel]||[]);ev.target.checked?s.add(k):s.delete(k);S.arn[S.sel]=[...s];save();renderDet()});
+function renderVF(a){const F=$("vForm");if(a.g==="s"){F.hidden=true;return}F.hidden=false;const v=(S.vis||{})[a.id]||{};
+ $("vSum").textContent=v.d?"📅 Visite : "+visQuand(v):"📅 Visite";
+ if(F.dataset.for!==a.id){F.dataset.for=a.id;F.open=!!v.d;[["vD","d"],["vQ","qui"],["vT","tel"],["vN","note"]].forEach(([i,k])=>{$(i).value=v[k]||""})}}
+document.addEventListener("change",ev=>{const k=ev.target&&ev.target.dataset&&ev.target.dataset.vk;if(!k||!S.sel)return;S.vis=S.vis||{};const v=S.vis[S.sel]=S.vis[S.sel]||{};v[k]=ev.target.value;
+ if(!Object.values(v).some(Boolean))delete S.vis[S.sel];if(k==="d"&&v.d){S.visit=Array.from(new Set((S.visit||[]).concat(S.sel)))}save();renderAll()});
+document.addEventListener("click",ev=>{if(ev.target&&ev.target.id==="vX"&&S.sel){if(S.vis)delete S.vis[S.sel];S.visit=(S.visit||[]).filter(x=>x!==S.sel);$("vForm").dataset.for="";save();renderAll()}});
 function renderDet0(){
  const a=S.sel&&ann(S.sel);$("det").hidden=!a||S.view!=="fiche";if(!a)return;
  $("h-det").textContent=a.name;{const v=visDe(a.id),F=$("visF");F.hidden=!v;if(v)F.innerHTML=`📅 <b>Visite ${esc(visQuand(v))}</b>${v.qui?" · "+esc(v.qui):""}${v.tel?` · <a href="tel:${esc(v.tel.replace(/ /g,""))}">${esc(v.tel)}</a>`:""}${v.lien?` · <a href="${esc(v.lien)}" target="_blank" rel="noopener">${esc(v.lienT||"Lien")}</a>`:""}${v.note?"<br>"+esc(v.note):""}`}$("openA").hidden=!a.url;if(a.url){$("openA").href=a.url;$("openA").textContent=/mail\.google/.test(a.url)?"Ouvrir le mail de l'annonce ↗":"Ouvrir l'annonce ↗"}
  {const F=$("socF");F.hidden=a.g!=="s"||!a.adr;if(!F.hidden){const st=CSTAT[a.com];let L=`📍 <b>${esc(a.adr)}</b> · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.adr)}" target="_blank" rel="noopener">carte ↗</a>`;if(a.info)L+="<br>"+esc(a.info).replace(/\n/g,"<br>");
   if(st){const hs=st.p.map(v=>heures({t:Object.fromEntries(KX.map((k,i)=>[k,v[i]]))})).filter(x=>x!=null).sort((x,y)=>x-y);const nom=a.com.replace(/^Paris (\d+)(er|e) Arrondissement$/,"le $1$2");if(hs.length===3)L+=`<br>Dans tout ${esc(nom)} : ${st.n1.toLocaleString("fr-FR")} studios et ${st.n2.toLocaleString("fr-FR")} T2 sociaux · de ${Math.round(hs[0])} à ${Math.round(hs[2])} h de trajet par mois selon l'adresse (8 logements sur 10)`}
   L+=`<br><small>${esc(a.src||"")}${a.srcUrl?` · <a href="${esc(a.srcUrl)}" target="_blank" rel="noopener">source ↗</a>`:""}</small>`;F.innerHTML=L}}
- renderAl(a);
+ renderAl(a);renderVF(a);
  $("delOne").hidden=a.g!=="a";$("delOne").title="Supprimer cette annonce";if($("delOne").dataset.armed!==a.id){$("delOne").textContent="🗑";delete $("delOne").dataset.armed}
   {const mine=S.added.find(x=>x.id===a.id),ok=mine||a.g==="a";$("lienF").hidden=!ok;$("nom").hidden=!mine;if(ok){if(document.activeElement!==$("lien"))$("lien").value=a.url||"";if(mine&&document.activeElement!==$("nom"))$("nom").value=a.name||"";if(document.activeElement!==$("adrA")||$("adrA").dataset.for!==a.id){const ed=S.edits[a.id]||{};$("adrA").value=(mine&&mine.adr)||ed.adr||"";$("adrA").dataset.for=a.id;hideSug()}}}
  document.querySelectorAll("#tab button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===S.tab));
@@ -998,7 +1045,15 @@ function renderFreq(){
  $("freqs").querySelectorAll("[data-m],[data-p]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.m||b.dataset.p,up=!!b.dataset.p,nf=Object.assign({},freq());let v=nf[id]||0;
   v=up?v+0.5:v-0.5;v=Math.max(0,Math.min(15,Math.round(v*2)/2));nf[id]=v;S.freq=nf;save();$("o-"+id).textContent=String(v).replace(".",",");renderRank();renderDet()}));
 }
-function renderView(){if(!S.view)S.view="list";const hasSel=!!(S.sel&&ann(S.sel));if(S.view==="fiche"&&!hasSel)S.view="list";
+function renderProf(){const B=$("profB");if(!B)return;const L=PROFILS();
+ B.innerHTML=L.map(p=>`<button type="button" class="btn${p===PROF?" pri":""}" data-p="${esc(p)}" aria-pressed="${p===PROF}">${esc(profNom(p))}</button>`).join("")+`<button type="button" class="btn" id="profDel">${PROF==="public"?"Tout effacer":"Supprimer ce profil"}</button>`;
+ B.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.p!==PROF)setProf(b.dataset.p,L)}));
+ $("profDel").addEventListener("click",e=>{const b=e.currentTarget;if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Touche encore pour confirmer";setTimeout(()=>{b.dataset.armed="";renderProf()},3000);return}
+  try{localStorage.removeItem(KEY)}catch(x){}const R=L.filter(p=>p!==PROF);setProf(R[0]||"public",R.length?R:["public"])})}
+function renderHome(){const nA=base().filter(a=>a.g==="a").length,nV=visAVenir().length;
+ const HP=$("hProf");HP.hidden=PROF==="public";HP.textContent="👤 Profil : "+profNom(PROF);const A=$("hnA");A.hidden=!nA;A.textContent=nA;const V=$("hnV");V.hidden=!nV;V.textContent=nV+" à venir"}
+function renderView(){if(!S.view)S.view="home";const hasSel=!!(S.sel&&ann(S.sel));if(S.view==="fiche"&&!hasSel)S.view="list";
+ $("nav").hidden=S.view==="home";if(S.view==="set")renderProf();$("v-home").hidden=S.view!=="home";if(S.view==="home")renderHome();
  document.querySelectorAll("#nav button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===S.view);if(b.dataset.v==="fiche")b.disabled=!hasSel});
  $("v-list").hidden=S.view!=="list";$("v-add").hidden=S.view!=="add";$("v-set").hidden=S.view!=="set";$("v-vis").hidden=S.view!=="vis";if(S.view==="vis")renderCmp();$("v-mois").hidden=S.view!=="mois";if(S.view==="mois")renderMois();$("v-chg").hidden=S.view!=="chg";if(S.view==="chg")renderChg();$("v-carte").hidden=S.view!=="carte";if(S.view==="carte")renderCarte()}
 function cartePins(){return base().map(a0=>{const a=ann(a0.id),c=coordOf(a0.id);if(!a||!c)return null;let p=null;try{const r=prix(a.p);p=r&&r.total?Math.round(r.total):null}catch(e){}return {id:a.id,n:a.name,g:a.g,c,p}}).filter(Boolean)}
@@ -1129,6 +1184,13 @@ $("adrAB").addEventListener("click",()=>{const q=$("adrA").value.trim();if(S.sel
 $("adrA").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("adrAB").click()}});
 $("nom").addEventListener("change",()=>{const o=S.added.find(x=>x.id===S.sel);if(o&&$("nom").value.trim()){o.name=$("nom").value.trim();save();renderAll()}});
 document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
+$("profAdd").addEventListener("click",()=>{const n=$("profN").value.trim().slice(0,30);if(!n)return;const L=PROFILS();if(!L.includes(n))L.push(n);setProf(n,L)});
+$("profN").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("profAdd").click()}});
+document.querySelectorAll("#v-home [data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.grp){S.group=b.dataset.grp;S.sel=null}go(b.dataset.go)}));
+{let df=null;const hb=$("hInst"),sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ addEventListener("beforeinstallprompt",e=>{e.preventDefault();df=e;hb.hidden=false});if(ios&&!sa)hb.hidden=false;
+ hb.addEventListener("click",async()=>{if(df){df.prompt();await df.userChoice.catch(()=>{});df=null;hb.hidden=true;return}say("Touche Partager ⬆️ puis « Sur l'écran d'accueil »")});
+ addEventListener("appinstalled",()=>{hb.hidden=true})}
 $("backB").addEventListener("click",()=>go("list"));
 function step(d){const R=rows(),i=R.findIndex(o=>o.a.id===S.sel);const o=R[i+d];if(o){S.sel=o.a.id;save();renderAll();scrollTo(0,0)}}
 $("kAB").addEventListener("click",async()=>{const id=S.sel,a=id&&ann(id);if(!a)return;const key=$("kA").value.trim();const M=$("kAM");
@@ -1225,7 +1287,7 @@ $("adrF").addEventListener("submit",async e=>{e.preventDefault();const q=$("adr"
 (()=>{const q=quota();if(q)$("primQ").value=q;$("primU").textContent=useTxt();$("primQB").addEventListener("click",()=>{const v=parseInt($("primQ").value,10);try{v>0?localStorage.setItem("caplog-prim-quota",v):localStorage.removeItem("caplog-prim-quota")}catch(x){}$("primU").textContent=useTxt();renderDet()})})();
 (()=>{let k=null;try{k=localStorage.getItem("caplog-prim")}catch(x){}$("primMsg").textContent=k?"Clé enregistrée · utilisée seulement quand tu touches « Vrais trajets » sur une fiche.":"Sans clé : estimation à vol d'oiseau.";
  $("primSave").addEventListener("click",()=>{const v=$("primKey").value.trim();try{v?localStorage.setItem("caplog-prim",v):localStorage.removeItem("caplog-prim")}catch(x){}$("primKey").value="";$("primMsg").textContent=v?"Clé enregistrée · utilisée seulement quand tu touches « Vrais trajets » sur une fiche.":"Clé retirée."})})();
-renderFreq();renderAll();
+S.view="home";renderFreq();renderAll();
 })();
 </script>
 <script src="/logement/design.js?v=3"></script>
