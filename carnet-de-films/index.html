@@ -1876,6 +1876,10 @@ html.th-neon:not(.aff-calme) .pod-1{border-color:#FFD27A;box-shadow:0 0 18px -6p
 html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
 .pod-bg.noir .pod-tg{border-color:#FFD27A;}
 .pod-bg.noir .plf-no{background:#2A0B0E;color:#F6D9D6;border-color:#7A1C1C;}
+/* Invitation à noter (14 décembre) */
+.rs-n.rs-invite{border-radius:12px;outline:2px solid #FFD27A;outline-offset:4px;animation:rsInv 1.6s ease-in-out 3;}
+@keyframes rsInv{50%{outline-color:transparent;}}
+@media (prefers-reduced-motion:reduce){.rs-n.rs-invite{animation:none;}}
 /* Fil (14 décembre) */
 .fil-new{display:grid;gap:6px;}
 .fil-hi{justify-self:start;}
@@ -10093,7 +10097,9 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   var SHP = { intro:0, topIntro:0, topAnnee:true, topReal:false, topNote:true, titre:true, annee:true, real:false, courant:false, synopsis:false, note:false, lien:true };
   // Phrase d'ouverture du message, au choix.
   var INTROS = [{ l:"Je te conseille…", t:"Je te conseille de regarder ce film :" },
-    { l:"J'ai beaucoup aimé…", t:"J'ai beaucoup aimé ce film, je te le conseille :" }, { l:"Sans phrase", t:"" }];
+    { l:"J'ai beaucoup aimé…", t:"J'ai beaucoup aimé ce film, je te le conseille :" }, { l:"Sans phrase", t:"" },
+    // 14 décembre : inviter un ami à noter le film (le lien porte &noter, la fiche le lui demande en arrivant).
+    { l:"Viens le noter !", t:"Tu l'as vu ? Viens le noter sur le Ciné-club, je suis curieuse de ta note :", noter:true }];
   try { Object.assign(SHP, JSON.parse(localStorage.getItem(SHP_KEY) || "{}") || {}); } catch (e) {}
   function filmOpts(f){
     var a = answers[f.id] || {}, o = [{ k:"titre", l:"Titre" }];
@@ -10116,7 +10122,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (ok.courant) L.push("Courant : " + MV_INFO[f.mv].label);
     if (ok.synopsis) L.push((L.length > (intro ? 1 : 0) ? "\n" : "") + (f.p || DESC[f.id]));
     if (ok.note) L.push((ok.synopsis ? "\n" : "") + "Ma note : " + fmtN(a.note10) + "/10");
-    if (ok.lien) L.push("\n" + CARNET_URL + "#film=" + encodeURIComponent(f.id));
+    if (ok.lien) L.push("\n" + CARNET_URL + "#film=" + encodeURIComponent(f.id) + ((INTROS[+SHP.intro] || {}).noter ? "&noter" : ""));
     return L.join("\n").replace(/^\n+/, "");
   }
   var SHTOP = false;
@@ -10381,9 +10387,13 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (!h || h === "invite") { HASH_DONE = true; return; }
     // Lien vers un film (depuis le Canon des artistes : …#film=mulholland-drive-2001) : sa fiche s'ouvre.
     if (/^film=/.test(h)) {
-      var fid = h.slice(5).split("&")[0], canon = /&from=canon/.test(h); if (!films[fid]) return;
+      var fid = h.slice(5).split("&")[0], canon = /&from=canon/.test(h), noter = /&noter\b/.test(h); if (!films[fid]) return;
       HASH_DONE = true;
-      setTimeout(function(){ pickRandom({ ids:[fid], label:canon ? "Canon des artistes" : "Film partagé" }); $("rsK").textContent = canon ? "🏆 Depuis le Canon des artistes" : "🎬 On t'a envoyé ce film"; $("rsAgain").hidden = true; }, 60);
+      setTimeout(function(){
+        pickRandom({ ids:[fid], label:canon ? "Canon des artistes" : "Film partagé" });
+        $("rsK").textContent = canon ? "🏆 Depuis le Canon des artistes" : noter ? "⭐ On t'invite à noter ce film" : "🎬 On t'a envoyé ce film"; $("rsAgain").hidden = true;
+        if (noter && !$("rsN").hidden) { $("rsN").classList.add("rs-invite"); setTimeout(function(){ $("rsN").scrollIntoView({ block:"center", behavior:"smooth" }); }, 250); }
+      }, 60);
       return;
     }
     if (!sections.some(function(s){ return s.id === h && !s.cache; })) return;
