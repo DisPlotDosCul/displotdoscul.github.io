@@ -169,28 +169,90 @@ button.fav.podT{font-size:16px}button.fav.podT[aria-pressed="false"]{filter:gray
 .chgSeR{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--ink-2)}.chgEst{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#fff4dc;color:#6b4a00;font-size:13.5px;line-height:1.4}
 .chgD{margin-top:10px;font-size:14px;color:var(--ink-2)}.chgD summary{cursor:pointer}
 .chgL{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 2px 2px;position:sticky;top:0;z-index:20;background:var(--bg)}
+.top .logo{all:unset;cursor:pointer;font:700 1.1rem var(--display);display:flex;align-items:center;gap:6px;color:var(--ink)}.top .logo:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.meB{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font:600 14px var(--body);color:var(--ink)}.meB:hover,.meB:focus-visible{border-color:var(--accent)}.meB:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#7C5CFF,#FF6FA8);color:#fff;font:700 15px var(--display);flex:none}.av.big{width:64px;height:64px;font-size:30px}
+.hero{border-radius:18px;padding:16px 14px 14px;color:#fff;background:linear-gradient(135deg,#6C4DF6 0%,#C2418F 60%,#FF8A4C 100%);display:grid;gap:8px;position:relative;overflow:hidden}
+.hero h1{margin:0;font:700 1.55rem/1.15 var(--display);color:#fff}.hero p{margin:0;font-size:14.5px;opacity:.95}
+.hero .em{position:absolute;right:10px;top:6px;font-size:42px;opacity:.9;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(6deg)}}@media (prefers-reduced-motion:reduce){.hero .em{animation:none}}
+.mis{background:#fff;color:#1F2B29;border-radius:14px;padding:10px 12px;display:grid;gap:6px}.mis b{font:700 1rem var(--display)}.mis .l{margin:0;color:#44524F}
+.mis .row{display:flex;gap:6px}.mis input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 10px;border:1.5px solid #D3DCD8;border-radius:10px;background:#F8FAF9;color:#1F2B29}
+.mis .go{all:unset;cursor:pointer;text-align:center;padding:10px 14px;border-radius:10px;background:#6C4DF6;color:#fff;font-weight:700}.mis .go:focus-visible{outline:2px solid #1F2B29;outline-offset:2px}
+.step{display:flex;gap:6px;align-items:center;font-size:13px;color:#fff;opacity:.95;flex-wrap:wrap}.step i{font-style:normal;padding:2px 9px;border-radius:999px;background:#ffffff33}.step i.on{background:#fff;color:#6C4DF6;font-weight:700}.step i.ok{background:#ffffff66}
+.hbtn .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:var(--t,#EEE)}
+.hbtn{transition:transform .12s}.hbtn:hover{transform:translateY(-1px)}@media (prefers-reduced-motion:reduce){.hbtn{transition:none}.hbtn:hover{transform:none}}
+.hbtn.main .ic{background:#ffffff33}
+.ob{display:grid;gap:8px;border:2px dashed #A58BFF;border-radius:16px;padding:12px;background:var(--surface)}.ob h2{font:700 1.15rem var(--display);margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{all:unset;cursor:pointer;box-sizing:border-box;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:600}.chip[aria-pressed="true"]{background:#6C4DF6;border-color:#6C4DF6;color:#fff}.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ob input[type=text]{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.tips{border:1.5px solid #FFD27A;background:#FFF7E0;color:#4a3500;border-radius:14px;padding:6px 12px}.tips summary{cursor:pointer;font:700 1rem var(--display);padding:8px 0}.tips ul{margin:0 0 8px;padding-left:18px;display:grid;gap:5px;font-size:14px}.tips a{color:#7a4a00;font-weight:600}
+.me h2{font:700 1.2rem var(--display)}.me .hd{display:flex;gap:12px;align-items:center}.me .blk{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:8px;margin-top:10px}.me .blk h3{margin:0;font:700 1rem var(--display)}
+.me input[type=text]{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.me .prof{display:flex;gap:8px;flex-wrap:wrap}
 </style></head><body>
 <div class="wrap">
 
-<nav class="nav" id="nav" aria-label="Parties" hidden><button type="button" data-v="home">🏠 Accueil</button><button type="button" data-v="list">Classement</button><button type="button" data-v="vis">Visites</button><button type="button" data-v="fiche">Fiche</button><button type="button" data-v="add" aria-label="Ajouter un logement" title="Ajouter un logement">＋</button></nav>
+<header class="top"><button type="button" class="logo" id="logoB" aria-label="Retour à l'accueil"><span aria-hidden="true">🏠</span> Cap Logement</button><button type="button" class="meB" id="meB" aria-label="Mon espace : profil et sauvegarde"><span class="av" id="meAv" aria-hidden="true">👤</span><span id="meNm">Me connecter</span></button></header>
+<nav class="nav" id="nav" aria-label="Parties" hidden><button type="button" data-v="home">🏠 Accueil</button><button type="button" data-v="list">🏆 Classement</button><button type="button" data-v="vis">📅 Visites</button><button type="button" data-v="fiche">🔎 Fiche</button><button type="button" data-v="add" aria-label="Ajouter un logement" title="Ajouter un logement">＋</button></nav>
 <p class="msg" id="adrMsg" role="status" hidden></p>
 
 <section class="card hm" id="v-home" aria-label="Accueil">
-  <h1>Cap Logement</h1>
-  <p class="hsub" id="hProf" hidden></p>
-  <p class="hsub">Trouve un logement qui te convient vraiment : coût réel, trajets, visites. Gratuit, sans compte, tout reste sur ton téléphone.</p>
-  <button type="button" class="hbtn main" data-go="add"><span class="ic">＋</span><span><b>Ajouter un logement</b><span class="d">Colle le lien d'une annonce, ou entre le loyer et l'adresse</span></span></button>
-  <button type="button" class="hbtn" data-go="list" data-grp="a"><span class="ic">📋</span><span><b>Comparer mes logements<span class="n" id="hnA" hidden></span></b><span class="d">Le classement par coût réel et temps de trajet</span></span></button>
-  <button type="button" class="hbtn" data-go="vis"><span class="ic">📅</span><span><b>Mes visites<span class="n" id="hnV" hidden></span></b><span class="d">Les dates, les contacts, et la comparaison après visite</span></span></button>
-  <button type="button" class="hbtn" data-go="list" data-grp="s"><span class="ic">🏘️</span><span><b>Logement social</b><span class="d">Tes chances par secteur, d'après l'offre et la demande</span></span></button>
+  <div class="hero">
+    <span class="em" aria-hidden="true">🏠</span>
+    <h1 id="hHi">Salut 👋</h1>
+    <p>On te trouve un logement sans te prendre la tête. Je calcule le vrai prix, les trajets et tes chances. Toi, tu choisis.</p>
+    <div class="mis" id="mis"></div>
+    <div class="step" id="steps" aria-label="Où tu en es"></div>
+  </div>
+  <div class="ob" id="ob" hidden>
+    <h2>2 secondes pour que je m'adapte à toi 🎯</h2>
+    <div class="chips" role="group" aria-label="Tu es"><button type="button" class="chip" data-st="etu">🎓 Étudiant·e</button><button type="button" class="chip" data-st="job">💼 Je travaille</button><button type="button" class="chip" data-st="autre">🌱 Autre</button></div>
+    <label class="l" for="obPre" style="margin:0">Ton prénom (pour que ce soit à toi)</label>
+    <input type="text" id="obPre" maxlength="30" autocomplete="given-name" placeholder="Camille">
+    <label class="l" for="obWhere" style="margin:0">Où tu vas tous les jours ? (fac, travail)</label>
+    <input type="text" id="obWhere" autocomplete="off" placeholder="Ex. Université de Nanterre">
+    <div class="row" style="gap:8px"><button type="button" class="btn pri" id="obOk">C'est parti 🚀</button><button type="button" class="btn" id="obSkip">Plus tard</button></div>
+  </div>
+  <button type="button" class="hbtn" data-go="list" data-grp="a" style="--t:#E4DCFF"><span class="ic">📋</span><span><b>Mes logements<span class="n" id="hnA" hidden></span></b><span class="d">Du moins cher au plus pratique, avec le coût réel</span></span></button>
+  <button type="button" class="hbtn" data-go="vis" style="--t:#FFE0EC"><span class="ic">📅</span><span><b>Mes visites<span class="n" id="hnV" hidden></span></b><span class="d">Dates, contacts, et quoi comparer après</span></span></button>
+  <button type="button" class="hbtn" data-go="list" data-grp="s" style="--t:#DFF5E6"><span class="ic">🏘️</span><span><b>Logement social</b><span class="d">Tes chances par quartier (HLM, résidences)</span></span></button>
+  <details class="tips" id="tips" hidden><summary>🎓 Bons plans étudiants</summary><ul>
+    <li><a href="https://www.visale.fr" target="_blank" rel="noopener">Visale</a> : une garantie gratuite si tu n'as pas de garant. Beaucoup de propriétaires l'acceptent.</li>
+    <li><a href="https://www.lokaviz.fr" target="_blank" rel="noopener">Lokaviz</a> : les logements étudiants vérifiés (CROUS).</li>
+    <li><a href="https://www.caf.fr" target="_blank" rel="noopener">La CAF</a> : simule ton APL avant de signer, elle peut payer une bonne partie du loyer.</li>
+    <li>Ne paie jamais avant d'avoir visité ni signé un bail. <a href="/cout-reel/">Voir les arnaques classiques</a>.</li>
+  </ul></details>
   <details class="plus"><summary>Plus d'outils</summary><div class="grid2">
-   <button type="button" class="hbtn" data-go="mois"><span class="ic">★</span><span><b>Budget</b><span class="d">Le mois complet : courses, sorties, transports</span></span></button>
-   <button type="button" class="hbtn" data-go="chg"><span class="ic">📈</span><span><b>Chances dans le temps</b><span class="d">Logement social, mois par mois</span></span></button>
-   <button type="button" class="hbtn" data-go="carte"><span class="ic">🗺</span><span><b>Carte</b><span class="d">Les logements et les secteurs</span></span></button>
-   <button type="button" class="hbtn" data-go="set"><span class="ic">⚙︎</span><span><b>Lieux, réglages, profil</b><span class="d">Où tu vas, chauffage, APL, changer de profil</span></span></button>
-   <a class="hbtn" href="/cout-reel/"><span class="ic">⚡</span><span><b>Calcul rapide</b><span class="d">Comparer 2 ou 3 logements en 1 minute</span></span></a>
-   <button type="button" class="hbtn" id="hInst" hidden><span class="ic">📲</span><span><b>Installer l'appli</b><span class="d">Sur l'écran d'accueil du téléphone</span></span></button>
+   <button type="button" class="hbtn" data-go="mois" style="--t:#FFF0C9"><span class="ic">★</span><span><b>Budget</b><span class="d">Le mois complet : courses, sorties, transports</span></span></button>
+   <button type="button" class="hbtn" data-go="chg" style="--t:#D9ECFF"><span class="ic">📈</span><span><b>Chances dans le temps</b><span class="d">Logement social, mois par mois</span></span></button>
+   <button type="button" class="hbtn" data-go="carte" style="--t:#DFF5E6"><span class="ic">🗺</span><span><b>Carte</b><span class="d">Les logements et les secteurs</span></span></button>
+   <button type="button" class="hbtn" data-go="set" style="--t:#EEE"><span class="ic">⚙︎</span><span><b>Lieux et réglages</b><span class="d">Où tu vas, chauffage, APL</span></span></button>
+   <a class="hbtn" href="/cout-reel/" style="--t:#FFE0EC"><span class="ic">⚡</span><span><b>Calcul rapide</b><span class="d">Comparer 2 ou 3 logements en 1 minute</span></span></a>
+   <button type="button" class="hbtn" id="hInst" hidden style="--t:#E4DCFF"><span class="ic">📲</span><span><b>Installer l'appli</b><span class="d">Sur l'écran d'accueil du téléphone</span></span></button>
   </div></details>
+</section>
+
+<section class="card me" id="v-me" aria-label="Mon espace" hidden>
+  <div class="hd"><span class="av big" id="meAv2" aria-hidden="true">👤</span><div><h2 id="meH">Mon espace</h2><p class="l" style="margin:0" id="meSub"></p></div></div>
+  <div class="blk"><h3>👤 Qui es-tu ?</h3>
+    <label class="l" for="mePre" style="margin:0">Ton prénom</label>
+    <div class="row" style="gap:6px;flex-wrap:nowrap"><input type="text" id="mePre" maxlength="30" autocomplete="given-name" placeholder="Camille"><button type="button" class="btn pri" id="mePreOk">Enregistrer</button></div>
+    <div class="chips" role="group" aria-label="Tu es"><button type="button" class="chip" data-st="etu">🎓 Étudiant·e</button><button type="button" class="chip" data-st="job">💼 Je travaille</button><button type="button" class="chip" data-st="autre">🌱 Autre</button></div>
+  </div>
+  <div class="blk"><h3>🔑 Se connecter / changer de profil</h3>
+    <p class="l" style="margin:0">Pas de mot de passe : chaque profil reste sur cet appareil, personne d'autre n'y a accès. Touche un profil pour y aller.</p>
+    <div class="prof" id="meProfs"></div>
+    <label class="l" for="meNew" style="margin:0">Ajouter un autre profil (autre personne, ou pour tester comme un nouvel utilisateur)</label>
+    <div class="row" style="gap:6px;flex-wrap:nowrap"><input type="text" id="meNew" maxlength="30" placeholder="Nouveau profil" autocomplete="off"><button type="button" class="btn" id="meNewOk">Créer</button></div>
+  </div>
+  <div class="blk"><h3>💾 Garder mes données</h3>
+    <p class="l" style="margin:0">Pour les retrouver sur un autre téléphone ou après un changement d'appareil : télécharge ton fichier, puis rouvre-le là-bas.</p>
+    <div class="row" style="gap:8px"><button type="button" class="btn" id="meSave">⬇️ Télécharger ma sauvegarde</button><label class="btn" for="meLoad" style="cursor:pointer">⬆️ Reprendre une sauvegarde</label><input type="file" id="meLoad" accept="application/json,.json" hidden></div>
+  </div>
+  <div class="blk"><h3>⚙️ Le reste</h3><div class="row" style="gap:8px"><button type="button" class="btn" id="meSet">Lieux et réglages</button><a class="btn" href="/a-propos/">Confidentialité</a></div></div>
 </section>
 
 <section class="card" id="v-list" aria-label="Classement" hidden>
@@ -1050,10 +1112,37 @@ function renderProf(){const B=$("profB");if(!B)return;const L=PROFILS();
  B.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.p!==PROF)setProf(b.dataset.p,L)}));
  $("profDel").addEventListener("click",e=>{const b=e.currentTarget;if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Touche encore pour confirmer";setTimeout(()=>{b.dataset.armed="";renderProf()},3000);return}
   try{localStorage.removeItem(KEY)}catch(x){}const R=L.filter(p=>p!==PROF);setProf(R[0]||"public",R.length?R:["public"])})}
-function renderHome(){const nA=base().filter(a=>a.g==="a").length,nV=visAVenir().length;
- const HP=$("hProf");HP.hidden=PROF==="public";HP.textContent="👤 Profil : "+profNom(PROF);const A=$("hnA");A.hidden=!nA;A.textContent=nA;const V=$("hnV");V.hidden=!nV;V.textContent=nV+" à venir"}
+const ME=()=>S.me||{};
+const meNom=()=>ME().prenom||(PROF!=="public"?PROF:"");
+function setME(o){S.me=Object.assign({},S.me,o);save();renderAll()}
+function renderChip(root){root.querySelectorAll("[data-st]").forEach(b=>b.setAttribute("aria-pressed",String(ME().st===b.dataset.st)))}
+function renderHome(){const nA=base().filter(a=>a.g==="a").length,nV=visAVenir().length,nm=meNom(),hasD=dests().some(d=>d.c||GEO[d.id]);
+ const A=$("hnA");A.hidden=!nA;A.textContent=nA;const V=$("hnV");V.hidden=!nV;V.textContent=nV+" à venir";
+ $("hHi").textContent="Salut"+(nm?" "+nm:"")+" 👋";
+ $("ob").hidden=!!(S.me&&S.me.fait);renderChip($("ob"));$("tips").hidden=ME().st!=="etu";
+ const M=$("mis");let h;
+ if(!nA){h='<b>Étape 1 · Colle une annonce</b><p class="l">Copie le lien (SeLoger, Leboncoin, Studapart…) puis colle-le ici. Je remplis le reste.</p><div class="row"><input type="url" id="hUrl" placeholder="Colle le lien ici" aria-label="Lien de l\'annonce" autocomplete="off"><button type="button" class="go" id="hPaste">📋 Coller</button></div>'}
+ else if(!hasD){h='<b>Étape 2 · Dis-moi où tu vas</b><p class="l">Ta fac ou ton travail : je calcule les trajets de chaque logement tout seul.</p><button type="button" class="go" id="hDest">📍 Ajouter ce lieu</button>'}
+ else if(!nV){h='<b>Étape 3 · Planifie une visite</b><p class="l">Ouvre ton logement préféré et note la date de visite. Je te prépare la comparaison après.</p><button type="button" class="go" id="hRank">🏆 Voir mon classement</button>'}
+ else{h='<b>Prochaine étape : '+nV+' visite'+(nV>1?'s':'')+' à venir 📅</b><p class="l">Après chaque visite, note ton ressenti : je compare pour toi.</p><div class="row"><button type="button" class="go" id="hVis">📅 Mes visites</button><button type="button" class="go" id="hAdd2" style="background:#C2418F">＋ Une annonce</button></div>'}
+ M.innerHTML=h;
+ const on=!nA?0:!hasD?1:!nV?2:3;$("steps").innerHTML=["Annonce","Lieux","Visite","Choix"].map((t,k)=>`<i class="${k<on?"ok":k===on?"on":""}">${k<on?"✓ ":""}${t}</i>`).join("");
+ const q=id=>$(id);
+ if(q("hUrl")){const add=t=>{if(quickAdd(t))return true;return false};
+  q("hUrl").addEventListener("paste",e=>{const t=(e.clipboardData||window.clipboardData).getData("text");e.preventDefault();if(!add(t))say("Je ne vois pas de lien. Essaie « Coller » ou ajoute à la main.")});
+  q("hUrl").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();if(!add(q("hUrl").value))go("add")}});
+  q("hPaste").addEventListener("click",async()=>{try{const t=await navigator.clipboard.readText();if(!add(t))go("add")}catch(x){q("hUrl").focus();say("Appui long dans le champ → Coller")}})}
+ if(q("hDest"))q("hDest").addEventListener("click",()=>{go("set");setTimeout(()=>{const n=$("newDest");if(n){n.scrollIntoView({block:"center"});n.focus()}},50)});
+ if(q("hRank"))q("hRank").addEventListener("click",()=>{S.group="a";go("list")});
+ if(q("hVis"))q("hVis").addEventListener("click",()=>go("vis"));
+ if(q("hAdd2"))q("hAdd2").addEventListener("click",()=>go("add"))}
+function renderTop(){const nm=meNom();$("meNm").textContent=nm||"Me connecter";$("meAv").textContent=nm?nm[0].toUpperCase():"👤"}
+function renderMe(){const nm=meNom();$("meAv2").textContent=nm?nm[0].toUpperCase():"👤";$("meH").textContent=nm?"Salut "+nm+" 👋":"Bienvenue 👋";
+ $("meSub").textContent="Profil actuel : "+profNom(PROF);$("mePre").value=ME().prenom||"";renderChip($("v-me"));
+ const L=PROFILS();$("meProfs").innerHTML=L.map(p=>`<button type="button" class="chip" data-p="${esc(p)}" aria-pressed="${p===PROF}">👤 ${esc(profNom(p))}</button>`).join("");
+ $("meProfs").querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.p!==PROF)setProf(b.dataset.p,L)}))}
 function renderView(){if(!S.view)S.view="home";const hasSel=!!(S.sel&&ann(S.sel));if(S.view==="fiche"&&!hasSel)S.view="list";
- $("nav").hidden=S.view==="home";if(S.view==="set")renderProf();$("v-home").hidden=S.view!=="home";if(S.view==="home")renderHome();
+ $("nav").hidden=S.view==="home";renderTop();$("v-me").hidden=S.view!=="me";if(S.view==="me")renderMe();if(S.view==="set")renderProf();$("v-home").hidden=S.view!=="home";if(S.view==="home")renderHome();
  document.querySelectorAll("#nav button").forEach(b=>{b.setAttribute("aria-pressed",b.dataset.v===S.view);if(b.dataset.v==="fiche")b.disabled=!hasSel});
  $("v-list").hidden=S.view!=="list";$("v-add").hidden=S.view!=="add";$("v-set").hidden=S.view!=="set";$("v-vis").hidden=S.view!=="vis";if(S.view==="vis")renderCmp();$("v-mois").hidden=S.view!=="mois";if(S.view==="mois")renderMois();$("v-chg").hidden=S.view!=="chg";if(S.view==="chg")renderChg();$("v-carte").hidden=S.view!=="carte";if(S.view==="carte")renderCarte()}
 function cartePins(){return base().map(a0=>{const a=ann(a0.id),c=coordOf(a0.id);if(!a||!c)return null;let p=null;try{const r=prix(a.p);p=r&&r.total?Math.round(r.total):null}catch(e){}return {id:a.id,n:a.name,g:a.g,c,p}}).filter(Boolean)}
@@ -1186,6 +1275,20 @@ $("nom").addEventListener("change",()=>{const o=S.added.find(x=>x.id===S.sel);if
 document.querySelectorAll("#nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
 $("profAdd").addEventListener("click",()=>{const n=$("profN").value.trim().slice(0,30);if(!n)return;const L=PROFILS();if(!L.includes(n))L.push(n);setProf(n,L)});
 $("profN").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("profAdd").click()}});
+
+$("logoB").addEventListener("click",()=>go("home"));
+$("meB").addEventListener("click",()=>go("me"));
+$("meSet").addEventListener("click",()=>go("set"));
+document.querySelectorAll("[data-st]").forEach(b=>b.addEventListener("click",()=>setME({st:b.dataset.st})));
+$("mePreOk").addEventListener("click",()=>{const n=$("mePre").value.trim().slice(0,30);setME({prenom:n});say("✓ Enregistré")});
+$("mePre").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("mePreOk").click()}});
+$("meNewOk").addEventListener("click",()=>{const n=$("meNew").value.trim().slice(0,30);if(!n)return;const L=PROFILS();if(!L.includes(n))L.push(n);setProf(n,L)});
+$("meNew").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("meNewOk").click()}});
+$("meSave").addEventListener("click",()=>{let raw="";try{raw=localStorage.getItem(KEY)||"{}"}catch(e){}const bl=new Blob([raw],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="cap-logement-"+(profNom(PROF).replace(/[^\w-]+/g,"_")||"profil")+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);say("✓ Sauvegarde téléchargée")});
+$("meLoad").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=="object"||Array.isArray(o))throw 0;localStorage.setItem(KEY,JSON.stringify(o));location.reload()}catch(x){say("Ce fichier n'est pas une sauvegarde Cap Logement.")}};r.readAsText(f)});
+{const inp=$("obWhere");let pick=null;attachSug(inp,async g=>{const id="d"+Date.now().toString(36);S.dest=dests().concat([{id,name:g.label.replace(/ \d{5} /," · "),c:g.c,label:g.label}]);const nf=Object.assign({},freq());nf[id]=5;S.freq=nf;S.moved=Object.assign({},S.moved,{[id]:1});inp.value=g.label;pick=id;save();renderFreq();renderAll();await destTimes(dests().find(x=>x.id===id))});
+ $("obOk").addEventListener("click",()=>{const n=$("obPre").value.trim().slice(0,30);setME({prenom:n||ME().prenom,fait:1});say("✓ C'est noté. Colle une annonce pour commencer.")});
+ $("obSkip").addEventListener("click",()=>setME({fait:1}))}
 document.querySelectorAll("#v-home [data-go]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.grp){S.group=b.dataset.grp;S.sel=null}go(b.dataset.go)}));
 {let df=null;const hb=$("hInst"),sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone,ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  addEventListener("beforeinstallprompt",e=>{e.preventDefault();df=e;hb.hidden=false});if(ios&&!sa)hb.hidden=false;
