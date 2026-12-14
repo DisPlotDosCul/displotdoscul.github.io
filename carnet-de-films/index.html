@@ -1851,6 +1851,9 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
 .aa-adm{display:grid;gap:6px;padding:10px 12px;border-radius:12px;border:1.5px solid #E2A93B;margin:0 0 6px;}
 .aa-adm p{margin:0;font:400 13px/1.35 var(--font);}
 .aa-adm button{justify-content:center;text-align:center;}
+/* Fil (14 décembre) */
+.fil-new{display:grid;gap:6px;}
+.fil-hi{justify-self:start;}
 /* Films commentés (14 décembre) */
 .cmf-l{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
 .cmf{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper);}
@@ -2943,13 +2946,15 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
     var out = [], lim = Date.now() - 30 * 864e5, P = CC.profils;
     Object.keys(P).forEach(function(u){
       if (u === CC.uid || inBulle(u) || isBlocked(u) || !CC.lets(u, "fil")) return;
-      var rep = P[u].rep || {};
+      // 14 décembre (note 42 du 6 décembre) : plus une ligne par film noté. Seulement les grosses séances (10 films ou plus
+      // le même jour) : « Violette a noté 34 films d'un coup ! ». Et les nouveaux arrivants, avec un mot de bienvenue.
+      var rep = P[u].rep || {}, jours = {};
       Object.keys(rep).forEach(function(id){
-        var r = rep[id], t = Date.parse(r.maj || ""); if (!(t > lim)) return;
-        var verb = r.note10 ? "a noté" : r.etat === "vu" ? "a vu" : r.etat === "pas_fini" ? "a commencé" : "";
-        if (!verb) return;
-        out.push({ t:t, iso:r.maj, uid:u, film:id, titre:r.titre || id, annee:r.annee, txt:verb, note:r.note10 || 0 });
+        var r = rep[id], t = Date.parse(r.maj || ""); if (!(t > lim) || !(r.note10 || r.etat === "vu")) return;
+        var j = String(r.maj).slice(0, 10), x = jours[j] = jours[j] || { n:0, t:0, iso:"" }; x.n++; if (t > x.t) { x.t = t; x.iso = r.maj; }
       });
+      Object.keys(jours).forEach(function(j){ var x = jours[j]; if (x.n >= 10) out.push({ t:x.t, iso:x.iso, uid:u, big:x.n }); });
+      var cr = Date.parse(P[u].cree || ""); if (cr > lim) out.push({ t:cr, iso:P[u].cree, uid:u, nouveau:1 });
     });
     Object.keys(MSG).forEach(function(k){
       var x = MSG[k], t = Date.parse(x.ajout || "");
@@ -3156,8 +3161,11 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
   });
   function renderFil(){
     var F = feed();
-    if (!F.length) return '<p class="sh-note">Rien de nouveau ces 30 derniers jours. Les notes, commentaires et conseils des autres membres apparaîtront ici.</p>';
+    if (!F.length) return '<p class="sh-note">Rien de nouveau ces 30 derniers jours. Les commentaires, les conseils et les nouveaux arrivants apparaîtront ici.</p>';
     return '<div class="mlist">' + F.map(function(x){
+      if (x.big) return '<button type="button" class="mfilm fil fil-big" data-mview="' + esc(x.uid) + '"><span>🎬 <b>' + esc(pseudoOf(x.uid)) + '</b> a noté ' + x.big + ' films d\'un coup !</span><small>' + esc(ago(x.iso)) + '</small></button>';
+      if (x.nouveau) return '<div class="mfilm fil fil-new"><span>👋 <b>' + esc(pseudoOf(x.uid)) + '</b> vient d\'arriver au Ciné-club</span><small>' + esc(ago(x.iso)) + '</small>' +
+        (CC.openDM && x.uid !== CC.uid ? '<button type="button" class="chip fil-hi" data-welcome="' + esc(x.uid) + '">✉️ Lui souhaiter la bienvenue</button>' : "") + '</div>';
       var txt = pseudoOf(x.uid) + " " + x.txt + " " + x.titre + (x.annee ? " (" + x.annee + ")" : "") + (x.apres || "") + (x.note ? " " + fmtN(x.note) + "/10" : "") + (x.com ? " : « " + x.com + " »" : "");
       return '<button type="button" class="mfilm fil" data-mfilm="' + esc(x.titre) + '"><span>' + esc(txt) + '</span><small>' + esc(ago(x.iso)) + '</small></button>';
     }).join("") + '</div>';
@@ -3655,6 +3663,8 @@ html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-col
     if (t.closest("[data-mback]")) { CC.exitView(); return; }
     var mb = t.closest("[data-mbr]"); if (mb) { CC.openMembers(mb.dataset.mbr); return; }
     var ct = t.closest("[data-ctab]");
+    var wel = t.closest && t.closest("[data-welcome]");
+    if (wel) { CC.openDM(wel.dataset.welcome); setTimeout(function(){ var ta = $("chatTxt"); if (ta && !ta.value) { ta.value = "Bienvenue au Ciné-club ! 🎬 Hâte de découvrir tes films préférés."; ta.dispatchEvent(new Event("input", { bubbles:true })); } }, 400); return; }
     var dmo = t.closest && t.closest("[data-dmopen]");
     if (dmo) { CC.openDM(dmo.dataset.dmopen); return; }
     if (ct && ct.dataset.ctab === "chat") { CHAT_DM = ""; comClose(); setTimeout(function(){ chatOpenLater(0); }, 60); return; }
