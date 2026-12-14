@@ -1,0 +1,17 @@
+{
+  "name": "Le vrai prix du loyer",
+  "short_name": "Vrai loyer",
+  "description": "Compare des logements sur leur coût réel par mois : loyer, énergie, trajets, aides. Avec vérifications anti-arnaque et encadrement des loyers.",
+  "lang": "fr",
+  "id": "/cout-reel/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#245A52",
+  "theme_color": "#2F6B62",
+  "icons": [
+    {"src": "../logement/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "../logement/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "../logement/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
