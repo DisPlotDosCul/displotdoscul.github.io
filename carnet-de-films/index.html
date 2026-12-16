@@ -1097,6 +1097,12 @@ html.aff-calme .nt-btn{box-shadow:none;}
 .fiche-av summary{cursor:pointer;width:fit-content;padding:4px 0;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;}
 .fiche-av p{margin:4px 0 7px;line-height:1.5;color:var(--ink);}
 .fiche-fiab{font-size:11.5px;color:var(--muted);margin:7px 0 0;}
+/* 16 décembre : âges conseillés et sujets sensibles */
+.ag{white-space:nowrap;}
+.fiche-av.mien summary{color:var(--k-s-6B3A0E);font-weight:700;text-decoration-style:solid;}
+.fiche-av .ag-src,.fiche-av .ddtd{font-size:11.5px;color:var(--muted);margin:4px 0;}
+.fiche-av .ddtd a{color:inherit;}
+.aa-sens{display:grid;gap:5px;}
 .xtra{margin-top:5px;}
 html.aff-grand .fiche-av,html.aff-grand .fiche-themes{font-size:14px;}
 section[data-auto="classement"] .film{padding-block:8px;}
@@ -1984,6 +1990,9 @@ div.fitem{cursor:default;}
       <button type="button" class="aa-sw" data-opt="calme" role="switch" aria-checked="false"><b>Calme</b><span>Sans animation, couleurs douces (TDAH, autisme)</span></button>
       <button type="button" class="aa-sw" data-opt="lecture" role="switch" aria-checked="false"><b>Lecture facilitée</b><span>Lettres plus lisibles et espacées (dyslexie)</span></button>
       <button type="button" class="aa-sw" data-opt="planant" role="switch" aria-checked="false"><b>Planant</b><span>Très gros, rien ne bouge, l'essentiel seulement (soirée perchée)</span></button>
+      <p class="aa-h">Sujets sensibles</p>
+      <button type="button" class="aa-lang" id="sensBtn" aria-expanded="false" aria-controls="sensList"><b id="sensCur">Aucun</b><span>Choisir les sujets que je préfère éviter</span></button>
+      <div class="aa-sens" id="sensList" role="group" aria-label="Mes sujets sensibles" hidden></div>
       <button type="button" class="aa-intro" data-intro="1">🎭 Revoir le lever de rideau</button>
       <button type="button" class="aa-intro" id="ccRanger" hidden>⇅ Ranger les catégories</button>
       <button type="button" class="aa-intro" id="ccEdit" hidden>✏️ Modifier le site</button>
@@ -4672,6 +4681,7 @@ div.fitem{cursor:default;}
   }
   function matches(f){
     if (!matchSt(f)) return false;
+    if (SENS.m && sensHit(f)) return false;
     if (!query && SHOW && !matchShow(f, SHOW)) return false;
     if (query) {
       if (ALTQ[query] && ALTQ[query][f.id]) return true;
@@ -5091,13 +5101,12 @@ div.fitem{cursor:default;}
     // 8 décembre (note 44) : le cinéaste, chaque pays et chaque compositeur se touchent pour voir leurs autres films.
     function qgo(x, what){ return '<button type="button" class="qgo" data-qgo="' + esc(x) + '" title="' + esc(what + " " + x) + '">' + esc(x) + '</button>'; }
     var meta = [f.y ? esc(f.y) : "", f.d ? String(f.d).split(/\s*,\s*/).map(function(x){ return qgo(x, "Les films de"); }).join(", ") : "",
-      f.c ? String(f.c).split(/\s*,\s*/).filter(Boolean).map(function(x){ return qgo(x, "Les films du pays :"); }).join(", ") : "", esc(dureeTexte(f))].filter(function(x){ return x; });
+      f.c ? String(f.c).split(/\s*,\s*/).filter(Boolean).map(function(x){ return qgo(x, "Les films du pays :"); }).join(", ") : "", esc(dureeTexte(f)), ageMeta(f)].filter(function(x){ return x; });
     var mus = COMPO[f.id] && COMPO[f.id].length ? '<div class="mus">♪ Musique : ' + (function(L){ return L.length > 1 ? L.slice(0, -1).join(", ") + " et " + L[L.length - 1] : L.join(""); })(COMPO[f.id].map(function(x){ return qgo(x, "Les musiques de"); })) + '</div>' : "";
     var courant = MV_INFO[f.mv] ? '<button type="button" class="mvb" data-mv="' + esc(f.mv) + '" title="Voir les films de ce mouvement">' + esc(MV_INFO[f.mv].label) + '</button>' : "";
     var cmp = f.sid && (SEC_AUTO[f.sid] === "classement"), mk = f.sid + "|" + f.id, mo = true; // 21 nov : tout est affiché directement, plus de « plus… ».
     var detailId = "fiche-" + encodeURIComponent(mk), themes = Array.isArray(f.th) ? f.th.filter(Boolean) : [];
-    var avertissements = Array.isArray(f.av) ? f.av.filter(Boolean).join(" · ") : String(f.av || "").trim();
-    var av = avertissements ? '<details class="fiche-av"><summary>Contenus sensibles</summary><p>' + esc(avertissements) + '</p></details>' : "";
+    var av = avBlock(f);
     var ajx = f.aj && window.CC && f.aj === CC.uid ? (((CC.ajouts && CC.ajouts()) || []).filter(function(x){ return x.id === f.id; })[0] || null) : null;
     var ajn = ajx && !ajx.verif && !ajx.ok ? '<div class="ajnote">Tu as ajouté ce film : est-ce le bon ? <button type="button" class="chip" data-ajyes="' + esc(f.id) + '">✓ Oui</button><button type="button" class="chip" data-ajgo="' + esc(f.id) + '">✗ Non, à corriger</button></div>' : "";
     return '<div class="info"><div class="th"><div class="t">' + esc(f.t) + '</div>' +
@@ -5120,6 +5129,85 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       '<button type="button" class="cmb" data-com="1" aria-expanded="' + (OPEN_COM === f.sid + "|" + f.id) + '" aria-label="Commenter ' + esc(f.t) + '" title="Commenter">💬</button></div></div>' + plc + mplChooser(f) + comForm(f) +
       '<button type="button" class="fimg-b" data-img="' + esc(f.id) + '" aria-expanded="' + !!IMG_OPEN[f.id] + '" aria-label="Images du film ' + esc(f.t) + '">🎞 ' + (IMG_OPEN[f.id] ? "Masquer les images" : "Images du film") + '</button>' + (IMG_OPEN[f.id] ? imgBoxHtml(f.id) : "") + ouvBtn(f.id, f.t);
   }
+
+  // ---------- 16 décembre : âges conseillés et sujets sensibles (docs/AGES.md) ----------
+  // Grille Ciné-club : pour chaque sujet, l'âge conseillé selon l'intensité (1 évoqué, 2 montré, 3 intense).
+  var AGE_G = [
+    ["peur", "Images effrayantes", [0, 6, 12]],
+    ["danger", "Dangers réalistes", [0, 9, 12]],
+    ["mort", "Mort et deuil", [0, 6, 9]],
+    ["violence", "Violence et sang", [6, 12, 16]],
+    ["suicide", "Suicide", [12, 14, 16]],
+    ["automut", "Automutilation", [12, 16, 16]],
+    ["tca", "Troubles alimentaires", [12, 14, 16]],
+    ["sexuel", "Violences sexuelles", [12, 16, 18]],
+    ["famille", "Violences familiales", [12, 14, 16]],
+    ["drogue", "Drogues et alcool", [0, 12, 16]],
+    ["discri", "Discrimination", [0, 12, 16]],
+    ["sensoriel", "Lumières clignotantes, caméra qui tremble", null]
+  ];
+  var AGE_IDX = {}; AGE_G.forEach(function(g, i){ AGE_IDX[g[0]] = i; });
+  var AGE_PAS = [0, 6, 9, 12, 14, 16, 18], AGE_NIV = ["", "évoqué", "montré", "intense"];
+  // Les anciens avertissements des fiches, traduits dans la grille (estimation provisoire).
+  var AV_PA = { "violence explicite":["violence", 3], "violence sexuelle":["sexuel", 2], "suicide":["suicide", 2], "automutilation":["automut", 2],
+    "maltraitance":["famille", 2], "drogue":["drogue", 2], "images choquantes":["peur", 3] };
+  var K_PA = { "horreur":["peur", 3], "enfants-inquietants":["peur", 2], "violence":["violence", 2] };
+  var DDTD = {}, SENS_KEY = "carnetSensiblesV1", SENS = { s:{}, m:false };
+  try { var s0 = JSON.parse(localStorage.getItem(SENS_KEY) || "{}") || {}; SENS = { s:s0.s && typeof s0.s === "object" ? s0.s : {}, m:!!s0.m }; } catch (e) {}
+  function paOf(f){
+    if (!f) return {};
+    if (f._pa) return f._pa;
+    var out = {}, put = function(k, n){ n = Math.max(1, Math.min(3, +n || 0)); if (AGE_IDX[k] != null && n && (!out[k] || out[k] < n)) out[k] = n; };
+    (Array.isArray(f.av) ? f.av : []).forEach(function(a){ var m = AV_PA[a]; if (m) put(m[0], m[1]); });
+    (f.k || []).forEach(function(k){ var m = K_PA[k]; if (m) put(m[0], m[1]); });
+    var d = DDTD[f.id]; if (d && d.pa) Object.keys(d.pa).forEach(function(k){ put(k, d.pa[k]); });
+    if (f.pa && typeof f.pa === "object") Object.keys(f.pa).forEach(function(k){ put(k, f.pa[k]); });
+    return (f._pa = out);
+  }
+  function agePas(a){ for (var i = 0; i < AGE_PAS.length; i++) if (AGE_PAS[i] > a) return AGE_PAS[i]; return 18; }
+  function ageOf(f){
+    if (!f) return null;
+    if (f.age && f.age.c != null) return { c:+f.age.c, s:f.age.s != null ? +f.age.s : agePas(+f.age.c), src:f.age.src || "", sur:true };
+    var pa = paOf(f), ks = Object.keys(pa).filter(function(k){ return AGE_G[AGE_IDX[k]][2]; });
+    if (!ks.length) return null;
+    var c = 0; ks.forEach(function(k){ c = Math.max(c, AGE_G[AGE_IDX[k]][2][pa[k] - 1]); });
+    return { c:c, s:agePas(c), src:"", sur:false };
+  }
+  function ageTxt(a){ return a.c ? "dès " + a.c + " ans" : "tous âges"; }
+  function ageMeta(f){ var a = ageOf(f); return a ? '<span class="ag" title="Âge conseillé par le Ciné-club">' + esc(ageTxt(a)) + '</span>' : ""; }
+  function sensHit(f){ var pa = paOf(f); return Object.keys(pa).some(function(k){ return !!SENS.s[k]; }); }
+  function avBlock(f){
+    var a = ageOf(f), pa = paOf(f), ks = Object.keys(pa).sort(function(x, y){ return AGE_IDX[x] - AGE_IDX[y]; });
+    if (!a && !ks.length) return "";
+    var mien = sensHit(f), d = DDTD[f.id];
+    return '<details class="fiche-av' + (mien ? " mien" : "") + '"><summary>' + (mien ? "⚠️ Contient un de tes sujets sensibles" : "Âge et contenus sensibles") + '</summary>' +
+      (a ? '<p>Âge conseillé : ' + esc(ageTxt(a)) + ' · enfant sensible : dès ' + a.s + ' ans</p>' : "") +
+      (ks.length ? '<p>' + ks.map(function(k){ var g = AGE_G[AGE_IDX[k]]; return esc(g[1]) + (g[2] ? " (" + AGE_NIV[pa[k]] + ")" : ""); }).join(" · ") + '</p>' : "") +
+      '<p class="ag-src">' + (a && a.sur ? "Estimation vérifiée" + (a.src ? " : " + esc(a.src) : "") : "Estimation provisoire, à vérifier") + '</p>' +
+      (d && d.i ? '<p class="ddtd">Powered by <a href="https://www.doesthedogdie.com/media/' + encodeURIComponent(d.i) + '" target="_blank" rel="noopener">DoesTheDogDie.com</a></p>' : "") +
+      '</details>';
+  }
+  function sensPaint(){
+    var cur = $("sensCur"), list = $("sensList"); if (!cur || !list) return;
+    var on = AGE_G.filter(function(g){ return SENS.s[g[0]]; });
+    cur.textContent = on.length ? on.length + " sujet" + (on.length > 1 ? "s" : "") + (SENS.m ? " · films masqués" : " · signalés") : "Aucun";
+    list.innerHTML = AGE_G.map(function(g){
+      return '<button type="button" class="aa-sw" data-sens="' + g[0] + '" role="switch" aria-checked="' + !!SENS.s[g[0]] + '"><b>' + esc(g[1]) + '</b></button>';
+    }).join("") + '<button type="button" class="aa-sw" data-sensmask="1" role="switch" aria-checked="' + SENS.m + '"><b>Masquer ces films</b><span>Sinon, ils sont seulement signalés sur leur fiche</span></button>';
+  }
+  function sensSave(){
+    try { localStorage.setItem(SENS_KEY, JSON.stringify(SENS)); } catch (e) {}
+    sensPaint(); if (sections.length) renderAll();
+  }
+  document.addEventListener("click", function(ev){
+    var t = ev.target.closest && ev.target.closest("#sensBtn,[data-sens],[data-sensmask]"); if (!t) return;
+    ev.stopPropagation();
+    if (t.id === "sensBtn") { var l = $("sensList"), open = l.hidden; l.hidden = !open; t.setAttribute("aria-expanded", open ? "true" : "false"); return; }
+    if (t.dataset.sens) { if (SENS.s[t.dataset.sens]) delete SENS.s[t.dataset.sens]; else SENS.s[t.dataset.sens] = 1; }
+    else SENS.m = !SENS.m;
+    sensSave();
+  }, true);
+  sensPaint();
 
   function dureeTexte(f){
     var n = +f.duree;
@@ -8331,7 +8419,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // Une liste de la page : son HTML, son nombre de films, et si elle s'affiche avec les filtres du moment.
   var FRZ = { key:"", l:{}, n:{} };
   var DATA_V = 0, DATA_SIG = "", TRI_V = 0;
-  function frzKey(){ return [query || "", JSON.stringify(SHOW || null), filter, CC && CC.view || "", DATA_V, TRI_V].join("|"); }
+  function frzKey(){ return [query || "", JSON.stringify(SHOW || null), filter, CC && CC.view || "", DATA_V, TRI_V, SENS.m ? JSON.stringify(SENS.s) : ""].join("|"); }
   function frz(sid, list, all){
     var k = frzKey(); if (FRZ.key !== k) FRZ = { key:k, l:{}, n:{} };
     var by = {}; (all || list).forEach(function(f){ by[f.id] = f; });
@@ -9753,8 +9841,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     $("rsP").textContent = f.p || DESC[id] || f.r || "";
     $("rsOuv").innerHTML = ouvBtn(id, f.t);
     $("rsDetails").open = true;
-    var av = Array.isArray(f.av) ? f.av.filter(Boolean).join(" · ") : String(f.av || "").trim();
-    $("rsAv").innerHTML = av ? '<details class="fiche-av"><summary>Contenus sensibles</summary><p>' + esc(av) + '</p></details>' : "";
+    $("rsAv").innerHTML = avBlock(f);
     $("rsThemes").textContent = Array.isArray(f.th) ? f.th.filter(Boolean).join(" · ") : "";
     $("rsThemes").hidden = !$("rsThemes").textContent;
     $("rsFiab").textContent = f.fiab ? "Données " + f.fiab : "";
@@ -9766,7 +9853,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   function rsMeta(){
     var f = films[RND] || {}, a = answers[RND] || {}, mine = isMine();
     var etat = !mine && a.note10 ? "noté " + fmtN(a.note10) + "/10 par " + VN() : "";
-    $("rsM").textContent = [f.y, f.d, f.c, dureeTexte(f), etat].filter(function(x){ return x; }).join(" · ");
+    var ag = RND ? ageOf(f) : null;
+    $("rsM").textContent = [f.y, f.d, f.c, dureeTexte(f), ag ? ageTxt(ag) : "", etat].filter(function(x){ return x; }).join(" · ");
     var vo = voHtml(f), rv = $("rsVo"); if (!rv) { $("rsM").insertAdjacentHTML("beforebegin", '<div id="rsVo"></div>'); rv = $("rsVo"); } rv.innerHTML = vo; rv.hidden = !vo;
     var ev = mine && RND ? estOf(f) : 0;
     $("rsE").hidden = !ev; $("rsE").innerHTML = ev ? "Estimé <b>" + ev + "</b>/10" : "";
@@ -10824,7 +10912,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         if (x.auto === "liste" && (!x.titre || x.titre === "Ma liste")) x.titre = "Ma liste à voir";
         x.films = (x.films || []).map(function(f, i){
           var fi = FICHE[f.id] || {};
-          return Object.assign({}, f, { sid:d.id, _i:i, p:f.p || fi.p || "", e:fi.e || 0, k:fi.k || [], w:fi.w || "", m:fi.m || 0, c:fi.c || f.c || "", mv:fi.mv || "", duree:fi.duree || f.duree || 0, duree_episode:!!fi.duree_episode, av:fi.av || [], th:fi.th || [], fiab:fi.fiab || "" });
+          return Object.assign({}, f, { sid:d.id, _i:i, p:f.p || fi.p || "", e:fi.e || 0, k:fi.k || [], w:fi.w || "", m:fi.m || 0, c:fi.c || f.c || "", mv:fi.mv || "", duree:fi.duree || f.duree || 0, duree_episode:!!fi.duree_episode, av:fi.av || [], th:fi.th || [], fiab:fi.fiab || "", age:fi.age || null, pa:fi.pa || null });
         });
         return x;
       })
@@ -11123,6 +11211,13 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       // 8 décembre : le bon film ou la bonne série sur TMDB pour les ajouts des compléments (images et « Où le voir »).
       if (j.tmdb && typeof TMDB_FIXE === "object") Object.keys(j.tmdb).forEach(function(k){ if (!TMDB_FIXE[k]) TMDB_FIXE[k] = j.tmdb[k]; });
       if (LASTCAT) { var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc); }
+    }).catch(function(){});
+    // 16 décembre : sujets sensibles de Does the Dog Die, récupérés chaque mois par .github/workflows/cineclub-ddtd.yml.
+    fetch("ddtd.json", { cache:"no-cache" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+      if (!j || !j.films) return; DDTD = j.films;
+      Object.keys(films).forEach(function(id){ if (films[id]) delete films[id]._pa; });
+      sections.forEach(function(sx){ (sx.films || []).forEach(function(f){ delete f._pa; }); });
+      if (sections.length) renderAll();
     }).catch(function(){});
     if (window.CC) CC.hooks.push(function(){ if (LASTCAT) { var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc); } });
     db.collection("ajouts").limit(3000).onSnapshot(function(snap){

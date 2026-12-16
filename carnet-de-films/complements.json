@@ -34156,7 +34156,17 @@
     "famille choisie",
     "peur"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "pa": {
+    "peur": 2,
+    "danger": 2,
+    "mort": 1
+   },
+   "age": {
+    "c": 6,
+    "s": 9,
+    "src": "grille Ciné-club (enlèvement d'une enfant et brigands menaçants montrés, héroïne orpheline) ; Kijkwijzer tous âges, FSK 0"
+   }
   },
   "les-sorcieres-1990": {
    "p": "Luke, neuf ans, orphelin, vit chez sa grand-mère norvégienne, qui lui explique que les sorcières existent et détestent les enfants. Dans un hôtel de bord de mer, il surprend le congrès des sorcières d'Angleterre et leur Grande Sorcière (Anjelica Huston), qui le change en souris. Adapté de Roald Dahl, avec des effets de la maison de Jim Henson.",
