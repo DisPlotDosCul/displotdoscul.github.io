@@ -7399,6 +7399,20 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     ["revolte", "la révolte", ["injustice", "vengeance"], /revolte|rebelle|combat|lutte|vengeance|insurrection|greve|liberation|evader|se venger|desobeir|oppress|soulev/],
     ["cuisine", "la cuisine", [], /cuisin|\bchef\b|restaurant|\brepas\b|gastronom|boulang|patissi|banquet|festin|traiteur|gourmand/],
     ["ecriture", "l'écriture et les livres", ["voix-off"], /ecrivain|romancier|poete|\blivres?\b|journal intime|\broman\b|lecture|biblioth|scenariste|manuscrit|\blettres?\b|librairie|auteur/],
+    // 17 décembre : métiers plus précis et épreuves de la vie.
+    ["soin", "le soin et l'hôpital", [], /medecin|infirmi|hopital|chirurg|soignant|psychiatr|therapeut|patient|clinique|urgences|sage-femme|docteur/],
+    ["enquete", "la justice et l'enquête", [], /enquet|policier|detective|inspecteur|commissaire|avocat|\bjuge\b|tribunal|proces|\bflics?\b|justice/],
+    ["pouvoir", "l'argent et le pouvoir", [], /pouvoir|ambition|argent|banqu|entreprise|patron|millionnaire|fortune|politique|president|avidite|capitalis|bourse|trader/],
+    ["medias", "les médias et la célébrité", [], /journalist|television|\bpresse\b|reporter|medias|celebrit|\bstars?\b|influenc|reseaux sociaux|publicit|telerealite/],
+    ["transmettre", "transmettre, apprendre", [], /professeur|enseignant|\becole\b|eleves?\b|\bmaitre\b|apprenti|mentor|transmission|eduqu|instituteur|initiation/],
+    ["deuil", "le deuil", [], /deuil|\bveuf\b|\bveuve\b|funerail|enterrement|orphelin|disparition|la mort de|perd sa|perd son|mort de son|mort de sa/],
+    ["maladie", "la maladie", [], /maladie|malade|cancer|mourant|alzheimer|\bsida\b|\bvih\b|leucemie|fin de vie|agonie|\bcoma\b|diagnostic/],
+    ["separation", "la séparation", [], /divorce|rupture|separation|se separent|infidel|tromp|chagrin d'amour|\bex-(femme|mari|compagne|compagnon)/],
+    ["exil", "l'exil et le déracinement", [], /\bexil|immigr|migrant|refugi|deracin|pays natal|frontiere|clandestin|diaspora|expatri/],
+    ["precarite", "la précarité", [], /pauvret|precari|chomage|sans-abri|\bsdf\b|dettes|misere|expuls|fins de mois|survivre/],
+    ["difference", "être différent", [], /autis|asperger|neuroatyp|surdou|handicap|\bsourde?s?\b|aveugle|fauteuil roulant|trisomi|difference/],
+    ["addiction", "l'addiction", [], /alcool|drogue|addict|toxicoman|dependance|sevrage|heroinomane|overdose|cocaine/],
+    ["blessure", "les violences et la reconstruction", [], /\bviol\b|violee|agress|harcel|\babus|emprise|violence conjugale|traumatism|maltrait|inceste|reconstruction/],
     ["travail", "le monde du travail", [], /\btravail|bureau|employe|ouvrier|usine|patron|entreprise|metier|carriere|medecin|infirmi|avocat|policier|enseignant|professeur|journaliste|detective|serveu|chauffeur/]
   ];
   var VIE_FI = {}; VIE_F.forEach(function(x){ VIE_FI[x[0]] = x; });
@@ -7406,22 +7420,34 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   var VIE_Q = [
     { q:"Dans la vie, tu es plutôt…", o:[["Seul·e, j'ai besoin de calme", { solitude:1 }], ["Entouré·e, j'ai besoin de monde", { fete:1, humour:.3 }], ["Un peu des deux", {}]] },
     { q:"Ce qui te décrit le mieux", multi:1, o:[["Rêveur·se", { reve:1, art:.3 }], ["Sensible", { amour:.5, famille:.4, nostalgie:.4 }], ["Drôle", { humour:1 }], ["Curieux·se", { science:.6, voyage:.5, art:.4 }],
-      ["Révolté·e", { revolte:1, societe:.5 }], ["Perfectionniste", { art:.6, folie:.4 }], ["Aventurier·ère", { voyage:1, sport:.4 }], ["Sportif·ve", { sport:1, cirque:.4 }]] },
-    { q:"Ton corps, ton énergie : tu pratiques, ou tu rêves de pratiquer…", multi:1, o:[["Cirque, danse, acrobatie", { cirque:1.4 }], ["Sport, escalade", { sport:1 }], ["Apnée, plongée, natation", { mer:1.2 }], ["Randonnée, nature", { nature:1 }], ["Rien de tout ça", {}]] },
+      ["Révolté·e", { revolte:1, societe:.5 }], ["Perfectionniste", { art:.6, folie:.4 }], ["Aventurier·ère", { voyage:1, sport:.4 }], ["Sportif·ve", { sport:1 }],
+      ["Calme, posé·e", { solitude:.4, nostalgie:.3 }], ["Engagé·e", { societe:1, revolte:.4 }], ["Inquiet·ète, je pense beaucoup", { folie:.4, solitude:.3 }], ["Ambitieux·se", { pouvoir:.8, travail:.3 }]] },
+    { q:"Ton corps, ton énergie : tu pratiques, ou tu rêves de pratiquer…", multi:1, o:[["Danse, cirque, arts du corps", { cirque:1 }], ["Sport, escalade", { sport:1 }], ["Course, vélo, sports d'équipe", { sport:1, fete:.2 }], ["Arts martiaux, combat", { sport:.8, revolte:.2 }],
+      ["Yoga, méditation", { solitude:.4, reve:.3 }], ["Apnée, plongée, natation", { mer:1.2 }], ["Randonnée, nature", { nature:1 }], ["Rien de tout ça", {}]] },
     { q:"Tes passions", multi:1, o:[["Musique", { musique:1 }], ["Lire, écrire", { ecriture:1 }], ["Dessin, peinture, photo", { art:1 }], ["Jeux vidéo, science-fiction", { science:1 }], ["Cuisine", { cuisine:1 }],
-      ["Animaux", { nature:.8 }], ["Voyages", { voyage:1 }], ["Fêtes, sorties", { fete:1 }]] },
+      ["Animaux", { nature:.8 }], ["Voyages", { voyage:1 }], ["Fêtes, sorties", { fete:1 }], ["Cinéma, séries", { art:.5 }], ["Politique, actualité", { societe:1, histoire:.3 }],
+      ["Spiritualité", { reve:.4, solitude:.4 }], ["Mode, apparence", { art:.4, medias:.4 }], ["Jardinage, plantes", { nature:1 }]] },
     { q:"Où te sens-tu chez toi ?", multi:1, o:[["En ville", { societe:.3, fete:.3, musique:.2 }], ["À la campagne, en forêt", { nature:1 }], ["Au bord de la mer", { mer:1 }], ["Sur la route", { voyage:1 }],
-      ["Chez moi, au calme", { solitude:.5, ecriture:.3, cuisine:.3 }], ["Sur scène, sous un chapiteau", { cirque:1, art:.4 }]] },
-    { q:"Ton travail, ou tes études", multi:1, o:[["Artiste, spectacle, création", { art:1, cirque:.4 }], ["Soigner, aider, enseigner", { societe:.6, famille:.3, enfance:.2 }], ["Un travail physique", { sport:.6, travail:.5 }],
-      ["Bureau, administration", { travail:1 }], ["Sciences, techniques", { science:1 }], ["Je cherche ma voie", { recommencer:1, marginaux:.2 }], ["Études", { enfance:.3, ecriture:.3 }]] },
+      ["Chez moi, au calme", { solitude:.5, ecriture:.3, cuisine:.3 }], ["Sur scène", { art:1, musique:.3, cirque:.3 }], ["Au travail", { travail:.8, pouvoir:.3 }]] },
+    { q:"Ton travail, ou tes études", multi:1, o:[["Artiste, spectacle, création", { art:1 }], ["Soigner, prendre soin", { soin:1, famille:.2 }], ["Enseigner, transmettre", { transmettre:1, enfance:.4 }],
+      ["Justice, police, droit", { enquete:1, societe:.4 }], ["Commerce, entreprise, finance", { pouvoir:1, travail:.4 }], ["Journalisme, médias, communication", { medias:1, ecriture:.3 }],
+      ["Un travail physique, manuel", { travail:.7, sport:.4 }], ["Bureau, administration", { travail:1 }], ["Sciences, techniques, informatique", { science:1 }], ["Cuisine, restauration", { cuisine:1, travail:.3 }],
+      ["Études", { transmettre:.4, enfance:.3, ecriture:.3 }], ["Je cherche ma voie", { recommencer:1, marginaux:.2 }], ["Sans emploi pour l'instant", { precarite:.4, recommencer:.5 }]] },
     { q:"En amour, tu es plutôt…", o:[["Pour un grand amour qui dure", { amour:1, famille:.4 }], ["Passionné·e, les montagnes russes", { amour:.8, folie:.5 }], ["Libre, je ne m'attache pas", { marginaux:.4, solitude:.4, voyage:.3 }],
       ["En couple, tranquille", { amour:.4, famille:.5 }], ["Pas le sujet pour l'instant", {}]] },
     { q:"Ta famille, ton enfance", multi:1, o:[["Une famille très unie", { famille:1 }], ["Une famille compliquée", { famille:1, folie:.3 }], ["Une enfance heureuse", { enfance:1, nostalgie:.6 }], ["Une enfance difficile", { enfance:1, societe:.4, revolte:.3 }],
-      ["J'ai grandi entre deux pays", { voyage:.5, marginaux:.4 }], ["Je suis parent, ou je le serai", { famille:.8, enfance:.4 }]] },
+      ["J'ai grandi entre deux pays", { voyage:.5, marginaux:.4, exil:.5 }], ["Je suis parent, ou je le serai", { famille:.8, enfance:.4 }]] },
+    // Les épreuves : rien n'est appliqué tout de suite ; la question suivante dit si l'on veut s'y retrouver ou les éviter.
+    { q:"Ce que tu as traversé, ou traverses", multi:1, ep:1, aide:"Ça reste entre toi et le site : personne d'autre ne le voit, et rien n'est obligatoire.",
+      o:[["Un deuil", { deuil:1, nostalgie:.4 }], ["Une maladie, la mienne ou celle d'un proche", { maladie:1, soin:.3 }], ["Une séparation, un chagrin d'amour", { separation:1, amour:.3 }],
+      ["Un exil, un déracinement", { exil:1, voyage:.3 }], ["Des fins de mois difficiles", { precarite:1, societe:.4 }], ["Être différent·e : handicap, neuroatypie…", { difference:1, marginaux:.4 }],
+      ["Une addiction, la mienne ou celle d'un proche", { addiction:1 }], ["Une violence, un harcèlement, une emprise", { blessure:1 }], ["La solitude", { solitude:1 }],
+      ["Recommencer à zéro", { recommencer:1 }], ["Rien de tout ça, ou je préfère ne pas dire", {}]] },
+    { q:"Les films qui parlent de ça, tu préfères…", ep2:1, o:[["M'y retrouver, ça m'aide", 1], ["Ça dépend du film", .3], ["Les éviter pour l'instant", -1]] },
     { q:"Tu te reconnais dans quelqu'un qui…", multi:1, o:[["recommence tout à zéro", { recommencer:1 }], ["se bat contre l'injustice", { revolte:1, societe:.5 }], ["cherche sa place", { marginaux:1, enfance:.3 }], ["vit un amour impossible", { amour:1 }],
-      ["devient artiste malgré tout", { art:1, cirque:.4 }], ["s'échappe vers la mer ou la route", { mer:.6, voyage:.8 }], ["perd un peu la tête", { folie:1 }], ["retrouve ses racines", { famille:.6, nostalgie:.6, histoire:.3 }]] },
+      ["devient artiste malgré tout", { art:1 }], ["s'échappe vers la mer ou la route", { mer:.6, voyage:.8 }], ["perd un peu la tête", { folie:1 }], ["retrouve ses racines", { famille:.6, nostalgie:.6, histoire:.3 }]] },
     { q:"Au cinéma, tu cherches…", multi:1, o:[["Un bon moment, rire", { humour:1, fete:.3 }], ["Être ému·e", { amour:.6, famille:.4, nostalgie:.4 }], ["Être bouleversé·e, réfléchir", { societe:.6, histoire:.4, sombre:.3 }],
-      ["Être dépaysé·e, rêver", { reve:1, voyage:.5 }], ["Avoir peur, être surpris·e", { sombre:1, folie:.4 }]] }
+      ["Être dépaysé·e, rêver", { reve:1, voyage:.5 }], ["Avoir peur, être surpris·e", { sombre:1, folie:.4 }], ["Comprendre le monde", { societe:.6, histoire:.6 }], ["De belles images", { art:.8, reve:.3 }]] }
   ];
   var VIE_NR = 5, VIE_K = "ccVieV1-", VIE_C = {}, VIE = null;
   var VIE_STOP = "aussi alors avoir beaucoup comme comment depuis encore entre faire mais moins parce pendant plutot quand souvent tellement toujours toute toutes vraiment passion aimer adore suis etre cette celui celle autres ainsi avant apres chaque chose choses faut jamais meme notre leurs selon votre quelque quelques moment personne petit petite peux veux voir films cinema j'aime beaucoup".split(" ");
@@ -7489,7 +7515,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   function vieOne(k, v){ var o = {}; o[k] = v; return o; }
   function vieAdd(w, add, k){ Object.keys(add).forEach(function(f){ if (VIE_FI[f]) w[f] = Math.max(-1.5, Math.min(3, (w[f] || 0) + add[f] * k)); }); }
   document.body.insertAdjacentHTML("beforeend", '<div class="nt-panel duel-panel vie-panel" id="viePanel" role="dialog" aria-label="Films qui me ressemblent" hidden></div>');
-  function vieFresh(){ return { step:0, w:{}, sel:{}, text:"", mots:[], pair:null, shown:[], n:0, hist:[], lock:false, done:false, cloud:true, dirty:false, empty:false }; }
+  function vieFresh(){ return { step:0, ep:null, w:{}, sel:{}, text:"", mots:[], pair:null, shown:[], n:0, hist:[], lock:false, done:false, cloud:true, dirty:false, empty:false }; }
   function vieTotal(){ return VIE_Q.length + 1 + VIE_NR; }
   function vieHead(n){
     var tot = vieTotal();
@@ -7517,7 +7543,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     }
     if (st < nq) {
       var q = VIE_Q[st];
-      return vieHead(st + 1) + '<p class="du-q">' + esc(q.q) + '</p><div class="qz-o vie-o" role="group" aria-label="' + esc(q.q) + '">' +
+      return vieHead(st + 1) + '<p class="du-q">' + esc(q.q) + '</p>' + (q.aide ? '<p class="id-n">' + esc(q.aide) + '</p>' : "") + '<div class="qz-o vie-o" role="group" aria-label="' + esc(q.q) + '">' +
         q.o.map(function(o, i){ return '<button type="button" class="chip" data-vieo="' + i + '" aria-pressed="' + !!VIE.sel[i] + '">' + esc(o[0]) + '</button>'; }).join("") + '</div>' + vieNav(!!q.multi);
     }
     if (st === nq) return vieHead(st + 1) + '<p class="du-q">Décris-toi comme tu veux</p>' +
@@ -7549,12 +7575,22 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     });
     return Math.random() < .5 ? [a.id, best.id] : [best.id, a.id];
   }
-  function vieSnap(){ return { step:VIE.step, w:JSON.parse(JSON.stringify(VIE.w)), mots:VIE.mots.slice(), text:VIE.text, pair:VIE.pair, shown:VIE.shown.slice(), n:VIE.n }; }
+  function vieSnap(){ return { step:VIE.step, ep:VIE.ep, w:JSON.parse(JSON.stringify(VIE.w)), mots:VIE.mots.slice(), text:VIE.text, pair:VIE.pair, shown:VIE.shown.slice(), n:VIE.n }; }
   // Passer à l'écran suivant ; commit : on garde ce qui est choisi sur cet écran.
   function vieGo(commit){
     var st = VIE.step, nq = VIE_Q.length;
     VIE.hist.push(vieSnap());
-    if (commit && st < nq) {
+    var Q = VIE_Q[st] || {}, skipEp = false;
+    if (Q.ep) {
+      // Les épreuves choisies attendent la réponse suivante ; sans épreuve, la question suivante n'a pas lieu d'être.
+      var ie = commit ? Object.keys(VIE.sel).filter(function(k){ return VIE.sel[k]; }).map(Number) : [], ke = 1 / Math.sqrt(Math.max(1, ie.length)), ew = {};
+      ie.forEach(function(i){ var o = Q.o[i][1]; Object.keys(o).forEach(function(f){ ew[f] = (ew[f] || 0) + o[f] * ke; }); });
+      VIE.ep = Object.keys(ew).length ? ew : null; skipEp = !VIE.ep;
+    } else if (Q.ep2) {
+      var ip = Object.keys(VIE.sel).filter(function(k){ return VIE.sel[k]; }).map(Number)[0];
+      if (commit && ip != null && VIE.ep) { vieAdd(VIE.w, VIE.ep, Q.o[ip][1]); VIE.n++; }
+      VIE.ep = null;
+    } else if (commit && st < nq) {
       var idx = Object.keys(VIE.sel).filter(function(k){ return VIE.sel[k]; }).map(Number), k = 1 / Math.sqrt(Math.max(1, idx.length));
       idx.forEach(function(i){ vieAdd(VIE.w, VIE_Q[st].o[i][1], k); });
       if (idx.length) VIE.n++;
@@ -7568,7 +7604,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         VIE.n++;
       }
     }
-    VIE.sel = {}; VIE.step++;
+    VIE.sel = {}; VIE.step++; if (skipEp) VIE.step++;
     if (VIE.step > nq && VIE.step <= nq + VIE_NR) { VIE.pair = viePair(); if (!VIE.pair) { vieFinish(); return; } }
     if (VIE.step > nq + VIE_NR) { vieFinish(); return; }
     viePaint(true);
@@ -7599,7 +7635,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   }
   function vieBack(){
     var h = VIE.hist.pop(); if (!h) return;
-    VIE.step = h.step; VIE.w = h.w; VIE.mots = h.mots; VIE.text = h.text; VIE.pair = h.pair; VIE.shown = h.shown; VIE.n = h.n; VIE.sel = {}; VIE.done = false; VIE.empty = false;
+    VIE.step = h.step; VIE.ep = h.ep || null; VIE.w = h.w; VIE.mots = h.mots; VIE.text = h.text; VIE.pair = h.pair; VIE.shown = h.shown; VIE.n = h.n; VIE.sel = {}; VIE.done = false; VIE.empty = false;
     viePaint(true);
   }
   function vieOpen(){

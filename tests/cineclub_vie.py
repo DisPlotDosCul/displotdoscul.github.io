@@ -139,7 +139,7 @@ def run():
         inside(page, "#viePanel")
         click_and_wait(page, page.locator("#viePanel [data-vienext]"))
         wait_question(page, "Ton corps")
-        option(page, "Cirque, danse, acrobatie").click()
+        option(page, "Danse, cirque, arts du corps").click()
         click_and_wait(page, page.locator("#viePanel [data-vienext]"))
         wait_question(page, "Tes passions")
         click_and_wait(page, page.locator("#viePanel [data-vieskip]"))      # Passer
@@ -153,6 +153,13 @@ def run():
         click_and_wait(page, option(page, "Pas le sujet"))
         wait_question(page, "Ta famille")
         click_and_wait(page, page.locator("#viePanel [data-vieskip]"))
+        # Les épreuves (17 décembre) : on choisit, puis on dit si l'on veut s'y retrouver ou les éviter.
+        wait_question(page, "Ce que tu as traversé")
+        assert "personne d'autre ne le voit" in page.locator("#viePanel").inner_text()
+        option(page, "Un deuil").click()
+        click_and_wait(page, page.locator("#viePanel [data-vienext]"))
+        wait_question(page, "Les films qui parlent de ça")
+        click_and_wait(page, option(page, "Les éviter"))
         wait_question(page, "reconnais")
         click_and_wait(page, page.locator("#viePanel [data-vieskip]"))
         wait_question(page, "Au cinéma")
@@ -189,7 +196,8 @@ def run():
         assert saved["w"].get("solitude", 0) < .35, ("la réponse annulée par « Retour » ne compte pas", saved["w"])
         assert saved["w"]["fete"] >= .5, saved["w"]
         assert {"contorsion", "plongee", "apnee"} <= set(saved["mots"]), saved["mots"]
-        assert saved["n"] == 6, saved["n"]
+        assert saved["n"] == 7, saved["n"]
+        assert saved["w"]["deuil"] < 0, ("« Les éviter pour l'instant » éloigne les films sur le deuil", saved["w"])
         assert "contorsion et de la" not in json.dumps(saved), "la phrase elle-même n'est jamais gardée"
         assert saved["maj"].startswith("20")
 
@@ -226,7 +234,7 @@ def run():
         def run_rounds(action):
             page.locator("#sec-ressemble [data-vieopen]").click()
             page.locator("#viePanel").wait_for(state="visible")
-            for _ in range(11):                                            # les onze premiers écrans : Passer
+            for _ in range(12):                                            # les douze premiers écrans : Passer (les épreuves passées sautent la question qui suit)
                 click_and_wait(page, page.locator("#viePanel [data-vieskip]"))
             for _ in range(5):
                 assert question(page) == "Lequel te ressemble le plus ?"
@@ -249,9 +257,9 @@ def run():
         click_and_wait(page, page.locator("#viePanel [data-vieskip]"))
         click_and_wait(page, page.locator("#viePanel [data-vieskip]"))
         wait_question(page, "Tes passions")
-        assert page.locator("#viePanel [data-vieo]").count() == 8
+        assert page.locator("#viePanel [data-vieo]").count() == 13
         inside(page, "#viePanel")
-        for _ in range(7):
+        for _ in range(8):
             click_and_wait(page, page.locator("#viePanel [data-vieskip]"))
         wait_question(page, "Décris-toi")
         inside(page, "#viePanel")
@@ -275,20 +283,20 @@ def run():
         wait_question(page, "Ce qui te décrit le mieux")
         click_and_wait(page, page.locator("#viePanel [data-vieskip]"))
         wait_question(page, "Ton corps")
-        option(page, "Cirque, danse, acrobatie").click()
+        option(page, "Danse, cirque, arts du corps").click()
         click_and_wait(page, page.locator("#viePanel [data-vienext]"))
         skip_all(page)
         page.wait_for_function("() => /Tes réponses ne sont visibles que par toi/.test(document.querySelector('#viePanel [role=status]').textContent)")
         doc = page.evaluate("() => __fixture.carnets['test-membre__reglages']")
         assert doc["vis"] == "moi" and doc["lect"] == [] and doc["part"] == "reglages", doc
-        assert doc["data"]["vie"]["w"]["cirque"] >= 1.2, doc
+        assert doc["data"]["vie"]["w"]["cirque"] >= 1, doc
         quiz_doc = page.evaluate("() => (__fixture.carnets['test-membre__quiz'] || {}).data || {}")
         assert "vie" not in quiz_doc, "le quiz n'est jamais dans la partie « quiz », que les amis peuvent voir"
         writes = page.evaluate("() => __fixtureWrites.filter(w => w.collection === 'carnets' && w.id === 'test-membre__reglages').length")
         assert writes >= 1
         assert page.evaluate("() => JSON.stringify(__fixture.profils).indexOf('\"vie\"') < 0"), "rien dans le profil public"
         # Les réglages d'avant (qui peut voir quoi) sont intacts : le profil s'ajoute sans rien remplacer.
-        assert page.evaluate("() => !!CC.me.reglages.vie && CC.me.reglages.vie.w.cirque >= 1.2")
+        assert page.evaluate("() => !!CC.me.reglages.vie && CC.me.reglages.vie.w.cirque >= 1")
         page.locator("#viePanel [data-vieshow]").click()
         page.locator("#sec-ressemble .film[data-id]").first.wait_for()
         assert sum(1 for i in ids(page)[:6] if i in circus) >= 4
