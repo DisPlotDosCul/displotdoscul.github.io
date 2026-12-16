@@ -50,6 +50,8 @@ def run():
         assert page.locator("#xpBody .xp-card").get_attribute("data-film") == second
         page.locator('#xpBody [data-xp="skip"]').click()
         for v in ["7", "2", "vu", "9", "5", "pv", "9", "2", "7"]:  # Adoré 9, Bien 7, Bof 5, Pas aimé 2 (15 novembre)
+            if page.locator("#xpBody .xp-ask").count():                  # la question de la Boussole, toutes les six réponses
+                page.locator("#xpBody [data-xpqskip]").click()
             page.locator(f'#xpBody [data-xp="{v}"]').first.click()
         # Toutes les dix réponses : la récompense, avec l'affinité.
         page.locator("#xpBody .xp-reward").wait_for()

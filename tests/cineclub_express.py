@@ -65,14 +65,22 @@ def run():
         missing = page.evaluate("ids => ids.filter(id => !CC.filmInfo(id))", flat)
         assert not missing, "films de la liste de notoriété absents du catalogue : %s" % missing
         asked = []
+        boussole = 0
         for step in range(12):
-            card = page.locator("#xpBody .xp-card")
+            # Toutes les six réponses, une question de la Boussole (17 décembre) : on y répond, elle s'enregistre.
+            if page.locator("#xpBody .xp-ask").count():
+                assert "affiner ta boussole" in page.locator("#xpBody .xp-ask").inner_text().lower()
+                page.locator('#xpBody [data-xpq="1"]').click()
+                boussole += 1
+            card = page.locator("#xpBody .xp-card:not(.xp-ask)")
             card.wait_for()
             asked.append(card.get_attribute("data-film"))
             page.locator('#xpBody .xp-small [data-xp="vu"]' if step % 3 else '#xpBody [data-xp="7"]').first.click()
             if page.locator("#xpBody .xp-reward").count():
                 page.locator("#xpBody [data-xpgo]").click()
         assert len(set(asked)) == len(asked), asked
+        assert boussole >= 1, "une question de la Boussole est posée dans Express"
+        page.wait_for_function("() => CC.me.quiz && Object.values(CC.me.quiz).includes(1)")
         assert all(i in top for i in asked[:2]), ("les deux premiers films sont les plus connus", asked[:2])
         assert sum(i in top for i in asked[:4]) >= 3, asked[:4]
         assert sum(i in known for i in asked) >= 10, ("au moins dix des douze premiers films sont connus", [i for i in asked if i not in known])
@@ -118,7 +126,9 @@ def run():
         page.locator("#xp").wait_for(state="visible")
         first = []
         for _ in range(8):
-            card = page.locator("#xpBody .xp-card")
+            if page.locator("#xpBody .xp-ask").count():
+                page.locator("#xpBody [data-xpqskip]").click()                # « Passer » : on revient aux films
+            card = page.locator("#xpBody .xp-card:not(.xp-ask)")
             card.wait_for()
             first.append(card.get_attribute("data-film"))
             page.locator('#xpBody [data-xp="pv"]').click()
