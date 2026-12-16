@@ -1886,6 +1886,48 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
 .tvo{font-size:13px;line-height:1.35;opacity:.8;margin:-2px 0 4px;overflow-wrap:anywhere;}
 .tvo i{font-style:italic;}
 #rsVo .tvo{margin:0 0 4px;}
+/* Communauté repensée (14 décembre) */
+.cgrps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:10px 0 6px;}
+.cgrp{position:relative;display:grid;justify-items:center;gap:2px;padding:8px 4px 7px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 13px/1.15 var(--font);cursor:pointer;min-height:56px;}
+.cgrp .cgi{font-size:21px;line-height:1;}
+.cgrp[aria-pressed="true"]{background:var(--k-s-F9E3A8);color:var(--k-s-4A3300);border-color:var(--k-b-C8963A);font-weight:700;}
+.cgb{position:absolute;top:4px;right:6px;min-width:18px;height:18px;border-radius:9px;background:#D2452F;color:#fff;font:700 11px/18px var(--font);font-style:normal;padding:0 5px;box-sizing:border-box;}
+.csub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;}
+.csub::-webkit-scrollbar{display:none;}
+.csub .chip{flex:none;white-space:nowrap;}
+.cacts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px;}
+.cact{display:grid;justify-items:center;align-content:start;gap:4px;text-align:center;padding:12px 8px;border-radius:16px;border:1.5px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--k-s-F9E3A8) 22%,var(--paper)),var(--paper));color:var(--ink);cursor:pointer;font:400 13px/1.25 var(--font);}
+.cact .cai{font-size:26px;line-height:1;}
+.cact b{font-size:14.5px;line-height:1.2;}
+@media (max-width:520px){.cact small{display:none;}.cact b{font-size:13.5px;}}
+.cact small{color:var(--muted);}
+.cact:hover,.cgrp:hover{border-color:var(--k-b-C8963A);}
+.csec{margin:14px 0 4px;}
+.csh{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:700 16px/1.2 var(--font);}
+.ava{flex:none;display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:oklch(0.78 0.11 var(--ah));color:oklch(0.3 0.08 var(--ah));font:700 15px/1 var(--font);}
+.ava.big{width:48px;height:48px;font-size:21px;}
+html.th-neon .ava{background:oklch(0.42 0.13 var(--ah));color:oklch(0.93 0.05 var(--ah));box-shadow:0 0 10px -3px oklch(0.7 0.16 var(--ah));}
+.mprof{display:flex;align-items:center;gap:12px;}
+.mrow.mrow-a2{justify-content:flex-start;position:relative;overflow:hidden;}
+.mrow.mrow-a2 b{flex:1;min-width:0;}
+.mrow.mrow-a2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:var(--af,0);background:linear-gradient(90deg,var(--k-b-C8963A),#E3A12F);opacity:.85;}
+.flist{display:grid;gap:6px;}
+.fday{margin:8px 0 0;font:600 12px/1.2 var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);}
+.fitem{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:400 14.5px/1.35 var(--font);cursor:pointer;box-sizing:border-box;}
+div.fitem{cursor:default;}
+.fitem.fil-new{display:flex;}
+.csec .cthread{margin-bottom:8px;}
+.fbody{display:grid;gap:3px;min-width:0;flex:1;}
+.fline{overflow-wrap:anywhere;}
+.fto{color:var(--muted);}
+.ftitre{font:700 15.5px/1.25 var(--font-title,var(--font));color:var(--k-s-2C6660);overflow-wrap:anywhere;}
+.ftitre small{font-weight:500;color:var(--muted);font-size:12.5px;}
+.fnote{font-style:normal;font-weight:600;font-size:13px;color:var(--k-s-4A3300);}
+.fcom{justify-self:start;max-width:100%;background:var(--k-s-EAF5F6);color:var(--k-s-0B4F5E);border-radius:4px 12px 12px 12px;padding:6px 10px;font-size:14px;overflow-wrap:anywhere;}
+.fago{color:var(--muted);font-size:12px;}
+.fnum{color:var(--k-s-4A3300);}
+.fil-big{background:linear-gradient(135deg,color-mix(in srgb,#E3A12F 14%,var(--paper)),var(--paper));}
+@media (max-width:380px){.cgrp{font-size:12px;}.cgrp .cgi{font-size:19px;}}
 /* Fil (14 décembre) */
 .fil-new{display:grid;gap:6px;}
 .fil-hi{justify-self:start;}
@@ -2854,12 +2896,12 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
     var P = CC.profils, h = "";
     if (!MSEL || !P[MSEL]) {
       var ids = Object.keys(P).filter(function(u){ return P[u] && P[u].pseudo; }).sort(function(a, b){ return String(P[a].pseudo).localeCompare(String(P[b].pseudo), "fr"); });
-      h = '<h3>Membres du Ciné-club</h3><div class="mlist">' + ids.map(function(u){
+      h = '<h3 class="csh">👥 Membres du Ciné-club · ' + ids.length + '</h3><div class="mlist">' + ids.map(function(u){
         // Carnet caché à mes yeux : ses chiffres seulement s'il les montre, sinon un cadenas.
         var hid = !!(P[u].cache && P[u].cache.rep), r = P[u].rep || {}, st = hid ? (P[u].stats || null) : CC.statsOf(r);
         var af = !hid && u !== CC.uid && CC.me && CC.taste && !P[u].bulle && !me().bulle ? CC.taste.compare(me().rep || {}, r).pct : null;
         var info = st ? st.vus + ' vu' + (st.vus > 1 ? "s" : "") + ' · ' + st.notes + ' noté' + (st.notes > 1 ? "s" : "") : "🔒 carnet privé";
-        return '<button type="button" class="mrow" data-msel="' + esc(u) + '"><b>' + esc(P[u].pseudo) + (u === CC.uid ? " (toi)" : "") + (u !== CC.uid && CC.isAmi(u) ? ' <i class="mrow-f" title="Ami">👫</i>' : "") + '</b><span>' + (af != null ? '<i class="mrow-a">' + af + ' %</i> · ' : "") + info + '</span></button>';
+        return '<button type="button" class="mrow mrow-a2" data-msel="' + esc(u) + '"' + (af != null ? ' style="--af:' + af + '%"' : "") + '>' + avaHtml(u) + '<b>' + esc(P[u].pseudo) + (u === CC.uid ? " (toi)" : "") + (u !== CC.uid && CC.isAmi(u) ? ' <i class="mrow-f" title="Ami">👫</i>' : "") + '</b><span>' + (af != null ? '<i class="mrow-a">' + af + ' %</i> · ' : "") + info + '</span></button>';
       }).join("") + '</div>' + (CC.invite && CC.me ? '<div class="plf-b"><button type="button" class="plf-ok" data-invite="1">✉️ Inviter quelqu\'un à se comparer à moi</button></div><p class="sh-note">Ton ami répond à quelques films en deux minutes, sans inscription, et découvre votre affinité.</p>' : "") +
         (CC.me ? '<div class="plf-b"><button type="button" class="plf-ok" data-multiconseil="1">🎬 Conseiller des films à quelqu\'un</button></div><p class="sh-note">À un membre du Ciné-club, ou à un ami qui n\'y est pas : tu choisis les films, il les reçoit.</p>' : "");
     } else {
@@ -2867,7 +2909,7 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
       ids2.sort(function(a, b){ return ((rep[b].note10 || 0) - (rep[a].note10 || 0)) || String(rep[a].titre || a).localeCompare(String(rep[b].titre || b), "fr"); });
       var noted = ids2.filter(function(id){ return rep[id].note10; }), others = ids2.filter(function(id){ return !rep[id].note10; });
       var row = function(id){ var x = rep[id]; return '<button type="button" class="mfilm" data-mfilm="' + esc(x.titre || id) + '"><span>' + esc(x.titre || id) + (x.annee ? ' <small>' + esc(x.annee) + '</small>' : "") + '</span><b>' + (x.note10 ? "★ " + fmtN(x.note10) + "/10" : esc(LAB[x.etat] || x.etat)) + '</b></button>'; };
-      h = '<button type="button" class="plf-no" data-msel="">‹ Tous les membres</button><h3>' + esc(p.pseudo) + '</h3>' +
+      h = '<button type="button" class="plf-no" data-msel="">‹ Tous les membres</button><h3 class="mprof">' + avaHtml(MSEL, true) + '<span>' + esc(p.pseudo) + '</span></h3>' +
         (MSEL !== CC.uid && MSEL !== CC.view && !(p.cache && p.cache.rep) ? '<button type="button" class="plf-ok mview" data-mview="' + esc(MSEL) + '">📖 Ouvrir le carnet ' + (/^[aeiouyéèêh]/i.test(p.pseudo) ? "d'" : "de ") + esc(p.pseudo) + '</button>' : "") +
         (CC.view && MSEL === CC.uid ? '<button type="button" class="plf-ok mview" data-mback="1">📖 Revenir à mon carnet</button>' : "") +
         (MSEL !== CC.uid && CC.me ? '<button type="button" class="plf-no mview" data-multiconseil="' + esc(MSEL) + '">🎬 Lui conseiller des films</button>' : "") +
@@ -2890,7 +2932,7 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
     return (k.length ? '<p class="sh-note cpv-x">🔒 ' + esc(p.pseudo || "Ce membre") + ' ne partage pas avec toi ' + k.map(function(x){ return L[x]; }).join(", ").replace(/, ([^,]*)$/, " ni $1") + '.</p>' : "") + st;
   }
   // ---------- Communauté : membres, conseils privés (« Pour moi »), fil, profils, bulle, signalements, visite guidée ----------
-  var TAB = "membres", MSG = {}, MSGALL = false, MSGQ = [{}, {}], MSGERR = null, MASQ = {}, SIGN = [], SEND = null, REPORT = null;
+  var TAB = "pourmoi", MSG = {}, MSGALL = false, MSGQ = [{}, {}], MSGERR = null, MASQ = {}, SIGN = [], SEND = null, REPORT = null;
   function me(){ return CC.me || {}; }
   function bloques(){ return me().bloques || []; }
   function isBlocked(u){ return bloques().indexOf(u) >= 0; }
@@ -3038,18 +3080,49 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
     return { seen:seen, n:n, pct:n >= 3 ? Math.max(0, Math.round(100 - d / n * 10)) : null };
   }
 
+  // 14 décembre : la Communauté en 4 espaces sur une seule ligne (au lieu de 8 onglets sur 3 rangées).
+  // 🏠 Accueil (actions rapides, conseils reçus, quoi de neuf) · 💬 Discuter (chat, messages, commentés) · 👥 Membres · 🎟️ Activités.
+  // Les anciens noms d'onglets (TAB) restent : chaque espace en regroupe un ou plusieurs, et les liens existants marchent toujours.
+  function comGroups(){
+    var bulle = me().bulle, G = [["accueil", "🏠", "Accueil", ["pourmoi", "fil"]]];
+    if (!bulle) G.push(["discuter", "💬", "Discuter", ["chat", "prives", "commentes"]]);
+    G.push(["membres", "👥", "Membres", ["membres"]]);
+    var act = (bulle ? [] : ["avis"]).concat(CC.soiree ? ["soiree"] : []);
+    if (act.length) G.push(["activites", "🎟️", "Activités", act]);
+    return G;
+  }
+  function grpOf(tab){ var G = comGroups(); for (var i = 0; i < G.length; i++) if (G[i][3].indexOf(tab) >= 0) return G[i]; return G[0]; }
   function tabsHtml(){
-    var n = unreadOf(false), na = unreadOf(true), bulle = me().bulle, nc = chatNews();
-    var t = [["membres", "Membres"], ["pourmoi", "Pour moi" + (n && !bulle ? " · " + n : "")]];
-    if (!bulle) t.push(["fil", "Fil"]);
-    if (!bulle) t.push(["commentes", "🗨️ Commentés"]);
-    if (!bulle) t.push(["chat", "💬 Chat" + (nc ? " · " + nc : "")]);
-    var nd = bulle ? 0 : dmUnread();
-    if (!bulle) t.push(["prives", "✉️ Messages" + (nd ? " · " + nd : "")]);
-    if (!bulle) t.push(["avis", "🔎 Avis de recherche" + (na ? " · " + na : "")]);
-    // 8 décembre (note 41) : plus d'onglet « Playlists » dans la Communauté ; elles restent dans la catégorie Playlists de l'accueil.
-    if (CC.soiree) t.push(["soiree", "Soirée ciné"]);
-    return '<div class="ctabs" role="tablist">' + t.map(function(x){ return '<button type="button" class="chip" role="tab" data-ctab="' + x[0] + '" aria-selected="' + (TAB === x[0]) + '" aria-pressed="' + (TAB === x[0]) + '">' + esc(x[1]) + '</button>'; }).join("") + '</div>';
+    var n = unreadOf(false), na = unreadOf(true), bulle = me().bulle, nc = bulle ? 0 : chatNews(), nd = bulle ? 0 : dmUnread();
+    var badge = { accueil:bulle ? 0 : n, discuter:nc + nd, membres:0, activites:bulle ? 0 : na }, cur = grpOf(TAB);
+    var SUB = { chat:"💬 Chat" + (nc ? " · " + nc : ""), prives:"✉️ Messages" + (nd ? " · " + nd : ""), commentes:"🗨️ Commentés",
+      avis:"🔎 Avis de recherche" + (na ? " · " + na : ""), soiree:"🍿 Soirée ciné" };
+    var h = '<div class="cgrps" role="tablist" aria-label="Espaces de la communauté">' + comGroups().map(function(g){
+      var on = g[0] === cur[0], b = badge[g[0]];
+      return '<button type="button" class="cgrp" role="tab" data-cgrp="' + g[0] + '" aria-selected="' + on + '" aria-pressed="' + on + '"><span class="cgi" aria-hidden="true">' + g[1] + '</span><span class="cgl">' + g[2] + '</span>' +
+        (b ? '<i class="cgb" aria-label="' + b + ' nouveau' + (b > 1 ? "x" : "") + '">' + b + '</i>' : "") + '</button>';
+    }).join("") + '</div>';
+    if (cur[0] !== "accueil" && cur[3].length > 1) h += '<div class="ctabs csub" role="tablist">' + cur[3].map(function(x){
+      return '<button type="button" class="chip" role="tab" data-ctab="' + x + '" aria-selected="' + (TAB === x) + '" aria-pressed="' + (TAB === x) + '">' + esc(SUB[x] || x) + '</button>'; }).join("") + '</div>';
+    return h;
+  }
+  // Petit rond avec l'initiale, d'une couleur propre à chaque membre (toujours la même).
+  function avaHtml(u, big){
+    var ps = String(pseudoOf(u) || "?").trim(), c = (Array.from(ps)[0] || "?").toUpperCase(), hsh = 0;
+    for (var i = 0; i < String(u).length; i++) hsh = (hsh * 31 + String(u).charCodeAt(i)) % 100003;
+    hsh = Math.round(hsh * 137.508) % 360; // l'angle d'or : deux membres proches n'ont pas la même couleur
+    return '<span class="ava' + (big ? " big" : "") + '" style="--ah:' + hsh + '" aria-hidden="true">' + esc(c) + '</span>';
+  }
+  // L'accueil de la Communauté : trois choses à faire tout de suite, puis ce qu'on m'a conseillé, puis ce qui se passe.
+  function renderAccueil(){
+    var bulle = me().bulle, act = [];
+    if (!bulle) act.push('<button type="button" class="cact" data-ctab="chat" data-cdem="1"><span class="cai" aria-hidden="true">🙋</span><b>Demander un conseil</b><small>Les membres te proposent un film</small></button>');
+    if (CC.me) act.push('<button type="button" class="cact" data-multiconseil="1"><span class="cai" aria-hidden="true">🎬</span><b>Conseiller un film</b><small>À un membre ou à un ami</small></button>');
+    act.push('<button type="button" class="cact" data-cgrp="membres"><span class="cai" aria-hidden="true">👥</span><b>À qui je ressemble ?</b><small>Ton affinité avec chacun</small></button>');
+    var pm = renderPourMoi(), vide = /Aucun conseil pour l'instant/.test(pm);
+    return '<div class="cacts">' + act.join("") + '</div>' +
+      '<section class="csec" id="comPourMoi"><h3 class="csh">📬 Pour moi</h3>' + (vide ? '<p class="sh-note">Pas encore de conseil reçu. Ils arriveront ici.</p>' : pm) + '</section>' +
+      (bulle ? "" : '<section class="csec" id="comFil"><h3 class="csh">✨ Quoi de neuf</h3>' + renderFil() + '</section>');
   }
   // Les playlists des membres (rangées avant dans la catégorie « Playlists » de l'accueil).
   function renderPlaylists(){
@@ -3196,14 +3269,21 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
     }
   });
   function renderFil(){
-    var F = feed();
+    // Les conseils qui me sont adressés sont déjà dans « Pour moi », juste au-dessus.
+    var F = feed().filter(function(x){ return x.apres !== " à toi"; });
     if (!F.length) return '<p class="sh-note">Rien de nouveau ces 30 derniers jours. Les commentaires, les conseils et les nouveaux arrivants apparaîtront ici.</p>';
-    return '<div class="mlist">' + F.map(function(x){
-      if (x.big) return '<button type="button" class="mfilm fil fil-big" data-mview="' + esc(x.uid) + '"><span>🎬 <b>' + esc(pseudoOf(x.uid)) + '</b> a noté ' + x.big + ' films d\'un coup !</span><small>' + esc(ago(x.iso)) + '</small></button>';
-      if (x.nouveau) return '<div class="mfilm fil fil-new"><span>👋 <b>' + esc(pseudoOf(x.uid)) + '</b> vient d\'arriver au Ciné-club</span><small>' + esc(ago(x.iso)) + '</small>' +
-        (CC.openDM && x.uid !== CC.uid ? '<button type="button" class="chip fil-hi" data-welcome="' + esc(x.uid) + '">✉️ Lui souhaiter la bienvenue</button>' : "") + '</div>';
-      var txt = pseudoOf(x.uid) + " " + x.txt + " " + x.titre + (x.annee ? " (" + x.annee + ")" : "") + (x.apres || "") + (x.note ? " " + fmtN(x.note) + "/10" : "") + (x.com ? " : « " + x.com + " »" : "");
-      return '<button type="button" class="mfilm fil" data-mfilm="' + esc(x.titre) + '"><span>' + esc(txt) + '</span><small>' + esc(ago(x.iso)) + '</small></button>';
+    // 14 décembre : chaque ligne a l'initiale de son auteur, le film ressort, le mot est dans une bulle ; les jours sont séparés.
+    var d0 = new Date(); d0.setHours(0, 0, 0, 0); var auj = d0.getTime(), last = "";
+    var jour = function(tm){ return tm >= auj ? "Aujourd'hui" : tm >= auj - 864e5 ? "Hier" : tm >= auj - 6 * 864e5 ? "Cette semaine" : "Plus tôt"; };
+    return '<div class="flist">' + F.map(function(x){
+      var j = jour(x.t), sep = j !== last ? '<p class="fday">' + j + '</p>' : ""; last = j;
+      var who = '<b>' + esc(pseudoOf(x.uid)) + '</b>', when = '<small class="fago">' + esc(ago(x.iso)) + '</small>';
+      if (x.big) return sep + '<button type="button" class="fitem fil fil-big" data-mview="' + esc(x.uid) + '">' + avaHtml(x.uid) + '<span class="fbody"><span class="fline">' + who + ' a noté <b class="fnum">' + x.big + ' films</b> d\'un coup 🎬</span>' + when + '</span></button>';
+      if (x.nouveau) return sep + '<div class="fitem fil fil-new">' + avaHtml(x.uid) + '<span class="fbody"><span class="fline">👋 ' + who + ' vient d\'arriver au Ciné-club</span>' + when +
+        (CC.openDM && x.uid !== CC.uid ? '<button type="button" class="chip fil-hi" data-welcome="' + esc(x.uid) + '">✉️ Lui souhaiter la bienvenue</button>' : "") + '</span></div>';
+      return sep + '<button type="button" class="fitem fil" data-mfilm="' + esc(x.titre) + '">' + avaHtml(x.uid) + '<span class="fbody"><span class="fline">' + who + ' ' + esc(x.txt) + (x.apres ? '<span class="fto">' + esc(x.apres) + '</span>' : "") + '</span>' +
+        '<span class="ftitre">' + esc(x.titre) + (x.annee ? ' <small>' + esc(x.annee) + '</small>' : "") + (x.note ? ' <i class="fnote">★ ' + fmtN(x.note) + '/10</i>' : "") + '</span>' +
+        (x.com ? '<span class="fcom">« ' + esc(x.com) + ' »</span>' : "") + when + '</span></button>';
     }).join("") + '</div>';
   }
   function pickRows(ids){
@@ -3365,10 +3445,9 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
     if (SEND && !SEND.reply) h = renderSend();
     else if (REPORT) h = renderReport();
     else {
-      if ((TAB === "fil" || TAB === "avis") && me().bulle) TAB = "membres";
+      if (["fil", "avis", "chat", "prives", "commentes"].indexOf(TAB) >= 0 && me().bulle) TAB = "pourmoi";
       h = tabsHtml();
-      if (TAB === "pourmoi") { h += renderPourMoi(); markRead(); }
-      else if (TAB === "fil") h += renderFil();
+      if (TAB === "pourmoi" || TAB === "fil") { h += renderAccueil(); markRead(); }
       else if (TAB === "commentes") h += renderCommentes();
       else if (TAB === "prives") { listenDM(); h += renderDMs(); }
       else if (TAB === "avis") { h += renderAvis(); markRead(true); }
@@ -3379,7 +3458,8 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
     $("msheetBody").innerHTML = '<div class="com-top"><button type="button" class="com-back" data-ccclose="1" aria-label="Fermer la communauté et revenir"><span aria-hidden="true">←</span> Retour</button><b>Communauté</b></div>' +
       h + '<div class="plf-b"><button type="button" class="plf-no" data-ccclose="1">Fermer</button></div>';
   }
-  CC.openCom = function(tab){ TAB = tab || TAB || "membres"; SEND = null; REPORT = null; CHAT_BACK = false; renderCom(); sheetOpen("msheet"); $("msheet").scrollTop = 0; comPush(); };
+  CC.openCom = function(tab){ TAB = tab || TAB || "pourmoi"; SEND = null; REPORT = null; CHAT_BACK = false; renderCom(); sheetOpen("msheet"); $("msheet").scrollTop = 0; comPush();
+    if (tab === "fil") setTimeout(function(){ var f = $("comFil"); if (f) f.scrollIntoView({ block:"start" }); }, 30); };
   CC.sendFilm = function(fid){
     if (!CC.me) { openLogin(); return; }
     var info = (CC.filmInfo && CC.filmInfo(fid)) || {};
@@ -3721,7 +3801,13 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
     if (wel) { CC.openDM(wel.dataset.welcome); setTimeout(function(){ var ta = $("chatTxt"); if (ta && !ta.value) { ta.value = "Bienvenue au Ciné-club ! 🎬 Hâte de découvrir tes films préférés."; ta.dispatchEvent(new Event("input", { bubbles:true })); } }, 400); return; }
     var dmo = t.closest && t.closest("[data-dmopen]");
     if (dmo) { CC.openDM(dmo.dataset.dmopen); return; }
-    if (ct && ct.dataset.ctab === "chat") { CHAT_DM = ""; comClose(); setTimeout(function(){ chatOpenLater(0); }, 60); return; }
+    var cg = t.closest("[data-cgrp]");
+    if (cg) { var G = comGroups().filter(function(g){ return g[0] === cg.dataset.cgrp; })[0]; if (G) { TAB = G[0] === "discuter" ? (CC.me ? "prives" : "commentes") : G[3][0]; MSEL = ""; renderCom(); $("msheet").scrollTop = 0; } return; }
+    if (ct && ct.dataset.ctab === "chat") {
+      var dem = !!ct.dataset.cdem; CHAT_DM = ""; comClose(); setTimeout(function(){ chatOpenLater(0); }, 60);
+      if (dem) setTimeout(function(){ var ta = $("chatTxt"); if (ta && !CHAT_DEM.test(ta.value)) { ta.value = CHAT_DEM_TXT + ta.value; ta.focus({ preventScroll:true }); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} ta.dispatchEvent(new Event("input", { bubbles:true })); } }, 500);
+      return;
+    }
     if (ct) { TAB = ct.dataset.ctab; MSEL = ""; renderCom(); return; }
     var so = t.closest("[data-soi]"); if (so && !so.disabled) { var u1 = so.dataset.soi, k1 = SOI.indexOf(u1); if (k1 >= 0) SOI.splice(k1, 1); else SOI.push(u1); renderCom(); return; }
     var iv = t.closest("[data-invite]"); if (iv && CC.invite) { CC.invite(iv); return; }
