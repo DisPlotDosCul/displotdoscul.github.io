@@ -193,6 +193,7 @@ def run():
         # ---- Supprimer une playlist : confirmation, puis elle disparaît (les films restent dans le carnet).
         open_sec(page, "mpl-" + pid2)
         page.locator("#sec-mpl-%s [data-mpdel]" % pid2).click()
+        page.locator("#sec-mpl-%s .mpl-q" % pid2).wait_for()
         assert "Supprimer cette playlist" in page.locator("#sec-mpl-%s .mpl-q" % pid2).inner_text()
         page.locator("#sec-mpl-%s [data-mprno]" % pid2).click()
         assert page.locator("#sec-mpl-%s [data-mpdel]" % pid2).count() == 1 and set(playlists(page)) == {"Frissons du soir", "À voir avec Maman"}
