@@ -492,6 +492,9 @@ html.navon .wrap{padding-bottom:78px;}
   background:var(--ink);color:var(--paper);border:2.5px solid var(--k-b-C8963A);box-shadow:0 0 0 4px rgba(227,161,47,.22),0 4px 16px rgba(20,12,24,.42);}
 .navb .totop span{font-size:21px;line-height:1;}
 .navb #navFwd{width:50px;padding:0;font-size:21px;}
+.navb .totop[hidden]{display:none;}
+.navb .totop .nhl{font-size:inherit;}
+@media (max-width:440px){.navb .navhome{width:50px;padding:0;}.navb .navhome .nhl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}}
 .navb .totop:disabled{display:none;}
 .navb .totop:active{transform:scale(.96);}
 html.sky-on .navb,html.drift-on .navb{display:none;}
@@ -2105,7 +2108,7 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
   <button type="button" class="intro-x" id="introX">Passer ›</button>
 </div>
 <button type="button" class="totop" id="totop" aria-label="Revenir en haut de la page" hidden>↑ Haut</button>
-<div class="navb" id="navb" role="group" aria-label="Actions précédentes" hidden><button type="button" class="totop" id="navBack" aria-label="Revenir à l'affichage précédent" title="Revenir à l'affichage précédent"><span aria-hidden="true">←</span> Retour</button><button type="button" class="totop" id="navFwd" aria-label="Aller à l'affichage suivant" title="Aller à l'affichage suivant">→</button></div>
+<div class="navb" id="navb" role="group" aria-label="Actions précédentes" hidden><button type="button" class="totop" id="navBack" aria-label="Revenir à l'affichage précédent" title="Revenir à l'affichage précédent"><span aria-hidden="true">←</span> Retour</button><button type="button" class="totop navhome" id="navHome" aria-label="Revenir à l'accueil du Ciné-club" title="Accueil"><span aria-hidden="true">🏠</span><span class="nhl">Accueil</span></button><button type="button" class="totop" id="navFwd" aria-label="Aller à l'affichage suivant" title="Aller à l'affichage suivant">→</button></div>
 <button type="button" class="gpill" id="gpill" hidden>👁 Vue de mes amis · Quitter</button>
 <button type="button" class="envbar" id="envbar" aria-haspopup="dialog" hidden></button>
 <div class="sheet" id="sheet" role="dialog" aria-modal="false" aria-labelledby="sheet-h" hidden>
@@ -3780,11 +3783,23 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
   });
 
   // ---------- Visite guidée (3 bulles), après le lever de rideau, une fois par appareil et par compte ----------
-  var GKEY = "ccGuideV1" + CC.lsKey, GI = -1;
-  var GSTEPS = [
-    { sel:".qwrap", t:"Chercher un film", d:"Écrivez ici le nom d'un film, d'un cinéaste ou d'un thème." },
-    { sel:"#toc", t:"Ou choisir une catégorie", d:"Touchez un carré : ses films s'affichent. Sous chaque film, dites si vous l'avez vu." }
+  // 17 décembre (Arthur, Boîte à idées) : une visite plus complète, qui montre ce qu'on peut faire. Nouvelle clé : chacun la revoit une fois.
+  // Les étapes dont le bouton n'est pas là (pas de compte, bulle…) sont simplement sautées.
+  var GKEY = "ccGuideV2" + CC.lsKey, GI = -1;
+  var GALL = [
+    { sel:"#soir", t:"Une envie pour ce soir ?", d:"Dis-le avec tes mots : « drôle et un peu triste », « court et doux »… Le Ciné-club te propose des films que tu n'as pas encore vus." },
+    { sel:".qwrap", t:"Chercher un film", d:"Le nom d'un film, d'un cinéaste ou d'un thème." },
+    { sel:"#dice", t:"🎲 Un film au hasard", d:"Pour se laisser surprendre." },
+    { sel:"#podB", t:"⭐ Ton podium", d:"Les trois films qui ont le plus de chances de te plaire, d'après tes notes." },
+    { sel:"#ccXp", t:"⚡ Express", d:"Dis en un toucher si tu as vu un film et s'il t'a plu. Plus tu en notes, plus les conseils sont justes." },
+    { sel:"#toc", t:"Les catégories", d:"Touche un carré pour voir ses films : thèmes, époques, réalisateurs, envies… Sous chaque film, dis si tu l'as vu." },
+    { sel:"#ccCarnet", t:"📒 Mon carnet", d:"Tes notes, ta liste à voir, tes statistiques et les films qui te ressemblent." },
+    { sel:"#ccMbr", t:"👥 La communauté", d:"Ce que les autres regardent, les conseils qu'on t'envoie, le chat et les messages privés." },
+    { sel:"#ccMe", t:"Mon compte", d:"Ton pseudo, ce que tu partages et avec qui." },
+    { sel:"#aab", t:"⚙ Réglages", d:"Texte plus grand, mode « Grand confort », ambiance jour ou nuit, langue, et installer l'appli sur ton téléphone." },
+    { sel:"#navb", alt:"", t:"Retour et Accueil", d:"En bas de l'écran : « ← Retour » revient à l'écran d'avant, « 🏠 Accueil » ramène ici d'un toucher." }
   ];
+  var GSTEPS = GALL;
   function guideShow(){
     var g = $("ccGuide"); if (!g) return;
     if (GI < 0 || GI >= GSTEPS.length) { g.hidden = true; document.querySelectorAll(".ccg-on").forEach(function(x){ x.classList.remove("ccg-on"); }); return; }
@@ -3799,7 +3814,10 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
     g.style.bottom = g.style.top === "auto" ? "16px" : "auto";
     var b = g.querySelector("[data-gnext]"); if (b) b.focus({ preventScroll:true });
   }
-  CC.startGuide = function(){ GI = 0; guideShow(); };
+  CC.startGuide = function(){
+    GSTEPS = GALL.filter(function(s){ if (s.sel === "#navb") return true; var e = document.querySelector(s.sel); return !!e && !e.hidden && !!e.getBoundingClientRect().width; });
+    GI = 0; guideShow();
+  };
   function guideEnd(){ GI = -1; guideShow(); ls(GKEY, "1"); }
   (function waitIntro(){
     var n = 0, iv = setInterval(function(){
@@ -5813,6 +5831,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     b.hidden = NAV.i <= 0 && NAV.max <= NAV.i; document.documentElement.classList.toggle("navon", !b.hidden);
     var tb = $("topBack"); if (tb) tb.hidden = NAV.i <= 0;
     $("navBack").disabled = NAV.i <= 0; $("navFwd").disabled = NAV.i >= NAV.max;
+    $("navHome").hidden = NAV.i <= 0;
   }
   function navRecord(){
     if (NAV.busy || !sections.length) return;
@@ -5871,6 +5890,11 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   $("navBack").addEventListener("click", function(){ if (NAV.i > 0) history.back(); });
   $("topBack").addEventListener("click", function(){ if (NAV.i > 0) history.back(); });
   $("navFwd").addEventListener("click", function(){ if (NAV.i < NAV.max) history.forward(); });
+  // 17 décembre (Clément, Boîte à idées) : un bouton pour revenir à l'accueil d'un coup, quel que soit le nombre d'écrans parcourus.
+  $("navHome").addEventListener("click", function(){
+    if (NAV.i > 0) { NAVY[0] = 0; history.go(-NAV.i); }
+    else window.scrollTo(0, 0);
+  });
   // 5 décembre (idée 31) : une page qui s'ouvre par-dessus la liste (Mon compte, Express, Boussole, film au hasard, Ciel, Dérive…)
   // prend une étape de l'historique : le bouton Retour du téléphone la referme au lieu de changer d'écran, et Échap aussi.
   // LAY_X : pour chaque page, le bouton « Fermer » qui sait la refermer proprement ("" : on la cache simplement).
