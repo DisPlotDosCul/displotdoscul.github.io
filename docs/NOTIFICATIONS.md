@@ -5,7 +5,7 @@
   le Ciné-club à l'écran d'accueil (iOS 16.4 ou plus récent).
 - **Le robot** : `.github/workflows/notifications.yml` lance `outils-notifications/envoyer.mjs` toutes les 10 minutes
   (GitHub peut prendre quelques minutes de retard). Il annonce, pour chaque membre inscrit : conseil reçu, message privé,
-  demande d'ami, réponse à un avis de recherche. Rien pour les membres dans leur bulle. Plusieurs nouveautés : une seule notification.
+  demande d'ami, réponse à un avis de recherche, idée ou bug signalé marqué « fait » par Licia (bouton « 🎉 C'est fait » dans la Boîte à idées). Rien pour les membres dans leur bulle. Plusieurs nouveautés : une seule notification.
 - **Toucher la notification** ouvre le bon endroit (`#com=pourmoi`, `#com=avis`, `#com=membres`, `#dm=<compte>`).
 
 ## Réglages à faire une fois (Licia)
