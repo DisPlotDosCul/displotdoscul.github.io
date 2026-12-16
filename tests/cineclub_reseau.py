@@ -64,6 +64,7 @@ def run():
         assert "d'affinité" in txt and "adorés tous les deux" in txt, txt[:300]
 
         # Soirée ciné : des films qu'aucun des deux n'a vus, avec une estimation pour chacun.
+        page.locator('[data-cgrp="activites"]').click()
         page.locator('[data-ctab="soiree"]').click()
         page.locator("[data-soi]").first.click()
         films = page.locator("#msheetBody .soi-f")
@@ -74,7 +75,7 @@ def run():
         assert "Toi" in films.first.inner_text() and "Camille (test)" in films.first.inner_text()
 
         # Invitation : un lien qui emporte une partie de mes notes.
-        page.locator('[data-ctab="membres"]').click()
+        page.locator('.cgrp[data-cgrp="membres"]').click()
         page.locator("[data-invite]").click()
         page.wait_for_function("window.__shared && __shared.includes('#compare=')")
         link = page.evaluate("__shared").split("\n")[-1]

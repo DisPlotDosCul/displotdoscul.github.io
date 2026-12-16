@@ -27,6 +27,7 @@ def new_page(browser, deny=None, size=(390, 860), touch=True, fixture=None):
 def open_chat(page):
     """Comme une vraie personne : « Communauté », puis l'onglet « 💬 Chat »."""
     page.locator("#ccMbr").click()
+    page.locator("[data-cgrp='discuter']").click()
     page.locator("[data-ctab='chat']").wait_for(state="visible")
     page.locator("[data-ctab='chat']").click()
     page.locator("#chatPanel").wait_for(state="visible")
@@ -84,9 +85,10 @@ def run():
         assert "·" not in page.locator("#ccMbr").inner_text(), "les messages déjà là au premier chargement ne sont pas « non lus »"
 
         page.locator("#ccMbr").click()
+        page.locator("[data-cgrp='discuter']").click()
         page.locator("[data-ctab='chat']").wait_for(state="visible")
         tabs = page.evaluate("() => [...document.querySelectorAll('#msheetBody .ctabs [data-ctab]')].map(b => b.textContent)")
-        assert "💬 Chat" in tabs and tabs.index("💬 Chat") == tabs.index("🗨️ Commentés") + 1, tabs
+        assert tabs == ["💬 Chat", "✉️ Messages", "🗨️ Commentés"], tabs
         page.locator("[data-ctab='chat']").click()
         page.locator("#chatPanel").wait_for(state="visible")
         page.wait_for_function("() => document.querySelector('#msheet').hidden")
@@ -194,6 +196,8 @@ def run():
         page.wait_for_function("() => /·\\s*1/.test(document.querySelector('#ccMbr').textContent)")
         assert "1 message du chat non lu" in page.locator("#ccMbr").get_attribute("aria-label")
         page.locator("#ccMbr").click()
+        assert page.locator("[data-cgrp='discuter'] .cgb").inner_text() == "1"
+        page.locator("[data-cgrp='discuter']").click()
         page.locator("[data-ctab='chat']").wait_for(state="visible")
         assert "💬 Chat · 1" == page.locator("[data-ctab='chat']").inner_text()
         page.locator("[data-ctab='chat']").click()
@@ -306,7 +310,8 @@ def run():
         context, page, errors, unexpected = new_page(browser, deny=[], fixture=fixture)
         ready(page)
         page.locator("#ccMbr").click()
-        page.locator("#msheetBody .ctabs").wait_for(state="visible")
+        page.locator("#msheetBody .cgrps").wait_for(state="visible")
+        assert page.locator("[data-cgrp='discuter']").count() == 0
         assert page.locator("[data-ctab='chat']").count() == 0 and page.locator("[data-ctab='fil']").count() == 0
         page.evaluate("CC.openChat()")
         assert page.locator("#chatPanel").count() == 0 or page.locator("#chatPanel").is_hidden()
