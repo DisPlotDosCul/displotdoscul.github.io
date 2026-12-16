@@ -207,6 +207,9 @@ def install_routes(context, fixture=None, complements=None):
             elif local.suffix in (".html", ".csv") and local.is_file():
                 # Canon des artistes (page à part) et catalogue public qu'il lit.
                 request_route.fulfill(content_type="text/html" if local.suffix == ".html" else "text/csv", path=local)
+            elif url.split("?")[0].endswith("ddtd.json"):
+                # Sujets sensibles de Does the Dog Die : fichier du dépôt, jamais le vrai service.
+                request_route.fulfill(content_type="application/json", path=ROOT / "carnet-de-films/ddtd.json")
             elif url.endswith("complements.json"):
                 body = json.dumps(complements) if complements is not None else (ROOT / "carnet-de-films/complements.json").read_text()
                 request_route.fulfill(content_type="application/json", body=body)

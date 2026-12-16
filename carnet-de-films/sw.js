@@ -1,8 +1,8 @@
 // Ciné-club, appli installable : la page et ses fichiers restent disponibles sans réseau.
 // Toujours la version en ligne d'abord (les mises à jour arrivent tout de suite) ; la copie gardée sert seulement hors connexion.
 // Les données (Firebase) et les images de films ne passent pas par ici.
-var CACHE = "cineclub-v4";
-var CORE = ["./", "complements.json", "canon.html", "canon.js", "canon-donnees.js", "manifest.webmanifest", "icones/icone-192.png", "icones/icone-512.png", "icones/apple-touch-icon.png", "icones/favicon-48.png"];
+var CACHE = "cineclub-v5";
+var CORE = ["./", "complements.json", "ddtd.json", "canon.html", "canon.js", "canon-donnees.js", "manifest.webmanifest", "icones/icone-192.png", "icones/icone-512.png", "icones/apple-touch-icon.png", "icones/favicon-48.png"];
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(CORE); }).catch(function(){}).then(function(){ return self.skipWaiting(); }));
 });
