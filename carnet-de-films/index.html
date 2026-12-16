@@ -1948,6 +1948,26 @@ div.fitem{cursor:default;}
 .fnum{color:var(--k-s-4A3300);}
 .fil-big{background:linear-gradient(135deg,color-mix(in srgb,#E3A12F 14%,var(--paper)),var(--paper));}
 @media (max-width:380px){.cgrp{font-size:12px;}.cgrp .cgi{font-size:19px;}}
+/* Ce soir ? (17 décembre) */
+.soir{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;box-sizing:border-box;gap:10px;margin:14px 0 18px;padding:16px 14px;border-radius:20px;border:1.5px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--k-s-F9E3A8) 26%,var(--paper)),var(--paper) 70%);}
+.soir[hidden]{display:none;}
+.soir-q{margin:0;font:400 clamp(22px,6vw,30px)/1.15 "Limelight","Jost",serif;color:var(--k-s-7A1F2B);text-wrap:balance;}
+.soir-f{display:flex;gap:8px;}
+.soir-f input{flex:1;min-width:0;width:0;font:500 16px/1.3 var(--font);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;}
+.soir-f input:focus{outline:2px solid var(--k-b-C8963A);outline-offset:1px;}
+.soir-ex{display:flex;flex-wrap:wrap;gap:6px;}
+.soir-ex[hidden]{display:none;}
+.soir-ex .chip{font-size:13px;}
+.soir-l{display:grid;gap:6px;}
+.soir-r{display:grid;gap:1px;text-align:left;padding:8px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font:400 13px/1.3 var(--font);}
+.soir-r b{font:700 16px/1.25 var(--font-title,var(--font));}
+.soir-r small{color:var(--muted);}
+.soir-w{color:var(--k-s-2C6660);font-weight:600;}
+.soir-e{font-style:normal;font-weight:600;color:var(--k-s-4A3300);}
+.soir-more{justify-self:start;}
+.soir-all{justify-self:center;background:none;border:0;color:var(--muted);font:600 14px/1.2 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px;}
+html.th-neon:not(.aff-calme) .soir-q{color:#FFD0EC;text-shadow:0 0 14px rgba(255,106,203,.45);}
+html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
 /* Fil (14 décembre) */
 .fil-new{display:grid;gap:6px;}
 .fil-hi{justify-self:start;}
@@ -2036,6 +2056,13 @@ div.fitem{cursor:default;}
     <p class="mvinfo" id="mvinfo" hidden></p>
   </div>
 
+  <section class="soir" id="soir" aria-labelledby="soirQ" hidden>
+    <h2 class="soir-q" id="soirQ">Qu'est-ce que tu as envie de regarder ce soir ?</h2>
+    <form class="soir-f" id="soirF" role="search"><input id="soirIn" type="search" enterkeyhint="search" autocomplete="off" maxlength="160" aria-labelledby="soirQ" placeholder="Dis-le comme tu veux : drôle et un peu triste, court…"><button type="submit" class="plf-ok">Trouver</button></form>
+    <div class="soir-ex" id="soirEx"></div>
+    <div id="soirRes" aria-live="polite"></div>
+    <button type="button" class="soir-all" data-soirall="1">Explorer tout le Ciné-club ↓</button>
+  </section>
   <nav class="toc" id="toc" aria-label="Aller à une liste"></nav>
   <nav class="mvnav" id="mvnav" aria-label="Choisir un mouvement cinématographique" hidden></nav>
   <main id="main"><p class="notice">Chargement de la liste de films…</p></main>
@@ -5920,6 +5947,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         (act ? '<span class="mdot" aria-hidden="true"></span>' : "") + '</button>';
     }).join("") + '</div>';
     var top = !f && !SHOW && !query ? '<p class="hint">Catégories</p>' : "";
+    var soirB = $("soir"); if (soirB) soirB.hidden = !(!f && !SHOW && !query);
     if (!f) { el.innerHTML = top + minis; ideeOut(true); return; }
     ideeOut(false);
     var canRang = ROLE === "proprio" && !GUEST && !f.idees && CCA();
@@ -10005,6 +10033,91 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     $("podBody").innerHTML = h; box.hidden = false; $("podX").focus();
   }
   $("podB").addEventListener("click", function(){ POD_NOIR = false; podium(); });
+
+  // ---- 17 décembre : l'accueil pose une seule grande question, « Qu'est-ce que tu as envie de regarder ce soir ? ».
+  // On répond avec ses mots (ou par la dictée du clavier). Les mots connus deviennent des envies précises (rire, pleurer, peur,
+  // court, ancien…), les autres sont cherchés dans le titre, le résumé et les thèmes. Seulement des films pas encore vus,
+  // les plus proches de la demande d'abord, puis ceux que la boussole pense les plus aimés.
+  var SOIR_S = [
+    [/\b(rire|rigoler|drole|droles|marrant|comedie|comique|humour|leger|legere|fun)\b/, "rire", ["comedie", "humour-absurde", "absurde"], ["humour", "satire"]],
+    [/\b(pleurer|pleure|emouvant|emu|emue|emotion|triste|bouleversant|larmes|touchant)\b/, "émotion", ["larmes"], ["deuil", "amour impossible"]],
+    [/\b(peur|flipper|flippant|angoissant|angoisse|horreur|effrayant|terrifiant|frissons?)\b/, "frisson", ["horreur", "malaise", "paranoia"], ["peur", "survie"]],
+    [/\b(suspense|thriller|tendu|haletant|enquete|policier|intrigue)\b/, "suspense", ["suspense", "paranoia"], ["enquête", "manipulation"]],
+    [/\b(doux|douce|reconfortant|cocooning|cosy|apaisant|tendre|feel ?good|cocon|calme)\b/, "douceur", ["doux"], ["amitié", "solidarité"]],
+    [/\b(reve|rever|onirique|etrange|bizarre|surreal\w*|poetique|magique|fantastique|conte)\b/, "rêve", ["reve", "conte", "transformations"], ["imaginaire", "métamorphose"]],
+    [/\b(reflechir|intelligent|politique|societe|engage|social|injustice)\b/, "réflexion", ["societe", "injustice"], ["justice", "classes sociales", "pouvoir"]],
+    [/\b(amour|romantique|romance|couple|histoire d'amour|love)\b/, "amour", ["amour"], ["amour", "désir", "couple"]],
+    [/\b(famille|enfants?|kids?|gamins?)\b/, "famille", ["famille", "enfance"], ["famille", "enfance"]],
+    [/\b(anime|animation|dessin anime|ghibli)\b/, "animation", ["animation"], []],
+    [/\b(documentaire|docu|vrai|reel|histoire vraie)\b/, "réel", ["documentaire", "histoire-vraie"], []],
+    [/\b(musique|musical|comedie musicale|chanter|danse|danser)\b/, "musique", ["musique", "danse"], ["création musicale"]],
+    [/\b(mer|ocean|plongee|sous-marin|ile|plage)\b/, "la mer", ["ocean", "sirenes", "plongee"], ["mer", "vie marine"]],
+    [/\b(aventure|voyage|epique|exploration)\b/, "aventure", ["aventure", "exploits"], ["voyage", "exploration", "survie"]],
+    [/\b(science-fiction|sf|futur|espace|robots?)\b/, "science-fiction", ["sf"], []],
+    [/\b(violent|baston|action|vengeance)\b/, "action", ["violence", "vengeance"], ["vengeance"]],
+    [/\b(lent|contemplatif|beau|belles? images?|esthetique)\b/, "contemplation", ["contemplatif", "couleurs"], []],
+    [/\b(fou|folie|psychologique|tordu|mindfuck|perche)\b/, "folie", ["folie", "obsession", "paranoia"], ["folie", "obsession", "identité"]],
+    [/\b(huis clos|huis-clos|un seul lieu)\b/, "huis clos", ["huis-clos"], []],
+    [/\b(serie|series)\b/, "série", ["serie"], []],
+    [/\b(noir et blanc|noir & blanc|n&b)\b/, "noir et blanc", ["noir-et-blanc"], []]
+  ];
+  var SOIR_STOP = /^(un|une|des|les|le|la|de|du|et|ou|qui|que|quoi|avec|sans|pour|sur|dans|mais|pas|tres|trop|plutot|bien|bon|bonne|film|films|truc|chose|envie|ce|soir|regarder|voir|veux|voudrais|aimerais|quelque|peu|un peu|comme|genre|style|qu'il|qui|soit|sorte|fait|faire|me|moi|je|j'ai|on|nous|tout|plus|moins|assez|ca|cela|ceci|cette|ces|son|sa|ses|mon|ma|mes|ton|ta|tes)$/;
+  var SOIR = { q:"", L:[], k:0 }, SOIR_EX = ["drôle et un peu triste", "un huis clos angoissant", "court et doux", "rêver, de belles images", "un vieux film noir et blanc", "la mer"];
+  function soirHay(f){ if (f._soir == null) f._soir = norm([f.t, f.d, f.c || "", f.p || DESC[f.id] || "", (f.th || []).join(" "), (f.k || []).map(function(k){ return LABEL_OF[k] || k; }).join(" "), (MV_INFO[f.mv] || {}).label || ""].join(" ")); return f._soir; }
+  function soirFind(q){
+    var n = " " + norm(q).replace(/[^a-z0-9'\- ]+/g, " ") + " ", S = [], used = n;
+    SOIR_S.forEach(function(s){ if (s[0].test(n)) { S.push(s); used = used.replace(s[0], " "); } });
+    var court = /\b(court|courte|rapide|pas long|moins d'une heure|1h|une heure)\b/.test(n), long = /\b(long|fleuve|epique)\b/.test(n);
+    var vieux = /\b(vieux|ancien|classique|retro|annees? (20|30|40|50|60))\b/.test(n), recent = /\b(recent|nouveau|nouveaute|actuel)\b/.test(n);
+    if (court || long || vieux || recent) used = used.replace(/\b(court|courte|rapide|long|fleuve|vieux|ancien|classique|retro|recent|nouveau|actuel)\b/g, " ");
+    var words = used.split(/\s+/).filter(function(w){ return w.length >= 4 && !SOIR_STOP.test(w); });
+    var out = [];
+    Object.keys(films).forEach(function(id){
+      var f = films[id]; if (!f || !f.t || /épisode|, saison \d/i.test(f.t)) return;
+      var a = answers[id] || {}; if (isSeen(a.etat) || a.etat === "oublie") return;
+      var s = 0, why = [], ks = f.k || [], th = (f.th || []).map(norm), hay = soirHay(f);
+      S.forEach(function(x){
+        var hit = x[2].some(function(k){ return ks.indexOf(k) >= 0; }) ? 3 : x[3].some(function(m){ return th.indexOf(norm(m)) >= 0; }) ? 2 : 0;
+        if (hit) { s += hit; why.push(x[1]); }
+      });
+      words.forEach(function(w){ if (hay.indexOf(w) >= 0) { s += norm(f.t).indexOf(w) >= 0 ? 1.5 : 1; if (why.length < 3 && why.indexOf(w) < 0) why.push(w); } });
+      var d = +f.duree, y = +f.y;
+      if (court) { if (d && d <= 95) { s += 1.5; why.push("court"); } else if (d && d > 120) s -= 2; }
+      if (long && d >= 140) { s += 1; why.push("long"); }
+      if (vieux) { if (y && y < 1970) { s += 1.5; why.push("ancien"); } else if (y > 1990) s -= 1; }
+      if (recent) { if (y >= 2015) { s += 1.5; why.push("récent"); } else s -= .5; }
+      var need = S.length + words.length + (court || long || vieux || recent ? 1 : 0);
+      if (s <= 0 || (need >= 2 && s < 2)) return;
+      // Un peu de hasard entre films aussi proches de la demande : pas toujours les mêmes, pas l'ordre alphabétique.
+      out.push({ id:id, s:s + .2 * (estOf(f) || 0) + .4 * Math.random(), why:why.slice(0, 3) });
+    });
+    out.sort(function(a, b){ return b.s - a.s || String(films[a.id].t).localeCompare(String(films[b.id].t), "fr"); });
+    return out.slice(0, 30);
+  }
+  function soirPaint(){
+    var box = $("soirRes"); if (!box) return;
+    $("soirEx").hidden = !!SOIR.q;
+    if (!SOIR.q) { box.innerHTML = ""; return; }
+    if (!SOIR.L.length) { box.innerHTML = '<p class="sh-note">Rien trouvé pour « ' + esc(SOIR.q) + ' ». Essaie d\'autres mots : une émotion, un sujet, « court », « ancien »…</p>'; return; }
+    var page = SOIR.L.slice(SOIR.k, SOIR.k + 5);
+    box.innerHTML = '<div class="soir-l">' + page.map(function(x){ var f = films[x.id], e = estOf(f);
+      return '<button type="button" class="soir-r" data-soirf="' + esc(x.id) + '"><b>' + esc(f.t) + '</b><small>' + esc([f.y, f.d, dureeTexte(f)].filter(Boolean).join(" · ")) + '</small>' +
+        (x.why.length || e ? '<span class="soir-w">' + esc(x.why.join(" · ")) + (e ? (x.why.length ? " · " : "") + '<i class="soir-e">' + String(e).replace(".", ",") + '/10 pour toi</i>' : "") + '</span>' : "") + '</button>'; }).join("") + '</div>' +
+      (SOIR.L.length > 5 ? '<button type="button" class="chip soir-more" data-soirmore="1">🎲 D\'autres idées</button>' : "");
+  }
+  (function(){
+    var ex = $("soirEx"); if (!ex) return;
+    ex.innerHTML = SOIR_EX.map(function(x){ return '<button type="button" class="chip" data-soirex="' + esc(x) + '">' + esc(x) + '</button>'; }).join("");
+    $("soirF").addEventListener("submit", function(ev){ ev.preventDefault(); var q = $("soirIn").value.trim(); SOIR = { q:q, L:q ? soirFind(q) : [], k:0 }; soirPaint(); if (q) $("soirIn").blur(); });
+    $("soirIn").addEventListener("input", function(){ if (!this.value.trim() && SOIR.q) { SOIR = { q:"", L:[], k:0 }; soirPaint(); } });
+    $("soir").addEventListener("click", function(ev){
+      var t = ev.target.closest("button"); if (!t) return;
+      if (t.dataset.soirex) { $("soirIn").value = t.dataset.soirex; SOIR = { q:t.dataset.soirex, L:soirFind(t.dataset.soirex), k:0 }; soirPaint(); return; }
+      if (t.dataset.soirmore) { SOIR.k = SOIR.k + 5 >= SOIR.L.length ? 0 : SOIR.k + 5; soirPaint(); return; }
+      if (t.dataset.soirf) { pickRandom({ ids:[t.dataset.soirf], label:"Ce soir" }); $("rsK").textContent = "🌙 Pour ce soir"; $("rsAgain").hidden = true; return; }
+      if (t.dataset.soirall) { var tc = $("toc"); if (tc) tc.scrollIntoView({ behavior:"smooth", block:"start" }); }
+    });
+  })();
   document.addEventListener("click", function(ev){
     var t = ev.target; if (!t.closest) return;
     if (t.closest("#podX") || t.id === "podSheet") { $("podSheet").hidden = true; return; }
