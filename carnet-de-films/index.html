@@ -1136,6 +1136,10 @@ section[data-auto="classement"] .stars button{transform:scale(.88);}
 .xp-poster span{font:400 20px/1.2 Georgia,serif;color:var(--muted);}
 .xp-poster.on span{display:none;}
 .xp-card h3{margin:6px 0 0;font:600 21px/1.2 var(--font);}
+.xp-ask{gap:10px;padding:14px 4px;}
+.xp-ask-k{margin:0;font:600 13px/1.2 var(--font);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);}
+.xp-ask-o{display:grid;gap:8px;width:100%;max-width:420px;}
+.xp-ask-o .xp-b{width:100%;}
 .xp-meta{margin:0;font-size:13.5px;color:var(--muted);}
 .xp-btns{display:grid;gap:8px;}
 .xp-more{border:0;background:none;padding:0 2px;font-family:var(--font);font-size:inherit;font-weight:600;color:var(--vu-ink,var(--vu));text-decoration:underline;text-underline-offset:2px;cursor:pointer;}
@@ -6799,20 +6803,47 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       '<div class="xp-small"><button type="button" data-xpundo="1"' + (XP.hist.length ? "" : " disabled") + '>← Annuler</button><button type="button" data-xp="vu">Vu, sans avis</button><button type="button" data-xp="ou">Vu mais oublié</button><button type="button" data-xpn="1" aria-expanded="' + !!XP.notes + '">Noter /10</button><button type="button" data-xp="skip">Passer</button></div>' +
       (XP.notes ? '<div class="xp-n10" role="group" aria-label="Vu, avec une note sur 10">' + notes + '</div>' : "");
   }
+  // 17 décembre : affiner sa boussole sans quitter Express. Toutes les six réponses, une question de la Boussole
+  // pas encore répondue (goûts, puis « pour affiner »), en gros boutons ; « Passer » ne la repose pas de la visite.
+  function xpAskKey(){
+    if (!(window.CC && CC.uid && CC.me) || XP.invite || GUEST || CC.view) return "";
+    var q = CC.me.quiz || {}, done = XP.asked || (XP.asked = {});
+    var all = QZ_Q.map(function(x){ return [x[0], x[1]]; }).concat([["sens", "Au cinéma, je cherche surtout…"]], QZ_Q2.map(function(x){ return [x[0], x[1]]; }));
+    for (var i = 0; i < all.length; i++) if (q[all[i][0]] === undefined && !done[all[i][0]]) return all[i][0];
+    return "";
+  }
+  function xpAskHtml(){
+    var k = XP.ask, lab = "";
+    QZ_Q.concat(QZ_Q2).forEach(function(x){ if (x[0] === k) lab = x[1]; });
+    var o = k === "sens" ? [[-1, "Passer un bon moment"], [-0.5, "Plutôt un bon moment"], [0, "Les deux"], [0.5, "Plutôt être ému·e"], [1, "Être bouleversé·e, réfléchir"]]
+      : [[1, "J'adore"], [0.6, "Souvent, avec plaisir"], [0.2, "De temps en temps"], [-0.4, "Rarement, il faut qu'il soit exceptionnel"], [-1, "Pas pour moi"]];
+    return '<div class="xp-card xp-ask"><p class="xp-ask-k">🧭 Pour affiner ta boussole</p><h3>' + esc(k === "sens" ? "Au cinéma, je cherche surtout…" : lab) + '</h3>' +
+      '<div class="xp-ask-o" role="group" aria-label="Ta réponse">' + o.map(function(x){ return '<button type="button" class="xp-b" data-xpq="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join("") + '</div>' +
+      '<div class="xp-small"><button type="button" data-xpqskip="1">Passer</button></div></div>';
+  }
+  function xpAskAnswer(v){
+    var k = XP.ask; XP.ask = ""; (XP.asked || (XP.asked = {}))[k] = 1;
+    if (v !== null && window.CC && CC.me) {
+      var quiz = Object.assign({}, CC.me.quiz || {}, { v:1, ajout:new Date().toISOString() }); quiz[k] = v;
+      CC.me.quiz = quiz; RECO.sig = "";
+      CC.setPart("quiz", quiz).then(function(){ setStatus("Boussole affinée."); }, function(){ setStatus("Pas enregistré, réessaie dans un instant.", true); });
+    }
+    xpRender();
+  }
   function xpRender(){
     var body = $("xpBody"), n = ratedCount(), pct = boussolePct(n);
     $("xpTitle").textContent = XP.invite ? "Compare-toi à " + XP.invite.name : "Express";
     body.innerHTML = '<div class="xp-prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Précision de ta boussole"><i style="width:' + pct + '%"></i></div>' +
       '<p class="xp-pct">Boussole précise à <b>' + pct + ' %</b> · ' + XP.n + ' réponse' + (XP.n > 1 ? "s" : "") + ' maintenant</p>' +
-      (XP.reward ? xpRewardHtml() : xpCardHtml()) +
+      (XP.reward ? xpRewardHtml() : XP.ask ? xpAskHtml() : xpCardHtml()) +
       (XP.reward || XP.i ? "" : (XP.invite || GUEST || (window.CC && CC.view) ? "" : '<button type="button" class="xp-imp" data-xlot="1">Ajouter d\'un coup mes films aimés, avec leur note</button>') + '<button type="button" class="xp-imp" data-ximp="1">Tu notes déjà sur Letterboxd ou IMDb ? Importer mes films</button>');
-    var id = XP.q[XP.i]; if (id && !XP.reward) xpPosterInto(id);
+    var id = XP.q[XP.i]; if (id && !XP.reward && !XP.ask) xpPosterInto(id);
     // Les deux affiches suivantes se préparent en avance.
     [XP.i + 1, XP.i + 2].forEach(function(k){ var nid = XP.q[k]; if (nid && !IMG_C[nid] && !IMG_P[nid]) IMG_P[nid] = tmdbFind(films[nid]).then(function(r){ IMG_C[nid] = r || { p:[], poster:"" }; return IMG_C[nid]; }, function(){ delete IMG_P[nid]; return null; }); });
   }
   function xpOpen(){
     if (!$("rsheet").hidden) $("rsClose").click();
-    XP.i = 0; XP.hist = []; XP.reward = false; XP.seen = {};
+    XP.i = 0; XP.hist = []; XP.reward = false; XP.ask = ""; XP.seen = {};
     // Invitation : l'ordre de la personne qui invite ; sinon, chaque film est choisi au fur et à mesure (xpNext).
     XP.q = XP.invite ? xpOrder(XP.invite.order) : [];
     if (!XP.invite) [0, 1].forEach(function(){ var nx = xpNext(); if (nx) XP.q.push(nx); });
@@ -6837,16 +6868,19 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     XP.i++;
     if (!XP.invite) { XP.q = XP.q.slice(0, XP.i); [0, 1].forEach(function(){ var nx = xpNext(); if (nx) XP.q.push(nx); }); }
     if (XP.n && XP.n % 10 === 0 && v !== "skip") XP.reward = true;
+    else if (XP.n && XP.n % 6 === 0 && v !== "skip") XP.ask = xpAskKey();
     xpRender();
   }
   function xpUndo(){
     var h = XP.hist.pop(); if (!h) return;
     if (!h.skip) { if (h.prev) answers[h.id] = h.prev; else delete answers[h.id]; save(h.id, null); xpGuestKeep(h.id); XP.n = Math.max(0, XP.n - 1); RECO.sig = ""; }
-    XP.i = h.i; XP.reward = false; xpRender();
+    XP.i = h.i; XP.reward = false; XP.ask = ""; xpRender();
   }
   $("xp").addEventListener("click", function(ev){
     var t = ev.target.closest("button"); if (!t) return;
     if (t.dataset.xpclose) { xpClose(); return; }
+    if (t.dataset.xpq != null) { xpAskAnswer(+t.dataset.xpq); return; }
+    if (t.dataset.xpqskip) { xpAskAnswer(null); return; }
     if (t.dataset.xp) { xpAnswer(t.dataset.xp); return; }
     if (t.dataset.xpn) { XP.notes = !XP.notes; xpRender(); return; }
     if (t.dataset.xpmore) { var cid = XP.q[XP.i]; XP.full = XP.full === cid ? "" : cid; xpRender(); return; }
@@ -6868,7 +6902,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   document.addEventListener("keydown", function(ev){
     if ($("xp").hidden) return;
     if (ev.key === "Escape") { if (ev.defaultPrevented) return; var lt = LAY.stack[LAY.stack.length - 1]; if (!lt || lt === "xp") xpClose(); }
-    else if (!XP.reward && /^[1-4]$/.test(ev.key) && !/^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) xpAnswer({ "1":"pv", "2":"9", "3":"7", "4":"4" }[ev.key]);
+    else if (!XP.reward && !XP.ask && /^[1-4]$/.test(ev.key) && !/^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) xpAnswer({ "1":"pv", "2":"9", "3":"7", "4":"4" }[ev.key]);
   });
   document.querySelector("#topStats .ts-row").insertAdjacentHTML("beforeend", '<button type="button" class="chip ccb" id="ccXp" data-tx="btn.express" aria-label="Mode express : vu ou pas vu, en un toucher">⚡ Express</button>');
   $("ccXp").addEventListener("click", xpOpen);
