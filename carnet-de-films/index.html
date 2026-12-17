@@ -10713,8 +10713,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // d'après leur résumé : il tape le titre (avec des suggestions) ou passe. Les deux joueurs ont les mêmes résumés, dans le même
   // ordre, tirés d'une graine : d'abord les films que les deux ont vus, puis les plus vus du club. Le score part en message privé
   // (« prives », champs film = « duel:<graine> » et titre = le score : les règles de la base ne changent pas).
-  var DUEL = null, DUEL_T = null, DUEL_S = 120;
-  function duelPool(vs, seed){
+  var DVD = null, DVD_T = null, DVD_S = 120;
+  function dvdPool(vs, seed){
     var P = (window.CC && CC.profils) || {}, other = (P[vs] || {}).rep || {}, mine = {}, seenBy = {};
     Object.keys(answers).forEach(function(id){ var a = answers[id]; if (a && isSeen(a.etat)) mine[id] = 1; });
     Object.keys(P).forEach(function(u){ var r = (P[u] || {}).rep || {}; Object.keys(r).forEach(function(id){ if (r[id] && isSeen(r[id].etat)) seenBy[id] = (seenBy[id] || 0) + 1; }); });
@@ -10724,12 +10724,12 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var pop = Object.keys(films).filter(function(id){ return ok(id) && both.indexOf(id) < 0; }).sort(function(a, b){ return (seenBy[b] || 0) - (seenBy[a] || 0) || ord(a, b); }).slice(0, 60).sort(ord);
     return both.concat(pop).slice(0, 40);
   }
-  function duelLeft(){ return DUEL ? Math.max(0, Math.ceil((DUEL.end - Date.now()) / 1000)) : 0; }
-  function duelClock(){ var s = duelLeft(), el = $("duelClock"); if (el) { el.textContent = "⏱ " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); el.classList.toggle("urg", s <= 15); } if (DUEL && !DUEL.fin && s <= 0) duelEnd(); }
-  function duelPaint(){
-    var b = $("duelBody"), D = DUEL; if (!b || !D) return;
+  function dvdLeft(){ return DVD ? Math.max(0, Math.ceil((DVD.end - Date.now()) / 1000)) : 0; }
+  function dvdClock(){ var s = dvdLeft(), el = $("duelClock"); if (el) { el.textContent = "⏱ " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); el.classList.toggle("urg", s <= 15); } if (DVD && !DVD.fin && s <= 0) dvdEnd(); }
+  function dvdPaint(){
+    var b = $("dvdBody"), D = DVD; if (!b || !D) return;
     var nom = (window.CC && CC.profils && (CC.profils[D.vs] || {}).pseudo) || "ton adversaire";
-    $("duelH").textContent = "⚔️ Duel contre " + nom;
+    $("dvdH").textContent = "⚔️ Duel contre " + nom;
     if (D.L.length < 5) { b.innerHTML = '<p class="sh-note">Il n\'y a pas assez de films avec un résumé pour jouer. Notez quelques films vus avec ⚡ Express, puis réessayez.</p>'; return; }
     if (D.fin) {
       var res = D.defi == null ? "" : D.ok > D.defi ? "🏆 Tu gagnes, " + nom + " avait trouvé " + D.defi + " film" + (D.defi > 1 ? "s" : "") + "." : D.ok < D.defi ? "😅 " + nom + " gagne avec " + D.defi + " film" + (D.defi > 1 ? "s" : "") + "." : "🤝 Égalité, " + D.defi + " partout !";
@@ -10745,49 +10745,49 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       '<div class="duel-q"><input id="duelQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Le titre du film…" aria-label="Le titre du film" value="' + esc(D.q) + '"><div id="duelSug" class="duel-sug"></div></div>' +
       '<p class="dev-r" id="duelMsg" role="status">' + esc(D.msg || "") + '</p>' +
       '<div class="dev-b"><button type="button" class="plf-no" data-duelskip="1">Passer ⏭</button></div>';
-    duelClock(); duelSug();
+    dvdClock(); dvdSug();
     var q = $("duelQ"); if (q) q.focus({ preventScroll:true });
   }
-  function duelSug(){
-    var box = $("duelSug"); if (!box || !DUEL) return;
-    var q = String(DUEL.q || "").trim(), r = q.length >= 2 && window.CC && CC.searchFilms ? CC.searchFilms(q, 5) : [];
+  function dvdSug(){
+    var box = $("duelSug"); if (!box || !DVD) return;
+    var q = String(DVD.q || "").trim(), r = q.length >= 2 && window.CC && CC.searchFilms ? CC.searchFilms(q, 5) : [];
     box.innerHTML = r.map(function(f){ return '<button type="button" class="duel-s" data-duelp="' + esc(f.id) + '"><b>' + esc(f.t) + '</b>' + (f.y ? ' <small>' + esc(f.y) + '</small>' : "") + '</button>'; }).join("");
   }
-  function duelNext(msg){ DUEL.i++; DUEL.q = ""; DUEL.msg = msg || ""; if (DUEL.i >= DUEL.L.length) { duelEnd(); return; } duelPaint(); }
-  function duelEnd(){
-    if (!DUEL || DUEL.fin) return; DUEL.fin = true; clearInterval(DUEL_T); duelPaint();
-    var D = DUEL; if (window.CC && CC.duelSend) CC.duelSend(D.vs, D.seed, D.ok, D.defi).then(function(){ D.sent = true; if (DUEL === D) duelPaint(); }, function(){ D.sent = false; if (DUEL === D) duelPaint(); });
+  function dvdNext(msg){ DVD.i++; DVD.q = ""; DVD.msg = msg || ""; if (DVD.i >= DVD.L.length) { dvdEnd(); return; } dvdPaint(); }
+  function dvdEnd(){
+    if (!DVD || DVD.fin) return; DVD.fin = true; clearInterval(DVD_T); dvdPaint();
+    var D = DVD; if (window.CC && CC.duelSend) CC.duelSend(D.vs, D.seed, D.ok, D.defi).then(function(){ D.sent = true; if (DVD === D) dvdPaint(); }, function(){ D.sent = false; if (DVD === D) dvdPaint(); });
   }
-  function duelClose(){ clearInterval(DUEL_T); var s = $("duelSheet"); if (s) s.hidden = true; if (DUEL && !DUEL.fin && DUEL.i > 0) duelEnd(); }
-  document.body.insertAdjacentHTML("beforeend", '<div class="pod-bg dev-bg" id="duelSheet" role="dialog" aria-modal="true" aria-labelledby="duelH" hidden><div class="pod-in"><h2 id="duelH">⚔️ Duel</h2><div id="duelBody"></div></div></div>');
+  function dvdClose(){ clearInterval(DVD_T); var s = $("duelSheet"); if (s) s.hidden = true; if (DVD && !DVD.fin && DVD.i > 0) dvdEnd(); }
+  document.body.insertAdjacentHTML("beforeend", '<div class="pod-bg dev-bg" id="duelSheet" role="dialog" aria-modal="true" aria-labelledby="dvdH" hidden><div class="pod-in"><h2 id="dvdH">⚔️ Duel</h2><div id="dvdBody"></div></div></div>');
   if (window.CC) CC.duelStart = function(vs, seed, defi){
     seed = seed || String(Math.random()).slice(2, 8);
-    DUEL = { vs:vs, seed:seed, defi:defi == null ? null : +defi, L:duelPool(vs, seed), i:0, ok:0, q:"", msg:"", found:[], fin:false, sent:null, end:0, go:false };
-    var b = $("duelBody"), nom = (CC.profils && (CC.profils[vs] || {}).pseudo) || "ton adversaire";
-    $("duelH").textContent = "⚔️ Duel contre " + nom;
+    DVD = { vs:vs, seed:seed, defi:defi == null ? null : +defi, L:dvdPool(vs, seed), i:0, ok:0, q:"", msg:"", found:[], fin:false, sent:null, end:0, go:false };
+    var b = $("dvdBody"), nom = (CC.profils && (CC.profils[vs] || {}).pseudo) || "ton adversaire";
+    $("dvdH").textContent = "⚔️ Duel contre " + nom;
     b.innerHTML = '<p class="sh-note">Tu as <b>2 minutes</b> pour retrouver le plus de films possible d\'après leur résumé : tape le titre et choisis-le dans la liste, ou passe au suivant. ' +
-      (DUEL.defi == null ? nom + " jouera ensuite les mêmes résumés." : nom + " a trouvé <b>" + DUEL.defi + "</b> film" + (DUEL.defi > 1 ? "s" : "") + " : à toi de faire mieux !") + '</p>' +
+      (DVD.defi == null ? nom + " jouera ensuite les mêmes résumés." : nom + " a trouvé <b>" + DVD.defi + "</b> film" + (DVD.defi > 1 ? "s" : "") + " : à toi de faire mieux !") + '</p>' +
       '<div class="dev-b"><button type="button" class="plf-ok" data-duelgo="1">C\'est parti !</button><button type="button" class="plf-no" data-duelx="1">Annuler</button></div>';
     $("duelSheet").hidden = false;
   };
   document.addEventListener("click", function(ev){
     var t = ev.target; if (!t.closest || !$("duelSheet") || $("duelSheet").hidden) return;
-    if (t.closest("[data-duelx]") || t.id === "duelSheet") { duelClose(); return; }
-    if (!DUEL) return;
-    if (t.closest("[data-duelgo]")) { DUEL.end = Date.now() + (+window.__duelSecs || DUEL_S) * 1000; clearInterval(DUEL_T); DUEL_T = setInterval(duelClock, 500); duelPaint(); return; }
-    if (t.closest("[data-duelskip]") && !DUEL.fin) { duelNext("⏭ C'était « " + films[DUEL.L[DUEL.i]].t + " »."); return; }
-    if (t.closest("[data-duelresend]")) { DUEL.sent = null; duelPaint(); var D = DUEL; CC.duelSend(D.vs, D.seed, D.ok, D.defi).then(function(){ D.sent = true; duelPaint(); }, function(){ D.sent = false; duelPaint(); }); return; }
+    if (t.closest("[data-duelx]") || t.id === "duelSheet") { dvdClose(); return; }
+    if (!DVD) return;
+    if (t.closest("[data-duelgo]")) { DVD.end = Date.now() + (+window.__duelSecs || DVD_S) * 1000; clearInterval(DVD_T); DVD_T = setInterval(dvdClock, 500); dvdPaint(); return; }
+    if (t.closest("[data-duelskip]") && !DVD.fin) { dvdNext("⏭ C'était « " + films[DVD.L[DVD.i]].t + " »."); return; }
+    if (t.closest("[data-duelresend]")) { DVD.sent = null; dvdPaint(); var D = DVD; CC.duelSend(D.vs, D.seed, D.ok, D.defi).then(function(){ D.sent = true; dvdPaint(); }, function(){ D.sent = false; dvdPaint(); }); return; }
     var p = t.closest("[data-duelp]");
-    if (p && !DUEL.fin) {
-      var id = DUEL.L[DUEL.i];
-      if (p.dataset.duelp === id) { DUEL.ok++; DUEL.found.push(id); duelNext("✓ Bravo, « " + films[id].t + " » !"); }
-      else { DUEL.q = ""; DUEL.msg = "✗ Ce n'est pas « " + ((films[p.dataset.duelp] || {}).t || "ce film") + " ». Essaie encore, ou passe."; duelPaint(); }
+    if (p && !DVD.fin) {
+      var id = DVD.L[DVD.i];
+      if (p.dataset.duelp === id) { DVD.ok++; DVD.found.push(id); dvdNext("✓ Bravo, « " + films[id].t + " » !"); }
+      else { DVD.q = ""; DVD.msg = "✗ Ce n'est pas « " + ((films[p.dataset.duelp] || {}).t || "ce film") + " ». Essaie encore, ou passe."; dvdPaint(); }
     }
   });
-  document.addEventListener("input", function(ev){ if (ev.target && ev.target.id === "duelQ" && DUEL) { DUEL.q = ev.target.value; duelSug(); } });
+  document.addEventListener("input", function(ev){ if (ev.target && ev.target.id === "duelQ" && DVD) { DVD.q = ev.target.value; dvdSug(); } });
   document.addEventListener("keydown", function(ev){
     if (!$("duelSheet") || $("duelSheet").hidden) return;
-    if (ev.key === "Escape") { duelClose(); return; }
+    if (ev.key === "Escape") { dvdClose(); return; }
     if (ev.key === "Enter" && ev.target && ev.target.id === "duelQ") { ev.preventDefault(); var s = document.querySelector("#duelSug [data-duelp]"); if (s) s.click(); }
   });
 
