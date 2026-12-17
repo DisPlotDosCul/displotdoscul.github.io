@@ -191,6 +191,8 @@ def install_routes(context, fixture=None, complements=None):
     fixture = fixture or catalogue_fixture()
     context.add_init_script("window.__fixture = " + json.dumps(fixture) + ";")
     context.add_init_script("localStorage.setItem('ccUid','test-membre');localStorage.setItem('carnetIntroV1','1');localStorage.setItem('ccGuideV1-test-membre','1');localStorage.setItem('ccGuideV2-test-membre','1');")
+    # Les anciens tests partent du côté des films (porte « Voir un film » déjà passée) ; cineclub_portes.py teste les deux portes.
+    context.add_init_script("if (window.__portes == null) window.__porteFilm = 1;")
     unexpected = []
 
     def route(request_route):

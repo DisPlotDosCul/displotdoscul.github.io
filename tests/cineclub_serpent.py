@@ -20,7 +20,7 @@ def run():
         # Toucher : où l'on est (l'accueil), puis les envies.
         snk.click()
         txt = page.locator("#snkP").inner_text()
-        assert "Où es-tu ?" in txt and "accueil" in txt and "Que veux-tu faire ?" in txt, txt
+        assert "Où es-tu ?" in txt and "films" in txt and "Que veux-tu faire ?" in txt, txt
         assert page.locator("#snkP [data-snka]").count() >= 4
         assert page.locator("#snkP [data-snktour]").count() == 1
         page.locator('#snkP [data-snka="cherche"]').click()
