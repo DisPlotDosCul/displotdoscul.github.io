@@ -551,6 +551,41 @@ details.vue-a li{margin:3px 0;}
 .bdg-i span{font-size:28px;line-height:1.1;}
 .bdg-i b{font:600 13.5px/1.25 var(--font);color:var(--ink);}
 .bdg-i small{font:12px/1.3 var(--font);color:var(--muted);}
+.snk{position:fixed;left:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:39;}
+body:has(#navb:not([hidden])) .snk{bottom:calc(64px + env(safe-area-inset-bottom,0px));}
+.snk-b{width:60px;height:60px;padding:2px;border-radius:50%;border:2px solid var(--line);background:var(--paper);cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18);}
+.snk-b svg{width:100%;height:100%;display:block;}
+.snk-head,.snk-b svg{transform-origin:50% 90%;}
+.snk-b svg{animation:snkSway 5s ease-in-out infinite;}
+.snk-sp{transform-box:fill-box;transform-origin:center;}
+.snk.parle .snk-sp,.snk-b:hover .snk-sp{animation:snkSpin 1.6s linear infinite;}
+.snk.parle .snk-b svg{animation:snkWiggle .6s ease-in-out 3;}
+.snk-tg{opacity:0;}
+.snk.parle .snk-tg{animation:snkTongue 1s steps(2) infinite;}
+@keyframes snkSway{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
+@keyframes snkWiggle{0%,100%{transform:rotate(0);}25%{transform:rotate(-9deg);}75%{transform:rotate(9deg);}}
+@keyframes snkSpin{to{transform:rotate(360deg);}}
+@keyframes snkTongue{0%{opacity:0;}50%{opacity:1;}}
+@media (prefers-reduced-motion:reduce){.snk *{animation:none!important;}}
+.snk-bub{position:absolute;left:0;bottom:72px;width:min(290px,calc(100vw - 30px));box-sizing:border-box;color:var(--ink);font:14.5px/1.4 var(--font);animation:snkReve 1.2s ease-out;}
+.snk-sus{display:inline-block;margin:0 0 8px 4px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--paper) 88%,transparent);font:italic 13px/1.3 var(--font);color:var(--muted);}
+.snk-nu{display:block;position:relative;background:color-mix(in srgb,var(--paper) 92%,#B9E0A5);border-radius:28px;padding:14px 16px;box-shadow:0 0 0 2px color-mix(in srgb,#5E9441 45%,transparent),0 8px 26px rgba(0,0,0,.22);}
+.snk-nu::before,.snk-nu::after{content:"";position:absolute;border-radius:50%;background:inherit;box-shadow:0 0 0 2px color-mix(in srgb,#5E9441 45%,transparent);}
+.snk-nu::before{width:16px;height:16px;left:18px;bottom:-14px;}
+.snk-nu::after{width:9px;height:9px;left:10px;bottom:-26px;}
+@keyframes snkReve{0%{opacity:0;filter:blur(6px);transform:translateY(8px) scale(.96);}100%{opacity:1;filter:none;transform:none;}}
+.snk-cible{outline:3px solid #8BC34A!important;outline-offset:3px;border-radius:12px;animation:snkBrille 1.4s ease-in-out infinite;}
+@keyframes snkBrille{50%{outline-color:rgba(139,195,74,.25);}}
+.snk-tour{margin-top:8px;width:100%;justify-content:center;}
+.snk-bub button{margin:12px 6px 0 0;font:600 13.5px/1 var(--font);border-radius:99px;padding:8px 12px;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);}
+.snk-bub .snk-bo{background:#5E9441;border-color:#5E9441;color:#fff;}
+.snk-p{position:absolute;left:0;bottom:70px;width:min(340px,calc(100vw - 20px));max-height:70vh;overflow:auto;box-sizing:border-box;background:var(--paper);color:var(--ink);border:2px solid #5E9441;border-radius:18px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font:14.5px/1.45 var(--font);}
+.snk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.snk-x{border:0;background:none;font-size:18px;cursor:pointer;color:var(--ink);min-width:40px;min-height:40px;}
+.snk-ou,.snk-q{margin:8px 0;}
+.snk-a{display:flex;flex-wrap:wrap;gap:6px;}
+.snk-m{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px;color:var(--muted);}
+html.aff-calme .snk{opacity:.85;}
 .vue-x{flex:none;font:600 14px/1 var(--font);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:99px;padding:8px 12px;cursor:pointer;}
 .addq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 2px 10px;font-size:14.5px;color:var(--muted);}
 .addq-b{font:600 14.5px/1.2 var(--font);color:var(--k-s-7A1F2B);background:var(--paper);border:1.5px dashed var(--k-b-C8963A);border-radius:99px;padding:9px 14px;cursor:pointer;}
@@ -12242,6 +12277,110 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       else changed.forEach(refreshFilm);
     }, function(e){ loadErr("tes réponses", e); });
   });
+  // ---- 17 décembre (idée 106) : Sésame, le serpent qui aide quand on est perdu. Toujours dans un coin ; il parle tout seul
+  // quand on semble tourner en rond (retours répétés, longue hésitation, recherche sans résultat). Malicieux mais clair.
+  // Quand on le touche : où l'on est, puis ce qu'on peut faire.
+  var SNK = { said:0, last:0, backs:[], idle:Date.now(), nores:"" }, SNK_KEY = "ccSesameMuetV1";
+  var SNK_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true">' +
+    '<ellipse cx="32" cy="55" rx="25" ry="7" fill="#3E6B2F"/><ellipse cx="32" cy="53" rx="22" ry="5.5" fill="#5E9441"/>' +
+    '<ellipse cx="32" cy="46" rx="19" ry="6.5" fill="#3E6B2F"/><ellipse cx="32" cy="44.5" rx="16.5" ry="5" fill="#6FA84C"/>' +
+    '<path d="M22 44 C20 34 26 28 33 27" fill="none" stroke="#3E6B2F" stroke-width="9" stroke-linecap="round"/>' +
+    '<path d="M22 44 C20 34 26 28 33 27" fill="none" stroke="#E9D98B" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="2 3"/>' +
+    '<ellipse class="snk-head" cx="38" cy="22" rx="15" ry="11" fill="#5E9441"/><ellipse cx="38" cy="27" rx="10" ry="4.5" fill="#E9D98B"/>' +
+    '<g class="snk-eyes" fill="#FFF7D6" stroke="#2A3F8F" stroke-width="1.1">' +
+      '<circle cx="32" cy="18" r="5.2"/><circle cx="44" cy="18" r="5.2"/>' +
+      '<path class="snk-sp" d="M32 18 a.9 .9 0 0 1 1.8 0 a1.8 1.8 0 0 1 -3.6 0 a2.7 2.7 0 0 1 5.4 0 a3.6 3.6 0 0 1 -7.2 0" fill="none"/>' +
+      '<path class="snk-sp" d="M44 18 a.9 .9 0 0 1 1.8 0 a1.8 1.8 0 0 1 -3.6 0 a2.7 2.7 0 0 1 5.4 0 a3.6 3.6 0 0 1 -7.2 0" fill="none"/></g>' +
+    '<path d="M31 28 Q38 32 45 28" fill="none" stroke="#2F4F24" stroke-width="1.4" stroke-linecap="round"/>' +
+    '<path class="snk-tg" d="M38 32 l0 5 l-2 2 M38 37 l2 2" fill="none" stroke="#D2455B" stroke-width="1.3" stroke-linecap="round"/></svg>';
+  document.body.insertAdjacentHTML("beforeend", '<div class="snk" id="snk"><div class="snk-bub" id="snkBub" role="status" hidden></div>' +
+    '<button type="button" class="snk-b" id="snkB" aria-label="Sésame, le serpent : de l\'aide si tu es perdu" aria-expanded="false" aria-controls="snkP">' + SNK_SVG + '</button>' +
+    '<div class="snk-p" id="snkP" role="dialog" aria-label="Sésame, le serpent qui aide" hidden></div></div>');
+  function snkMuet(){ try { return localStorage.getItem(SNK_KEY) === "1"; } catch (e) { return false; } }
+  // Où l'on est, en une ou deux phrases.
+  var SNK_LAY = { lsheet:"dans « Mon compte » : ton prénom, qui peut voir ton carnet, tes plateformes.", sheet:"dans les envies : choisis ce dont tu as envie, les films qui vont avec s'affichent dessous.",
+    rsheet:"sur la fiche d'un film : son résumé, où le voir, et ta note.", ssheet:"dans le partage : copie le texte pour l'envoyer à quelqu'un.", vsheet:"dans un message reçu d'un·e ami·e, avec ses conseils à valider.",
+    chatPanel:"dans le chat public : tu parles avec tous les membres.", appPanel:"dans l'apparence : taille du texte, couleurs et confort de lecture.", ntPanel:"dans tes idées pour le site." };
+  function snkOu(){
+    var top = null; for (var i = LAY.stack.length - 1; i >= 0; i--) if (layOpenNow(LAY.stack[i])) { top = LAY.stack[i]; break; }
+    if (top && SNK_LAY[top]) return "Tu es " + SNK_LAY[top];
+    if ($("msheet") && !$("msheet").hidden) return "Tu es dans la Communauté : les membres, les messages privés et les conseils entre amis.";
+    if (query) return "Tu regardes les résultats de ta recherche « " + $("q").value.trim() + " ». Touche un film pour ouvrir sa fiche.";
+    if (SHOW) return "Tu regardes la liste « " + showLabel(SHOW) + " ». Touche un film pour ouvrir sa fiche, ou « ✕ Fermer » pour revenir.";
+    if (TAB && FAM_OF[TAB]) return "Tu es dans la catégorie « " + fLabel(FAM_OF[TAB]) + " ». Choisis une liste pour voir ses films.";
+    return "Tu es à l'accueil du Ciné-club. Dis ce que tu as envie de voir ce soir, ou choisis une catégorie plus bas.";
+  }
+  var SNK_ACT = [["soir", "🎬 Trouver un film pour ce soir"], ["cherche", "🔎 Chercher un titre"], ["carnet", "📖 Voir mon carnet"],
+    ["membres", "👥 Parler aux membres"], ["jeux", "🎲 Jouer à « Devine le film »"], ["xp", "⚡ Dire vite ce que j'ai vu"]];
+  function snkPanel(){
+    var muet = snkMuet();
+    $("snkP").innerHTML = '<div class="snk-h"><b>Sssalut, je suis Sésame 🐍</b><button type="button" class="snk-x" data-snkx="1" aria-label="Fermer">✕</button></div>' +
+      '<p class="snk-ou"><b>Où es-tu ?</b> ' + esc(snkOu()) + '</p><p class="snk-q"><b>Que veux-tu faire ?</b></p><div class="snk-a">' +
+      SNK_ACT.filter(function(a){ return a[0] !== "membres" || ($("ccMbr") && !$("ccMbr").hidden); }).filter(function(a){ return a[0] !== "carnet" || $("ccCarnet"); })
+        .map(function(a){ return '<button type="button" class="chip" data-snka="' + a[0] + '">' + esc(a[1]) + '</button>'; }).join("") + '</div>' +
+      '<button type="button" class="chip snk-tour" data-snktour="1">🧭 Explorer le site : la visite, du plus utile au plus loufoque</button>' +
+      '<label class="snk-m"><input type="checkbox" data-snkmuet="1"' + (muet ? "" : " checked") + '> Sésame peut parler tout seul quand tu sembles perdu·e</label>';
+  }
+  // Comme une rêverie : « Oh ! Un serpent susurre à votre oreille… », puis un nuage qui dit quoi faire, où toucher et pourquoi ;
+  // l'endroit à toucher brille doucement.
+  function snkCible(sel){
+    document.querySelectorAll(".snk-cible").forEach(function(e){ e.classList.remove("snk-cible"); });
+    var e = sel && document.querySelector(sel); if (!e || e.hidden || !e.getBoundingClientRect().width) return;
+    e.classList.add("snk-cible"); setTimeout(function(){ e.classList.remove("snk-cible"); }, 9000);
+  }
+  function snkBubble(txt, sel){
+    if (snkMuet() || !$("snkP").hidden || SNK.said >= 3 || Date.now() - SNK.last < 180000) return;
+    SNK.said++; SNK.last = Date.now(); snkCible(sel);
+    var b = $("snkBub"); b.innerHTML = '<i class="snk-sus">Oh ! Un serpent susurre à votre oreille…</i><span class="snk-nu">' + esc(txt) + '<br><button type="button" class="snk-bo" data-snkopen="1">Oui, aide-moi</button><button type="button" class="snk-bn" data-snkno="1">Non merci</button></span>';
+    b.hidden = false; $("snk").classList.add("parle");
+    clearTimeout(SNK.t); SNK.t = setTimeout(function(){ b.hidden = true; $("snk").classList.remove("parle"); }, 14000);
+  }
+  function snkOpen(on){
+    $("snkBub").hidden = true; $("snk").classList.remove("parle");
+    if (on) snkPanel();
+    $("snkP").hidden = !on; $("snkB").setAttribute("aria-expanded", on ? "true" : "false");
+  }
+  function snkGo(a){
+    snkOpen(false);
+    // On referme d'abord ce qui est ouvert par-dessus.
+    LAY.stack.slice().reverse().forEach(function(id){ layClose(id); });
+    if ($("msheet") && !$("msheet").hidden && CC.comLeave) CC.comLeave();
+    ["lsheet", "msheet"].forEach(function(k){ var s = $(k); if (s) s.hidden = true; });
+    setTimeout(function(){
+      if (a === "soir") { if (query) { query = ""; $("q").value = ""; } SHOW = null; renderAll(); window.scrollTo({ top:0 }); var si = $("soirIn"); if (si) si.focus(); }
+      else if (a === "cherche") { var q = $("q"); if (q) { q.scrollIntoView({ block:"center" }); q.focus(); } }
+      else if (a === "carnet") { var c = $("ccCarnet"); if (c) c.click(); }
+      else if (a === "membres") { var m = $("ccMbr"); if (m) m.click(); }
+      else if (a === "jeux") { var mb = $("ccMoreB"); if (mb && mb.getAttribute("aria-expanded") !== "true") mb.click(); setTimeout(function(){ var z = $("ccQuiz"); if (z) z.click(); }, 60); }
+      else if (a === "xp") { var x = $("ccXp"); if (x) x.click(); }
+    }, 80);
+  }
+  $("snk").addEventListener("click", function(ev){
+    var t = ev.target;
+    if (t.closest("#snkB")) { snkOpen($("snkP").hidden); return; }
+    if (t.closest("[data-snkx]") || t.closest("[data-snkno]")) { snkOpen(false); return; }
+    if (t.closest("[data-snkopen]")) { snkOpen(true); return; }
+    var a = t.closest("[data-snka]"); if (a) { snkGo(a.dataset.snka); return; }
+    if (t.closest("[data-snktour]")) { snkOpen(false); if (CC.startGuide) CC.startGuide(); return; }
+  });
+  $("snk").addEventListener("change", function(ev){
+    if (ev.target.dataset.snkmuet) try { localStorage.setItem(SNK_KEY, ev.target.checked ? "0" : "1"); } catch (e) {}
+  });
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && !$("snkP").hidden) snkOpen(false); });
+  // Les signes qu'on est perdu.
+  ["pointerdown", "keydown", "scroll", "input"].forEach(function(k){ window.addEventListener(k, function(){ SNK.idle = Date.now(); }, { passive:true, capture:true }); });
+  $("navBack").addEventListener("click", function(){
+    var n = Date.now(); SNK.backs = SNK.backs.filter(function(x){ return n - x < 20000; }).concat(n);
+    if (SNK.backs.length >= 3) { SNK.backs = []; snkBubble("Tu tournes un peu en rond ? Le bouton « 🏠 Accueil », en bas, te ramène au début d'un seul toucher. Ou touche-moi : je te dis où tu es.", "#navHome"); }
+  });
+  setInterval(function(){
+    if (document.hidden || !$("intro").hidden) return;
+    var w = +window.__snkIdle || 45000;
+    if (Date.now() - SNK.idle > w && !SHOW && !query && !LAY.stack.some(layOpenNow)) { SNK.idle = Date.now(); snkBubble("Tu hésites ? Écris dans la grande case du haut ce dont tu as envie, comme « drôle et un peu triste » : je te trouve des films que tu n'as pas vus.", "#soirIn"); }
+    var nr = query && document.querySelector("#main > .notice") ? query : "";
+    if (nr && nr !== SNK.nores && Date.now() - SNK.idle > 2500) { SNK.nores = nr; snkBubble("Rien avec ce mot. Essaie un nom de cinéaste ou un thème ; et si tu ne connais pas le titre, le bouton « 🔎 avis de recherche » demande aux autres membres.", "[data-avopen]"); }
+  }, 1000);
+  if (window.CC) CC.snkBubble = snkBubble;
 })();
 </script>
 
