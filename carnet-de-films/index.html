@@ -3440,6 +3440,10 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   }
   var AV = { form:false, kind:"un film", texte:"", rep:"", t:"", y:"", mot:"" }, AV_T = null;
   var AV_KINDS = [["un film", "Un film"], ["une série", "Une série"], ["un épisode", "Un épisode"], ["un documentaire", "Un documentaire"], ["un dessin animé", "Un dessin animé"], ["un court métrage", "Un court métrage"], ["quelque chose", "Je ne sais pas, je ne me souviens plus"]];
+  CC.conseilA = function(u){
+    if (!CC.me) { openLogin(); return; }
+    CC.openCom(TAB); SEND = { multi:true, films:[], tos:u ? [u] : [], ami:false, mot:"", q:"", done:"", dem:u || "" }; renderCom(); $("msheet").scrollTop = 0;
+  };
   CC.openAvis = function(){ if (!CC.me) { openLogin(); return; } AV.form = true; CC.openCom("avis"); };
   function avisSugg(){
     var r = CC.findByClues ? CC.findByClues(AV.texte) : [];
@@ -3599,14 +3603,20 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     var P = CC.profils, ids = Object.keys(P).filter(function(u){ return u !== CC.uid && P[u] && P[u].pseudo && !isBlocked(u); })
       .sort(function(a, b){ return String(P[a].pseudo).localeCompare(String(P[b].pseudo), "fr"); });
     var nf = SEND.films.length, nt = SEND.tos.length;
-    return '<h3>Conseiller des films</h3>' + (SEND.done ? '<p class="sh-note ok">' + esc(SEND.done) + '</p>' : "") +
+    // Mes films les mieux notés, à ajouter d'un toucher (surtout quand on répond à une demande de conseil).
+    var myR = (CC.me && CC.me.rep) || {}, have0 = SEND.films.map(function(f){ return f.k; });
+    var top = Object.keys(myR).filter(function(id){ return myR[id] && myR[id].note10 && have0.indexOf(id) < 0 && CC.filmInfo && CC.filmInfo(id); })
+      .sort(function(a, b){ return myR[b].note10 - myR[a].note10; }).slice(0, SEND.dem ? 10 : 6);
+    var topHtml = top.length && nf < MF_MAX ? '<div class="mh">⭐ Mes films les mieux notés</div><div class="mlist" role="group" aria-label="Mes films les mieux notés">' + top.map(function(id){ var fi = CC.filmInfo(id);
+      return '<button type="button" class="mfilm" data-mfadd="' + esc(id) + '"><span>' + esc(fi.t) + (fi.y ? ' <small>' + esc(fi.y) + '</small>' : "") + ' <small>★ ' + esc(String(myR[id].note10).replace(".", ",")) + '</small></span><b>＋</b></button>'; }).join("") + '</div>' : "";
+    return '<h3>Conseiller des films</h3>' + (SEND.dem && !SEND.done ? '<p class="sh-note">🙋 ' + esc(pseudoOf(SEND.dem)) + ' cherche un conseil. Choisis dans tes films les mieux notés, ou cherche un titre, puis envoie.</p>' : "") + (SEND.done ? '<p class="sh-note ok">' + esc(SEND.done) + '</p>' : "") +
       '<div class="mh">À qui ?</div>' + (ids.length ? '<div class="mlist" role="group" aria-label="Membres du Ciné-club">' + pickRows(ids) + '</div>' : '<p class="sh-note">Pas encore d\'autre membre.</p>') +
       '<div class="plf-b"><button type="button" class="chip mfami" data-mfami="1" aria-pressed="' + !!SEND.ami + '">' + (SEND.ami ? "✓ " : "") + '📲 Par SMS, WhatsApp, Instagram…</button></div>' +
       (SEND.ami ? '<p class="sh-note">Pour un ami qui n\'est pas dans le Ciné-club, ou pour prévenir quelqu\'un autrement : un message prêt à envoyer, avec les films et où les regarder.</p>' : "") +
       '<div class="mh">Quels films ?</div>' +
       (nf ? '<div class="mfchips">' + SEND.films.map(function(f){ return '<span class="mfchip"><span>' + esc(f.t) + (f.y ? ' <small>' + esc(f.y) + '</small>' : "") + '</span><button type="button" data-mfdel="' + esc(f.k) + '" aria-label="Retirer ' + esc(f.t) + '">✕</button></span>'; }).join("") + '</div>' : "") +
       '<label class="ccl"><span>' + (nf ? "Ajouter un autre film" : "Chercher un film") + '</span><input id="ccMfQ" class="ccin" type="search" autocomplete="off" maxlength="80" placeholder="Le titre, ou le cinéaste" value="' + esc(SEND.q || "") + '"></label>' +
-      '<div id="ccMfRes">' + mfResults() + '</div>' +
+      '<div id="ccMfRes">' + mfResults() + '</div>' + topHtml +
       '<label class="ccl"><span>Un mot (facultatif)</span><textarea id="ccSendTxt" class="ccin" maxlength="200" rows="3" placeholder="Pourquoi ces films ? 200 caractères au plus">' + esc(SEND.mot || "") + '</textarea></label>' +
       (nf ? pfToggleHtml() : "") +
       '<div class="plf-b">' + (nt ? '<button type="button" class="plf-ok" id="ccMultiGo"' + (nf ? "" : " disabled") + '>' + (nt > 1 ? "Envoyer à " + nt + " personnes" : "Envoyer à " + esc(pseudoOf(SEND.tos[0]))) + '</button>' : "") +
@@ -3903,7 +3913,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     return '<div class="chat-m' + (mine ? " mine" : "") + '" data-cid="' + esc(m.id) + '">' +
       (mine ? "" : '<b class="chat-n">' + esc(pseudoOf(m.uid)) + '</b>') +
       '<div class="chat-t">' + esc(m.texte) + '</div>' +
-      (!m.dm && !mine && CHAT_DEM.test(m.texte || "") ? '<button type="button" class="chip chat-rep" data-chatrep="' + esc(m.uid) + '">💡 Lui conseiller un film</button>' : "") +
+      (!mine && CHAT_DEM.test(m.texte || "") ? '<button type="button" class="chip chat-rep" data-chatrep="' + esc(m.uid) + '">💡 Lui conseiller des films</button>' : "") +
       (dev ? chatDevHtml(m, mine) : "") + (duel ? chatDuelHtml(m, mine) : "") +
       (m.titre && !dev && !duel ? '<button type="button" class="chat-f" data-mfilm="' + esc(m.titre) + '" aria-label="Voir le film ' + esc(m.titre) + '">🎬 ' + esc(m.titre) + (m.annee ? ' <small>' + esc(m.annee) + '</small>' : "") + '</button>' : "") +
       '<span class="chat-s"><small>' + esc(chatHM(m.ajout)) + (m.dm && mine && m.lu ? " · lu" : "") + '</small>' + flagBtn(m.dm ? "prive" : "chat", m.id, m.uid, m.texte) +
@@ -3944,7 +3954,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     b.innerHTML = CHAT_FILM
       ? '<span class="mfchip"><span>🎬 ' + esc(CHAT_FILM.t) + (CHAT_FILM.y ? ' <small>' + esc(CHAT_FILM.y) + '</small>' : "") + '</span><button type="button" data-chatfilmx="1" aria-label="Ne plus citer ce film">✕</button></span>'
       : '<button type="button" class="chip" data-chatfilm="1" aria-pressed="' + !!CHAT_FIND + '">🎬 Parler d\'un film</button>' +
-        (CHAT_DM ? '<button type="button" class="chip" data-chatduel="1">⚔️ Duel « Devine le film »</button>' : '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button><button type="button" class="chip" data-chatdev="1">🎬 Devinette</button>');
+        (CHAT_DM ? '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button><button type="button" class="chip" data-chatduel="1">⚔️ Duel « Devine le film »</button>' : '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button><button type="button" class="chip" data-chatdev="1">🎬 Devinette</button>');
     var r = $("chatRes"); if (r && CHAT_FIND) r.innerHTML = chatResHtml();
     chatRepin(pin);
   }
@@ -4037,14 +4047,10 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       if (!CHAT_DEM.test(td.value)) td.value = CHAT_DEM_TXT + String(td.value || "").replace(/^\s+/, "");
       td.focus({ preventScroll:true }); try { td.setSelectionRange(td.value.length, td.value.length); } catch (e) {} chatGrow(); return;
     }
+    // 17 décembre (idée 69) : répondre à une demande de conseil ouvre « Conseiller des films », la personne déjà choisie,
+    // avec mes films les mieux notés à portée de main et la recherche pour en trouver d'autres ; on peut en envoyer plusieurs.
     var rp = t.closest("[data-chatrep]");
-    if (rp) {
-      var tr = $("chatTxt"); if (!tr) return;
-      var at = "@" + pseudoOf(rp.dataset.chatrep) + " ";
-      if (tr.value.indexOf(at) !== 0) tr.value = at + "je te conseille ";
-      CHAT_FILM = null; CHAT_FIND = true; chatToolsPaint(); chatGrow();
-      var qr = $("chatQ"); if (qr) qr.focus(); return;
-    }
+    if (rp && CC.conseilA) { chatHide(); CC.conseilA(rp.dataset.chatrep); return; }
     if (t.closest("[data-chatfilm]")) { CHAT_FIND = !CHAT_FIND; chatToolsPaint(); if (CHAT_FIND) { var q = $("chatQ"); if (q) q.focus(); } return; }
     if (t.closest("[data-chatfilmx]")) { CHAT_FILM = null; chatToolsPaint(); return; }
     var pk = t.closest("[data-chatpick]");

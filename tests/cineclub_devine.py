@@ -64,9 +64,16 @@ def run():
         p.locator("[data-duelx]").click()
         p.evaluate("__fixturePut('prives','du2',{from:'test-autre',to:CC.uid,texte:'⚔️ défi',ajout:new Date().toISOString(),lu:false,film:'duel:123456',titre:'3',annee:''})")
         p.locator('[data-duelplay="123456|test-autre|3"]').wait_for()
+        # 17 décembre (idée 69) : une demande de conseil en message privé porte « Lui conseiller des films », qui ouvre
+        # « Conseiller des films » avec la personne choisie et mes films les mieux notés.
+        p.evaluate("__fixturePut('prives','dm3',{from:'test-autre',to:CC.uid,texte:'🙋 Je cherche un conseil : un film doux',ajout:new Date().toISOString(),lu:false,film:'',titre:'',annee:''})")
+        p.locator('#chatList [data-chatrep="test-autre"]').click()
+        p.locator("#msheet .mlist[aria-label='Mes films les mieux notés'] [data-mfadd]").first.click()
+        p.locator("#msheet .mfchip").first.wait_for()
+        assert p.locator("#ccMultiGo").is_enabled() and "Camille" in p.locator("#ccMultiGo").inner_text()
         assert not errors and not unexpected, (errors, unexpected)
         browser.close()
-    print("Devine le film : seul, score, devinette dans le chat, duel à deux : OK")
+    print("Devine le film : seul, score, devinette dans le chat, duel à deux, demande de conseil : OK")
 
 
 if __name__ == "__main__":
