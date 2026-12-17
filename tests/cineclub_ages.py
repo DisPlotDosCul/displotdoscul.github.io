@@ -29,17 +29,23 @@ def validate_data():
     assert "Powered by DoesTheDogDie.com" in ddtd["note"]
     for fid, x in ddtd["films"].items():
         assert isinstance(x["i"], int) and set(x["pa"]) <= SUJETS and all(v in (1, 2, 3) for v in x["pa"].values()), fid
+    # Does the Dog Die ne compte pas dans l'âge : seulement dans les signalements.
+    html = (ROOT / "carnet-de-films/index.html").read_text()
+    assert "var pa = paOf(f), ks = Object.keys(pa).filter" in html and "function sensHit(f){ var pa = paOf(f, true);" in html
     # Les sujets de Does the Dog Die tombent dans le bon sujet du Ciné-club.
-    cas = {"Does someone die by suicide?": "suicide", "Does a dog die": "mort", "Is someone kidnapped": "danger",
-           "Is there self harm": "automut", "Are there jump scares": "peur", "Is someone raped": "sexuel",
-           "Is there a child abused": "famille", "Are there flashing lights or images": "sensoriel", "Is there blood/gore": "violence",
-           "Is there an eating disorder": "tca", "Does someone overdose": "drogue", "Is there hate speech": "discri"}
+    cas = {"Is there suicide?": "suicide", "Does the dog die?": "mort", "Is someone kidnapped?": "danger",
+           "Does someone self harm?": "automut", "Are there jump scares?": "peur", "Is someone sexually assaulted?": "sexuel",
+           "Is a child abused?": "famille", "Are there flashing lights or images?": "sensoriel", "Is there blood/gore?": "violence",
+           "Does someone have an eating disorder?": "tca", "Does someone use drugs?": "drogue", "Does someone speak hate speech?": "discri",
+           "Are animals abused?": "violence", "Does someone vomit?": None, "Are there flashbacks?": None, "Is there a baby crying?": None}
     for nom, k in cas.items():
         assert recuperer.sujet_de(nom) == k, (nom, recuperer.sujet_de(nom))
-    stats = [{"topicName": "Does a dog die", "yesSum": 9, "noSum": 1, "severity": None},
-             {"topicName": "Is there blood/gore", "yesSum": 4, "noSum": 0, "severity": {"counts": [0, 1, 6]}},
-             {"topicName": "Is someone kidnapped", "yesSum": 1, "noSum": 5, "severity": None}]
-    assert recuperer.traduire(stats) == {"mort": 2, "violence": 3}
+    stats = [{"topicName": "Does the dog die?", "yesSum": 9, "noSum": 1},
+             {"topicName": "Is there blood/gore?", "yesSum": 4, "noSum": 3},
+             {"topicName": "Is someone kidnapped?", "yesSum": 2, "noSum": 0},
+             {"topicName": "Is there suicide?", "yesSum": 1, "noSum": 5}]
+    assert recuperer.traduire(stats) == {"mort": 1}
+    assert [x[0] for x in recuperer.brut(stats)] == ["Does the dog die?", "Is there blood/gore?", "Is someone kidnapped?", "Is there suicide?"]
     with tempfile.TemporaryDirectory() as folder:
         source = (ROOT / "carnet-de-films/index.html").read_text()
         for number, script in enumerate(re.findall(r"<script\b[^>]*>([\s\S]*?)</script>", source)):

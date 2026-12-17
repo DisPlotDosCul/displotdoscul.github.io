@@ -23,27 +23,31 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SORTIE = ROOT / "carnet-de-films/ddtd.json"
+BRUT = ROOT / "outils-ddtd/brut.json"
 DDTD = "https://www.doesthedogdie.com/api/v3"
 TMDB = "https://api.themoviedb.org/3"
 PAUSE = 2.1  # secondes entre deux requêtes Does the Dog Die : moins de 30 par minute
 BUDGET = int(os.environ.get("DDTD_BUDGET", "4500"))  # requêtes par passage, sous les 5 000 du mois
 RECHERCHE_ABSENTS = 90  # jours
 
-# Sujets Does the Dog Die → sujets du Ciné-club. Le premier motif qui correspond l'emporte.
+# Sujets Does the Dog Die → sujets du Ciné-club, d'après leur liste publique (doesthedogdie.com/triggers).
+# Seuls les sujets de la grille sont gardés : vomi, cris, araignées sans danger… sont ignorés.
+# Le premier motif qui correspond l'emporte.
 SUJETS = [
-    ("suicide", r"suicid"),
-    ("automut", r"self[- ]?harm|self[- ]?injur|cutting"),
-    ("tca", r"eating disorder|anorexi|bulimi|purging"),
-    ("sexuel", r"rape|sexual(ly)? (assault|abus)|incest|molest|pedophil|groom|non-?consensual"),
-    ("famille", r"domestic|child abuse|abuse|abusive|spous"),
-    ("drogue", r"drug|overdose|alcohol|addict|drunk|substance"),
-    ("discri", r"hate speech|racis|homophob|transphob|misgender|antisemit|slur|ableis|sexis|islamophob"),
-    ("sensoriel", r"flash|strobe|shaky|seizure|epilep|photosensitiv"),
-    ("danger", r"kidnap|abduct|home invasion|stalk|hostage|disaster|earthquake|tsunami|crash|drown|\bwar\b|terroris|shooting|bomb|peril|trapped|buried alive"),
-    ("violence", r"blood|gore|tortur|amputat|stab|shot|\bgun|eye|teeth|bone|decapitat|body horror|violen|beat|murder|kill|crush|finger|toe|burn"),
-    ("mort", r"\bdies\b|\bdie\b|death|dead|grie|funeral|corpse|terminal|cancer"),
-    ("peur", r"jump ?scare|clown|ghost|demon|possess|monster|creep|spider|haunt|zombie|doll|scar(y|e)|horror|insect|snake|\bbugs?\b|dark|claustro|needle|vomit|mask"),
+    ("suicide", r"suicide"),
+    ("automut", r"self[- ]?harm"),
+    ("tca", r"eating disorder|body dysmorphia"),
+    ("sexuel", r"sexually assault|sexual coercion|dubious consent|minor is sexualized|\brape|human trafficking|incest|bestiality"),
+    ("famille", r"abusive parent|child abuse|child (is )?abused|teacher abuses|abused with a belt|corporal punishment|domestic violence|emotional or verbal abuse|elder abuse|gaslight|woman is brutalized"),
+    ("drogue", r"alcohol abuse|use[sd]? drugs|drug use|addiction|bad trip|drugged"),
+    ("discri", r"hate speech|n-word|antisemit|homophobic slur|transphob|misgender|r-slur|blackface|islamophob|slavery|nazis|swastika|racism|persecuted for (their )?religion|ableist"),
+    ("sensoriel", r"flashing lights|shaky cam"),
+    ("danger", r"kidnap|abduct|home invasion|stalked|child gets lost|abandoned by a parent|tsunami|building collapse|car crash|plane crash|hit by a (car|train)|drown|held under water|buried alive|apocalypse|\bwar\b|mass casualties|nuclear explosion|9/11|genocide|robbed or mugged|restrained"),
+    ("violence", r"blood/gore|gun violence|stabbed|torture|amputation|finger/toe|eye mutilation|decapitation|heads get squashed|throat (is )?mutilated|strangled|hanging|teeth (are )?damaged|executed|is eaten|cannibal|burned alive|crushed to death|harmed by acid|breaks a bone|dislocat|beaten up|slapped|police brutality|animal attacks|genital trauma|hands (are )?damaged|surgery on themselves|body horror|animals? (are |is )?abused|rabbits (are )?harmed|animal fighting|animal (is )?hit by"),
+    ("mort", r"dog die|cat die|horse die|pet die|dragon die|animal die|kid die|character die|elderly person die|someone die|family member die|parent die|corpse|funeral|cemetery|pregnant person die|stillborn|miscarr|terminally ill|sacrifices themsel|kills a loved one|person die"),
+    ("peur", r"jump scare|clown|dolls|puppet|mannequin|ghost|demon|hell\b|zombie|possessed|speaks backwards|spider|snake|shark|crocodile|alligator|cockroach|trypophob|claustrophob|facial distortion|watched without knowing"),
 ]
+SEUIL_OUI, RAPPORT = 3, 2  # au moins 3 « oui », et deux fois plus que de « non »
 MOTIFS = [(k, re.compile(m, re.I)) for k, m in SUJETS]
 
 
@@ -58,32 +62,27 @@ def sujet_de(nom):
     return None
 
 
-def niveau(severite):
-    """Intensité 1 à 3 d'après les votes de sévérité, 2 (montré) quand il n'y en a pas."""
-    try:
-        comptes = list(severite.get("counts") or [])
-        if not comptes or sum(comptes) <= 0:
-            return 2
-        i = max(range(len(comptes)), key=lambda j: comptes[j])
-        n = len(comptes)
-        return 1 + round(2 * i / (n - 1)) if n > 1 else 2
-    except (AttributeError, TypeError, ValueError):
-        return 2
-
-
 def traduire(stats):
-    """topicItemStats → {sujet: intensité} ; un sujet compte quand les « oui » dépassent les « non »."""
+    """topicItemStats → {sujet: 1}. Does the Dog Die dit si un sujet est là, pas comment il est montré :
+    ses sujets servent aux signalements, pas au calcul de l'âge (docs/AGES.md)."""
     pa = {}
     for st in stats or []:
         oui, non = st.get("yesSum") or 0, st.get("noSum") or 0
-        if oui <= non:
+        if oui < SEUIL_OUI or oui < RAPPORT * non:
             continue
-        k = sujet_de(st.get("topicName"))
-        if not k:
-            continue
-        n = niveau(st.get("severity")) if isinstance(st.get("severity"), dict) else 2
-        pa[k] = max(pa.get(k, 0), n)
+        k = sujet_de(st.get("topicName") or st.get("name"))
+        if k:
+            pa[k] = 1
     return dict(sorted(pa.items()))
+
+
+def brut(stats):
+    """Votes bruts gardés à part (outils-ddtd/brut.json) pour recalibrer sans nouvelle requête."""
+    out = []
+    for st in stats or []:
+        if (st.get("yesSum") or 0) > 0:
+            out.append([st.get("topicName") or st.get("name"), st.get("yesSum") or 0, st.get("noSum") or 0, st.get("severity")])
+    return out
 
 
 def norm(s):
@@ -179,6 +178,7 @@ def main():
     cle_tmdb = re.search(r'TMDB_KEY = "([0-9a-f]+)"', html).group(1)
     ancien = json.loads(SORTIE.read_text(encoding="utf-8")) if SORTIE.exists() else {}
     donnees = {"films": dict(ancien.get("films", {})), "absents": dict(ancien.get("absents", {}))}
+    bruts = json.loads(BRUT.read_text(encoding="utf-8")) if BRUT.exists() else {}
     auj = dt.date.today()
     client = Client(cle, cle_tmdb)
     films = films_du_catalogue()
@@ -199,6 +199,7 @@ def main():
                 continue
             donnees["absents"].pop(fid, None)
             donnees["films"][fid] = {"i": item, "pa": traduire(detail.get("topicItemStats"))}
+            bruts[fid] = brut(detail.get("topicItemStats"))
             faits += 1
     except BudgetAtteint:
         print(f"Budget de {BUDGET} requêtes atteint : la suite au prochain passage.")
@@ -211,6 +212,7 @@ def main():
     if sortie["films"] != ancien.get("films") or sortie["absents"] != ancien.get("absents", {}):
         sortie["maj"] = auj.isoformat()
     SORTIE.write_text(json.dumps(sortie, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    BRUT.write_text(json.dumps(dict(sorted(bruts.items())), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{faits} films mis à jour, {len(sortie['films'])} au total, {client.appels} requêtes Does the Dog Die.")
     return 0
 
