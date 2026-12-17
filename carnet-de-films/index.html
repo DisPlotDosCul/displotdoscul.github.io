@@ -1115,6 +1115,13 @@ html.aff-calme .nt-btn{box-shadow:none;}
 .fiche-av.mien summary{color:var(--k-s-6B3A0E);font-weight:700;text-decoration-style:solid;}
 .fiche-av .ag-src,.fiche-av .ddtd{font-size:11.5px;color:var(--muted);margin:4px 0;}
 .fiche-av .ddtd a{color:inherit;}
+/* 17 décembre : répercussions à l'âge adulte, ce que dit la recherche, Espoir */
+.fiche-av .rp{border-left:3px solid var(--k-s-6B3A0E);padding-left:8px;}
+.fiche-av .rech{margin:6px 0;}
+.fiche-av .rech summary{text-decoration-style:dotted;}
+.fiche-av .rech p{font-size:11.5px;}
+.fiche-av .rech a{color:inherit;}
+.espoir{white-space:nowrap;font-weight:700;color:var(--fini);}
 .aa-sens{display:grid;gap:5px;}
 .xtra{margin-top:5px;}
 html.aff-grand .fiche-av,html.aff-grand .fiche-themes{font-size:14px;}
@@ -5385,7 +5392,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     // 8 décembre (note 44) : le cinéaste, chaque pays et chaque compositeur se touchent pour voir leurs autres films.
     function qgo(x, what){ return '<button type="button" class="qgo" data-qgo="' + esc(x) + '" title="' + esc(what + " " + x) + '">' + esc(x) + '</button>'; }
     var meta = [f.y ? esc(f.y) : "", f.d ? String(f.d).split(/\s*,\s*/).map(function(x){ return qgo(x, "Les films de"); }).join(", ") : "",
-      f.c ? String(f.c).split(/\s*,\s*/).filter(Boolean).map(function(x){ return qgo(x, "Les films du pays :"); }).join(", ") : "", esc(dureeTexte(f)), ageMeta(f)].filter(function(x){ return x; });
+      f.c ? String(f.c).split(/\s*,\s*/).filter(Boolean).map(function(x){ return qgo(x, "Les films du pays :"); }).join(", ") : "", esc(dureeTexte(f)), ageMeta(f), espoirMeta(f)].filter(function(x){ return x; });
     var mus = COMPO[f.id] && COMPO[f.id].length ? '<div class="mus">♪ Musique : ' + (function(L){ return L.length > 1 ? L.slice(0, -1).join(", ") + " et " + L[L.length - 1] : L.join(""); })(COMPO[f.id].map(function(x){ return qgo(x, "Les musiques de"); })) + '</div>' : "";
     var courant = MV_INFO[f.mv] ? '<button type="button" class="mvb" data-mv="' + esc(f.mv) + '" title="Voir les films de ce mouvement">' + esc(MV_INFO[f.mv].label) + '</button>' : "";
     var cmp = f.sid && (SEC_AUTO[f.sid] === "classement"), mk = f.sid + "|" + f.id, mo = true; // 21 nov : tout est affiché directement, plus de « plus… ».
@@ -5462,15 +5469,57 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   }
   function ageTxt(a){ return a.c ? "dès " + a.c + " ans" : "tous âges"; }
   function ageMeta(f){ var a = ageOf(f); return a ? '<span class="ag" title="Âge conseillé par le Ciné-club">' + esc(ageTxt(a)) + '</span>' : ""; }
+  // 17 décembre : ce que dit la recherche, sujet par sujet (docs/AGES.md). Les fiches citent ces clés dans « rech ».
+  // Chaque note dit honnêtement quand les études directes manquent.
+  var RECH = {
+    peurs: ["Peurs d'enfance", "Un quart des étudiants interrogés gardaient une anxiété liée à un film vu enfant ou ado (Harrison et Cantor, 1999) ; dans une autre enquête, 39 % disaient que les effets avaient duré des années (Erickson et Harrison, 2016). Les petits sont surtout effrayés par les transformations et les monstres.",
+      [["Harrison et Cantor 1999", "https://doi.org/10.1207/s1532785xmep0102_1"], ["Université du Michigan 2016", "https://record.umich.edu/?p=41251"]]],
+    romance: ["Modèles amoureux", "Aucune étude ne montre qu'un conte ou un Disney fasse attendre le prince charmant à l'âge adulte : les liens mesurés entre films romantiques et croyances amoureuses sont faibles. En revanche, après des films où l'homme insistant finit récompensé, des femmes acceptaient davantage les idées reçues sur le harcèlement (Lippman, 2015), et l'idée que l'amour excuse le contrôle va avec plus de violences dans le couple chez les ados.",
+      [["Lippman 2015", "https://www.medicaldaily.com/romantic-comedies-stalker-healthy-relationship-love-actually-372106"], ["Hefner et Wilson 2013", "https://hefner.faculty.ucdavis.edu/wp-content/uploads/sites/470/2017/08/Hefner-Wilson-Comm-Monographs-2013.pdf"], ["Martín-Salvador et al. 2021", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8156746/"]]],
+    princesses: ["Princesses", "Chez 198 enfants de maternelle, plus de princesses Disney allait avec des jeux plus stéréotypés un an après (Coyne, 2016). Cinq ans plus tard, aucun effet négatif durable : ces filles avaient plutôt des idées plus égalitaires (Coyne, 2021). Les études directes à l'âge adulte manquent.",
+      [["Coyne et al. 2016", "https://www.sciencedaily.com/releases/2016/06/160620141309.htm"], ["Coyne et al. 2021", "https://www.psypost.org/longitudinal-study-suggests-disney-princess-culture-has-a-positive-impact-on-young-childrens-gender-development/"]]],
+    deuil: ["Mort et deuil", "Les trois quarts des grands dessins animés montrent une mort. Ils peuvent aider à en parler, surtout si un adulte répond aux questions plutôt que « c'est un film ». Aucune étude ne mesure l'effet à l'âge adulte de deuils répétés à l'écran : on ne sait pas.",
+      [["Étude sur 49 films d'animation", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8184023"], ["Cheung et al. 2022", "https://pubmed.ncbi.nlm.nih.gov/34629703/"]]],
+    maltraitance: ["Maltraitance banalisée", "Aucune étude ne suit l'effet à long terme d'une maltraitance montrée comme normale dans un dessin animé. Ce qui est établi : un enfant apprend des modèles qu'il voit récompensés, et un adulte qui en parle avec lui change la façon dont il le comprend.",
+      []],
+    suicide: ["Suicide", "Après le suicide d'une célébrité dans les médias, les suicides augmentent d'environ 13 %, et de 30 % avec la même méthode (Niederkrotenthaler, 2020). Après la série 13 Reasons Why, +29 % chez les 10–17 ans le mois suivant (Bridge, 2020). À l'inverse, une histoire où le personnage traverse la crise et s'en sort protège : c'est l'effet Papageno.",
+      [["Niederkrotenthaler et al. 2020", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7190013"], ["Bridge et al. 2020", "https://www.nimh.nih.gov/news/science-news/2019/release-of-13-reasons-why-associated-with-increase-in-youth-suicide-rates"], ["OMS 2019", "https://www.who.int/publications-detail/preventing-suicide-a-resource-for-filmmakers-and-others-working-on-stage-and-screen"]]],
+    automut: ["Automutilation", "Les images d'automutilation peuvent banaliser le geste ou le déclencher chez les jeunes qui en souffrent ; elles peuvent aussi aider à se sentir moins seul. Les études sont surtout faites sur les réseaux sociaux, pas sur les films.",
+      [["Marchant et al. 2021", "https://www.jmir.org/2021/3/e18048/"]]],
+    tca: ["Troubles alimentaires", "Une méta-analyse de 77 études relie l'exposition aux corps très minces à plus d'insatisfaction corporelle et de comportements alimentaires à risque (Grabe, 2008). Pour les personnes concernées, les chiffres de poids ou de calories montrés à l'écran sont le plus dangereux (association Beat).",
+      [["Grabe, Ward et Hyde 2008", "https://pubmed.ncbi.nlm.nih.gov/18444705/"], ["Beat", "https://beateatingdisorders.org.uk/news/beat-news/to-the-bone-statement"]]],
+    sexuel: ["Violences sexuelles", "Des films où la victime finit par « consentir » augmentaient chez des hommes l'acceptation de la violence envers les femmes (Malamuth et Check, 1981). Pour une personne qui a vécu des violences, ces scènes peuvent raviver des souvenirs : savoir à l'avance aide à choisir.",
+      []],
+    trauma: ["Traumatisme", "Même chez des adultes en bonne santé, des scènes très dures provoquent des souvenirs envahissants pendant plusieurs jours (revue de 74 études, James, 2016). Les personnes qui ont vécu un traumatisme y sont plus sensibles.",
+      [["James et al. 2016", "https://discovery.ucl.ac.uk/1508557/1/James%20et%20al.%20Trauma%20film%20review%202016.pdf"]]],
+    drogue: ["Alcool, tabac, drogues", "C'est l'effet le mieux établi : voir fumer au cinéma fait commencer à fumer les ados (2,7 fois plus chez les plus exposés, Dalton, 2003 ; lien jugé causal par les autorités de santé américaines en 2012). Voir boire va avec plus de soûleries chez les ados de six pays d'Europe (Hanewinkel, 2012).",
+      [["Dalton et al. 2003", "https://pubmed.ncbi.nlm.nih.gov/12892958/"], ["Hanewinkel et al. 2012", "https://pubmed.ncbi.nlm.nih.gov/22392174/"]]],
+    stigmate: ["Santé mentale", "Un film qui associe trouble psychique et violence augmente les préjugés : après Joker, le rejet des personnes malades montait (Scarf, 2020). Un film qui montre la personne avant la maladie les réduit.",
+      [["Scarf et al. 2020", "https://pubmed.ncbi.nlm.nih.gov/32329769/"], ["Sznajder et al. 2022", "https://doaj.org/article/6d85f825a4b24e7cbda2f95075433fc7"]]],
+    psychiatrie: ["Hôpital psychiatrique", "Après avoir vu des scènes d'électrochocs au cinéma, un tiers d'étudiants en médecine soutenaient moins ce soin, qui est aujourd'hui fait sous anesthésie (Walter, 2002). Ces films montrent souvent une psychiatrie d'avant les années 1980.",
+      [["Psychiatric Times", "https://www.psychiatrictimes.com/view/about-have-ect-fine-dont-watch-it-movies-sorry-portrayal-ect-film"]]]
+  };
+  function espoirMeta(f){ return f && f.espoir ? '<span class="espoir" title="' + esc(f.espoir) + '">Espoir</span>' : ""; }
+  function rechBlock(f){
+    var ks = Array.isArray(f.rech) ? f.rech.filter(function(k){ return RECH[k]; }) : [];
+    if (!ks.length) return "";
+    return '<details class="rech"><summary>Ce que dit la recherche</summary>' + ks.map(function(k){
+      var r = RECH[k];
+      return '<p><b>' + esc(r[0]) + '.</b> ' + esc(r[1]) + (r[2].length ? ' <span class="ag-src">(' + r[2].map(function(x){ return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join(", ") + ')</span>' : "") + '</p>';
+    }).join("") + '</details>';
+  }
   function sensHit(f){ var pa = paOf(f, true); return Object.keys(pa).some(function(k){ return !!SENS.s[k]; }); }
   function avBlock(f){
     var a = ageOf(f), pa = paOf(f, true), ks = Object.keys(pa).sort(function(x, y){ return AGE_IDX[x] - AGE_IDX[y]; });
-    if (!a && !ks.length) return "";
+    if (!a && !ks.length && !f.rp && !f.espoir && !(f.rech && f.rech.length)) return "";
     var mien = sensHit(f), d = DDTD[f.id];
     return '<details class="fiche-av' + (mien ? " mien" : "") + '"><summary>' + (mien ? "⚠️ Contient un de tes sujets sensibles" : "Âge et contenus sensibles") + '</summary>' +
       (a ? '<p>Âge conseillé : ' + esc(ageTxt(a)) + ' · personne sensible : dès ' + a.s + ' ans</p>' : "") +
       (ks.length ? '<p>' + ks.map(function(k){ var g = AGE_G[AGE_IDX[k]]; return esc(g[1]) + (g[2] && pa[k] > 0 ? " (" + AGE_NIV[pa[k]] + ")" : ""); }).join(" · ") + '</p>' : "") +
-      '<p class="ag-src">' + (a && a.sur ? "Estimation vérifiée" + (a.src ? " : " + esc(a.src) : "") : "Estimation provisoire, à vérifier") + '</p>' +
+      (f.rp && f.rp.t ? '<p class="rp">' + (f.rp.k === "revoir" ? "À revoir en grandissant : " : "Peut peser à l'âge adulte : ") + esc(f.rp.t) + '</p>' : "") +
+      (f.espoir ? '<p class="rp">Espoir : ' + esc(f.espoir) + '</p>' : "") +
+      rechBlock(f) +
+      (a ? '<p class="ag-src">' + (a.sur ? "Estimation vérifiée" + (a.src ? " : " + esc(a.src) : "") : "Estimation provisoire, à vérifier") + '</p>' : "") +
       (d && d.i ? '<p class="ddtd">Powered by <a href="https://www.doesthedogdie.com/media/' + encodeURIComponent(d.i) + '" target="_blank" rel="noopener">DoesTheDogDie.com</a></p>' : "") +
       '</details>';
   }
@@ -11494,7 +11543,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         if (x.auto === "liste" && (!x.titre || x.titre === "Ma liste")) x.titre = "Ma liste à voir";
         x.films = (x.films || []).map(function(f, i){
           var fi = FICHE[f.id] || {};
-          return Object.assign({}, f, { sid:d.id, _i:i, p:f.p || fi.p || "", e:fi.e || 0, k:fi.k || [], w:fi.w || "", m:fi.m || 0, c:fi.c || f.c || "", mv:fi.mv || "", duree:fi.duree || f.duree || 0, duree_episode:!!fi.duree_episode, av:fi.av || [], th:fi.th || [], fiab:fi.fiab || "", age:fi.age || null, pa:fi.pa || null });
+          return Object.assign({}, f, { sid:d.id, _i:i, p:f.p || fi.p || "", e:fi.e || 0, k:fi.k || [], w:fi.w || "", m:fi.m || 0, c:fi.c || f.c || "", mv:fi.mv || "", duree:fi.duree || f.duree || 0, duree_episode:!!fi.duree_episode, av:fi.av || [], th:fi.th || [], fiab:fi.fiab || "", age:fi.age || null, pa:fi.pa || null, rp:fi.rp || null, rech:fi.rech || null, espoir:fi.espoir || "" });
         });
         return x;
       })

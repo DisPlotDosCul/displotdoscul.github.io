@@ -25,6 +25,19 @@ def validate_data():
             a = fiche["age"]
             assert 0 <= a["c"] <= 25 and a["s"] in AGES and a["s"] > a["c"] and a.get("src"), fid
     assert comp["fiches"]["les-trois-brigands-2007"]["age"] == {**comp["fiches"]["les-trois-brigands-2007"]["age"], "c": 6, "s": 9}
+    # 17 décembre : répercussions à l'âge adulte, « Ce que dit la recherche », Espoir.
+    html = (ROOT / "carnet-de-films/index.html").read_text()
+    rech = set(re.findall(r"^    (\w+): \[\"", html.split("var RECH = {", 1)[1].split("\n  };", 1)[0], re.M))
+    assert {"peurs", "romance", "princesses", "deuil", "suicide", "tca", "drogue", "stigmate"} <= rech, rech
+    for fid, fiche in comp["fiches"].items():
+        if "rp" in fiche:
+            assert fiche["rp"]["k"] in ("peser", "revoir") and len(fiche["rp"]["t"]) > 20, fid
+        if "rech" in fiche:
+            assert fiche["rech"] and set(fiche["rech"]) <= rech and len(set(fiche["rech"])) == len(fiche["rech"]), fid
+        if "espoir" in fiche:
+            assert isinstance(fiche["espoir"], str) and len(fiche["espoir"]) > 20, fid
+    assert comp["fiches"]["pinocchio-1940"]["rp"]["k"] == "peser" and "peurs" in comp["fiches"]["pinocchio-1940"]["rech"]
+    assert comp["fiches"]["vice-versa-2015"]["espoir"]
     ddtd = json.loads((ROOT / "carnet-de-films/ddtd.json").read_text())
     assert "Powered by DoesTheDogDie.com" in ddtd["note"]
     for fid, x in ddtd["films"].items():
@@ -90,6 +103,23 @@ def browser_checks():
         texte = details.inner_text()
         assert "personne sensible : dès 9 ans" in texte and "Dangers réalistes (montré)" in texte and "Estimation vérifiée" in texte, texte
 
+        # 17 décembre : « Peut peser à l'âge adulte », « Ce que dit la recherche » et l'étiquette Espoir.
+        def fiche(titre):
+            page.locator("#q").fill(titre)
+            page.wait_for_timeout(400)
+            r = page.locator("#main .film:not(.lz)").filter(has_text=titre).first
+            r.wait_for()
+            return r
+
+        row = fiche("Pinocchio")
+        row.locator(".fiche-av > summary").click()
+        texte = row.locator(".fiche-av").inner_text()
+        assert "Peut peser à l'âge adulte" in texte and "Ce que dit la recherche" in texte, texte
+        row.locator(".fiche-av .rech summary").click()
+        assert "Harrison et Cantor" in row.locator(".fiche-av .rech").inner_text()
+        row = fiche("Vice-Versa")
+        assert "Espoir" in row.locator(".m").inner_text()
+
         # Mes sujets sensibles : le film est signalé, puis masqué.
         page.locator("#aab").click()
         page.locator("#sensBtn").click()
@@ -98,7 +128,7 @@ def browser_checks():
         page.keyboard.press("Escape")
         row = brigands().first
         row.wait_for()
-        assert "tes sujets sensibles" in row.locator(".fiche-av summary").inner_text()
+        assert "tes sujets sensibles" in row.locator(".fiche-av > summary").inner_text()
         page.locator("#aab").click()
         page.locator("[data-sensmask]").click()
         page.keyboard.press("Escape")
