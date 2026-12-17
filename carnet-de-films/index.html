@@ -2002,6 +2002,14 @@ img.ava{object-fit:cover;padding:0;}
 .ph-o[aria-pressed="true"]{border-color:var(--k-b-C8963A);box-shadow:0 0 0 2px var(--k-b-C8963A);}
 .ph-c{display:block;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;}
 .ph-cv{width:100%;height:100%;display:block;}
+/* La même logique de plan (17 décembre) */
+.pn-d{margin:2px 0 8px;font:500 13.5px/1.35 var(--font);color:var(--fi,var(--muted));opacity:.85;}
+#drill > .allb{margin:0 0 10px;}
+.bar .dice{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:52px;}
+.bar .dice .dico{font-size:19px;line-height:1;}
+.bar .dice .dlb{font:600 10px/1 var(--font);color:var(--muted);letter-spacing:.01em;}
+html.aff-grand .bar .dice{width:60px;height:52px;}
+html.aff-grand .bar .dice .dlb{font-size:12px;}
 /* Fil (14 décembre) */
 .fil-new{display:grid;gap:6px;}
 .fil-hi{justify-self:start;}
@@ -2084,7 +2092,7 @@ img.ava{object-fit:cover;padding:0;}
       <button class="chip" data-f="seen" data-tx="filtre.seen" aria-pressed="false" title="Films déjà vus">Vus</button>
       <button class="chip" data-f="no" data-tx="filtre.no" aria-pressed="false">À voir</button>
     </div></div>
-      <button type="button" class="dice" id="dice" aria-label="Un film au hasard" title="Un film au hasard" aria-haspopup="dialog"><span class="dico">🎲</span></button><button type="button" class="dice podb" id="podB" aria-label="Les films qu'on me recommande le plus" title="Les films qu'on me recommande le plus" aria-haspopup="dialog"><span class="dico">⭐</span></button>
+      <button type="button" class="dice" id="dice" aria-label="Un film au hasard" title="Un film au hasard" aria-haspopup="dialog"><span class="dico">🎲</span><span class="dlb" aria-hidden="true">Hasard</span></button><button type="button" class="dice podb" id="podB" aria-label="Les films qu'on me recommande le plus" title="Les films qu'on me recommande le plus" aria-haspopup="dialog"><span class="dico">⭐</span><span class="dlb" aria-hidden="true">Podium</span></button>
     </div>
     <div class="chips" id="envies" role="group" aria-label="Rechercher par envies" hidden></div>
     <p class="mvinfo" id="mvinfo" hidden></p>
@@ -6097,7 +6105,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var f = TAB === "idees" ? IDEES_FAM : fams.filter(function(x){ return x.id === TAB; })[0];
     var nMv = MOUVS.filter(function(g){ return (g.sous || []).some(function(x){ return MV_COUNT[x.id]; }); }).length;
     // Les catégories, toujours en petites cases : toucher une case ouvre ses sous-catégories juste dessous, la retoucher les referme.
-    var key = f ? (f.mouvements ? "mouvements" : f.envies ? "envies" : f.id) : "", body = "";
+    var key = f ? (f.mouvements ? "mouvements" : f.envies ? "envies" : f.id) : "", body = "", allB = "";
     var nf = fams.length, mc = nf % 3 === 0 && nf % 4 !== 0 ? 3 : nf % 5 === 0 && nf % 4 !== 0 ? 5 : Math.min(4, nf);
     // Accueil (rien d'ouvert) : de grands carrés avec une phrase d'accroche ; une catégorie ouverte : les petites cases, pour garder ses listes à portée.
     var big = !f;
@@ -6137,14 +6145,16 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         (f.id === "carnet" && isMine() && CCM() && SELF() && !CC.view ? '<button type="button" class="sub vchip" data-s="pl-' + esc(CC.pid()) + '">' + subIc(["🎁", "#BE185D"]) + '<span class="sl">Ma playlist : je conseille des films à tous</span><span class="sc">' + Object.keys(CONSEILS[CC.pid()] || {}).length + '</span></button>' : "") +
         (f.id === "carnet" && mplCan() ? mplTocHtml() : "") +
         // 8 décembre (note 41) : proposer d'affiner sa boussole, pour des suggestions plus justes.
-        (f.id === "carnet" && isMine() && !CC.view && window.CC && CC.me ? '<button type="button" class="sub vchip affb" data-affiner="1">' + subIc(["🧭", "#B45309"]) + '<span class="sl">Affiner ma boussole : départager mes films, pour des suggestions plus justes</span></button>' : "") + '</div>' +
-        ((TOCDATA[f.id] || []).length ? '<button type="button" class="allb" data-showfam="' + esc(f.id) + '"' + (SHOW && ((SHOW.k === "fam" && SHOW.id === f.id) || (SHOW.k === "all" && f.id === "epoques")) ? ' aria-pressed="true"' : "") + '>' + esc(allLabel(f)) + '</button>' : "");
+        (f.id === "carnet" && isMine() && !CC.view && window.CC && CC.me ? '<button type="button" class="sub vchip affb" data-affiner="1">' + subIc(["🧭", "#B45309"]) + '<span class="sl">Affiner ma boussole : départager mes films, pour des suggestions plus justes</span></button>' : "") + '</div>';
+      // 17 décembre (Violette, « la même logique de plan ») : « Voir tout » juste sous le titre, au même endroit dans chaque catégorie.
+      allB = ((TOCDATA[f.id] || []).length ? '<button type="button" class="allb" data-showfam="' + esc(f.id) + '"' + (SHOW && ((SHOW.k === "fam" && SHOW.id === f.id) || (SHOW.k === "all" && f.id === "epoques")) ? ' aria-pressed="true"' : "") + '>' + esc(allLabel(f)) + '</button>' : "");
     }
     TOC_FIT = true;
     el.innerHTML = minis + '<div class="panel" id="drill" style="' + famStyle(f) + '">' +
       '<div class="pn-h"><span class="ic">' + famIcon(key) + '</span><b>' + esc(fLabel(f)) + '</b>' +
       (canRang ? '<button type="button" class="pn-x pn-r" data-ranger="1" aria-pressed="' + RANGER + '" aria-label="Changer l\'ordre" title="Changer l\'ordre">⇅ Ranger</button>' : "") +
-      '<button type="button" class="pn-x" data-tback="1" aria-label="Fermer ' + esc(fLabel(f)) + '">✕</button></div>' + body + '</div>';
+      '<button type="button" class="pn-x" data-tback="1" aria-label="Fermer ' + esc(fLabel(f)) + '">✕</button></div>' +
+      (catDesc(key) && !f.idees ? '<p class="pn-d">' + esc(catDesc(key)) + '</p>' : "") + allB + body + '</div>';
   }
   // Une liste découpée en sous-catégories : toucher son nom ouvre ses sous-catégories juste dessous,
   // toucher une sous-catégorie qui en a d'autres les ouvre encore dessous ; une sous-catégorie sans suite affiche ses films.
