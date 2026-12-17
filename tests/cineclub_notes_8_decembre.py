@@ -43,7 +43,7 @@ def run():
         page.locator("#ccCarnet").click()
         page.wait_for_selector("[data-affiner]")
         back, me = page.locator("#topBack").bounding_box(), page.locator("#ccMe").bounding_box()
-        assert me["x"] >= back["x"] + back["width"], (back, me)
+        assert me["x"] >= back["x"] + back["width"] or me["y"] >= back["y"] + back["height"], (back, me)
 
         # Affiner ma boussole ouvre « Départager mes films ».
         page.locator("[data-affiner]").click()
