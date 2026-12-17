@@ -170,7 +170,9 @@ def run():
         page.wait_for_function("() => document.querySelector('#chatNote').textContent.indexOf('signalé') >= 0")
         s = writes(page, "signalements")
         assert len(s) == 1 and s[0]["value"]["type"] == "chat" and s[0]["value"]["cible"] == "n1" and s[0]["value"]["auteur"] == "test-autre" and s[0]["value"]["uid"] == "test-membre", s
-        assert page.locator("#chatList .chat-m[data-cid='n1']").count() == 1, "un signalement ne masque rien tout seul"
+        # Idée 62 : le message signalé disparaît tout de suite pour celui qui le signale (pas pour les autres).
+        page.wait_for_function("() => !document.querySelector(\"#chatList .chat-m[data-cid='n1']\")")
+        assert "disparu pour toi" in page.locator("#chatNote").inner_text()
 
         # Un message masqué par l'administratrice disparaît pour tout le monde.
         page.evaluate("() => __fixturePut('masques', 'chat_n2', { type:'chat', cible:'n2', auteur:'test-autre', ajout:new Date().toISOString() })")

@@ -529,6 +529,7 @@ details.vue-a summary{cursor:pointer;font-weight:600;color:var(--ink);}
 details.vue-a ul{margin:6px 0 0;padding-left:18px;}
 details.vue-a li{margin:3px 0;}
 .vue-mv{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;}
+.rep-next{margin:6px 0;padding-left:18px;}
 .vue-x{flex:none;font:600 14px/1 var(--font);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:99px;padding:8px 12px;cursor:pointer;}
 .addq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 2px 10px;font-size:14.5px;color:var(--muted);}
 .addq-b{font:600 14.5px/1.2 var(--font);color:var(--k-s-7A1F2B);background:var(--paper);border:1.5px dashed var(--k-b-C8963A);border-radius:99px;padding:9px 14px;cursor:pointer;}
@@ -3199,7 +3200,10 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   function bloques(){ return me().bloques || []; }
   function isBlocked(u){ return bloques().indexOf(u) >= 0; }
   function inBulle(u){ var p = CC.profils[u]; return !!(p && p.bulle); }
-  function masked(type, id){ return !!MASQ[type + "_" + id]; }
+  // Idée 62 : ce qu'on signale disparaît tout de suite pour soi, sur cet appareil, en attendant la décision de l'administratrice.
+  var MYREP_K = "ccSignalesV1", MYREP = {};
+  try { MYREP = JSON.parse(localStorage.getItem(MYREP_K) || "{}") || {}; } catch (e) { MYREP = {}; }
+  function masked(type, id){ return !!MASQ[type + "_" + id] || (!CC.admin && !!MYREP[type + "_" + id]); }
   CC.hidden = function(type, id, author){ return masked(type, id) || (author && isBlocked(author)); };
   function pseudoOf(u){ var p = CC.profils[u]; return (p && p.pseudo) || "Un membre"; }
   function deN(n){ return (/^[aeiouyéèêh]/i.test(n) ? "d'" : "de ") + n; }
@@ -3709,7 +3713,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   }
   function renderReport(){
     return '<h3>Signaler</h3><p class="sh-note">« ' + esc(REPORT.extrait || "Ce contenu") + ' »</p>' +
-      '<p class="sh-note">L’administratrice du Ciné-club le verra et pourra le masquer pour tout le monde.</p>' +
+      '<ul class="sh-note rep-next"><li>Il disparaît tout de suite pour toi.</li><li>L’administratrice du Ciné-club le relit : elle le masque pour tout le monde s’il ne respecte pas les règles, sinon elle le laisse visible.</li><li>La personne ne sait pas qui l’a signalé.</li></ul>' +
       '<label class="ccsw"><input type="checkbox" id="ccBlock"> Ne plus voir les messages de ' + esc(pseudoOf(REPORT.author)) + ' (il ou elle ne pourra plus te conseiller de film)</label>' +
       '<div class="plf-b"><button type="button" class="plf-ok" id="ccReportGo">Signaler</button><button type="button" class="plf-no" data-reportno="1">Annuler</button></div><p class="sh-note" id="ccRepNote"></p>';
   }
@@ -4259,7 +4263,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       var R = REPORT, blk = $("ccBlock") && $("ccBlock").checked, rn = $("ccRepNote");
       fs.collection("signalements").add({ uid:CC.uid, type:R.type, cible:R.id, auteur:R.author, extrait:String(R.extrait).slice(0, 140), ajout:new Date().toISOString() })
         .then(function(){ return blk ? fs.collection("profils").doc(CC.uid).update({ bloques:firebase.firestore.FieldValue.arrayUnion(R.author) }) : null; })
-        .then(function(){ REPORT = null; renderCom(); var n = $("msheetBody"); n.insertAdjacentHTML("afterbegin", '<p class="sh-note ok">Merci, c\'est signalé.' + (blk ? " Tu ne verras plus ses messages." : "") + '</p>'); CC.hooks.forEach(function(f){ try { f(); } catch (e) {} }); if (CHAT_BACK) { chatOpen(); chatNote("Merci, c'est signalé." + (blk ? " Tu ne verras plus ses messages." : "")); } },
+        .then(function(){ MYREP[R.type + "_" + R.id] = Date.now(); try { localStorage.setItem(MYREP_K, JSON.stringify(MYREP)); } catch (e) {} REPORT = null; renderCom(); var n = $("msheetBody"); n.insertAdjacentHTML("afterbegin", '<p class="sh-note ok">Merci, c\'est signalé : il a disparu pour toi.' + (blk ? " Tu ne verras plus ses messages." : "") + '</p>'); CC.hooks.forEach(function(f){ try { f(); } catch (e) {} }); if (CHAT_BACK) { chatOpen(); chatNote("Merci, c'est signalé : il a disparu pour toi." + (blk ? " Tu ne verras plus ses messages." : "")); } },
           function(){ rn.textContent = "Pas envoyé, réessaie dans un instant."; rn.className = "sh-note err"; });
       return;
     }
