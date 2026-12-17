@@ -4338,11 +4338,11 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   var AUTRE_S = {
     "ma-liste":["Sa liste à voir", "Les films que {N} a mis de côté pour plus tard, du plus récent au plus ancien."],
     "s00-pour-toi":["Ses suggestions de films", "Des films choisis pour {N} d'après ses notes et ses réponses, du plus sûr au plus audacieux."],
-    "s26-ta-vie":["Des films qui lui ressemblent", "Des films choisis d'après la vie de {N}."],
+    "s26-ta-vie":["Des films qui lui ressemblent", "Des films choisis d'après la vie de {N} : l'équilibre et le cirque, l'apnée et la mer, l'escalade, les nuits de festival, les guimbardes, les animaux et le goût d'une vie simple."],
     "s16-classement":["Ses films notés", "Tous les films que {N} a notés sur 10, du mieux noté au moins bien noté."],
     "s15-oublies":["Vus mais oubliés", "Les films que {N} a vus il y a longtemps et un peu oubliés."],
     "s18-mes-statistiques":["Ses statistiques", "Ses chiffres, son top 20, ses notes par pays et par mouvement."],
-    "s08-liste-cauchemar":["", "Une liste personnelle de {N}."],
+    "s08-liste-cauchemar":["", "Les films et séries liés au cauchemar de {N}."],
     "s24-nouveau-malaise":["", "Des films dérangeants mais soignés, dans la lignée de ses 10/10 : Crash, Canine, Shining, Irréversible."]
   };
   function sTitre(s){ var o = s && !s._sugg && window.CCTX ? CCTX("sec:" + s.id, "") : ""; return o || sTitre0(s); }
@@ -4461,7 +4461,6 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   function SELF(){ return !!(window.CC && CC.uid && CC.me && CC.pid()); }
   function selfOnly(pid){ return !SELF() || pid === CC.pid(); }
   // Listes faites pour l'administratrice : un membre les voit décrites comme celles de l'administratrice.
-  var PRIV_ADMIN = { "s26-ta-vie":1, "s08-liste-cauchemar":1 };
   var LICIA_S = { "s08-liste-cauchemar":1, "s24-nouveau-malaise":1 };
   // Nom de la personne dont on regarde le carnet (l'administratrice par défaut).
   function VN(){ return (window.CC && CC.view && CC.viewName) || "l’administratrice"; }
@@ -11472,8 +11471,6 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     SEC_AUTO = {}; secDocs.forEach(function(d){ if (d.x.auto) SEC_AUTO[d.id] = d.x.auto; });
     sections = secDocs.map(function(d){
         var x = Object.assign({}, d.x); x.id = d.id;
-        // Listes personnelles de l'administratrice : visibles par elle seule (17 décembre).
-        if (PRIV_ADMIN[d.id]) Object.defineProperty(x, "cache", { get:function(){ return !CCA(); }, enumerable:true, configurable:true });
         // 8 décembre (note 33) : « Ma liste » s'appelle « Ma liste à voir ».
         if (x.auto === "liste" && (!x.titre || x.titre === "Ma liste")) x.titre = "Ma liste à voir";
         x.films = (x.films || []).map(function(f, i){
