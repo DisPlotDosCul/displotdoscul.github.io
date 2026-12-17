@@ -1991,6 +1991,21 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
 .debut-s.ok span:not(.debut-c){text-decoration:line-through;}
 .reprise{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px/1.2 var(--font);cursor:pointer;text-align:left;}
 .reprise b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+/* Devine le film (17 décembre) */
+.dev-syn{margin:0;padding:12px 14px;border-left:3px solid var(--k-b-C8963A);background:color-mix(in srgb,var(--k-s-F9E3A8) 18%,var(--paper));border-radius:4px 12px 12px 4px;font:italic 400 15.5px/1.45 var(--font);}
+.dev-n{margin:0;color:var(--muted);font:600 13px/1.2 var(--font);}
+.dev-o{display:grid;gap:6px;}
+.dev-c{display:grid;gap:1px;text-align:left;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:400 12.5px/1.3 var(--font);cursor:pointer;}
+.dev-c b{font:700 15px/1.25 var(--font);overflow-wrap:anywhere;}
+.dev-c small{color:var(--muted);}
+.dev-c.ok{border-color:#5E9E57;background:color-mix(in srgb,#5E9E57 18%,var(--paper));}
+.dev-c.ko{border-color:#C0392B;background:color-mix(in srgb,#C0392B 14%,var(--paper));}
+.dev-c:disabled{cursor:default;}
+.dev-r{margin:0;font:700 15px/1.3 var(--font);}
+.dev-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.dev-score{margin:0;text-align:center;font:400 54px/1 "Limelight","Jost",serif;color:var(--k-s-7A1F2B);}
+.chat-dev{margin-top:6px;}
+.chat-m .dev-r{font-size:14px;margin-top:4px;}
 /* Photo de profil (17 décembre) */
 img.ava{object-fit:cover;padding:0;}
 .ph-w{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px;}
@@ -3279,7 +3294,7 @@ img.ava{object-fit:cover;padding:0;}
     var bulle = me().bulle, G = [["accueil", "🏠", "Accueil", ["pourmoi", "fil"]]];
     if (!bulle) G.push(["discuter", "💬", "Discuter", ["chat", "prives", "commentes"]]);
     G.push(["membres", "👥", "Membres", ["membres"]]);
-    var act = (bulle ? [] : ["avis"]).concat(CC.soiree ? ["soiree"] : []);
+    var act = ["devine"].concat(bulle ? [] : ["avis"], CC.soiree ? ["soiree"] : []);
     if (act.length) G.push(["activites", "🎟️", "Activités", act]);
     return G;
   }
@@ -3288,7 +3303,7 @@ img.ava{object-fit:cover;padding:0;}
     var n = unreadOf(false), na = unreadOf(true), bulle = me().bulle, nc = bulle ? 0 : chatNews(), nd = bulle ? 0 : dmUnread();
     var badge = { accueil:bulle ? 0 : n, discuter:nc + nd, membres:0, activites:bulle ? 0 : na }, cur = grpOf(TAB);
     var SUB = { chat:"💬 Chat" + (nc ? " · " + nc : ""), prives:"✉️ Messages" + (nd ? " · " + nd : ""), commentes:"🗨️ Commentés",
-      avis:"🔎 Avis de recherche" + (na ? " · " + na : ""), soiree:"🍿 Soirée ciné" };
+      avis:"🔎 Avis de recherche" + (na ? " · " + na : ""), soiree:"🍿 Soirée ciné", devine:"🎬 Devine le film" };
     var h = '<div class="cgrps" role="tablist" aria-label="Espaces de la communauté">' + comGroups().map(function(g){
       var on = g[0] === cur[0], b = badge[g[0]];
       return '<button type="button" class="cgrp" role="tab" data-cgrp="' + g[0] + '" aria-selected="' + on + '" aria-pressed="' + on + '"><span class="cgi" aria-hidden="true">' + g[1] + '</span><span class="cgl">' + g[2] + '</span>' +
@@ -3645,6 +3660,9 @@ img.ava{object-fit:cover;padding:0;}
       else if (TAB === "prives") { listenDM(); h += renderDMs(); }
       else if (TAB === "avis") { h += renderAvis(); markRead(true); }
       else if (TAB === "soiree") h += renderSoiree();
+      else if (TAB === "devine") h += '<section class="csec"><h3 class="csh">🎬 Devine le film</h3><p class="sh-note">Le résumé d\'un film que tu as vu, sans son titre : retrouve-le parmi quatre titres. Seul, ou en devinette pour les autres membres dans le chat.</p>' +
+        '<div class="cacts"><button type="button" class="cact" data-devopen="1" data-ccclose="1"><span class="cai" aria-hidden="true">🧠</span><b>Jouer seul</b><small>10 résumés</small></button>' +
+        (me().bulle ? "" : '<button type="button" class="cact" data-devpost="1"><span class="cai" aria-hidden="true">💬</span><b>Devinette dans le chat</b><small>Pour les autres membres</small></button>') + '</div></section>';
       else if (TAB === "playlists") h += renderPlaylists();
       else h += membersHtml();
     }
@@ -3755,13 +3773,33 @@ img.ava{object-fit:cover;padding:0;}
   // 14 décembre : demander un conseil aux membres. Le message commence par « 🙋 » (pas de nouveau champ : les règles
   // de la base ne changent pas) ; chez les autres, il porte un bouton pour répondre avec un film.
   var CHAT_DEM = /^🙋/, CHAT_DEM_TXT = "🙋 Je cherche un conseil : un film ";
+  // 17 décembre : devinette « Devine le film » dans le chat. Le texte commence par « 🎬 Devine le film », le film (caché) est dans
+  // « film », sans titre ; chacun choisit parmi les quatre mêmes titres et voit tout de suite s'il a trouvé (rien n'est envoyé).
+  var DEV_RE = /^🎬 Devine le film/, DEV_ANS = {};
+  function chatDevHtml(m, mine){
+    var id = m.film, f = CC.devFilm && CC.devFilm(id); if (!f) return "";
+    var pick = DEV_ANS[m.id] || (mine ? id : ""), opts = CC.devOpts(id, m.id || "x");
+    return '<div class="dev-o chat-dev" role="group" aria-label="Quel film ?">' + opts.map(function(o){
+      var g = CC.devFilm(o) || { t:o }, cls = pick ? (o === id ? " ok" : o === pick ? " ko" : "") : "";
+      return '<button type="button" class="dev-c' + cls + '" data-devc="' + esc(m.id) + '|' + esc(o) + '"' + (pick ? " disabled" : "") + '><b>' + esc(g.t) + '</b>' + (g.y ? '<small>' + esc(g.y) + '</small>' : "") + '</button>'; }).join("") + '</div>' +
+      (pick && !mine ? '<p class="dev-r">' + (pick === id ? "✓ Bravo, c'est bien « " + esc(f.t) + " » !" : "✗ C'était « " + esc(f.t) + " ».") + '</p>' : "") +
+      (pick ? '<button type="button" class="chat-f" data-mfilm="' + esc(f.t) + '">🎬 ' + esc(f.t) + (f.y ? ' <small>' + esc(f.y) + '</small>' : "") + '</button>' : "");
+  }
+  CC.devinePost = function(){
+    var id = CC.devPick && CC.devPick(); CHAT_DM = "";
+    if (!id) { chatOpen(); chatNote("Note d'abord quelques films vus (avec ⚡ Express) pour lancer une devinette.", true); return; }
+    var txt = ("🎬 Devine le film ! Lequel de ces films est-ce ?\n« " + CC.devSyn(id) + " »").slice(0, CHAT_MAX);
+    chatOpen();
+    fs.collection("chat").add({ uid:CC.uid, texte:txt, ajout:new Date().toISOString(), film:String(id).slice(0, 120), titre:"", annee:"" }).then(function(){ chatNote(""); }, function(){ chatNote("Pas envoyé, réessaie dans un instant.", true); });
+  };
   function chatMsgHtml(m){
-    var mine = m.uid === CC.uid, del = mine || CC.admin, sure = CHAT_ASK === m.id;
+    var mine = m.uid === CC.uid, del = mine || CC.admin, sure = CHAT_ASK === m.id, dev = !m.dm && m.film && DEV_RE.test(m.texte || "");
     return '<div class="chat-m' + (mine ? " mine" : "") + '" data-cid="' + esc(m.id) + '">' +
       (mine ? "" : '<b class="chat-n">' + esc(pseudoOf(m.uid)) + '</b>') +
       '<div class="chat-t">' + esc(m.texte) + '</div>' +
       (!m.dm && !mine && CHAT_DEM.test(m.texte || "") ? '<button type="button" class="chip chat-rep" data-chatrep="' + esc(m.uid) + '">💡 Lui conseiller un film</button>' : "") +
-      (m.titre ? '<button type="button" class="chat-f" data-mfilm="' + esc(m.titre) + '" aria-label="Voir le film ' + esc(m.titre) + '">🎬 ' + esc(m.titre) + (m.annee ? ' <small>' + esc(m.annee) + '</small>' : "") + '</button>' : "") +
+      (dev ? chatDevHtml(m, mine) : "") +
+      (m.titre && !dev ? '<button type="button" class="chat-f" data-mfilm="' + esc(m.titre) + '" aria-label="Voir le film ' + esc(m.titre) + '">🎬 ' + esc(m.titre) + (m.annee ? ' <small>' + esc(m.annee) + '</small>' : "") + '</button>' : "") +
       '<span class="chat-s"><small>' + esc(chatHM(m.ajout)) + (m.dm && mine && m.lu ? " · lu" : "") + '</small>' + flagBtn(m.dm ? "prive" : "chat", m.id, m.uid, m.texte) +
       ((m.dm ? mine : del) ? '<button type="button" class="chat-x' + (sure ? " sure" : "") + '" data-chatdel="' + esc(m.id) + '"' + (sure ? ' aria-label="Confirmer : retirer ce message"' : "") + '>' + (sure ? "Confirmer" : "Retirer") + '</button>' : "") + '</span></div>';
   }
@@ -3800,7 +3838,7 @@ img.ava{object-fit:cover;padding:0;}
     b.innerHTML = CHAT_FILM
       ? '<span class="mfchip"><span>🎬 ' + esc(CHAT_FILM.t) + (CHAT_FILM.y ? ' <small>' + esc(CHAT_FILM.y) + '</small>' : "") + '</span><button type="button" data-chatfilmx="1" aria-label="Ne plus citer ce film">✕</button></span>'
       : '<button type="button" class="chip" data-chatfilm="1" aria-pressed="' + !!CHAT_FIND + '">🎬 Parler d\'un film</button>' +
-        (CHAT_DM ? "" : '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button>');
+        (CHAT_DM ? "" : '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button><button type="button" class="chip" data-chatdev="1">🎬 Devinette</button>');
     var r = $("chatRes"); if (r && CHAT_FIND) r.innerHTML = chatResHtml();
     chatRepin(pin);
   }
@@ -3879,6 +3917,9 @@ img.ava{object-fit:cover;padding:0;}
     var t = ev.target.closest ? ev.target : null; if (!t) return;
     if (t.closest("[data-chatclose]")) { chatHide(); return; }
     if (t.closest("#chatSend")) { chatSendGo(); return; }
+    var dc = t.closest("[data-devc]");
+    if (dc) { var dp = dc.dataset.devc.split("|"); if (!DEV_ANS[dp[0]]) { DEV_ANS[dp[0]] = dp[1]; chatPaintList(); } return; }
+    if (t.closest("[data-chatdev]")) { CC.devinePost(); return; }
     if (t.closest("[data-chatdem]")) {
       var td = $("chatTxt"); if (!td) return;
       if (!CHAT_DEM.test(td.value)) td.value = CHAT_DEM_TXT + String(td.value || "").replace(/^\s+/, "");
@@ -3975,6 +4016,7 @@ img.ava{object-fit:cover;padding:0;}
     if (t.closest("#ccMe")) { openLogin(); return; }
     if (t.closest("#feedCard")) { MSEL = ""; CC.openCom("fil"); return; }
     if (t.closest("#ccMbr")) { MSEL = ""; CC.openCom(unread() && !me().bulle ? "pourmoi" : TAB); return; }
+    if (t.closest("[data-devpost]")) { comClose(); setTimeout(function(){ CC.devinePost(); }, 80); return; }
     if (t.closest("[data-ccclose]")) { comClose(); return; }
     var cpl = t.closest("[data-cplay]"); if (cpl) { comClose(); setTimeout(function(){ CC.plOpen(cpl.dataset.cplay); }, 60); return; }
     if (t.closest("[data-cplv]")) { comClose(); setTimeout(function(){ CC.plValider()(); }, 60); return; }
@@ -10141,6 +10183,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       it.appendChild(b); it.insertAdjacentHTML("beforeend", '<span class="ccm-d">' + esc(CCM_D[id]) + '</span>');
       box.appendChild(it);
     });
+    box.insertAdjacentHTML("beforeend", '<div class="ccm-it" data-for="ccDevine"><button type="button" class="chip ccb" id="ccDevine">🎬 Devine le film</button><span class="ccm-d">Un résumé, quatre titres : retrouve les films que tu as vus</span></div>');
     box.insertAdjacentHTML("beforeend", '<div class="ccm-it" data-for="ccCanon"><a class="chip ccb" id="ccCanon" href="canon.html" style="text-decoration:none">🏆 Canon des artistes</a><span class="ccm-d">Les classements des cinéastes, directeurs photo et monteurs</span></div>');
     // La Boussole n'apparaît qu'une fois connecté : sa ligne suit, dès que le bouton change.
     var sync = function(){ box.querySelectorAll(".ccm-it").forEach(function(it){ var b = $(it.dataset.for); it.hidden = !b || b.hidden; }); };
@@ -10255,6 +10298,71 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     $("podBody").innerHTML = h; box.hidden = false; $("podX").focus();
   }
   $("podB").addEventListener("click", function(){ POD_NOIR = false; podium(); });
+
+  // ---- 17 décembre : « Devine le film ». Le résumé d'un film qu'on a vu, sans son titre, et quatre titres au choix.
+  // Seul (10 résumés), ou en devinette dans le chat : le message porte le film (caché), les quatre choix sont les mêmes pour tous.
+  function devSyn(id){
+    var f = films[id]; if (!f) return "";
+    var s = String(DESC[id] || f.p || "").replace(/\s+/g, " ").trim(); if (!s) return "";
+    var noms = [f.t].concat(ALT_T[id] || []), mots = {};
+    noms.forEach(function(n){ String(n || "").split(/[\s:,.!?'’«»()-]+/).forEach(function(w){ if (w.length >= 4 && !/^(dans|avec|pour|sans|sous|entre|the|and|une|des|les|leur|tout|mais)$/i.test(w)) mots[w.toLowerCase()] = 1; }); });
+    Object.keys(mots).forEach(function(w){ s = s.replace(new RegExp("(^|[^\\p{L}])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?=[^\\p{L}]|$)", "giu"), "$1…"); });
+    return s;
+  }
+  function devHash(s){ var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; }
+  // Trois faux titres plausibles : même décennie si possible, jamais un épisode ; tirés de façon fixe à partir de la graine.
+  function devOpts(id, seed, pool){
+    var f = films[id] || {}, dec = Math.floor((+f.y || 0) / 10), ids = (pool && pool.length >= 4 ? pool : Object.keys(films)).filter(function(x){ var g = films[x]; return x !== id && g && g.t && g.t !== f.t && !/épisode|, saison \d/i.test(g.t); });
+    ids.sort(function(a, b){ var da = Math.floor((+films[a].y || 0) / 10) === dec ? 0 : 1, db = Math.floor((+films[b].y || 0) / 10) === dec ? 0 : 1; return da - db || devHash(seed + a) - devHash(seed + b); });
+    var near = ids.slice(0, 12).sort(function(a, b){ return devHash(seed + "|" + a) - devHash(seed + "|" + b); }).slice(0, 3);
+    return near.concat([id]).sort(function(a, b){ return devHash(seed + "#" + a) - devHash(seed + "#" + b); });
+  }
+  function devSeen(){ return Object.keys(films).filter(function(id){ var a = answers[id] || {}; return isSeen(a.etat) && devSyn(id).length >= 60; }); }
+  var DEV = null;
+  document.body.insertAdjacentHTML("beforeend", '<div class="pod-bg dev-bg" id="devSheet" role="dialog" aria-modal="true" aria-labelledby="devH" hidden><div class="pod-in"><h2 id="devH">🎬 Devine le film</h2><div id="devBody"></div><button type="button" class="plf-no" id="devX">Fermer</button></div></div>');
+  function devStart(){
+    var pool = devSeen();
+    for (var i = pool.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = pool[i]; pool[i] = pool[j]; pool[j] = x; }
+    DEV = { pool:devSeen(), L:pool.slice(0, 10), i:0, ok:0, pick:"", seed:String(Math.random()).slice(2, 8) };
+    devPaint(); $("devSheet").hidden = false;
+  }
+  function devPaint(){
+    var b = $("devBody"), D = DEV;
+    if (!D || D.L.length < 4) { b.innerHTML = '<p class="sh-note">Il faut au moins 4 films vus (avec un résumé) pour jouer. Note des films avec ⚡ Express, puis reviens !</p>'; return; }
+    if (D.i >= D.L.length) {
+      var n = D.L.length, r = D.ok / n;
+      b.innerHTML = '<p class="dev-score">' + D.ok + ' / ' + n + '</p><p class="sh-note">' + (r === 1 ? "Parfait, tu connais tes films par cœur ! 🏆" : r >= .7 ? "Belle mémoire ! 🎉" : r >= .4 ? "Pas mal, certains résumés étaient coriaces." : "Les résumés sont trompeurs… Rejoue !") + '</p>' +
+        '<div class="dev-b"><button type="button" class="plf-ok" data-devagain="1">🔁 Rejouer</button>' + (window.CC && CC.devinePost && CC.me && !CC.me.bulle ? '<button type="button" class="chip" data-devchat="1">💬 Lancer une devinette dans le chat</button>' : "") + '</div>';
+      return;
+    }
+    var id = D.L[D.i], opts = devOpts(id, D.seed + D.i, D.pool), done = !!D.pick;
+    b.innerHTML = '<p class="dev-n">' + (D.i + 1) + ' / ' + D.L.length + ' · ' + D.ok + ' bonne' + (D.ok > 1 ? "s" : "") + ' réponse' + (D.ok > 1 ? "s" : "") + '</p>' +
+      '<blockquote class="dev-syn">' + esc(devSyn(id)) + '</blockquote>' +
+      '<div class="dev-o" role="group" aria-label="Quel film ?">' + opts.map(function(o){
+        var f = films[o], cls = done ? (o === id ? " ok" : o === D.pick ? " ko" : "") : "";
+        return '<button type="button" class="dev-c' + cls + '" data-devp="' + esc(o) + '"' + (done ? " disabled" : "") + '><b>' + esc(f.t) + '</b><small>' + esc([f.y, f.d].filter(Boolean).join(" · ")) + '</small></button>'; }).join("") + '</div>' +
+      (done ? '<p class="dev-r" role="status">' + (D.pick === id ? "✓ Bravo !" : "✗ C'était « " + esc(films[id].t) + " ».") + '</p><div class="dev-b"><button type="button" class="plf-ok" data-devnext="1">' + (D.i + 1 < D.L.length ? "Suivant" : "Voir mon score") + '</button><button type="button" class="chip" data-devfiche="' + esc(id) + '">Voir la fiche</button></div>' : "");
+    var nx = b.querySelector("[data-devnext]") || b.querySelector(".dev-c"); if (nx) nx.focus({ preventScroll:true });
+  }
+  function devClose(){ $("devSheet").hidden = true; }
+  document.addEventListener("click", function(ev){
+    var t = ev.target; if (!t.closest) return;
+    if (t.closest("#ccDevine") || t.closest("[data-devopen]")) { devStart(); return; }
+    if (!$("devSheet") || $("devSheet").hidden) return;
+    if (t.closest("#devX") || t.id === "devSheet") { devClose(); return; }
+    var p = t.closest("[data-devp]"); if (p && DEV && !DEV.pick) { DEV.pick = p.dataset.devp; if (DEV.pick === DEV.L[DEV.i]) DEV.ok++; devPaint(); return; }
+    if (t.closest("[data-devnext]")) { DEV.i++; DEV.pick = ""; devPaint(); $("devSheet").scrollTop = 0; return; }
+    if (t.closest("[data-devagain]")) { devStart(); return; }
+    var fi = t.closest("[data-devfiche]"); if (fi) { devClose(); pickRandom({ ids:[fi.dataset.devfiche], label:"Devine le film" }); $("rsK").textContent = "🎬 Devine le film"; $("rsAgain").hidden = true; return; }
+    if (t.closest("[data-devchat]")) { devClose(); if (CC.devinePost) CC.devinePost(); return; }
+  });
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && $("devSheet") && !$("devSheet").hidden) devClose(); });
+  if (window.CC) {
+    CC.devSyn = devSyn;
+    CC.devOpts = function(id, seed){ return devOpts(id, seed); };
+    CC.devPick = function(){ var L = devSeen(); return L.length ? L[Math.floor(Math.random() * L.length)] : ""; };
+    CC.devFilm = function(id){ var f = films[id]; return f ? { t:f.t, y:f.y, d:f.d || "" } : null; };
+  }
 
   // ---- 17 décembre : l'accueil pose une seule grande question, « Qu'est-ce que tu as envie de regarder ce soir ? ».
   // On répond avec ses mots (ou par la dictée du clavier). Les mots connus deviennent des envies précises (rire, pleurer, peur,
