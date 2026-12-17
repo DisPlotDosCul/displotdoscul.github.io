@@ -536,7 +536,35 @@ details.vue-a li{margin:3px 0;}
 .chx-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0;}
 .chx-bar i{display:block;height:100%;background:var(--accent,#7E22CE);border-radius:99px;}
 .chx{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);}
-.chx .chx-i{font:44px/1 var(--font);flex:none;}
+.chx .chx-i{font:26px/1 var(--font);display:inline-block!important;margin-bottom:2px;}
+.chx-hat{display:inline-block;flex:none;width:96px;height:96px;transform-origin:50% 88%;animation:chxSway 3.4s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));}
+.chx-hat svg{width:100%;height:100%;overflow:visible;}
+.chx-hat .chx-tip{transform-box:view-box;transform-origin:76px 40px;animation:chxTip 2.6s ease-in-out infinite;}
+.chx-hat .chx-m{transform-box:view-box;transform-origin:60px 77px;transform:scaleY(.5);}
+.chx-hat .chx-yeux{transform-box:view-box;transform-origin:60px 60px;}
+.chx-hat.parle .chx-m{animation:chxTalk .16s ease-in-out infinite alternate;}
+.chx-hat.pense{animation:chxPense .7s ease-in-out infinite;}
+.chx-hat.pense .chx-yeux{transform:translateY(2px) scaleY(.6);}
+.chx-hat.crie{animation:chxCrie .6s cubic-bezier(.3,1.6,.5,1) 2;}
+.chx-hat.crie .chx-m{transform:scaleY(1.9);}
+.chx-hat.chx-tombe{width:140px;height:140px;animation:chxDrop 1s cubic-bezier(.3,1.5,.5,1),chxSway 3.4s 1s ease-in-out infinite;}
+.chx-hat.chx-dort .chx-yeux{transform:scaleY(.35);}
+.chx-hat.chx-dort{animation-duration:5s;opacity:.85;}
+.chx-hat.chx-petit{width:64px;height:64px;}
+@keyframes chxSway{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
+@keyframes chxTip{0%,100%{transform:rotate(0);}50%{transform:rotate(9deg);}}
+@keyframes chxTalk{0%{transform:scaleY(.3);}100%{transform:scaleY(1.5);}}
+@keyframes chxPense{0%,100%{transform:rotate(-6deg) translateX(-2px);}50%{transform:rotate(6deg) translateX(2px);}}
+@keyframes chxCrie{0%{transform:scale(1);}40%{transform:scale(1.18) translateY(-8px);}100%{transform:scale(1);}}
+@keyframes chxDrop{0%{transform:translateY(-120px) rotate(-20deg);opacity:0;}60%{opacity:1;}100%{transform:none;}}
+.chx-stage{display:grid;justify-items:center;gap:8px;padding:14px 10px;border:1.5px solid var(--line);border-radius:18px;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,#C8963A 18%,var(--paper)),var(--paper) 70%);}
+.chx-say{margin:0;min-height:2.6em;text-align:center;font:italic 600 16px/1.35 var(--font);color:var(--ink);}
+.chx-cri{font:800 22px/1.2 var(--font);font-style:normal;color:#C8963A;letter-spacing:.5px;animation:chxIn .9s cubic-bezier(.2,1.4,.4,1);}
+.chx-att{display:flex;align-items:center;gap:10px;}
+.chx-att .st-note{flex:1;margin:0;}
+.chx-att-t{flex:1;min-width:0;}
+html.aff-calme .chx-hat,html.aff-calme .chx-hat *{animation:none!important;}
+@media (prefers-reduced-motion:reduce){.chx-hat,.chx-hat *{animation:none!important;}}
 .chx b{display:block;font:700 18px/1.25 var(--font);color:var(--ink);}
 .chx span{display:block;font:14px/1.4 var(--font);color:var(--ink);}
 .chx small{display:block;margin-top:4px;font:12.5px/1.35 var(--font);color:var(--muted);}
@@ -6278,6 +6306,29 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     reflexion:["🦉", "Maison Boussole", "Tu sors d'un film avec des questions plein la tête, et tu adores ça."],
     relations:["🦊", "Maison Cœur", "Ce sont les personnages que tu emportes avec toi après le générique."]
   };
+  // 17 décembre (Licia) : un vrai vieux chapeau dessiné (original) : rapiécé, froissé, la pointe tombante, des plis pour les yeux
+  // et une bouche qui parle. Il se dandine, réfléchit tout haut, puis annonce la maison.
+  var CHX_HAT = '<svg class="chx-svg" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="104" rx="54" ry="12" fill="#3E2A18"/><ellipse cx="60" cy="101" rx="52" ry="10.5" fill="#6B4A2C"/><path d="M18 100 q42 9 84 0" fill="none" stroke="#2C1D10" stroke-width="2" opacity=".6"/><g class="chx-tip"><path d="M50 40 C56 28 62 18 72 12 C80 8 90 10 94 18 C88 16 82 19 78 25 C76 30 76 34 77 40 Z" fill="#7C5733"/><path d="M74 14 q8 -1 14 3" fill="none" stroke="#4A321C" stroke-width="1.6"/></g><path d="M26 100 C30 78 38 58 50 40 L77 40 C80 60 88 80 94 100 Z" fill="#8A6239"/><path d="M26 100 C30 78 38 58 50 40 L56 40 C46 60 40 80 38 100 Z" fill="#6E4C2B"/><path d="M28 92 q32 7 64 0 l1.5 6 q-33 7 -67 0 Z" fill="#4F3520"/><path d="M44 52 q5 -2 9 1 M70 54 q4 -3 9 0 M36 80 q4 4 2 9 M86 78 q-3 5 0 10" fill="none" stroke="#4A321C" stroke-width="1.6" stroke-linecap="round"/><g class="chx-yeux"><path d="M41 62 q7 -6 14 0" fill="none" stroke="#2A1A0D" stroke-width="3.2" stroke-linecap="round"/><path d="M66 62 q7 -6 14 0" fill="none" stroke="#2A1A0D" stroke-width="3.2" stroke-linecap="round"/></g><g class="chx-m"><path d="M44 76 q16 9 32 0 q-16 3 -32 0 Z" fill="#24150A"/></g><g transform="rotate(-12 82 86)"><rect x="74" y="80" width="15" height="11" rx="2" fill="#9C7446"/><rect x="74" y="80" width="15" height="11" rx="2" fill="none" stroke="#3B2716" stroke-width="1" stroke-dasharray="2 1.6"/></g><g transform="rotate(8 40 70)"><rect x="33" y="66" width="11" height="9" rx="1.5" fill="#5E4026" stroke="#3B2716" stroke-width="1" stroke-dasharray="2 1.6"/></g></svg>';
+  var CHX_PISTE = { esthetique:"un œil qui ne se lasse pas des belles images", sombre:"un goût certain pour les ombres", frisson:"un cœur qui aime battre très fort",
+    reflexion:"une tête pleine de questions", relations:"un cœur qui s'attache aux personnages" };
+  function chxHat(cls){ return '<span class="chx-hat' + (cls ? " " + cls : "") + '" aria-hidden="true">' + CHX_HAT + '</span>'; }
+  function chxCeremonie(box, k){
+    var c = CHX[k], h = choixHouse();
+    var L = ["Hmm… voyons voir…", "Tiens, tiens… " + h.n + " films notés…", "Difficile… très difficile…", "Je vois " + (CHX_PISTE[k] || "beaucoup de choses") + "…", "Je sais ! Ce sera…"];
+    var calme = /aff-(calme|grand|plane)/.test(document.documentElement.className) || matchMedia("(prefers-reduced-motion: reduce)").matches || window.__snkFixe;
+    var fin = function(){ box.innerHTML = choixHtml(); var nw = box.querySelector(".chx"); if (nw) nw.classList.add("chx-new"); };
+    if (calme) { fin(); return; }
+    box.innerHTML = '<div class="chx-stage">' + chxHat("chx-tombe") + '<p class="chx-say" aria-live="polite"></p></div>';
+    var hat = box.querySelector(".chx-hat"), say = box.querySelector(".chx-say"), i = 0;
+    var dit = function(){
+      if (!box.isConnected) return;
+      if (i >= L.length) { hat.classList.remove("parle", "pense"); say.innerHTML = '<b class="chx-cri">' + esc(c[0] + " " + c[1].toUpperCase()) + ' !</b>'; hat.classList.add("crie"); setTimeout(fin, 1800); return; }
+      say.textContent = L[i]; hat.classList.add("parle"); hat.classList.toggle("pense", i === 2 || i === 3);
+      setTimeout(function(){ hat.classList.remove("parle"); }, 900);
+      i++; setTimeout(dit, i === 3 ? 1700 : 1300);
+    };
+    setTimeout(dit, 900);
+  }
   function choixHouse(){
     var R = [];
     Object.keys(films).forEach(function(id){ var n = +((answers[id] || {}).note10) || 0; if (n) R.push({ n:n, w:famW(films[id]) }); });
@@ -6292,11 +6343,11 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   }
   function choixHtml(){
     var h = choixHouse();
-    if (!h.k) return '<p class="st-note">🎩 Le Choixpeau attend de mieux te connaître : encore <b>' + (CHX_MIN - h.n) + '</b> film' + (CHX_MIN - h.n > 1 ? "s" : "") + ' à noter.</p>' +
-      '<div class="chx-bar" role="img" aria-label="' + h.n + ' sur ' + CHX_MIN + '"><i style="width:' + Math.round(h.n / CHX_MIN * 100) + '%"></i></div>';
+    if (!h.k) return '<div class="chx-att">' + chxHat("chx-dort") + '<div class="chx-att-t"><p class="st-note">Le Choixpeau attend de mieux te connaître : encore <b>' + (CHX_MIN - h.n) + '</b> film' + (CHX_MIN - h.n > 1 ? "s" : "") + ' à noter.</p>' +
+      '<div class="chx-bar" role="img" aria-label="' + h.n + ' sur ' + CHX_MIN + '"><i style="width:' + Math.round(h.n / CHX_MIN * 100) + '%"></i></div></div></div>';
     var c = CHX[h.k], seen = false; try { seen = localStorage.getItem(CHX_KEY) === h.k; } catch (e) {}
-    if (!seen && isMine()) return '<p class="st-note">🎩 Tu as noté assez de films : le Choixpeau est prêt à choisir ta maison.</p><button type="button" class="chip chx-go" data-chx="' + esc(h.k) + '">🎩 Mettre le Choixpeau</button>';
-    return '<div class="chx' + (seen ? "" : " chx-new") + '"><span class="chx-i" aria-hidden="true">' + c[0] + '</span><div><b>' + esc(c[1]) + '</b><span>' + esc(c[2]) + '</span>' +
+    if (!seen && isMine()) return '<div class="chx-att">' + chxHat() + '<p class="st-note">Tu as noté assez de films : le Choixpeau est prêt à choisir ta maison.</p></div><button type="button" class="chip chx-go" data-chx="' + esc(h.k) + '">🎩 Mettre le Choixpeau</button>';
+    return '<div class="chx' + (seen ? "" : " chx-new") + '">' + chxHat("chx-petit") + '<div><span class="chx-i" aria-hidden="true">' + c[0] + '</span><b>' + esc(c[1]) + '</b><span>' + esc(c[2]) + '</span>' +
       '<small>Ta famille préférée : ' + esc((PF.filter(function(p){ return p[0] === h.k; })[0] || [])[1] || "") + ', ' + fr1(h.m) + '/10 en moyenne. Le Choixpeau peut changer d\'avis si tes goûts changent.</small></div></div>' +
       '<details class="st-why"><summary>Les cinq maisons</summary><ul class="chx-l">' + PF.map(function(p){ var x = CHX[p[0]]; return '<li>' + x[0] + ' <b>' + esc(x[1]) + '</b> : ' + esc(p[3]) + '</li>'; }).join("") + '</ul></details>';
   }
@@ -10667,7 +10718,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   $("main").addEventListener("click", function(ev){
     if (ev.target.closest && ev.target.closest("[data-stxp]")) { xpOpen(); return; }
     var chx = ev.target.closest && ev.target.closest("[data-chx]");
-    if (chx) { try { localStorage.setItem(CHX_KEY, chx.dataset.chx); } catch (e) {} var box = chx.closest(".chx-w"); box.innerHTML = choixHtml(); var nw = box.querySelector(".chx"); if (nw) nw.classList.add("chx-new"); return; }
+    if (chx) { try { localStorage.setItem(CHX_KEY, chx.dataset.chx); } catch (e) {} chxCeremonie(chx.closest(".chx-w"), chx.dataset.chx); return; }
     var c = ev.target.closest && ev.target.closest("[data-stmv]"); if (c) chooseMv(c.dataset.stmv);
   });
 

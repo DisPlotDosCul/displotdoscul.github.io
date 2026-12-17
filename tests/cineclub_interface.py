@@ -102,9 +102,15 @@ def run():
             # Idées 100 et 102 : les badges et le Choixpeau (assez de notes : il choisit une maison).
             assert re.search(r"\d+ badges? sur 12", page.locator("#main .bdg").locator("xpath=..").inner_text())
             assert page.locator("#main .bdg-i.on").count() >= 1
+            # 17 décembre (Licia) : un vrai chapeau animé, qui réfléchit tout haut avant d'annoncer la maison.
+            assert page.locator("#main .chx-w .chx-hat svg").count() == 1
             if page.locator("#main [data-chx]").count():
+                page.evaluate("window.__snkFixe = 0")
                 page.locator("#main [data-chx]").click()
-            page.locator("#main .chx b").wait_for()
+                page.locator("#main .chx-stage .chx-hat").wait_for()
+                page.wait_for_function("/voyons/.test(document.querySelector('#main .chx-say').textContent)")
+                page.evaluate("window.__snkFixe = 1")
+            page.locator("#main .chx b").wait_for(timeout=20000)
             assert "Maison" in page.locator("#main .chx b").inner_text()
             assert page.locator("#main .st-b h3", has_text="Le Choixpeau").count() == 1
             order = page.locator('.st-top [data-tstep="1"]').evaluate_all("bs => bs.map(b => b.dataset.tid)")
