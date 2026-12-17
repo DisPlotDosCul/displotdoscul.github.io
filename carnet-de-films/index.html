@@ -533,6 +533,24 @@ details.vue-a li{margin:3px 0;}
 .mbr-st{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;}
 .mbr-st span{flex:1 1 70px;text-align:center;font:13px/1.3 var(--font);color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 4px;}
 .mbr-st b{display:block;font:700 18px/1.2 var(--font);color:var(--ink);}
+.chx-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0;}
+.chx-bar i{display:block;height:100%;background:var(--accent,#7E22CE);border-radius:99px;}
+.chx{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);}
+.chx .chx-i{font:44px/1 var(--font);flex:none;}
+.chx b{display:block;font:700 18px/1.25 var(--font);color:var(--ink);}
+.chx span{display:block;font:14px/1.4 var(--font);color:var(--ink);}
+.chx small{display:block;margin-top:4px;font:12.5px/1.35 var(--font);color:var(--muted);}
+.chx-new{animation:chxIn .9s cubic-bezier(.2,1.4,.4,1);}
+@keyframes chxIn{0%{transform:scale(.6) rotate(-8deg);opacity:0;}100%{transform:none;opacity:1;}}
+@media (prefers-reduced-motion:reduce){.chx-new{animation:none;}}
+.chx-l{margin:6px 0 0;padding-left:4px;list-style:none;font-size:14px;}
+.chx-l li{margin:3px 0;}
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;}
+.bdg-i{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:8px 6px;border:1px dashed var(--line);border-radius:14px;opacity:.55;filter:grayscale(1);}
+.bdg-i.on{opacity:1;filter:none;border-style:solid;background:var(--paper);}
+.bdg-i span{font-size:28px;line-height:1.1;}
+.bdg-i b{font:600 13.5px/1.25 var(--font);color:var(--ink);}
+.bdg-i small{font:12px/1.3 var(--font);color:var(--muted);}
 .vue-x{flex:none;font:600 14px/1 var(--font);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:99px;padding:8px 12px;cursor:pointer;}
 .addq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 2px 10px;font-size:14.5px;color:var(--muted);}
 .addq-b{font:600 14.5px/1.2 var(--font);color:var(--k-s-7A1F2B);background:var(--paper);border:1.5px dashed var(--k-b-C8963A);border-radius:99px;padding:9px 14px;cursor:pointer;}
@@ -6007,6 +6025,72 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
           '<div class="pf-k">' + r.b + ' % bien notés · ' + r.x + ' % pas aimés</div>' : "") + '</div>';
     }).join("") + '</div><details class="st-why"><summary>Comment c\'est calculé ?</summary><p class="st-note">Chaque film est réparti entre les familles (par exemple 60 % esthétique, 40 % sombre) et compte une seule fois au total : « ≈ 20 films » additionne ces parts. Bien notés : 7 et plus ; pas aimés : moins de 5. Familles de goûts d\'après Rentfrow, Goldberg et Zilca (2011).</p></details>';
   }
+  // Idée 102 : le Choixpeau. Après assez de notes, il t'envoie dans une des cinq maisons, celle de la famille de films que tu notes le mieux.
+  var CHX_MIN = 20, CHX_KEY = "ccChoixpeauV1";
+  var CHX = {
+    esthetique:["🦚", "Maison Lumière", "Pour toi, un film est d'abord une image qui reste longtemps."],
+    sombre:["🦇", "Maison Minuit", "Tu n'as pas peur de regarder ce qui dérange, et tu en ressors grandi·e."],
+    frisson:["🐆", "Maison Tempête", "Le cœur qui bat, le souffle coupé : c'est là que tu te sens vivant·e."],
+    reflexion:["🦉", "Maison Boussole", "Tu sors d'un film avec des questions plein la tête, et tu adores ça."],
+    relations:["🦊", "Maison Cœur", "Ce sont les personnages que tu emportes avec toi après le générique."]
+  };
+  function choixHouse(){
+    var R = [];
+    Object.keys(films).forEach(function(id){ var n = +((answers[id] || {}).note10) || 0; if (n) R.push({ n:n, w:famW(films[id]) }); });
+    if (R.length < CHX_MIN) return { n:R.length };
+    var mu = R.reduce(function(t, x){ return t + x.n; }, 0) / R.length, best = null;
+    PF.forEach(function(p, k){
+      var W = 0, S = 0; R.forEach(function(x){ var w = x.w[k]; if (w) { W += w; S += w * x.n; } });
+      var d = W >= 2 ? (S / W - mu) * W / (W + 2) : -99;
+      if (!best || d > best.d) best = { k:p[0], d:d, m:W ? S / W : 0 };
+    });
+    return { n:R.length, k:best.k, m:best.m };
+  }
+  function choixHtml(){
+    var h = choixHouse();
+    if (!h.k) return '<p class="st-note">🎩 Le Choixpeau attend de mieux te connaître : encore <b>' + (CHX_MIN - h.n) + '</b> film' + (CHX_MIN - h.n > 1 ? "s" : "") + ' à noter.</p>' +
+      '<div class="chx-bar" role="img" aria-label="' + h.n + ' sur ' + CHX_MIN + '"><i style="width:' + Math.round(h.n / CHX_MIN * 100) + '%"></i></div>';
+    var c = CHX[h.k], seen = false; try { seen = localStorage.getItem(CHX_KEY) === h.k; } catch (e) {}
+    if (!seen && isMine()) return '<p class="st-note">🎩 Tu as noté assez de films : le Choixpeau est prêt à choisir ta maison.</p><button type="button" class="chip chx-go" data-chx="' + esc(h.k) + '">🎩 Mettre le Choixpeau</button>';
+    return '<div class="chx' + (seen ? "" : " chx-new") + '"><span class="chx-i" aria-hidden="true">' + c[0] + '</span><div><b>' + esc(c[1]) + '</b><span>' + esc(c[2]) + '</span>' +
+      '<small>Ta famille préférée : ' + esc((PF.filter(function(p){ return p[0] === h.k; })[0] || [])[1] || "") + ', ' + fr1(h.m) + '/10 en moyenne. Le Choixpeau peut changer d\'avis si tes goûts changent.</small></div></div>' +
+      '<details class="st-why"><summary>Les cinq maisons</summary><ul class="chx-l">' + PF.map(function(p){ var x = CHX[p[0]]; return '<li>' + x[0] + ' <b>' + esc(x[1]) + '</b> : ' + esc(p[3]) + '</li>'; }).join("") + '</ul></details>';
+  }
+  // Idée 100 : des badges clins d'œil, gagnés en notant ; ceux qui restent à gagner disent comment les obtenir.
+  function badgesHtml(){
+    var vus = 0, oub = 0, pf = 0, notes = [], pays = {}, mvs = {}, vieux = 0, sombre7 = 0;
+    Object.keys(films).forEach(function(id){
+      var a = answers[id] || {}, f = films[id], n = +a.note10 || 0;
+      if (a.etat === "oublie") oub++;
+      if (a.etat === "pas_fini") pf++;
+      if (!(n || a.etat === "vu" || a.etat === "pas_fini")) return;
+      vus++;
+      String(f.c || "").split(/\s*,\s*/).forEach(function(c){ if (c) pays[c] = 1; });
+      if (f.mv) mvs[f.mv] = 1;
+      if (+f.y && +f.y < 1960) vieux++;
+      if (n) { notes.push(n); if (n >= 7 && famW(f)[1] >= .5) sombre7++; }
+    });
+    var moy = notes.length ? notes.reduce(function(t, x){ return t + x; }, 0) / notes.length : 0;
+    var np = Object.keys(pays).length, nm = Object.keys(mvs).length;
+    var B = [
+      ["🌱", "Cinéphile en herbe", "10 films notés", notes.length >= 10],
+      ["🎞️", "Pellicule d'or", "100 films notés", notes.length >= 100],
+      ["🍿", "Marathon", "50 films vus", vus >= 50],
+      ["🦕", "Archéologue", "5 films d'avant 1960", vieux >= 5],
+      ["🌍", "Globe-trotteur·se", "des films de 10 pays", np >= 10],
+      ["🧭", "Explorateur·rice", "10 courants différents", nm >= 10],
+      ["🎭", "Grand écart", "un film à 9 ou plus, un autre à 3 ou moins", notes.some(function(n){ return n >= 9; }) && notes.some(function(n){ return n <= 3; })],
+      ["🖤", "Cœur bien accroché", "5 films sombres notés 7 ou plus", sombre7 >= 5],
+      ["🫶", "Bon public", "une moyenne de 8 ou plus sur 20 films", notes.length >= 20 && moy >= 8],
+      ["🧐", "Critique exigeant·e", "une moyenne de 5,5 ou moins sur 20 films", notes.length >= 20 && moy <= 5.5],
+      ["🫠", "Mémoire de poisson rouge", "10 films marqués « oublié »", oub >= 10],
+      ["📺", "Zappeur·se", "5 films pas finis", pf >= 5]
+    ];
+    var got = B.filter(function(b){ return b[3]; }).length;
+    return '<p class="st-note">' + got + ' badge' + (got > 1 ? "s" : "") + ' sur ' + B.length + '.</p><div class="bdg">' + B.map(function(b){
+      return '<div class="bdg-i' + (b[3] ? " on" : "") + '" title="' + esc(b[2]) + '"><span aria-hidden="true">' + b[0] + '</span><b>' + esc(b[1]) + '</b><small>' + (b[3] ? "Gagné : " : "Pour l'avoir : ") + esc(b[2]) + '</small></div>';
+    }).join("") + '</div>';
+  }
   function statsHtml(s, i){
     var ids = Object.keys(films), vus = 0, oub = 0, rated = [], sum = 0, byC = {}, byM = {}, seenMv = {};
     ids.forEach(function(id){
@@ -6058,6 +6142,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       '</div>' +
       '<div class="st-b"><div class="st-hd"><h3>Ton top ' + Math.min(TOP_N, Math.max(20, topList.length)) + '</h3>' + (top ? '<button type="button" class="shb" data-sharetop="1" aria-label="Partager ton top 20">↗ Partager</button>' : "") + '</div>' + (top ? '<ol class="st-top">' + top + '</ol>' + topMore : '<p class="st-note">Note des films sur 10 pour voir ton top ici.</p>') + '</div>' +
       '<div class="st-b"><h3>Ton profil de cinéphile</h3>' + profilHtml() + '</div>' +
+      '<div class="st-b"><h3>Le Choixpeau</h3><div class="chx-w">' + choixHtml() + '</div></div>' +
+      '<div class="st-b"><h3>Tes badges</h3>' + badgesHtml() + '</div>' +
       '<div class="st-b"><h3>Tes notes par pays</h3>' + rows(byC, "pays", 2) + '</div>' +
       '<div class="st-b"><h3>Tes notes par mouvement</h3>' + rows(byM, "mv", 2) + '</div>' +
       '<div class="st-b"><h3>Mouvements pas encore explorés</h3>' + (todo.length ? '<div class="st-mv">' + todo.map(function(m){
@@ -10233,6 +10319,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // Mes statistiques : un mouvement pas encore exploré affiche ses films.
   $("main").addEventListener("click", function(ev){
     if (ev.target.closest && ev.target.closest("[data-stxp]")) { xpOpen(); return; }
+    var chx = ev.target.closest && ev.target.closest("[data-chx]");
+    if (chx) { try { localStorage.setItem(CHX_KEY, chx.dataset.chx); } catch (e) {} var box = chx.closest(".chx-w"); box.innerHTML = choixHtml(); var nw = box.querySelector(".chx"); if (nw) nw.classList.add("chx-new"); return; }
     var c = ev.target.closest && ev.target.closest("[data-stmv]"); if (c) chooseMv(c.dataset.stmv);
   });
 

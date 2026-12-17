@@ -85,6 +85,14 @@ def run():
             assert page.locator("#ssheet-h").inner_text() == "Partager ton top 20"
             assert len(re.findall(r"^\d+\. ", page.locator("#shTxt").input_value(), re.M)) == 20
             page.locator("#shClose").click()
+            # Idées 100 et 102 : les badges et le Choixpeau (assez de notes : il choisit une maison).
+            assert re.search(r"\d+ badges? sur 12", page.locator("#main .bdg").locator("xpath=..").inner_text())
+            assert page.locator("#main .bdg-i.on").count() >= 1
+            if page.locator("#main [data-chx]").count():
+                page.locator("#main [data-chx]").click()
+            page.locator("#main .chx b").wait_for()
+            assert "Maison" in page.locator("#main .chx b").inner_text()
+            assert page.locator("#main .st-b h3", has_text="Le Choixpeau").count() == 1
             order = page.locator('.st-top [data-tstep="1"]').evaluate_all("bs => bs.map(b => b.dataset.tid)")
             # Le deuxième film dépasse le premier sans bouger sous le doigt,
             # même une fois les écritures différées et le rafraîchissement terminés.
