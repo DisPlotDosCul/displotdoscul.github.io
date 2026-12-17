@@ -53,6 +53,32 @@ Ils s'additionnent ; pour un même sujet, l'intensité la plus forte l'emporte.
 
 Sans aucun sujet connu, la fiche n'affiche pas d'âge plutôt qu'un « tous âges » non vérifié.
 
+## Répercussions à l'âge adulte, recherche et Espoir (17 décembre)
+
+Trois champs de plus dans `complements.json → fiches`, affichés dans « Âge et contenus sensibles » :
+
+- `rp` : `{ "k": "peser" | "revoir", "t": raison }`. « Peut peser à l'âge adulte » (peur ou deuil qui
+  marque, comme les ânes de *Pinocchio*) ou « À revoir en grandissant » (modèle amoureux ou humour sur un
+  sujet grave, comme *La Belle et la Bête* de Disney). Pour les œuvres jeunesse.
+- `rech` : liste de sujets dont la note « Ce que dit la recherche » s'affiche (repliée). Les notes et
+  leurs sources sont la constante `RECH` de `carnet-de-films/index.html` ; chacune dit quand les études
+  directes manquent. Les sujets viennent des sections Santé mentale (sous-parties psychoses, bipolarité,
+  personnalités, troubles alimentaires, dépression, traumatismes, addictions, hôpital psychiatrique), des
+  sujets vérifiés (`pa`, `av`) et des sujets Does the Dog Die nets (au moins 5 « oui » et trois fois plus
+  que de « non »).
+- `espoir` : une phrase. Affiche l'étiquette « Espoir » pour tout le monde, à côté de l'âge, quand un
+  personnage traverse une crise et s'en sort (effet Papageno).
+
+Les âges vérifiés du 17 décembre viennent de Common Sense Media (âge et raisons) ; quand le site n'a pas
+de fiche, la source utilisée est écrite dans `src`.
+
+## Recalibrage de Does the Dog Die
+
+`python3 outils-ddtd/recalibrer.py` compare l'âge que donneraient les votes de sévérité de Does the Dog Die
+aux âges vérifiés, sans requête réseau, et écrit `outils-ddtd/recalibrage.md`. Résultat du 17 décembre :
+aucune règle ne tombe à 2 ans près pour plus de 42 % des films, les votes de sévérité sont trop rares
+(un seul vote pour près des deux tiers des sujets notés). Does the Dog Die reste donc réservé aux signalements.
+
 ## Mes sujets sensibles
 
 Dans le panneau « Aa », chacun coche les sujets qu'il préfère éviter (enregistré sur
