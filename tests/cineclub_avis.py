@@ -55,9 +55,9 @@ def run():
             page.locator('[data-tile="carnet"]').click()
             assert "oubli" in page.locator("#carnetSt").inner_text()
 
-            # Autres façons de choisir : un seul bouton, chaque façon expliquée.
+            # Autres façons de choisir : un seul bouton, chaque façon expliquée (« Devine le film » en plus depuis le 17 décembre).
             cf.open_more(page)
-            assert page.locator("#ccMore .ccm-d").count() == 4
+            assert page.locator("#ccMore .ccm-d").count() == 5
 
             # Pied de page : partager le Ciné-club, écrire à l'équipe (la boîte à idées s'ouvre).
             assert page.locator("[data-shareapp]").is_visible()
