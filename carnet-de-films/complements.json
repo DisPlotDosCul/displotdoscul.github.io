@@ -17659,6 +17659,416 @@
      "r": "Vivre sans le savoir dans un monde virtuel : la question revient avec l'IA et la réalité virtuelle."
     }
    ]
+  },
+  "s70-westerns": {
+   "famille": "themes",
+   "ordre": 1.3707,
+   "titre": "Westerns pour celles et ceux qui n'aiment pas les westerns",
+   "sous_titre": "Pas de cow-boy héroïque ici : des westerns lents, étranges, noirs ou drôles, choisis pour qui aime le cinéma d'auteur, le rêve et le malaise.",
+   "parties": [
+    {
+     "titre": "Westerns d'auteur",
+     "aide": "Lents, mélancoliques, loin du cow-boy héroïque",
+     "ids": [
+      "la-prisonniere-du-desert-1956",
+      "john-mccabe-1971",
+      "pat-garrett-et-billy-le-kid-1973",
+      "la-derniere-piste-2010",
+      "the-power-of-the-dog-2021",
+      "first-cow-2019",
+      "l-assassinat-de-jesse-james-2007"
+     ]
+    },
+    {
+     "titre": "Westerns étranges et rêvés",
+     "aide": "Quand l'Ouest devient un rêve ou un cauchemar",
+     "ids": [
+      "dead-man-1995",
+      "el-topo-1970",
+      "the-shooting-1966",
+      "jauja-2014",
+      "la-ballade-de-buster-scruggs-2018"
+     ]
+    },
+    {
+     "titre": "Westerns noirs",
+     "aide": "Violence, boue et neige",
+     "ids": [
+      "django-1966",
+      "le-grand-silence-1968",
+      "la-horde-sauvage-1969",
+      "impitoyable-1992",
+      "bone-tomahawk-2015"
+     ]
+    },
+    {
+     "titre": "Westerns qui changent les règles",
+     "aide": "Femmes, frères et héros qui doutent",
+     "ids": [
+      "johnny-guitar-1954",
+      "les-freres-sisters-2018",
+      "true-grit-2010",
+      "il-etait-une-fois-dans-l-ouest-1968",
+      "le-bon-la-brute-et-le-truand-1966"
+     ]
+    }
+   ],
+   "films": [
+    {
+     "id": "la-prisonniere-du-desert-1956",
+     "t": "La Prisonnière du désert",
+     "y": 1956,
+     "d": "John Ford"
+    },
+    {
+     "id": "john-mccabe-1971",
+     "t": "John McCabe",
+     "y": 1971,
+     "d": "Robert Altman"
+    },
+    {
+     "id": "pat-garrett-et-billy-le-kid-1973",
+     "t": "Pat Garrett et Billy le Kid",
+     "y": 1973,
+     "d": "Sam Peckinpah"
+    },
+    {
+     "id": "la-derniere-piste-2010",
+     "t": "La Dernière Piste",
+     "y": 2010,
+     "d": "Kelly Reichardt"
+    },
+    {
+     "id": "the-power-of-the-dog-2021",
+     "t": "The Power of the Dog",
+     "y": 2021,
+     "d": "Jane Campion"
+    },
+    {
+     "id": "first-cow-2019",
+     "t": "First Cow",
+     "y": 2019,
+     "d": "Kelly Reichardt"
+    },
+    {
+     "id": "l-assassinat-de-jesse-james-2007",
+     "t": "L'Assassinat de Jesse James par le lâche Robert Ford",
+     "y": 2007,
+     "d": "Andrew Dominik"
+    },
+    {
+     "id": "dead-man-1995",
+     "t": "Dead Man",
+     "y": 1995,
+     "d": "Jim Jarmusch"
+    },
+    {
+     "id": "el-topo-1970",
+     "t": "El Topo",
+     "y": 1970,
+     "d": "Alejandro Jodorowsky"
+    },
+    {
+     "id": "the-shooting-1966",
+     "t": "The Shooting",
+     "y": 1966,
+     "d": "Monte Hellman"
+    },
+    {
+     "id": "jauja-2014",
+     "t": "Jauja",
+     "y": 2014,
+     "d": "Lisandro Alonso"
+    },
+    {
+     "id": "la-ballade-de-buster-scruggs-2018",
+     "t": "La Ballade de Buster Scruggs",
+     "y": 2018,
+     "d": "Joel et Ethan Coen"
+    },
+    {
+     "id": "django-1966",
+     "t": "Django",
+     "y": 1966,
+     "d": "Sergio Corbucci"
+    },
+    {
+     "id": "le-grand-silence-1968",
+     "t": "Le Grand Silence",
+     "y": 1968,
+     "d": "Sergio Corbucci"
+    },
+    {
+     "id": "la-horde-sauvage-1969",
+     "t": "La Horde sauvage",
+     "y": 1969,
+     "d": "Sam Peckinpah"
+    },
+    {
+     "id": "impitoyable-1992",
+     "t": "Impitoyable",
+     "y": 1992,
+     "d": "Clint Eastwood"
+    },
+    {
+     "id": "bone-tomahawk-2015",
+     "t": "Bone Tomahawk",
+     "y": 2015,
+     "d": "S. Craig Zahler"
+    },
+    {
+     "id": "johnny-guitar-1954",
+     "t": "Johnny Guitar",
+     "y": 1954,
+     "d": "Nicholas Ray"
+    },
+    {
+     "id": "les-freres-sisters-2018",
+     "t": "Les Frères Sisters",
+     "y": 2018,
+     "d": "Jacques Audiard"
+    },
+    {
+     "id": "true-grit-2010",
+     "t": "True Grit",
+     "y": 2010,
+     "d": "Joel et Ethan Coen"
+    },
+    {
+     "id": "il-etait-une-fois-dans-l-ouest-1968",
+     "t": "Il était une fois dans l'Ouest",
+     "y": 1968,
+     "d": "Sergio Leone"
+    },
+    {
+     "id": "le-bon-la-brute-et-le-truand-1966",
+     "t": "Le Bon, la Brute et le Truand",
+     "y": 1966,
+     "d": "Sergio Leone"
+    }
+   ]
+  },
+  "s71-surrealistes": {
+   "famille": "themes",
+   "ordre": 1.3708,
+   "titre": "Surréalistes et rêves éveillés",
+   "sous_titre": "De Buñuel à Lynch : des films qui suivent la logique des rêves, drôles, inquiétants ou merveilleux.",
+   "parties": [
+    {
+     "titre": "Les pionniers",
+     "aide": "Buñuel, Dalí, Cocteau, Maya Deren",
+     "ids": [
+      "un-chien-andalou-1929",
+      "l-age-d-or-1930",
+      "le-sang-d-un-poete-1930",
+      "meshes-of-the-afternoon-1943"
+     ]
+    },
+    {
+     "titre": "Buñuel et la bourgeoisie",
+     "aide": "Rire des règles, de la politesse et du désir",
+     "ids": [
+      "l-ange-exterminateur-1962",
+      "belle-de-jour-1967",
+      "le-charme-discret-de-la-bourgeoisie-1972",
+      "le-fantome-de-la-liberte-1974"
+     ]
+    },
+    {
+     "titre": "Contes et rêves d'Europe de l'Est",
+     "aide": "Pologne, Tchécoslovaquie, Arménie",
+     "ids": [
+      "le-manuscrit-trouve-a-saragosse-1965",
+      "les-petites-marguerites-1966",
+      "la-couleur-de-la-grenade-1969",
+      "valerie-au-pays-des-merveilles-1970",
+      "la-clepsydre-1973",
+      "alice-1988"
+     ]
+    },
+    {
+     "titre": "Rêves éveillés",
+     "aide": "Quand on ne sait plus si l'on dort",
+     "ids": [
+      "celine-et-julie-vont-en-bateau-1974",
+      "eraserhead-1977",
+      "reves-1990",
+      "mulholland-drive-2001",
+      "la-science-des-reves-2006",
+      "holy-motors-2012"
+     ]
+    },
+    {
+     "titre": "Délires et visions",
+     "aide": "Jodorowsky, animation, cauchemars comiques",
+     "ids": [
+      "la-montagne-sacree-1973",
+      "la-planete-sauvage-1973",
+      "house-1977",
+      "being-john-malkovich-1999",
+      "rubber-2010",
+      "beau-is-afraid-2023"
+     ]
+    }
+   ],
+   "films": [
+    {
+     "id": "un-chien-andalou-1929",
+     "t": "Un chien andalou",
+     "y": 1929,
+     "d": "Luis Buñuel et Salvador Dalí"
+    },
+    {
+     "id": "l-age-d-or-1930",
+     "t": "L'Âge d'or",
+     "y": 1930,
+     "d": "Luis Buñuel"
+    },
+    {
+     "id": "le-sang-d-un-poete-1930",
+     "t": "Le Sang d'un poète",
+     "y": 1930,
+     "d": "Jean Cocteau"
+    },
+    {
+     "id": "meshes-of-the-afternoon-1943",
+     "t": "Meshes of the Afternoon",
+     "y": 1943,
+     "d": "Maya Deren et Alexander Hammid"
+    },
+    {
+     "id": "l-ange-exterminateur-1962",
+     "t": "L'Ange exterminateur",
+     "y": 1962,
+     "d": "Luis Buñuel"
+    },
+    {
+     "id": "belle-de-jour-1967",
+     "t": "Belle de jour",
+     "y": 1967,
+     "d": "Luis Buñuel"
+    },
+    {
+     "id": "le-charme-discret-de-la-bourgeoisie-1972",
+     "t": "Le Charme discret de la bourgeoisie",
+     "y": 1972,
+     "d": "Luis Buñuel"
+    },
+    {
+     "id": "le-fantome-de-la-liberte-1974",
+     "t": "Le Fantôme de la liberté",
+     "y": 1974,
+     "d": "Luis Buñuel"
+    },
+    {
+     "id": "le-manuscrit-trouve-a-saragosse-1965",
+     "t": "Le Manuscrit trouvé à Saragosse",
+     "y": 1965,
+     "d": "Wojciech Has"
+    },
+    {
+     "id": "les-petites-marguerites-1966",
+     "t": "Les Petites Marguerites",
+     "y": 1966,
+     "d": "Věra Chytilová"
+    },
+    {
+     "id": "la-couleur-de-la-grenade-1969",
+     "t": "La Couleur de la grenade",
+     "y": 1969,
+     "d": "Sergueï Paradjanov"
+    },
+    {
+     "id": "valerie-au-pays-des-merveilles-1970",
+     "t": "Valérie au pays des merveilles",
+     "y": 1970,
+     "d": "Jaromil Jireš"
+    },
+    {
+     "id": "la-clepsydre-1973",
+     "t": "La Clepsydre",
+     "y": 1973,
+     "d": "Wojciech Has"
+    },
+    {
+     "id": "alice-1988",
+     "t": "Alice",
+     "y": 1988,
+     "d": "Jan Švankmajer"
+    },
+    {
+     "id": "celine-et-julie-vont-en-bateau-1974",
+     "t": "Céline et Julie vont en bateau",
+     "y": 1974,
+     "d": "Jacques Rivette"
+    },
+    {
+     "id": "eraserhead-1977",
+     "t": "Eraserhead",
+     "y": 1977,
+     "d": "David Lynch"
+    },
+    {
+     "id": "reves-1990",
+     "t": "Rêves",
+     "y": 1990,
+     "d": "Akira Kurosawa"
+    },
+    {
+     "id": "mulholland-drive-2001",
+     "t": "Mulholland Drive",
+     "y": 2001,
+     "d": "David Lynch"
+    },
+    {
+     "id": "la-science-des-reves-2006",
+     "t": "La Science des rêves",
+     "y": 2006,
+     "d": "Michel Gondry"
+    },
+    {
+     "id": "holy-motors-2012",
+     "t": "Holy Motors",
+     "y": 2012,
+     "d": "Leos Carax"
+    },
+    {
+     "id": "la-montagne-sacree-1973",
+     "t": "La Montagne sacrée",
+     "y": 1973,
+     "d": "Alejandro Jodorowsky"
+    },
+    {
+     "id": "la-planete-sauvage-1973",
+     "t": "La Planète sauvage",
+     "y": 1973,
+     "d": "René Laloux"
+    },
+    {
+     "id": "house-1977",
+     "t": "House",
+     "y": 1977,
+     "d": "Nobuhiko Ōbayashi"
+    },
+    {
+     "id": "being-john-malkovich-1999",
+     "t": "Being John Malkovich",
+     "y": 1999,
+     "d": "Spike Jonze"
+    },
+    {
+     "id": "rubber-2010",
+     "t": "Rubber",
+     "y": 2010,
+     "d": "Quentin Dupieux"
+    },
+    {
+     "id": "beau-is-afraid-2023",
+     "t": "Beau Is Afraid",
+     "y": 2023,
+     "d": "Ari Aster"
+    }
+   ]
   }
  },
  "fiches": {
@@ -38282,6 +38692,541 @@
     "science-fiction"
    ],
    "fiab": "à vérifier"
+  },
+  "johnny-guitar-1954": {
+   "p": "Dans un saloon perché au bord d'un canyon, Vienna, ancienne entraîneuse devenue propriétaire, tient tête à une ville entière menée par Emma, qui la hait. Un western flamboyant, aux couleurs criardes, où deux femmes s'affrontent et où les hommes restent au second plan.",
+   "c": "États-Unis",
+   "k": [
+    "couleurs",
+    "heroines",
+    "vengeance"
+   ],
+   "mv": "hollywood-classique",
+   "e": 7.5,
+   "duree": 110,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "rivalité",
+    "Far West",
+    "passé"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-prisonniere-du-desert-1956": {
+   "p": "Après le massacre de sa famille par des Comanches, Ethan Edwards cherche pendant des années sa nièce enlevée. Sa quête tourne à l'obsession raciste : la retrouver, ou la tuer. Monument Valley, et un héros inquiétant que le film n'excuse pas.",
+   "c": "États-Unis",
+   "k": [
+    "aventure",
+    "obsession",
+    "contemplatif"
+   ],
+   "mv": "hollywood-classique",
+   "e": 8,
+   "duree": 119,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "vengeance",
+    "obsession",
+    "Far West"
+   ],
+   "fiab": "à vérifier"
+  },
+  "the-shooting-1966": {
+   "p": "Une femme sans nom engage un ancien chasseur de primes pour traverser le désert vers une destination qu'elle tait. Un tueur (Jack Nicholson) les suit. Western existentiel et presque abstrait, à la fin énigmatique, ancêtre des « westerns acides ».",
+   "c": "États-Unis",
+   "k": [
+    "absurde",
+    "contemplatif",
+    "malaise"
+   ],
+   "mv": "nouvel-hollywood",
+   "e": 6.5,
+   "duree": 82,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "errance",
+    "mystère",
+    "mort"
+   ],
+   "fiab": "à vérifier"
+  },
+  "django-1966": {
+   "p": "Un étranger traîne un cercueil dans la boue d'une ville fantôme, entre des Chemises rouges racistes et des révolutionnaires mexicains. Le western spaghetti le plus sale et le plus cruel, qui a inspiré des dizaines de suites.",
+   "c": "Italie, Espagne",
+   "k": [
+    "violence",
+    "vengeance",
+    "retro"
+   ],
+   "mv": "western-spaghetti",
+   "e": 7,
+   "duree": 91,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "vengeance",
+    "boue",
+    "solitude"
+   ],
+   "fiab": "à vérifier"
+  },
+  "le-grand-silence-1968": {
+   "p": "Dans les montagnes enneigées de l'Utah, un pistolero muet défend des hors-la-loi affamés contre des chasseurs de primes menés par Klaus Kinski. Musique d'Ennio Morricone, et une des fins les plus noires de l'histoire du western.",
+   "c": "Italie, France",
+   "k": [
+    "violence",
+    "contemplatif",
+    "injustice"
+   ],
+   "mv": "western-spaghetti",
+   "e": 7.5,
+   "duree": 105,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "neige",
+    "injustice",
+    "silence"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-horde-sauvage-1969": {
+   "p": "1913 : une bande de vieux hors-la-loi, dépassés par l'arrivée de l'automobile, fuit au Mexique pour un dernier coup. Peckinpah filme la violence au ralenti et la fin d'un monde, jusqu'à un massacre final resté célèbre.",
+   "c": "États-Unis",
+   "k": [
+    "violence",
+    "chute",
+    "marginaux"
+   ],
+   "mv": "nouvel-hollywood",
+   "e": 8,
+   "duree": 145,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "vieillesse",
+    "amitié",
+    "violence"
+   ],
+   "fiab": "à vérifier"
+  },
+  "john-mccabe-1971": {
+   "p": "Un joueur vantard ouvre un bordel dans une ville minière du Nord-Ouest, avec une tenancière avisée (Julie Christie). Quand une compagnie veut racheter son affaire, il refuse. Un anti-western mélancolique, sous la pluie et la neige, avec les chansons de Leonard Cohen.",
+   "c": "États-Unis",
+   "k": [
+    "contemplatif",
+    "amour",
+    "marginaux"
+   ],
+   "mv": "nouvel-hollywood",
+   "e": 7.5,
+   "duree": 121,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "neige",
+    "amour",
+    "capitalisme"
+   ],
+   "fiab": "à vérifier"
+  },
+  "pat-garrett-et-billy-le-kid-1973": {
+   "p": "Pat Garrett, devenu shérif, est chargé de tuer Billy le Kid, son ancien ami. Un western crépusculaire et lent, où tout le monde semble attendre la mort, sur la musique de Bob Dylan (qui y joue aussi).",
+   "c": "États-Unis",
+   "k": [
+    "contemplatif",
+    "chute",
+    "musique"
+   ],
+   "mv": "nouvel-hollywood",
+   "e": 7.5,
+   "duree": 115,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "amitié",
+    "trahison",
+    "fin"
+   ],
+   "fiab": "à vérifier"
+  },
+  "impitoyable-1992": {
+   "p": "Un ancien tueur devenu fermier veuf reprend les armes pour une prime : venger une prostituée défigurée. Eastwood démonte le mythe du héros de l'Ouest : la violence y est laide, et personne n'en sort grandi.",
+   "c": "États-Unis",
+   "k": [
+    "violence",
+    "chute",
+    "vengeance"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 8,
+   "duree": 131,
+   "av": [
+    "violence explicite",
+    "violence sexuelle"
+   ],
+   "th": [
+    "remords",
+    "violence",
+    "vieillesse"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-derniere-piste-2010": {
+   "p": "Oregon, 1845 : trois familles de colons suivent un guide qui prétend connaître un raccourci. L'eau manque, la piste se perd, et un Amérindien capturé devient leur seul espoir. Un western lent et tendu, vu par les femmes.",
+   "c": "États-Unis",
+   "k": [
+    "contemplatif",
+    "heroines",
+    "paranoia"
+   ],
+   "mv": "independant-americain",
+   "e": 7,
+   "duree": 104,
+   "av": [],
+   "th": [
+    "errance",
+    "soif",
+    "confiance"
+   ],
+   "fiab": "à vérifier"
+  },
+  "jauja-2014": {
+   "p": "Patagonie, XIXe siècle : un capitaine danois (Viggo Mortensen) part à la recherche de sa fille, enfuie avec un soldat. Image presque carrée aux coins arrondis, paysages immenses, et le film glisse peu à peu dans le rêve.",
+   "c": "Argentine, Danemark, France",
+   "k": [
+    "reve",
+    "contemplatif",
+    "absurde"
+   ],
+   "mv": "argentin",
+   "e": 7,
+   "duree": 108,
+   "av": [],
+   "th": [
+    "errance",
+    "rêve",
+    "temps"
+   ],
+   "fiab": "à vérifier"
+  },
+  "bone-tomahawk-2015": {
+   "p": "Un shérif et trois hommes partent sauver des habitants enlevés par une tribu troglodyte. Long western bavard et drôle, qui bascule dans une horreur très crue. Attention : certaines scènes sont d'une violence extrême.",
+   "c": "États-Unis",
+   "k": [
+    "horreur",
+    "violence",
+    "aventure"
+   ],
+   "mv": "horreur-auteur",
+   "e": 7,
+   "duree": 132,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "sauvetage",
+    "Far West",
+    "cannibales"
+   ],
+   "fiab": "à vérifier"
+  },
+  "les-freres-sisters-2018": {
+   "p": "1851 : deux frères tueurs à gages (John C. Reilly et Joaquin Phoenix) traquent un chimiste qui a inventé une formule pour trouver de l'or. Un western drôle et tendre, sur la fraternité et la fin de la violence.",
+   "c": "France, États-Unis, Espagne, Roumanie",
+   "k": [
+    "humour-absurde",
+    "violence",
+    "famille"
+   ],
+   "mv": "auteur-francais",
+   "e": 7,
+   "duree": 122,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "fraternité",
+    "or",
+    "violence"
+   ],
+   "fiab": "à vérifier"
+  },
+  "the-power-of-the-dog-2021": {
+   "p": "Montana, 1925. Phil, éleveur brutal et charismatique, harcèle la nouvelle femme de son frère et son fils, un garçon fragile. Un western lent et vénéneux sur la virilité, le désir caché et la vengeance.",
+   "c": "Nouvelle-Zélande, Australie, Royaume-Uni, États-Unis, Canada",
+   "k": [
+    "malaise",
+    "contemplatif",
+    "famille"
+   ],
+   "mv": "auteur-monde",
+   "e": 7.5,
+   "duree": 126,
+   "av": [
+    "maltraitance"
+   ],
+   "th": [
+    "masculinité",
+    "désir",
+    "emprise"
+   ],
+   "fiab": "à vérifier"
+  },
+  "le-sang-d-un-poete-1930": {
+   "p": "Un poète voit la bouche d'un dessin s'animer dans sa main, puis traverse un miroir et découvre les chambres d'un étrange hôtel. Le premier film de Cocteau, une suite de visions sur la création.",
+   "c": "France",
+   "k": [
+    "reve",
+    "noir-et-blanc",
+    "transformations"
+   ],
+   "mv": "surrealisme",
+   "e": 7,
+   "duree": 55,
+   "av": [
+    "images choquantes"
+   ],
+   "th": [
+    "poésie",
+    "mort",
+    "création"
+   ],
+   "fiab": "à vérifier"
+  },
+  "meshes-of-the-afternoon-1943": {
+   "p": "Une femme s'endort et revit le même après-midi en boucle : une clé, un couteau, une silhouette au visage de miroir. Un court métrage muet de quatorze minutes, que David Lynch semble avoir rêvé à son tour.",
+   "c": "États-Unis",
+   "k": [
+    "reve",
+    "noir-et-blanc",
+    "court",
+    "doubles"
+   ],
+   "mv": "experimental",
+   "e": 8,
+   "duree": 14,
+   "av": [
+    "suicide"
+   ],
+   "th": [
+    "rêve",
+    "double",
+    "mort"
+   ],
+   "fiab": "à vérifier"
+  },
+  "l-ange-exterminateur-1962": {
+   "p": "Après un dîner, des grands bourgeois s'aperçoivent qu'ils ne peuvent plus quitter le salon, sans savoir pourquoi. Les jours passent, la politesse s'effondre. Buñuel en grande forme, drôle et cruel.",
+   "c": "Mexique",
+   "k": [
+    "humour-absurde",
+    "huis-clos",
+    "noir-et-blanc"
+   ],
+   "mv": "surrealisme",
+   "e": 8,
+   "duree": 95,
+   "av": [],
+   "th": [
+    "bourgeoisie",
+    "enfermement",
+    "absurde"
+   ],
+   "fiab": "à vérifier"
+  },
+  "le-manuscrit-trouve-a-saragosse-1965": {
+   "p": "Un officier de l'armée napoléonienne trouve un livre qui raconte l'histoire d'un jeune capitaine perdu dans la Sierra Morena, où des récits s'emboîtent dans d'autres récits. Le film préféré de Buñuel, Scorsese et Jerry Garcia.",
+   "c": "Pologne",
+   "k": [
+    "reve",
+    "conte",
+    "noir-et-blanc"
+   ],
+   "mv": "classiques-europeens",
+   "e": 8,
+   "duree": 182,
+   "av": [],
+   "th": [
+    "récits",
+    "tentation",
+    "labyrinthe"
+   ],
+   "fiab": "à vérifier"
+  },
+  "belle-de-jour-1967": {
+   "p": "Séverine (Catherine Deneuve), jeune bourgeoise, se rend chaque après-midi dans une maison close. Réalité et fantasmes se mêlent sans prévenir, avec l'ironie froide de Buñuel.",
+   "c": "France, Italie",
+   "k": [
+    "reve",
+    "obsession",
+    "malaise"
+   ],
+   "mv": "surrealisme",
+   "e": 7.5,
+   "duree": 101,
+   "av": [
+    "violence sexuelle"
+   ],
+   "th": [
+    "désir",
+    "double vie",
+    "fantasme"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-clepsydre-1973": {
+   "p": "Joseph prend un train délabré pour rendre visite à son père mourant, dans un sanatorium où le temps est en retard. Décors couverts de poussière, souvenirs et rêves d'enfance : d'après Bruno Schulz.",
+   "c": "Pologne",
+   "k": [
+    "reve",
+    "temps",
+    "couleurs"
+   ],
+   "mv": "modernite-europeenne",
+   "e": 7.5,
+   "duree": 124,
+   "av": [],
+   "th": [
+    "père",
+    "mémoire",
+    "temps"
+   ],
+   "fiab": "à vérifier"
+  },
+  "le-fantome-de-la-liberte-1974": {
+   "p": "Des sketches qui passent de l'un à l'autre au hasard : des invités assis sur des toilettes autour d'une table, une fillette disparue qu'on cherche alors qu'elle est là… Buñuel se moque de toutes les règles.",
+   "c": "France, Italie",
+   "k": [
+    "humour-absurde",
+    "absurde",
+    "societe"
+   ],
+   "mv": "surrealisme",
+   "e": 7,
+   "duree": 104,
+   "av": [],
+   "th": [
+    "hasard",
+    "bourgeoisie",
+    "absurde"
+   ],
+   "fiab": "à vérifier"
+  },
+  "celine-et-julie-vont-en-bateau-1974": {
+   "p": "Julie, bibliothécaire, et Céline, magicienne de cabaret, se rencontrent dans Paris et découvrent une maison où se rejoue chaque jour le même mélodrame. Un film-jeu de plus de trois heures, libre et joyeux.",
+   "c": "France",
+   "k": [
+    "reve",
+    "heroines",
+    "humour-absurde"
+   ],
+   "mv": "nouvelle-vague",
+   "e": 7.5,
+   "duree": 192,
+   "av": [],
+   "th": [
+    "amitié",
+    "jeu",
+    "magie"
+   ],
+   "fiab": "à vérifier"
+  },
+  "alice-1988": {
+   "p": "Une fillette suit un lapin empaillé dans un tiroir et tombe dans un monde de chaussettes qui rampent et de squelettes animés. Le conte de Lewis Carroll en animation image par image, inquiétant et sans musique.",
+   "c": "Tchécoslovaquie, Suisse, Royaume-Uni, Allemagne de l'Ouest",
+   "k": [
+    "reve",
+    "animation",
+    "enfants-inquietants"
+   ],
+   "mv": "animation-auteur",
+   "e": 7.5,
+   "duree": 86,
+   "av": [
+    "images choquantes"
+   ],
+   "th": [
+    "enfance",
+    "rêve",
+    "étrangeté"
+   ],
+   "fiab": "à vérifier"
+  },
+  "reves-1990": {
+   "p": "Huit rêves de Kurosawa : un mariage de renards sous la pluie, des poupées dans un verger, une marche dans les tableaux de Van Gogh, une centrale nucléaire qui explose… Le film le plus coloré du maître.",
+   "c": "Japon, États-Unis",
+   "k": [
+    "reve",
+    "couleurs",
+    "conte"
+   ],
+   "mv": "japon",
+   "e": 7.5,
+   "duree": 119,
+   "av": [],
+   "th": [
+    "nature",
+    "mort",
+    "rêves"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-science-des-reves-2006": {
+   "p": "Stéphane, jeune homme timide et rêveur, tombe amoureux de sa voisine, mais ne sait plus séparer ses rêves de la réalité. Décors en carton, animation bricolée, et la tendresse de Gondry.",
+   "c": "France, Italie",
+   "k": [
+    "reve",
+    "amour",
+    "humour-absurde"
+   ],
+   "mv": "auteur-francais",
+   "e": 7,
+   "duree": 105,
+   "av": [],
+   "th": [
+    "rêve",
+    "timidité",
+    "amour"
+   ],
+   "fiab": "à vérifier"
+  },
+  "beau-is-afraid-2023": {
+   "p": "Beau (Joaquin Phoenix), homme anxieux, doit rejoindre sa mère pour un enterrement. Son voyage devient un cauchemar comique de trois heures, où chaque peur se réalise. Très drôle et très dérangeant.",
+   "c": "États-Unis",
+   "k": [
+    "paranoia",
+    "humour-absurde",
+    "famille"
+   ],
+   "mv": "horreur-auteur",
+   "e": 7,
+   "duree": 179,
+   "av": [
+    "violence explicite",
+    "images choquantes",
+    "suicide"
+   ],
+   "th": [
+    "mère",
+    "angoisse",
+    "culpabilité"
+   ],
+   "fiab": "à vérifier"
   }
  },
  "familles": {
@@ -39477,7 +40422,33 @@
   "fando-et-lis-1968": "33220",
   "la-danza-de-la-realidad-2013": "32122",
   "poesia-sin-fin-2016": "41131",
-  "jodorowsky-s-dune-2013": "30232"
+  "jodorowsky-s-dune-2013": "30232",
+  "johnny-guitar-1954": "33022",
+  "la-prisonniere-du-desert-1956": "33121",
+  "the-shooting-1966": "33310",
+  "django-1966": "23500",
+  "le-grand-silence-1968": "25210",
+  "la-horde-sauvage-1969": "24211",
+  "john-mccabe-1971": "32122",
+  "pat-garrett-et-billy-le-kid-1973": "33211",
+  "impitoyable-1992": "14311",
+  "la-derniere-piste-2010": "32221",
+  "jauja-2014": "52120",
+  "bone-tomahawk-2015": "14500",
+  "les-freres-sisters-2018": "21223",
+  "the-power-of-the-dog-2021": "33022",
+  "le-sang-d-un-poete-1930": "60130",
+  "meshes-of-the-afternoon-1943": "52120",
+  "l-ange-exterminateur-1962": "23050",
+  "le-manuscrit-trouve-a-saragosse-1965": "42130",
+  "belle-de-jour-1967": "32023",
+  "la-clepsydre-1973": "52120",
+  "le-fantome-de-la-liberte-1974": "20251",
+  "celine-et-julie-vont-en-bateau-1974": "40123",
+  "alice-1988": "53110",
+  "reves-1990": "52120",
+  "la-science-des-reves-2006": "40024",
+  "beau-is-afraid-2023": "23302"
  },
  "familles_ordre": "esthetique,sombre,frisson,reflexion,relations (dixièmes, total 10)",
  "corrections": {
