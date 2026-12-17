@@ -1,4 +1,4 @@
-name: Ciné-club — quitter une page ouverte : Fermer, Échap et Retour (5 décembre)
+name: "Ciné-club — quitter une page ouverte : Fermer, Échap et Retour (5 décembre)"
 on:
   pull_request:
     paths:

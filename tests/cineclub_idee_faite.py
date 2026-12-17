@@ -41,7 +41,7 @@ def run():
         p.locator("#ideeW .idb").first.click()
         p.locator('#toc [data-idok="i1"][data-to="faite"]').click()
         p.wait_for_function("__fixture.idees.i1.statut === 'faite' && /^20/.test(__fixture.idees.i1.fait)")
-        assert "Faite par Licia" in p.locator("#toc").inner_text()
+        assert "Faite par l’administratrice" in p.locator("#toc").inner_text()
         assert p.locator('#toc [data-idok="i1"][data-to="faite"]').get_attribute("aria-pressed") == "true"
         # Deuxième toucher : remise en attente.
         p.locator('#toc [data-idok="i1"][data-to="faite"]').click()

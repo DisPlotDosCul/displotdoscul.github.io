@@ -1,4 +1,4 @@
-name: Ciné-club — ordre des catégories : jamais perdu, renvoyé tout seul (5 décembre)
+name: "Ciné-club — ordre des catégories : jamais perdu, renvoyé tout seul (5 décembre)"
 on:
   pull_request:
     paths:

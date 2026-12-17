@@ -1850,6 +1850,8 @@ html.aff-grand .stars button.part::after,html.aff-calme .stars button.part::afte
   animation:ccMerciIn .35s ease-out;}
 html.th-neon:not(.aff-calme) .cc-merci{background:#1A0F2E;color:#FFE9F7;border:1px solid #FF6ACB;box-shadow:0 0 24px -6px #FF6ACB;}
 @keyframes ccMerciIn{from{opacity:0;transform:translate(-50%,10px);}to{opacity:1;transform:translate(-50%,0);}}
+/* Comment marche ma boussole (17 décembre). */
+.qz-aide p { margin:.55rem 0; line-height:1.5; }
 /* Note 41 : affiner sa boussole. */
 #toc .sub.affb .sl{white-space:normal;}
 /* Notes 45-46 : Communauté, Quoi de neuf et Mon carnet ensemble ; Mon compte à côté des Réglages. */
@@ -2601,7 +2603,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
         '<p class="sh-note">Le premier e-mail arrive souvent dans les indésirables : marque-le « Non indésirable », les suivants arriveront normalement.</p></details>';
     } else if (!CC.me) {
       h = '<h3>Ton prénom ou pseudo</h3><p class="sh-note">C\'est le nom que les autres membres verront à côté de tes notes.</p>' +
-        '<input type="text" id="ccPseudo" class="ccin" maxlength="30" autocomplete="nickname" placeholder="Prénom" value="' + esc(CC.admin ? "Licia" : (CC.user && CC.user.displayName || "").split(" ")[0]) + '">' +
+        '<input type="text" id="ccPseudo" class="ccin" maxlength="30" autocomplete="nickname" placeholder="Prénom" value="' + esc(CC.admin ? "" : (CC.user && CC.user.displayName || "").split(" ")[0]) + '">' +
         '<div class="plf-b"><button type="button" class="plf-ok" id="ccSave">Entrer</button><button type="button" class="plf-no" id="ccOut">Se déconnecter</button></div>';
     } else {
       h = '<h3 class="mprof">' + avaHtml(CC.uid, true) + '<span>' + esc(CC.me.pseudo) + '</span></h3>' + phHtml() + '<p class="sh-note">Connecté' + (CC.user && CC.user.email ? " avec " + esc(CC.user.email) : "") + (CC.admin ? " · tu gères le carnet" : "") + '</p>' +
@@ -2722,7 +2724,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     if (!CC.me) return "";
     var mode = CC.mode(), ok = CC.carnetOk(), R = (CC.me.reglages || {}), V = R.voir || {}, am = CC.amis(), P = CC.profils;
     var h = '<b class="cpv-h">🔒 Qui peut voir mon carnet ?</b>';
-    if (!ok) h += '<p class="sh-note err">Pas encore disponible : Licia doit d\'abord publier les nouvelles règles de la base (fichier « firestore.rules »). En attendant, ton carnet reste visible par tous les membres.</p>';
+    if (!ok) h += '<p class="sh-note err">Pas encore disponible : l’administratrice doit d\'abord publier les nouvelles règles de la base (fichier « firestore.rules »). En attendant, ton carnet reste visible par tous les membres.</p>';
     h += '<div class="cpv-m" role="radiogroup" aria-label="Qui peut voir mon carnet">' + PRIV_M.map(function(m){
       return '<button type="button" class="chip" role="radio" data-pmode="' + m[0] + '" aria-checked="' + (mode === m[0]) + '" aria-pressed="' + (mode === m[0]) + '"' + (ok ? "" : " disabled") + '>' + esc(m[1]) + '</button>'; }).join("") + '</div>' +
       '<p class="sh-note">' + esc((PRIV_M.filter(function(m){ return m[0] === mode; })[0] || PRIV_M[0])[2]) + '</p>';
@@ -2740,7 +2742,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     h += '<div class="mh">Mes amis' + (am.length ? " · " + am.length : "") + '</div>' + (am.length ? '<div class="mlist">' + am.map(function(u){
         return '<button type="button" class="mrow" data-amiview="' + esc(u) + '"><b>' + esc((P[u] || {}).pseudo || "Un membre") + '</b><span>' + (CC.isAmi(u) ? "👫 ami" : "⏳ en attente") + '</span></button>'; }).join("") + '</div>'
       : '<p class="sh-note">Pour avoir des amis : Communauté › Membres, touche un membre, puis « ➕ Demander en ami ». Ton ami accepte, et c\'est fait.</p>');
-    h += '<p class="sh-note cpv-bk">Pour tout pouvoir remettre en cas de panne, Licia garde une copie de sauvegarde de la base, y compris les carnets et commentaires réservés. Elle ne s\'en sert que pour ça.</p>';
+    h += '<p class="sh-note cpv-bk">Pour tout pouvoir remettre en cas de panne, l’administratrice garde une copie de sauvegarde de la base, y compris les carnets et commentaires réservés. Elle ne s\'en sert que pour ça.</p>';
     return h;
   }
   // Enregistrer un changement de mode ou de réglage : le profil garde le mode (et ce que les règles doivent savoir),
@@ -2756,14 +2758,15 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       .then(function(){ note(mode === "bulle" ? "Tu restes dans ta bulle." : "C'est enregistré."); }, function(){ note("Pas enregistré, réessaie dans un instant.", true); });
   }
   CC.savePriv = savePriv;
-  // Les anciennes playlists faites par Licia pour Arthur, Violette et Jean rejoignent leurs comptes (12 novembre) :
-  // dès que Licia ouvre le site, un compte dont le pseudo commence par ce prénom (un seul) est relié à sa playlist,
+  // Les anciennes playlists faites par l'administratrice pour trois proches rejoignent leurs comptes (12 novembre) :
+  // dès que l'administratrice ouvre le site, un compte dont le pseudo commence par ce prénom (un seul) est relié à sa playlist,
   // et ce qu'il avait déjà mis dans sa nouvelle playlist y est ajouté. Le reste se fait à la main (Communauté › Membres › Relier).
-  var AUTO_PL = ["arthur", "violette", "jean"], ALINK = {};
+  var ALINK = {};
   CC.autoLink = function(){
     if (!CC.admin || !RAWP || !CC.playlists || !CC.movePl) return;
     var used = {}; Object.keys(RAWP).forEach(function(u){ used[CC.pidOf(RAWP[u])] = u; });
-    AUTO_PL.forEach(function(pl){
+    // Les anciennes playlists portent un prénom simple (les nouvelles commencent par « m_ ») : pas de liste de prénoms dans le code.
+    CC.playlists.map(function(p){ return p.prenom; }).filter(function(pl){ return pl && !/^m_/.test(pl) && pl !== "licia"; }).forEach(function(pl){
       if (used[pl] || ALINK[pl] || !CC.playlists.some(function(p){ return p.prenom === pl; })) return;
       var c = Object.keys(RAWP).filter(function(u){ var p = RAWP[u]; return u !== CC.uid && p.pseudo && CC.slug(p.pseudo) === pl && /^m_/.test(CC.pidOf(p)); });
       if (c.length !== 1) return;
@@ -3255,7 +3258,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     Object.keys(P).forEach(function(u){
       if (u === CC.uid || inBulle(u) || isBlocked(u) || !CC.lets(u, "fil")) return;
       // 14 décembre (note 42 du 6 décembre) : plus une ligne par film noté. Seulement les grosses séances (10 films ou plus
-      // le même jour) : « Violette a noté 34 films d'un coup ! ». Et les nouveaux arrivants, avec un mot de bienvenue.
+      // le même jour) : « X a noté 34 films d'un coup ! ». Et les nouveaux arrivants, avec un mot de bienvenue.
       var rep = P[u].rep || {}, jours = {};
       Object.keys(rep).forEach(function(id){
         var r = rep[id], t = Date.parse(r.maj || ""); if (!(t > lim) || !(r.note10 || r.etat === "vu")) return;
@@ -3375,7 +3378,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   function flagBtn(type, id, author, extrait){ return author && author !== CC.uid ? '<button type="button" class="ccflag" data-report="' + esc(type + "|" + id + "|" + author) + '" data-extrait="' + esc(String(extrait || "").slice(0, 140)) + '" aria-label="Signaler" title="Signaler">⚑</button>' : ""; }
 
   function renderPourMoi(){
-    if (MSGERR) return '<p class="sh-note">Les conseils privés ne sont pas encore activés : Licia doit publier les nouvelles règles de la base (fichier « firestore.rules »).</p>';
+    if (MSGERR) return '<p class="sh-note">Les conseils privés ne sont pas encore activés : l’administratrice doit publier les nouvelles règles de la base (fichier « firestore.rules »).</p>';
     var T = threads(), AR = amiReqHtml(), CL = conseilsListes();
     if (AR) return AR + CL + (T.length ? renderThreads(T) : "");
     if (CL) return CL + (T.length ? '<p class="cl-h">Les conversations</p>' + renderThreads(T) : "");
@@ -3420,7 +3423,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       return '<button type="button" class="mfilm" data-mfilm="' + esc(f.t) + '"><span>' + esc(f.t) + (f.y ? ' <small>' + esc(f.y) + '</small>' : "") + (f.d ? ' <small>' + esc(f.d) + '</small>' : "") + '</span></button>'; }).join("") + '</div>' : "";
   }
   function renderAvis(){
-    if (MSGERR) return '<p class="sh-note">Les avis de recherche ne sont pas encore activés : Licia doit publier les nouvelles règles de la base (fichier « firestore.rules »).</p>';
+    if (MSGERR) return '<p class="sh-note">Les avis de recherche ne sont pas encore activés : l’administratrice doit publier les nouvelles règles de la base (fichier « firestore.rules »).</p>';
     var all = Object.keys(MSG).map(function(k){ return MSG[k]; });
     var avis = all.filter(function(x){ return x.type === "avis" && !CC.hidden("msg", x.id, x.from) && (x.from === CC.uid || (!inBulle(x.from) && !isBlocked(x.from))); })
       .sort(function(a, b){ return String(b.ajout).localeCompare(String(a.ajout)); });
@@ -3637,7 +3640,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   }
   function renderReport(){
     return '<h3>Signaler</h3><p class="sh-note">« ' + esc(REPORT.extrait || "Ce contenu") + ' »</p>' +
-      '<p class="sh-note">Licia, qui gère le Ciné-club, le verra et pourra le masquer pour tout le monde.</p>' +
+      '<p class="sh-note">L’administratrice du Ciné-club le verra et pourra le masquer pour tout le monde.</p>' +
       '<label class="ccsw"><input type="checkbox" id="ccBlock"> Ne plus voir les messages de ' + esc(pseudoOf(REPORT.author)) + ' (il ou elle ne pourra plus te conseiller de film)</label>' +
       '<div class="plf-b"><button type="button" class="plf-ok" id="ccReportGo">Signaler</button><button type="button" class="plf-no" data-reportno="1">Annuler</button></div><p class="sh-note" id="ccRepNote"></p>';
   }
@@ -3746,7 +3749,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   }
   function dmCan(u){ var p = CC.profils[u] || {}; return !!u && u !== CC.uid && !p.bulle && !me().bulle && (p.bloques || []).indexOf(CC.uid) < 0; }
   function renderDMs(){
-    if (DMERR) return '<p class="sh-note">La messagerie privée n\'est pas encore activée : Licia doit publier les nouvelles règles de la base (fichier « firestore.rules »).</p>';
+    if (DMERR) return '<p class="sh-note">La messagerie privée n\'est pas encore activée : l’administratrice doit publier les nouvelles règles de la base (fichier « firestore.rules »).</p>';
     var L = dmConvs();
     var h = '<p class="sh-note">Des conversations à deux, que personne d\'autre ne peut lire. Pour écrire à quelqu\'un : onglet « Membres », touche son nom, puis « ✉️ Lui écrire ».</p>';
     if (!L.length) return h + '<p class="sh-note">Aucune conversation pour l\'instant.</p>';
@@ -3827,7 +3830,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       ((m.dm ? mine : del) ? '<button type="button" class="chat-x' + (sure ? " sure" : "") + '" data-chatdel="' + esc(m.id) + '"' + (sure ? ' aria-label="Confirmer : retirer ce message"' : "") + '>' + (sure ? "Confirmer" : "Retirer") + '</button>' : "") + '</span></div>';
   }
   function chatListHtml(){
-    if (CHATERR) return '<p class="sh-note">Le chat n\'est pas encore activé : Licia doit publier les nouvelles règles de la base (fichier « firestore.rules »).</p>';
+    if (CHATERR) return '<p class="sh-note">Le chat n\'est pas encore activé : l’administratrice doit publier les nouvelles règles de la base (fichier « firestore.rules »).</p>';
     var L = chatShown(), day = null;
     if (!L.length) return CHAT_DM ? '<p class="sh-note">Votre conversation commence ici. Seuls ' + esc(pseudoOf(CHAT_DM)) + ' et toi pourrez la lire.</p>' : '<p class="sh-note">Aucun message pour l\'instant. Écris le premier (tous les membres le verront) : parle d\'un film que tu as aimé.</p>';
     return L.map(function(m){
@@ -3923,7 +3926,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     ta.value = ""; CHAT_FILM = null; CHAT_FIND = false; CHAT_STICK = true; chatToolsPaint(); chatGrow(); chatNote(""); ta.focus({ preventScroll:true });
     fs.collection(dmTo ? "prives" : "chat").add(d).then(function(){ chatNote(""); }, function(e){
       var t = $("chatTxt"); if (t && !t.value) { t.value = txt; CHAT_FILM = kf; chatToolsPaint(); chatGrow(); }
-      chatNote(e && e.code === "permission-denied" ? "Pas envoyé : le chat n'est pas encore activé (Licia doit publier les nouvelles règles de la base)." : "Pas envoyé, réessaie dans un instant.", true);
+      chatNote(e && e.code === "permission-denied" ? "Pas envoyé : le chat n'est pas encore activé (l’administratrice doit publier les nouvelles règles de la base)." : "Pas envoyé, réessaie dans un instant.", true);
     });
   }
   document.addEventListener("input", function(ev){
@@ -3987,7 +3990,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   });
 
   // ---------- Visite guidée (3 bulles), après le lever de rideau, une fois par appareil et par compte ----------
-  // 17 décembre (Arthur, Boîte à idées) : une visite plus complète, qui montre ce qu'on peut faire. Nouvelle clé : chacun la revoit une fois.
+  // 17 décembre (un membre, Boîte à idées) : une visite plus complète, qui montre ce qu'on peut faire. Nouvelle clé : chacun la revoit une fois.
   // Les étapes dont le bouton n'est pas là (pas de compte, bulle…) sont simplement sautées.
   var GKEY = "ccGuideV2" + CC.lsKey, GI = -1;
   var GALL = [
@@ -4207,7 +4210,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   var FAMS = [], FAM_OF = {};
   function hexc(c, d){ return /^#[0-9a-fA-F]{3,8}$/.test(c || "") ? c : d; }
   function famOf(s){ return FAM_OF[s.famille] || null; }
-  // Rangement choisi par Licia (document « rangement ») : familles (avec « envies »), et pour chaque famille l'ordre de ses listes.
+  // Rangement choisi par l’administratrice (document « rangement ») : familles (avec « envies »), et pour chaque famille l'ordre de ses listes.
   var RANG = null, RANGER = false, RANG_T = null, FORDER_DEF = [];
   function rankBy(list, ids){
     if (!ids || !ids.length) return list.slice();
@@ -4333,13 +4336,13 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   }
   function moveIn(arr, id, dir){ var i = arr.indexOf(id), j = i + dir; if (i < 0 || j < 0 || j >= arr.length) return false; arr[i] = arr[j]; arr[j] = id; return true; }
   var AUTRE_S = {
-    "ma-liste":["Sa liste à voir", "Les films que Licia a mis de côté pour plus tard, du plus récent au plus ancien."],
-    "s00-pour-toi":["Ses suggestions de films", "Des films choisis pour Licia d'après ses notes et ses réponses, du plus sûr au plus audacieux."],
-    "s26-ta-vie":["Des films qui lui ressemblent", "Des films choisis d'après la vie de Licia : l'équilibre et le cirque, l'apnée et la mer, l'escalade, les nuits de festival, les guimbardes, les animaux et le goût d'une vie simple."],
-    "s16-classement":["Ses films notés", "Tous les films que Licia a notés sur 10, du mieux noté au moins bien noté."],
-    "s15-oublies":["Vus mais oubliés", "Les films que Licia a vus il y a longtemps et un peu oubliés."],
+    "ma-liste":["Sa liste à voir", "Les films que {N} a mis de côté pour plus tard, du plus récent au plus ancien."],
+    "s00-pour-toi":["Ses suggestions de films", "Des films choisis pour {N} d'après ses notes et ses réponses, du plus sûr au plus audacieux."],
+    "s26-ta-vie":["Des films qui lui ressemblent", "Des films choisis d'après la vie de {N}."],
+    "s16-classement":["Ses films notés", "Tous les films que {N} a notés sur 10, du mieux noté au moins bien noté."],
+    "s15-oublies":["Vus mais oubliés", "Les films que {N} a vus il y a longtemps et un peu oubliés."],
     "s18-mes-statistiques":["Ses statistiques", "Ses chiffres, son top 20, ses notes par pays et par mouvement."],
-    "s08-liste-cauchemar":["", "Les films et séries liés au cauchemar de Licia."],
+    "s08-liste-cauchemar":["", "Une liste personnelle de {N}."],
     "s24-nouveau-malaise":["", "Des films dérangeants mais soignés, dans la lignée de ses 10/10 : Crash, Canine, Shining, Irréversible."]
   };
   function sTitre(s){ var o = s && !s._sugg && window.CCTX ? CCTX("sec:" + s.id, "") : ""; return o || sTitre0(s); }
@@ -4349,9 +4352,9 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     var o = (!isMine() || (CCM() && LICIA_S[s.id])) && AUTRE_S[s.id]; return (o && o[0]) || s.titre || ""; }
   function sSous0(s){
     if (s._sugg) return "Un souvenir de cinéma, un autre horizon.";
-    var o = (!isMine() || (CCM() && LICIA_S[s.id])) && AUTRE_S[s.id]; if (o && o[1]) return PERSO_S[s.id] ? o[1].replace(/Licia/g, VN()) : o[1];
+    var o = (!isMine() || (CCM() && LICIA_S[s.id])) && AUTRE_S[s.id]; if (o && o[1]) return o[1].replace(/\{N\}/g, VN());
     var t = s.sous_titre || "";
-    return !isMine() && s.auto === "conseils" ? t.replace(/ et te conseille\.$/, " et conseille à Licia.") : t;
+    return !isMine() && s.auto === "conseils" ? t.replace(/ et te conseille\.$/, " et conseille à l’administratrice.") : t;
   }
   function fLabel(f){ var o = f && window.CCTX ? CCTX("fam:" + f.id, "") : ""; return o && !(f.id === "carnet" && !isMine()) ? o : fLabel0(f); }
   function fLabel0(f){ return f && f.id === "carnet" && !isMine() ? "Carnet " + (/^[aeiouyéèêh]/i.test(VN()) ? "d'" : "de ") + VN() : (f && f.label) || ""; }
@@ -4406,7 +4409,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   var FORM = null, FORM_CLAUDE = { url:"https://docs.google.com/forms/d/e/1FAIpQLSfmhiMpHUF2xMUrpd7cj1lZ8LBdqKUYZsrQJyXesQilFhR9lg/viewform",
     prenom:"entry.1135676448", titre:"entry.891158256", annee:"entry.828742381", mot:"entry.1778359727" };
   function useForm(){ return !!FORM && ROLE === "lecteur"; }
-  var FORM_NOMS = ["Violette", "Arthur", "Jean"];
+  var FORM_NOMS = [];
   function formUrl(o){
     if (!FORM) return "#";
     var q = ["usp=pp_url"];
@@ -4457,10 +4460,11 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   // Connecté avec un profil (administratrice comprise) : on ne donne son avis et on ne commente qu'en son propre nom.
   function SELF(){ return !!(window.CC && CC.uid && CC.me && CC.pid()); }
   function selfOnly(pid){ return !SELF() || pid === CC.pid(); }
-  // Listes faites pour Licia : un membre les voit décrites comme celles de Licia.
+  // Listes faites pour l'administratrice : un membre les voit décrites comme celles de l'administratrice.
+  var PRIV_ADMIN = { "s26-ta-vie":1, "s08-liste-cauchemar":1 };
   var LICIA_S = { "s08-liste-cauchemar":1, "s24-nouveau-malaise":1 };
-  // Nom de la personne dont on regarde le carnet (Licia par défaut).
-  function VN(){ return (window.CC && CC.view && CC.viewName) || "Licia"; }
+  // Nom de la personne dont on regarde le carnet (l'administratrice par défaut).
+  function VN(){ return (window.CC && CC.view && CC.viewName) || "l’administratrice"; }
   var PERSO_S = { "ma-liste":1, "s16-classement":1, "s15-oublies":1, "s18-mes-statistiques":1, "s00-pour-toi":1 };
   function applyRole(){
     document.body.classList.toggle("autre", !isMine());
@@ -5551,7 +5555,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       h += '<button type="button" class="envgo" data-envopen="1">✓ Valider mes conseils</button></div>';
     }
     var dr = DRAFT[pid] || {};
-    // Chacun ajoute des films à sa propre playlist seulement (Licia peut aider partout).
+    // Chacun ajoute des films à sa propre playlist seulement (l'administratrice peut aider partout).
     if (!CCA() && !selfOnly(pid)) {}
     else if (!dr.open) h += '<div class="pladd"><button type="button" class="pl-open" data-plopen="' + esc(pid) + '">+ Ajouter un film absent de la base de données</button></div>';
     else h += '<form class="pladd plform" data-plform="' + esc(pid) + '">' +
@@ -6203,7 +6207,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         (f.id === "carnet" && mplCan() ? mplTocHtml() : "") +
         // 8 décembre (note 41) : proposer d'affiner sa boussole, pour des suggestions plus justes.
         (f.id === "carnet" && isMine() && !CC.view && window.CC && CC.me ? '<button type="button" class="sub vchip affb" data-affiner="1">' + subIc(["🧭", "#B45309"]) + '<span class="sl">Affiner ma boussole : départager mes films, pour des suggestions plus justes</span></button>' : "") + '</div>';
-      // 17 décembre (Violette, « la même logique de plan ») : « Voir tout » juste sous le titre, au même endroit dans chaque catégorie.
+      // 17 décembre (un membre, « la même logique de plan ») : « Voir tout » juste sous le titre, au même endroit dans chaque catégorie.
       allB = ((TOCDATA[f.id] || []).length ? '<button type="button" class="allb" data-showfam="' + esc(f.id) + '"' + (SHOW && ((SHOW.k === "fam" && SHOW.id === f.id) || (SHOW.k === "all" && f.id === "epoques")) ? ' aria-pressed="true"' : "") + '>' + esc(allLabel(f)) + '</button>' : "");
     }
     TOC_FIT = true;
@@ -6278,7 +6282,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     sante:"Dans la tête des personnages", epoques:"Du muet à aujourd'hui, par décennie", cours:"Petites leçons pour mieux regarder",
     ecole:"Ce qu'on montre en école de cinéma" };
   function catDesc(k){ var d = CAT_D[k]; return Array.isArray(d) ? (isMine() ? d[0] : d[1]) : (d || ""); }
-  // Boîte à idées : chacun propose une nouvelle catégorie (thème, courant, type de film, envie…) ; Licia la retient ou la retire.
+  // Boîte à idées : chacun propose une nouvelle catégorie (thème, courant, type de film, envie…) ; l'administratrice la retient ou la retire.
   // Qui peut écrire dans le carnet l'enregistre tout de suite ; les amis en lecture l'envoient par le formulaire, rangé vers 2 h du matin.
   var IDEES_FAM = { id:"idees", idees:true, label:"Boîte à idées" };
   var ID_TYPES = [{ id:"theme", l:"Thème", fam:"themes" }, { id:"courant", l:"Courant", fam:"mouvements" }, { id:"genre", l:"Type de film", fam:"ecole" },
@@ -6321,7 +6325,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ show("✓ Copié : collez-le à Claude"); }, fallback);
     else fallback();
   }
-  // ---------- Carnet de notes de Licia : un onglet sur le bord droit, visible par elle seule ----------
+  // ---------- Carnet de notes de l'administratrice : un onglet sur le bord droit, visible par elle seule ----------
   var NOTES_KEY = "ccNotesLiciaV1", NOTES = [];
   try { NOTES = JSON.parse(localStorage.getItem(NOTES_KEY) || "[]"); if (!Array.isArray(NOTES)) NOTES = []; } catch (e) { NOTES = []; }
   // 8 décembre (note 51) : les notes ne restaient que sur l'appareil où on les écrivait. Elles sont maintenant rangées dans les
@@ -6641,9 +6645,21 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     // Cinq réponses (15 novembre) : « Ça dépend » revenait trop souvent et n'apprenait rien.
     var n = Object.keys(answers).filter(function(id){ return answers[id] && answers[id].note10; }).length;
     var head = '<div class="nt-h"><b>Boussole cinéma</b><button type="button" class="nt-x nt-xl" data-qzclose="1" aria-label="Fermer">✕ Fermer</button></div>';
-    var foot = '<div class="qz-acts"><button type="button" class="chip" data-qzxp="1">⚡ Mode express</button><button type="button" class="chip" data-qzlot="1">✍ Ajouter plusieurs films</button><button type="button" class="chip" data-qzduel="1">⚖️ Départager mes films</button><button type="button" class="chip" data-qzvie="1">🪞 Films qui me ressemblent</button><button type="button" class="chip" data-qzimp="1">📥 Importer Letterboxd ou IMDb</button></div>' +
+    var foot = '<div class="qz-acts"><button type="button" class="chip" data-qzxp="1">⚡ Mode express</button><button type="button" class="chip" data-qzlot="1">✍ Ajouter plusieurs films</button><button type="button" class="chip" data-qzduel="1">⚖️ Départager mes films</button><button type="button" class="chip" data-qzvie="1">🪞 Films qui me ressemblent</button><button type="button" class="chip" data-qzimp="1">📥 Importer Letterboxd ou IMDb</button><button type="button" class="chip" data-qzmode="aide">❓ Comment marche ma boussole</button></div>' +
       '<p class="id-n">Boussole précise à <b>' + boussolePct(n) + ' %</b> · ' + n + ' film' + (n > 1 ? "s" : "") + ' noté' + (n > 1 ? "s" : "") + '. Les estimations apparaissent à partir de ' + RECO_MIN_QUIZ + ' films notés avec ce questionnaire, ou ' + RECO_MIN + ' sans.</p>';
     var mode = QZ_MODE || (qzDone(saved) ? "fait" : "q1");
+    // 17 décembre : « Comment marche ma boussole », expliqué simplement. Chacun garde la main : rien n'est caché.
+    if (mode === "aide") return head + '<div class="qz-h">Comment marche ma boussole</div>' +
+      '<div class="qz-aide">' +
+      '<p><b>1. Tes notes d\'abord.</b> Chaque film que tu notes dit au site ce que tu aimes : ses thèmes, son pays, son époque, son cinéaste, son courant, et sa « famille » (beau, sombre, frisson, réflexion, relations humaines).</p>' +
+      '<p><b>2. Le questionnaire aide au début.</b> Tes réponses à la Boussole valent environ 8 notes. Elles servent de point de départ, puis tes vraies notes prennent le dessus.</p>' +
+      '<p><b>3. Une estimation pour chaque film.</b> Le site part de ta moyenne, puis l\'ajuste avec ce que le film a en commun avec ceux que tu as aimés ou pas aimés. Les estimations apparaissent à partir de ' + RECO_MIN_QUIZ + ' films notés avec le questionnaire, ou ' + RECO_MIN + ' sans.</p>' +
+      '<p><b>4. Ta vraie note gagne toujours.</b> Dès que tu notes un film, ta note remplace ce que le site avait deviné.</p>' +
+      '<p><b>5. La précision.</b> Elle monte vite au début puis plus lentement : 25 notes ≈ 57 %, 50 ≈ 81 %, 100 ≈ 96 %. Tu es à <b>' + boussolePct(n) + ' %</b>.</p>' +
+      '<p><b>6. Ce que la boussole ne fait pas.</b> Pas de publicité, pas de film « mis en avant » contre de l\'argent, pas de « ceux qui ont aimé ont aussi aimé ». Elle ne regarde que tes notes et tes réponses.</p>' +
+      '<p><b>Pour l\'affiner :</b> note des films avec ⚡ Express, départage-les avec ⚖️, ou refais le questionnaire quand tes goûts changent.</p>' +
+      '</div>' +
+      '<div class="nt-b"><button type="button" class="plf-ok" data-qzmode="' + (qzDone(saved) ? "fait" : "q1") + '">Retour</button></div>';
     if (mode === "fait") return head +
       '<p class="qz-ok">✓ Tes goûts sont enregistrés.</p>' +
       '<div class="qz-acts"><button type="button" class="chip" data-qzmode="q2">' + (qz2Done(saved) ? "↻ Affiner encore" : "＋ Affiner mes goûts") + '</button><button type="button" class="chip" data-qzmode="q1">↻ Refaire le premier questionnaire</button></div>' +
@@ -6829,7 +6845,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   function titleOf(id, rep){ var f = films[id]; return f ? f.t : ((rep || {})[id] || {}).titre || id; }
   // Ce que le site sait du goût de quelqu'un : une moyenne et le poids de chaque trait (mots-clés, courant, pays, cinéaste, famille…).
   // Goûts d'une personne, pour la Soirée ciné (15 novembre) : ses notes ET son questionnaire de la Boussole,
-  // comme pour ses propres estimations. Sans rien, on reste neutre (avant : l'estimation du catalogue, faite pour Licia).
+  // comme pour ses propres estimations. Sans rien, on reste neutre (avant : l'estimation du catalogue, faite pour l'administratrice).
   function tasteModel(rep, quiz){
     var ids = Object.keys(rep || {}).filter(function(id){ return rep[id] && rep[id].note10 && films[id]; });
     var q = quiz && typeof quiz === "object" && Object.keys(quiz).length ? quiz : null;
@@ -7332,7 +7348,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // Une liste tapée, collée ou dictée : un film par ligne, avec sa note sur 10 (« Parasite 9 », « Matrix (1999) 8,5 », « Amélie : 7/10 »).
   // Chaque ligne est reconnue dans le carnet (titre français, original ou traduit) avant d'enregistrer, et l'aperçu dit ce qui va se passer.
   // Un film qui n'y est pas encore est ajouté à la base comme un film proposé par la personne (l'équipe complète sa fiche ensuite) :
-  // sa note est gardée tout de suite. Si la base refuse l'ajout, le film est proposé à Licia et la note attend, en « attente d'ajout »,
+  // sa note est gardée tout de suite. Si la base refuse l'ajout, le film est proposé à l'administratrice et la note attend, en « attente d'ajout »,
   // puis rejoint le film dès qu'il entre au carnet. Rien n'est écrasé sans que l'aperçu le dise.
   document.body.insertAdjacentHTML("beforeend", '<div class="nt-panel lot-panel" id="lotPanel" role="dialog" aria-label="Ajouter plusieurs films" hidden></div>');
   var LOT = { text:"", def:0, pick:{}, busy:"" }, LOT_MAX = 150, LOT_NEW = 25, LOTX = null;
@@ -7466,7 +7482,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var t = $("lotTxt"); if (t) t.focus({ preventScroll:true });
   }
   if (window.CC) CC.openLot = lotOpen;
-  // Ajout d'un film absent du carnet : chez la base des films ajoutés par les membres, sinon proposé à Licia.
+  // Ajout d'un film absent du carnet : chez la base des films ajoutés par les membres, sinon proposé à l'administratrice.
   function lotAddFilm(fid, t, yy, k){
     var now = new Date().toISOString();
     if (!(window.CC && CC.uid && CC.me)) return Promise.resolve("");
@@ -7505,7 +7521,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       var bad = Object.keys(failed).length;
       var say = [];
       if (n) say.push(n + " film" + (n > 1 ? "s" : "") + " dans ton carnet" + (added.length ? ", dont " + added.length + " ajouté" + (added.length > 1 ? "s" : "") + " au catalogue" : ""));
-      if (proposed.length) say.push(proposed.length + " proposé" + (proposed.length > 1 ? "s" : "") + " à Licia, ta note " + (proposed.length > 1 ? "les attend" : "l'attend"));
+      if (proposed.length) say.push(proposed.length + " proposé" + (proposed.length > 1 ? "s" : "") + " à l’administratrice, ta note " + (proposed.length > 1 ? "les attend" : "l'attend"));
       if (bad) say.push(bad + " n'" + (bad > 1 ? "ont" : "a") + " pas pu être ajouté" + (bad > 1 ? "s" : ""));
       toast((say.join(" · ") || "Rien n'a pu être enregistré") + ".");
       if (keep.length || bad) { lotShell(); } else $("lotPanel").hidden = true;
@@ -8190,7 +8206,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       (k ? '<span class="idk">' + esc(k.tag) + '</span><span class="idc-x">' + esc(x.texte || x.nom) + '</span>' : '<span class="idk" style="' + famStyle({ id:t.fam }) + '">' + esc(t.l) + '</span>' + esc(x.nom)) + '</div>' +
       (x.films ? '<div class="idc-f">Par exemple : ' + esc(x.films) + '</div>' : "") +
       '<div class="idc-m">' + (wait ? "Envoyée depuis ce téléphone · elle arrivera vers 2 h du matin" : (x.kind === "bug" ? "Signalé par " : x.kind === "amelio" ? "Proposée par " : "Proposée par ") + esc(x.prenom || "quelqu'un") + (fdate(x.ajout) ? " · le " + esc(fdate(x.ajout)) : "")) + '</div>' +
-      (ok ? '<div class="idc-s">' + (x.kind === "bug" ? "✓ Corrigé par Licia" : fait ? "🎉 Faite par Licia" + (fdate(x.fait) ? " le " + esc(fdate(x.fait)) : "") : "✓ Retenue par Licia") + '</div>' : "") +
+      (ok ? '<div class="idc-s">' + (x.kind === "bug" ? "✓ Corrigé par l’administratrice" : fait ? "🎉 Faite par l’administratrice" + (fdate(x.fait) ? " le " + esc(fdate(x.fait)) : "") : "✓ Retenue par l’administratrice") + '</div>' : "") +
       (idMe() && !wait && x.kind === "bug" && x.tech ? '<div class="idc-m">' + esc(x.tech) + '</div>' : "") +
       (idMe() && !wait ? '<div class="idc-b"><button type="button" data-idedit="' + esc(x.id) + '">✎ Modifier</button>' + (x.kind === "bug" ? '<button type="button" data-idok="' + esc(x.id) + '" data-to="faite" aria-pressed="' + fait + '">' + (fait ? "✓ Corrigé" : "✓ Marquer corrigé") + '</button>'
           : '<button type="button" data-idok="' + esc(x.id) + '" data-to="retenue" aria-pressed="' + (x.statut === "retenue") + '">' + (x.statut === "retenue" ? "✓ Retenue" : "✓ Retenir") + '</button>' +
@@ -8198,7 +8214,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         '<button type="button" data-iddel="' + esc(x.id) + '"' + (del ? ' class="sur"' : "") + '>' + (del ? "Retirer pour de bon ?" : "✕ Retirer") + '</button></div>'
         : !wait && idCanEdit(x) ? '<div class="idc-b"><button type="button" data-idedit="' + esc(x.id) + '">✎ Modifier</button></div>' : "") + '</div>';
   }
-  // Films proposés par quelqu'un qui n'a pas de playlist (souvent Licia elle-même, quand le catalogue a refusé
+  // Films proposés par quelqu'un qui n'a pas de playlist (souvent l'administratrice elle-même, quand le catalogue a refusé
   // l'ajout) : sans cela, ils restaient invisibles. Affichés en tête de la Boîte à idées pour l'administratrice.
   function orphProps(){
     return Object.keys(PROPS).filter(function(k){ var pid = PROPS[k].prenom; return !PEOPLE.some(function(p){ return p.id === pid; }); })
@@ -8245,7 +8261,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         (k === "bug" ? "Ex. : dans « Époques », le bouton « Vu » ne répond pas sur mon téléphone" : "Ex. : pouvoir trier ma liste par durée") + '">' + esc(d.texte) + '</textarea></label>' +
       prenom + (k === "bug" ? '<p class="id-n">La taille de l\'écran, l\'ambiance et le navigateur sont joints pour aider à corriger.</p>' : "") +
       envoi(k === "bug" ? "🐞 Signaler le bug" : "✨ Envoyer l'idée") + '</form><div class="idsw">' + ideesList() + '</div>';
-    // Un film manquant : le même ajout que depuis la recherche (proposé à Licia pour les membres).
+    // Un film manquant : le même ajout que depuis la recherche (proposé à l'administratrice pour les membres).
     if (k === "film") return hintP("Que voulez-vous proposer ?") + choix +
       '<form class="idf" data-idfilm="1" autocomplete="off">' +
       '<label><span>Titre du film</span><input name="titre" maxlength="120" required></label>' +
@@ -8284,7 +8300,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   function addIdee(){
     if (idLect()) { setStatus("Touchez « 💡 Envoyer l'idée » : le formulaire s'ouvre déjà rempli."); return; }
     if (!idCheck()) return;
-    var d = IDRAFT, tx = idClean(d.texte, 500), nom = d.kind === "categorie" ? idClean(d.nom, 80) : tx.slice(0, 80), pr = idMe() ? "Licia" : idClean(idPrenom(), 30);
+    var d = IDRAFT, tx = idClean(d.texte, 500), nom = d.kind === "categorie" ? idClean(d.nom, 80) : tx.slice(0, 80), pr = idMe() ? "Administratrice" : idClean(idPrenom(), 30);
     pr = pr.charAt(0).toUpperCase() + pr.slice(1);
     if (!ideeCol) { setStatus("Pas enregistré : connectez-vous d'abord (bouton en haut).", true); return; }
     var ref = ideeCol.doc(), data = { kind:d.kind, type:d.kind === "categorie" ? d.type : d.kind, nom:nom, films:d.kind === "categorie" ? idClean(d.films, 200) : "", texte:d.kind === "categorie" ? "" : tx,
@@ -8293,7 +8309,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (!idMe()) try { localStorage.setItem(MONNOM_KEY, pr); } catch (e) {}
     IDEES[ref.id] = data; IDRAFT = { kind:d.kind, type:d.type, nom:"", films:"", texte:"", prenom:d.prenom };
     keepToc(renderToc); setStatus("Enregistrement…");
-    ref.set(data).then(function(){ setStatus(d.kind === "bug" ? "Merci ! Le bug est signalé à Licia." : d.kind === "amelio" ? "Merci ! Votre idée est dans la boîte." : "Merci ! « " + nom + " » est dans la boîte à idées."); }, function(e){
+    ref.set(data).then(function(){ setStatus(d.kind === "bug" ? "Merci ! Le bug est signalé à l’administratrice." : d.kind === "amelio" ? "Merci ! Votre idée est dans la boîte." : "Merci ! « " + nom + " » est dans la boîte à idées."); }, function(e){
       delete IDEES[ref.id]; IDRAFT = before;
       if (e && e.code === "invalid_argument") { denied(); keepToc(renderToc); setStatus("Pas enregistré dans le carnet : envoyez l'idée par le formulaire, juste au-dessus.", true); }
       else { keepToc(renderToc); setStatus("Pas enregistré, réessayez dans un instant.", true); }
@@ -8638,16 +8654,16 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (CCM()) {
       if (!propCol || !CC.me) { setStatus("Connecte-toi d'abord (bouton en haut).", true); return; }
       // Chaque membre ajoute lui-même le film à la base (idée 18). Si la base refuse encore (règles pas publiées),
-      // le film part dans les propositions, comme avant, pour que Licia l'ajoute.
+      // le film part dans les propositions, comme avant, pour que l'administratrice l'ajoute.
       var fid = (slug(t) || "film") + "-" + (yy || "sans-annee"); if (films[fid]) fid += "-" + Date.now().toString(36);
       applyPick(fid, pick);
       ADDQ = null; $("q").value = t; $("qx").hidden = false; query = norm(t); renderAll(); setStatus("Enregistrement…");
       var prop = function(){ return propCol.doc(CC.pid() + "__" + Date.now().toString(36)).set({ uid:CC.uid, prenom:CC.pid(), titre:t, annee:yy ? String(yy) : "", mot:ind, ajout:new Date().toISOString() })
-        .then(function(){ setStatus("« " + t + " » est proposé : Licia pourra l'ajouter au carnet."); }, function(e){ setStatus("Pas envoyé (" + errCode(e) + "), réessaie dans un instant.", true); }); };
+        .then(function(){ setStatus("« " + t + " » est proposé : l’administratrice pourra l'ajouter au carnet."); }, function(e){ setStatus("Pas envoyé (" + errCode(e) + "), réessaie dans un instant.", true); }); };
       if (!ajCol) { prop(); return; }
       ajCol.doc(fid).set({ uid:CC.uid, fid:fid, t:t, y:yy ? String(yy) : "", d:"", mot:ind, ajout:new Date().toISOString() })
         .then(function(){ if (window.ccMerci) ccMerci(t); setStatus("« " + t + " » est dans la base. Recherche de sa fiche…"); return ajEnrich(fid, t, yy, ind, pick).then(function(tm){
-          setStatus(tm ? "« " + t + " » : trouvé « " + tm.titre + " » (" + tm.an + (tm.d ? ", " + tm.d : "") + "). Vérifie que c'est le bon dans « Films ajoutés par les membres »." : "« " + t + " » est dans la base (pas trouvé sur TMDB : Licia complétera la fiche)."); }); }, prop);
+          setStatus(tm ? "« " + t + " » : trouvé « " + tm.titre + " » (" + tm.an + (tm.d ? ", " + tm.d : "") + "). Vérifie que c'est le bon dans « Films ajoutés par les membres »." : "« " + t + " » est dans la base (pas trouvé sur TMDB : l’administratrice complétera la fiche)."); }); }, prop);
       return;
     }
     var id = (slug(t) || "film") + "-" + (yy || "sans-annee"); if (films[id]) id += "-" + Date.now().toString(36);
@@ -8682,10 +8698,10 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     });
   }
 
-  // ---- Films ajoutés : fiche remplie toute seule, vérifiée par la personne, validée par Licia (20 novembre) ----
+  // ---- Films ajoutés : fiche remplie toute seule, vérifiée par la personne, validée par l’administratrice (20 novembre) ----
   // À l'ajout, le site cherche le film sur TMDB (titre, année, indices) et enregistre : identifiant, titre original,
   // cinéaste, pays, durée, résumé, affiche et lien IMDb. La personne qui l'a ajouté confirme « c'est bien lui » ou écrit
-  // (ou dicte) ce qui ne va pas : sa remarque part aussi dans la Boîte à idées. Licia valide ensuite, un par un ou tous d'un coup.
+  // (ou dicte) ce qui ne va pas : sa remarque part aussi dans la Boîte à idées. l'administratrice valide ensuite, un par un ou tous d'un coup.
   function ajEnrich(fid, t, y, ind, pick){
     if (!ajCol) return Promise.resolve(null);
     var f = { id:fid, t:t, y:y || "", d:ind || "", k:[] };
@@ -8733,7 +8749,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (admin) { var todo = ajTodo(); if (todo.length) h += '<div class="ajp"><p class="ajp-h">À valider · ' + todo.length + ' <button type="button" class="chip" data-ajall="1">✓ Tout valider</button></p>' + todo.map(function(x){ return ajCard(x, true); }).join("") + '</div>'; }
     return h;
   }
-  // La validation par Licia passe par la collection brute : sinon l'identifiant de l'autrice serait remplacé par le sien.
+  // La validation par l’administratrice passe par la collection brute : sinon l'identifiant de l'autrice serait remplacé par le sien.
   function ajSet(id, data, msg){ if (!ajCol) return; var ref = data.ok ? firebase.firestore().collection("ajouts").doc(id) : ajCol.doc(id); ref.set(data, { merge:true }).then(function(){ if (msg) setStatus(msg); }, function(e){ setStatus("Pas enregistré (" + errCode(e) + ").", true); }); }
   document.addEventListener("click", function(ev){
     var g = ev.target.closest && ev.target.closest("[data-ajgo]");
@@ -8761,7 +8777,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       if (!txt) { setStatus("Écris ou dicte ce qui ne va pas.", true); return; }
       var x = ((CC.ajouts && CC.ajouts()) || []).filter(function(y){ return y.id === id; })[0] || {};
       ajSet(id, { verif:"ko", correction:txt, verifDate:now }, "Merci ! La correction est envoyée.");
-      // Aussi dans la Boîte à idées, pour Licia (et pour Claude quand elle lui transmet les idées).
+      // Aussi dans la Boîte à idées, pour l'administratrice (et pour Claude quand elle lui transmet les idées).
       if (window.CC && CC.uid) firebase.firestore().collection("idees").doc(CC.uid + "__" + Date.now().toString(36)).set({ uid:CC.uid, kind:"bug", nom:"Film à corriger : " + (x.t || id),
         texte:"Film ajouté « " + (x.t || id) + "» (" + id + ") : " + txt, prenom:(CC.me && CC.me.pseudo) || "", ajout:now }).catch(function(){});
       AJV = { open:"", txt:"" }; renderAll(); return;
@@ -9217,7 +9233,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   function comForm(f){
     if (OPEN_COM !== f.sid + "|" + f.id) return "";
     var last = ""; try { last = localStorage.getItem(NOM_KEY) || ""; } catch (e) {}
-    var opts = SELF() ? [{ v:CC.pid(), l:CC.me.pseudo }] : (ROLE !== "lecteur" ? [{ v:"licia", l:"Licia" }] : []).concat(PEOPLE.map(function(p){ return { v:p.id, l:p.label }; }));
+    var opts = SELF() ? [{ v:CC.pid(), l:CC.me.pseudo }] : (ROLE !== "lecteur" ? [{ v:"licia", l:"Administratrice" }] : []).concat(PEOPLE.map(function(p){ return { v:p.id, l:p.label }; }));
     if ((!last || SELF()) && opts.length) last = opts[0].v;
     var other = last && !opts.some(function(o){ return o.v === last; });
     return '<div class="cform" role="group" aria-label="Commenter ' + esc(f.t) + '">' +
@@ -11279,7 +11295,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     ["real-monde", "Ailleurs dans le monde", "Amérique latine, Afrique, Océanie…", /./]
   ];
 
-  // Envies = humeur (ce qu'on veut ressentir), Thèmes = sujet (de quoi parle le film), choix de Licia du 14 novembre 2026.
+  // Envies = humeur (ce qu'on veut ressentir), Thèmes = sujet (de quoi parle le film), choix de l'administratrice du 14 novembre 2026.
   // Les envies qui étaient des sujets (Mer, Histoires vraies, Formats à part, Corps et performance) deviennent des thèmes ;
   // les thèmes qui étaient des humeurs (Films qui émeuvent, Rêve et étrangeté, Fins à rebondissement, Malaise et folie,
   // Couleurs vives) se retrouvent dans leur envie, comme « listes choisies », avec leurs sous-catégories.
@@ -11317,7 +11333,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       });
     });
     sections.forEach(function(x){ if (x.auto_sujet || x._subm) x._subm = null; SECT[x.id] = SECT[x.id] || "Par thème " + x.titre; });
-    // Les thèmes-humeurs passent dans leur envie ; la liste cauchemar de Licia rejoint son carnet.
+    // Les thèmes-humeurs passent dans leur envie ; la liste cauchemar de l'administratrice rejoint son carnet.
     sections.forEach(function(x){ if (ENV_SEL[x.id]) x.envSel = ENV_SEL[x.id]; if (x.id === "s08-liste-cauchemar") x.famille = "carnet"; });
   }
   function realKey(n){ return String(n).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim(); }
@@ -11436,7 +11452,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (env1 && !ENVIES.some(function(e){ return e.id === env1; })) { env1 = ""; env2 = ""; }
     if (window.CC) CC.playlists = secDocs.filter(function(d){ return d.x.auto === "conseils"; }).map(function(d){ return { prenom:String(d.x.prenom), titre:d.x.titre || "" }; });
     if (window.CC && CC.autoLink) setTimeout(CC.autoLink, 0);
-    // Chaque membre a sa playlist, même sans liste créée par Licia.
+    // Chaque membre a sa playlist, même sans liste créée par l’administratrice.
     var CCP = (window.CC && CC.profils) || {};
     Object.keys(CCP).forEach(function(u){
       var pr = CCP[u], pid = CC.pidOf(pr); if (!pr || !pid || !pr.pseudo || pid === "licia") return;
@@ -11456,6 +11472,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     SEC_AUTO = {}; secDocs.forEach(function(d){ if (d.x.auto) SEC_AUTO[d.id] = d.x.auto; });
     sections = secDocs.map(function(d){
         var x = Object.assign({}, d.x); x.id = d.id;
+        // Listes personnelles de l'administratrice : visibles par elle seule (17 décembre).
+        if (PRIV_ADMIN[d.id]) Object.defineProperty(x, "cache", { get:function(){ return !CCA(); }, enumerable:true, configurable:true });
         // 8 décembre (note 33) : « Ma liste » s'appelle « Ma liste à voir ».
         if (x.auto === "liste" && (!x.titre || x.titre === "Ma liste")) x.titre = "Ma liste à voir";
         x.films = (x.films || []).map(function(f, i){
@@ -11747,7 +11765,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
           return { id:x.fid, t:String(tm.titre || x.t), y:/^[0-9]{4}$/.test(String(tm.an || x.y || "")) ? +(tm.an || x.y) : "", d:String(x.d || tm.d || ""), p:String(tm.p || ""), c:String(tm.c || ""), duree:+tm.duree || 0,
             r:"Ajouté par " + who + (x.mot ? " · Indices : " + x.mot : "") + etat, aj:x.uid || "" }; });
       return [{ id:"ajouts-membres", data:function(){ return { titre:"Films ajoutés par les membres", famille:"playlists", ordre:9.1,
-        sous_titre:"Les films que les membres ont ajoutés à la base. Licia les range ensuite dans les bonnes catégories.", films:fl }; } }];
+        sous_titre:"Les films que les membres ont ajoutés à la base. L’administratrice les range ensuite dans les bonnes catégories.", films:fl }; } }];
     }
     function catDocs(){ return (LASTCAT || []).concat(ajDoc()); }
     MPL_RB = function(){ if (LASTCAT) { var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc); } };
