@@ -2006,6 +2006,15 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
 .debut-s.ok span:not(.debut-c){text-decoration:line-through;}
 .reprise{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px/1.2 var(--font);cursor:pointer;text-align:left;}
 .reprise b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+/* Duel « Devine le film » à deux (17 décembre) */
+.duel-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;}
+.duel-clock{font:700 20px/1 var(--font);font-variant-numeric:tabular-nums;}
+.duel-clock.urg{color:#C0392B;}
+.duel-q input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);}
+.duel-sug{display:grid;gap:6px;margin-top:6px;}
+.duel-s{text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;min-height:40px;}
+.duel-s small{opacity:.7;margin-left:4px;}
+.chat-duel{margin-top:6px;}
 /* Devine le film (17 décembre) */
 .dev-syn{margin:0;padding:12px 14px;border-left:3px solid var(--k-b-C8963A);background:color-mix(in srgb,var(--k-s-F9E3A8) 18%,var(--paper));border-radius:4px 12px 12px 4px;font:italic 400 15.5px/1.45 var(--font);}
 .dev-n{margin:0;color:var(--muted);font:600 13px/1.2 var(--font);}
@@ -3868,6 +3877,20 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       (pick && !mine ? '<p class="dev-r">' + (pick === id ? "✓ Bravo, c'est bien « " + esc(f.t) + " » !" : "✗ C'était « " + esc(f.t) + " ».") + '</p>' : "") +
       (pick ? '<button type="button" class="chat-f" data-mfilm="' + esc(f.t) + '">🎬 ' + esc(f.t) + (f.y ? ' <small>' + esc(f.y) + '</small>' : "") + '</button>' : "");
   }
+  // 17 décembre (idée 41) : duel à deux, dans les messages privés. Le message porte « duel:<graine> » et le score.
+  function duelRes(seed, u){ return Object.keys(DM).map(function(k){ return DM[k]; }).filter(function(x){ return x.film === "duel:" + seed && x.from === u; }).sort(function(a, b){ return String(a.ajout).localeCompare(String(b.ajout)); })[0]; }
+  function chatDuelHtml(m, mine){
+    var seed = String(m.film).slice(5), other = mine ? m.to : m.from, me0 = duelRes(seed, CC.uid), them = duelRes(seed, other);
+    if (mine || !them || them.id !== m.id) return "";
+    if (!me0) return '<button type="button" class="plf-ok ccsm chat-duel" data-duelplay="' + esc(seed) + '|' + esc(other) + '|' + esc(m.titre || "0") + '">⚔️ Relever le défi</button>';
+    var a = +me0.titre || 0, b = +them.titre || 0;
+    return '<p class="dev-r">' + esc("Toi " + a + " · " + pseudoOf(other) + " " + b + (a > b ? " : tu gagnes ! 🏆" : a < b ? " : " + pseudoOf(other) + " gagne." : " : égalité 🤝")) + '</p>';
+  }
+  CC.duelSend = function(vs, seed, n, defi){
+    var nom = pseudoOf(vs), txt = defi == null ? "⚔️ Je te défie au duel « Devine le film » : j'ai retrouvé " + n + " film" + (n > 1 ? "s" : "") + " en 2 minutes. À toi de jouer !"
+      : "⚔️ Duel « Devine le film » : j'ai retrouvé " + n + " film" + (n > 1 ? "s" : "") + " (toi " + defi + "). " + (n > defi ? "J'ai gagné !" : n < defi ? "Bravo, tu as gagné !" : "Égalité !");
+    return fs.collection("prives").add({ from:CC.uid, to:vs, texte:txt, ajout:new Date().toISOString(), lu:false, film:"duel:" + seed, titre:String(n), annee:"" });
+  };
   CC.devinePost = function(){
     var id = CC.devPick && CC.devPick(); CHAT_DM = "";
     if (!id) { chatOpen(); chatNote("Note d'abord quelques films vus (avec ⚡ Express) pour lancer une devinette.", true); return; }
@@ -3876,13 +3899,13 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     fs.collection("chat").add({ uid:CC.uid, texte:txt, ajout:new Date().toISOString(), film:String(id).slice(0, 120), titre:"", annee:"" }).then(function(){ chatNote(""); }, function(){ chatNote("Pas envoyé, réessaie dans un instant.", true); });
   };
   function chatMsgHtml(m){
-    var mine = m.uid === CC.uid, del = mine || CC.admin, sure = CHAT_ASK === m.id, dev = !m.dm && m.film && DEV_RE.test(m.texte || "");
+    var mine = m.uid === CC.uid, del = mine || CC.admin, sure = CHAT_ASK === m.id, dev = !m.dm && m.film && DEV_RE.test(m.texte || ""), duel = m.dm && /^duel:/.test(m.film || "");
     return '<div class="chat-m' + (mine ? " mine" : "") + '" data-cid="' + esc(m.id) + '">' +
       (mine ? "" : '<b class="chat-n">' + esc(pseudoOf(m.uid)) + '</b>') +
       '<div class="chat-t">' + esc(m.texte) + '</div>' +
       (!m.dm && !mine && CHAT_DEM.test(m.texte || "") ? '<button type="button" class="chip chat-rep" data-chatrep="' + esc(m.uid) + '">💡 Lui conseiller un film</button>' : "") +
-      (dev ? chatDevHtml(m, mine) : "") +
-      (m.titre && !dev ? '<button type="button" class="chat-f" data-mfilm="' + esc(m.titre) + '" aria-label="Voir le film ' + esc(m.titre) + '">🎬 ' + esc(m.titre) + (m.annee ? ' <small>' + esc(m.annee) + '</small>' : "") + '</button>' : "") +
+      (dev ? chatDevHtml(m, mine) : "") + (duel ? chatDuelHtml(m, mine) : "") +
+      (m.titre && !dev && !duel ? '<button type="button" class="chat-f" data-mfilm="' + esc(m.titre) + '" aria-label="Voir le film ' + esc(m.titre) + '">🎬 ' + esc(m.titre) + (m.annee ? ' <small>' + esc(m.annee) + '</small>' : "") + '</button>' : "") +
       '<span class="chat-s"><small>' + esc(chatHM(m.ajout)) + (m.dm && mine && m.lu ? " · lu" : "") + '</small>' + flagBtn(m.dm ? "prive" : "chat", m.id, m.uid, m.texte) +
       ((m.dm ? mine : del) ? '<button type="button" class="chat-x' + (sure ? " sure" : "") + '" data-chatdel="' + esc(m.id) + '"' + (sure ? ' aria-label="Confirmer : retirer ce message"' : "") + '>' + (sure ? "Confirmer" : "Retirer") + '</button>' : "") + '</span></div>';
   }
@@ -3921,7 +3944,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     b.innerHTML = CHAT_FILM
       ? '<span class="mfchip"><span>🎬 ' + esc(CHAT_FILM.t) + (CHAT_FILM.y ? ' <small>' + esc(CHAT_FILM.y) + '</small>' : "") + '</span><button type="button" data-chatfilmx="1" aria-label="Ne plus citer ce film">✕</button></span>'
       : '<button type="button" class="chip" data-chatfilm="1" aria-pressed="' + !!CHAT_FIND + '">🎬 Parler d\'un film</button>' +
-        (CHAT_DM ? "" : '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button><button type="button" class="chip" data-chatdev="1">🎬 Devinette</button>');
+        (CHAT_DM ? '<button type="button" class="chip" data-chatduel="1">⚔️ Duel « Devine le film »</button>' : '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button><button type="button" class="chip" data-chatdev="1">🎬 Devinette</button>');
     var r = $("chatRes"); if (r && CHAT_FIND) r.innerHTML = chatResHtml();
     chatRepin(pin);
   }
@@ -4003,6 +4026,12 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     var dc = t.closest("[data-devc]");
     if (dc) { var dp = dc.dataset.devc.split("|"); if (!DEV_ANS[dp[0]]) { DEV_ANS[dp[0]] = dp[1]; chatPaintList(); } return; }
     if (t.closest("[data-chatdev]")) { CC.devinePost(); return; }
+    if (t.closest("[data-chatduel]") && CHAT_DM && CC.duelStart) {
+      if (!dmCan(CHAT_DM)) { chatNote(pseudoOf(CHAT_DM) + " ne reçoit pas de messages pour l'instant.", true); return; }
+      CC.duelStart(CHAT_DM); return;
+    }
+    var dpl = t.closest("[data-duelplay]");
+    if (dpl && CC.duelStart) { var dq = dpl.dataset.duelplay.split("|"); CC.duelStart(dq[1], dq[0], +dq[2] || 0); return; }
     if (t.closest("[data-chatdem]")) {
       var td = $("chatTxt"); if (!td) return;
       if (!CHAT_DEM.test(td.value)) td.value = CHAT_DEM_TXT + String(td.value || "").replace(/^\s+/, "");
@@ -10525,6 +10554,88 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     CC.devPick = function(){ var L = devSeen(); return L.length ? L[Math.floor(Math.random() * L.length)] : ""; };
     CC.devFilm = function(id){ var f = films[id]; return f ? { t:f.t, y:f.y, d:f.d || "" } : null; };
   }
+
+  // ---- 17 décembre (idée 41) : le duel « Devine le film » à deux. Chacun a 2 minutes pour retrouver le plus de films possible
+  // d'après leur résumé : il tape le titre (avec des suggestions) ou passe. Les deux joueurs ont les mêmes résumés, dans le même
+  // ordre, tirés d'une graine : d'abord les films que les deux ont vus, puis les plus vus du club. Le score part en message privé
+  // (« prives », champs film = « duel:<graine> » et titre = le score : les règles de la base ne changent pas).
+  var DUEL = null, DUEL_T = null, DUEL_S = 120;
+  function duelPool(vs, seed){
+    var P = (window.CC && CC.profils) || {}, other = (P[vs] || {}).rep || {}, mine = {}, seenBy = {};
+    Object.keys(answers).forEach(function(id){ var a = answers[id]; if (a && isSeen(a.etat)) mine[id] = 1; });
+    Object.keys(P).forEach(function(u){ var r = (P[u] || {}).rep || {}; Object.keys(r).forEach(function(id){ if (r[id] && isSeen(r[id].etat)) seenBy[id] = (seenBy[id] || 0) + 1; }); });
+    var ok = function(id){ var f = films[id]; return f && f.t && !/épisode|, saison \d/i.test(f.t) && devSyn(id).length >= 60; };
+    var ord = function(a, b){ return devHash(seed + a) - devHash(seed + b); };
+    var both = Object.keys(films).filter(function(id){ return ok(id) && mine[id] && other[id] && isSeen(other[id].etat); }).sort(ord);
+    var pop = Object.keys(films).filter(function(id){ return ok(id) && both.indexOf(id) < 0; }).sort(function(a, b){ return (seenBy[b] || 0) - (seenBy[a] || 0) || ord(a, b); }).slice(0, 60).sort(ord);
+    return both.concat(pop).slice(0, 40);
+  }
+  function duelLeft(){ return DUEL ? Math.max(0, Math.ceil((DUEL.end - Date.now()) / 1000)) : 0; }
+  function duelClock(){ var s = duelLeft(), el = $("duelClock"); if (el) { el.textContent = "⏱ " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); el.classList.toggle("urg", s <= 15); } if (DUEL && !DUEL.fin && s <= 0) duelEnd(); }
+  function duelPaint(){
+    var b = $("duelBody"), D = DUEL; if (!b || !D) return;
+    var nom = (window.CC && CC.profils && (CC.profils[D.vs] || {}).pseudo) || "ton adversaire";
+    $("duelH").textContent = "⚔️ Duel contre " + nom;
+    if (D.L.length < 5) { b.innerHTML = '<p class="sh-note">Il n\'y a pas assez de films avec un résumé pour jouer. Notez quelques films vus avec ⚡ Express, puis réessayez.</p>'; return; }
+    if (D.fin) {
+      var res = D.defi == null ? "" : D.ok > D.defi ? "🏆 Tu gagnes, " + nom + " avait trouvé " + D.defi + " film" + (D.defi > 1 ? "s" : "") + "." : D.ok < D.defi ? "😅 " + nom + " gagne avec " + D.defi + " film" + (D.defi > 1 ? "s" : "") + "." : "🤝 Égalité, " + D.defi + " partout !";
+      b.innerHTML = '<p class="dev-score">' + D.ok + ' film' + (D.ok > 1 ? "s" : "") + ' trouvé' + (D.ok > 1 ? "s" : "") + '</p>' + (res ? '<p class="dev-r">' + esc(res) + '</p>' : "") +
+        '<p class="sh-note" id="duelSent">' + esc(D.sent === true ? (D.defi == null ? "✓ Ton score est parti à " + nom + " : à son tour de jouer !" : "✓ Ton score est parti à " + nom + ".") : D.sent === false ? "Le score n'a pas pu partir. Réessaie." : "Envoi du score…") + '</p>' +
+        (D.found.length ? '<p class="sh-note">Trouvés : ' + D.found.map(function(id){ return esc(films[id].t); }).join(", ") + '</p>' : "") +
+        '<div class="dev-b">' + (D.sent === false ? '<button type="button" class="plf-ok" data-duelresend="1">Renvoyer mon score</button>' : "") + '<button type="button" class="plf-no" data-duelx="1">Fermer</button></div>';
+      return;
+    }
+    var id = D.L[D.i];
+    b.innerHTML = '<div class="duel-top"><span class="duel-clock" id="duelClock"></span><span>' + D.ok + ' trouvé' + (D.ok > 1 ? "s" : "") + '</span></div>' +
+      '<blockquote class="dev-syn">' + esc(devSyn(id)) + '</blockquote>' +
+      '<div class="duel-q"><input id="duelQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Le titre du film…" aria-label="Le titre du film" value="' + esc(D.q) + '"><div id="duelSug" class="duel-sug"></div></div>' +
+      '<p class="dev-r" id="duelMsg" role="status">' + esc(D.msg || "") + '</p>' +
+      '<div class="dev-b"><button type="button" class="plf-no" data-duelskip="1">Passer ⏭</button></div>';
+    duelClock(); duelSug();
+    var q = $("duelQ"); if (q) q.focus({ preventScroll:true });
+  }
+  function duelSug(){
+    var box = $("duelSug"); if (!box || !DUEL) return;
+    var q = String(DUEL.q || "").trim(), r = q.length >= 2 && window.CC && CC.searchFilms ? CC.searchFilms(q, 5) : [];
+    box.innerHTML = r.map(function(f){ return '<button type="button" class="duel-s" data-duelp="' + esc(f.id) + '"><b>' + esc(f.t) + '</b>' + (f.y ? ' <small>' + esc(f.y) + '</small>' : "") + '</button>'; }).join("");
+  }
+  function duelNext(msg){ DUEL.i++; DUEL.q = ""; DUEL.msg = msg || ""; if (DUEL.i >= DUEL.L.length) { duelEnd(); return; } duelPaint(); }
+  function duelEnd(){
+    if (!DUEL || DUEL.fin) return; DUEL.fin = true; clearInterval(DUEL_T); duelPaint();
+    var D = DUEL; if (window.CC && CC.duelSend) CC.duelSend(D.vs, D.seed, D.ok, D.defi).then(function(){ D.sent = true; if (DUEL === D) duelPaint(); }, function(){ D.sent = false; if (DUEL === D) duelPaint(); });
+  }
+  function duelClose(){ clearInterval(DUEL_T); var s = $("duelSheet"); if (s) s.hidden = true; if (DUEL && !DUEL.fin && DUEL.i > 0) duelEnd(); }
+  document.body.insertAdjacentHTML("beforeend", '<div class="pod-bg dev-bg" id="duelSheet" role="dialog" aria-modal="true" aria-labelledby="duelH" hidden><div class="pod-in"><h2 id="duelH">⚔️ Duel</h2><div id="duelBody"></div></div></div>');
+  if (window.CC) CC.duelStart = function(vs, seed, defi){
+    seed = seed || String(Math.random()).slice(2, 8);
+    DUEL = { vs:vs, seed:seed, defi:defi == null ? null : +defi, L:duelPool(vs, seed), i:0, ok:0, q:"", msg:"", found:[], fin:false, sent:null, end:0, go:false };
+    var b = $("duelBody"), nom = (CC.profils && (CC.profils[vs] || {}).pseudo) || "ton adversaire";
+    $("duelH").textContent = "⚔️ Duel contre " + nom;
+    b.innerHTML = '<p class="sh-note">Tu as <b>2 minutes</b> pour retrouver le plus de films possible d\'après leur résumé : tape le titre et choisis-le dans la liste, ou passe au suivant. ' +
+      (DUEL.defi == null ? nom + " jouera ensuite les mêmes résumés." : nom + " a trouvé <b>" + DUEL.defi + "</b> film" + (DUEL.defi > 1 ? "s" : "") + " : à toi de faire mieux !") + '</p>' +
+      '<div class="dev-b"><button type="button" class="plf-ok" data-duelgo="1">C\'est parti !</button><button type="button" class="plf-no" data-duelx="1">Annuler</button></div>';
+    $("duelSheet").hidden = false;
+  };
+  document.addEventListener("click", function(ev){
+    var t = ev.target; if (!t.closest || !$("duelSheet") || $("duelSheet").hidden) return;
+    if (t.closest("[data-duelx]") || t.id === "duelSheet") { duelClose(); return; }
+    if (!DUEL) return;
+    if (t.closest("[data-duelgo]")) { DUEL.end = Date.now() + (+window.__duelSecs || DUEL_S) * 1000; clearInterval(DUEL_T); DUEL_T = setInterval(duelClock, 500); duelPaint(); return; }
+    if (t.closest("[data-duelskip]") && !DUEL.fin) { duelNext("⏭ C'était « " + films[DUEL.L[DUEL.i]].t + " »."); return; }
+    if (t.closest("[data-duelresend]")) { DUEL.sent = null; duelPaint(); var D = DUEL; CC.duelSend(D.vs, D.seed, D.ok, D.defi).then(function(){ D.sent = true; duelPaint(); }, function(){ D.sent = false; duelPaint(); }); return; }
+    var p = t.closest("[data-duelp]");
+    if (p && !DUEL.fin) {
+      var id = DUEL.L[DUEL.i];
+      if (p.dataset.duelp === id) { DUEL.ok++; DUEL.found.push(id); duelNext("✓ Bravo, « " + films[id].t + " » !"); }
+      else { DUEL.q = ""; DUEL.msg = "✗ Ce n'est pas « " + ((films[p.dataset.duelp] || {}).t || "ce film") + " ». Essaie encore, ou passe."; duelPaint(); }
+    }
+  });
+  document.addEventListener("input", function(ev){ if (ev.target && ev.target.id === "duelQ" && DUEL) { DUEL.q = ev.target.value; duelSug(); } });
+  document.addEventListener("keydown", function(ev){
+    if (!$("duelSheet") || $("duelSheet").hidden) return;
+    if (ev.key === "Escape") { duelClose(); return; }
+    if (ev.key === "Enter" && ev.target && ev.target.id === "duelQ") { ev.preventDefault(); var s = document.querySelector("#duelSug [data-duelp]"); if (s) s.click(); }
+  });
 
   // ---- 17 décembre : l'accueil pose une seule grande question, « Qu'est-ce que tu as envie de regarder ce soir ? ».
   // On répond avec ses mots (ou par la dictée du clavier). Les mots connus deviennent des envies précises (rire, pleurer, peur,
