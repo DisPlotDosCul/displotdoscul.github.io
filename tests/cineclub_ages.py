@@ -121,6 +121,7 @@ def browser_checks():
         assert "Espoir" in row.locator(".m").inner_text()
 
         # Mes sujets sensibles : le film est signalé, puis masqué.
+        page.locator("#q").press("Escape")
         page.locator("#aab").click()
         page.locator("#sensBtn").click()
         page.locator('[data-sens="danger"]').click()
@@ -129,6 +130,7 @@ def browser_checks():
         row = brigands().first
         row.wait_for()
         assert "tes sujets sensibles" in row.locator(".fiche-av > summary").inner_text()
+        page.locator("#q").press("Escape")
         page.locator("#aab").click()
         page.locator("[data-sensmask]").click()
         page.keyboard.press("Escape")

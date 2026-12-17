@@ -55,19 +55,23 @@ def run():
                 # Communauté et Mon compte sur une rangée ; dessous, « Autres façons de choisir » ouvre Express, Boussole,
                 # Dérive et Ciel, chacun avec une phrase d'explication (12 novembre) ; chaque libellé tient sur une ligne.
                 # 8 décembre (notes 45-46) : Communauté, Quoi de neuf et Mon carnet ensemble ; Mon compte à côté des Réglages.
-                # 17 décembre (Licia) : sous le titre, Mon carnet, Mon compte et Réglages sur une rangée ;
-                # la recherche sur toute une ligne ; dessous, un petit carré chacun pour Express, hasard, podium, ciel, boussole, dérive.
+                # 17 décembre (Licia, 2e passage) : sous le titre et ses ampoules, la recherche sur toute une ligne ;
+                # dessous une ligne fine Mon carnet, Mon compte, Réglages ; puis les boutons carrés ; Express à droite de la jauge.
                 title = page.locator("h1").bounding_box()
-                account = [page.locator(f"#{bid}").bounding_box() for bid in ("ccCarnet", "ccMe", "aab")]
-                assert len({round(box["y"]) for box in account}) == 1 and account[0]["y"] > title["y"], account
-                assert account[0]["x"] + account[0]["width"] <= account[1]["x"] and account[1]["x"] + account[1]["width"] <= account[2]["x"], account
                 q = page.locator("#q").bounding_box()
-                assert q["y"] > account[0]["y"] and q["width"] > 300, q
+                assert q["y"] > title["y"] and q["width"] > 300, q
+                account = [page.locator(f"#{bid}").bounding_box() for bid in ("ccCarnet", "ccMe", "aab")]
+                assert len({round(box["y"]) for box in account}) == 1 and account[0]["y"] > q["y"], account
+                assert account[0]["x"] + account[0]["width"] <= account[1]["x"] and account[1]["x"] + account[1]["width"] <= account[2]["x"], account
+                assert all(box["height"] <= 40 for box in account), "la ligne du compte reste fine"
                 open_more(page)
                 assert page.locator("#ccMore").count() == 0 and page.locator("#ccDevine").count() == 0
-                exploration = [page.locator(f"#{bid}").bounding_box() for bid in ("ccXp", "dice", "podB", "skyToggle", "ccQuiz", "drToggle")]
-                assert all(box["y"] > q["y"] for box in exploration)
-                assert all(box["height"] >= 40 and box["width"] >= 44 for box in account + exploration)
+                exploration = [page.locator(f"#{bid}").bounding_box() for bid in ("dice", "podB", "ccQuiz", "skyToggle", "drToggle", "ccXp")]
+                assert all(box["y"] > account[0]["y"] for box in exploration)
+                assert all(abs(box["width"] - box["height"]) <= 2 and box["width"] >= 44 for box in exploration), "les petits boutons sont carrés"
+                jauge = page.locator("#topStats .ts-main").bounding_box()
+                assert exploration[-1]["x"] > jauge["x"] + jauge["width"] - 2, "Express est à droite de la jauge"
+                assert page.locator("#fBtn").inner_text().startswith("Filtres") and page.locator("#fBtn").bounding_box()["y"] < page.locator("#toc").bounding_box()["y"]
                 assert page.evaluate("['ccCarnet','ccMe','aab'].every(id => { const b = document.getElementById(id); return b.scrollWidth <= b.clientWidth + 1; })"), "un libellé est coupé"
                 assert page.evaluate("[...document.querySelectorAll('#sqRow .dlb')].every(l => l.scrollWidth <= l.clientWidth + 1)"), "un libellé de carré est coupé"
             for theme in ("jour", "neon"):
