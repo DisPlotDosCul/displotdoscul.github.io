@@ -10,6 +10,7 @@ rules_version = '2';
 // Mise à jour du 5 décembre 2026 : le chat commun des membres (collection « chat »).
 // Mise à jour du 8 décembre 2026 : la messagerie privée (collection « prives ») et les notifications (collection « abonnements »).
 // Mise à jour du 10 décembre 2026 : les notes pour Claude, chiffrées (collection « pourclaude »).
+// Mise à jour du 15 décembre 2026 : La Clairière et Le Chapiteau (collections « musiques », « spectacles » et leurs avis).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -185,6 +186,48 @@ service cloud.firestore {
     // Le robot GitHub qui envoie les notifications passe par une clé de service (hors de ces règles).
     match /abonnements/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // 15 décembre 2026 : La Clairière (musiques) et Le Chapiteau (spectacles), conseils entre amis.
+    // « vis » : tous (les membres), amis ou qqn (seulement les comptes de « lect »), moi (gardé pour soi).
+    // Écrit et supprimé par son auteur ; un conseil ne se modifie pas. L'administratrice peut supprimer.
+    function clubLu(d) { return d.uid == request.auth.uid || d.vis == 'tous' || request.auth.uid in d.lect; }
+    function texte(v, n) { return v is string && v.size() <= n; }
+    function clubConseil(d) {
+      return d.keys().hasOnly(['uid', 'vis', 'lect', 'mot', 'ajout', 'titre', 'par', 'img', 'lien', 'ref', 'genre', 'lieu', 'ville', 'debut', 'fin', 'prix'])
+        && d.uid == request.auth.uid && d.vis in ['tous', 'amis', 'qqn', 'moi'] && d.lect is list && d.lect.size() <= 200
+        && (d.vis in ['amis', 'qqn'] || d.lect.size() == 0)
+        && texte(d.titre, 200) && d.titre.size() > 0 && texte(d.mot, 500) && texte(d.ajout, 40)
+        && texte(d.par, 200) && texte(d.img, 600) && texte(d.lien, 600) && texte(d.ref, 200) && texte(d.genre, 200)
+        && texte(d.lieu, 200) && texte(d.ville, 200) && texte(d.debut, 200) && texte(d.fin, 200) && texte(d.prix, 200)
+        && (d.vis == 'moi' || profil(request.auth.uid).get('bulle', false) != true);
+    }
+    // Avis sur un conseil : un par personne et par conseil (« conseil__compte »), visible par les mêmes personnes que le conseil.
+    function clubAvis(id, d, c) {
+      return d.keys().hasOnly(['uid', 'reco', 'vis', 'lect', 'v', 'e', 'mot', 'ajout'])
+        && d.uid == request.auth.uid && id == d.reco + '__' + request.auth.uid && clubLu(c) && d.vis == c.vis
+        && d.lect == (c.vis == 'tous' ? [] : c.lect.concat([c.uid]))
+        && texte(d.v, 10) && d.e is bool && texte(d.mot, 500) && texte(d.ajout, 40);
+    }
+    match /musiques/{id} {
+      allow read: if signedIn() && clubLu(resource.data);
+      allow create: if signedIn() && clubConseil(request.resource.data);
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+    match /spectacles/{id} {
+      allow read: if signedIn() && clubLu(resource.data);
+      allow create: if signedIn() && clubConseil(request.resource.data);
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+    match /avisMusiques/{id} {
+      allow read: if signedIn() && clubLu(resource.data);
+      allow create, update: if signedIn() && clubAvis(id, request.resource.data, get(/databases/$(database)/documents/musiques/$(request.resource.data.reco)).data);
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+    match /avisSpectacles/{id} {
+      allow read: if signedIn() && clubLu(resource.data);
+      allow create, update: if signedIn() && clubAvis(id, request.resource.data, get(/databases/$(database)/documents/spectacles/$(request.resource.data.reco)).data);
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
     }
 
     // Signalements : créés par un membre connecté, lus et traités par l'administratrice seulement.
