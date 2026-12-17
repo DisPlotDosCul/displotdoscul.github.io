@@ -91,6 +91,10 @@ def run():
         # Demande d'ami, acceptée de l'autre côté.
         page.locator('#msheet [data-msel=""]').click()
         page.locator('#msheet [data-msel="test-autre"]').click()
+        # Idée 110 : son carnet ici même (chiffres, playlist), sans changer de Ciné-club.
+        st = page.locator("#msheet .mbr-st").inner_text()
+        assert "vu" in st and "noté" in st and "8,7" in st, st
+        assert page.locator('#msheet [data-cplay="pl-m_test-autre"]').count() == 1
         page.locator('#msheet [data-amidem="test-autre"]').click()
         page.wait_for_function("Object.values(__fixture.messages || {}).some(m => m.type === 'ami-dem' && m.from === 'test-membre' && m.to === 'test-autre')")
         page.locator("#msheet .ami-b").get_by_text("Demande envoyée").wait_for()

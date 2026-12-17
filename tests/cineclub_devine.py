@@ -43,9 +43,37 @@ def run():
         box.locator(".dev-c", has_text="Matrix").click()
         assert "Bravo" in box.locator(".dev-r").inner_text()
         assert box.locator(".chat-f").count() == 1
+        # 17 décembre (idée 41) : duel à deux en messages privés. Mêmes résumés pour les deux, titre tapé avec suggestions, « Passer ».
+        p.evaluate("window.__duelSecs = 4")
+        p.evaluate("CC.openDM('test-autre')")
+        p.locator("[data-chatduel]").wait_for()
+        p.locator("[data-chatduel]").click()
+        p.locator("[data-duelgo]").click()
+        p.locator("#duelBody .dev-syn").wait_for()
+        first = p.evaluate("(() => { var s = document.querySelector('#duelBody .dev-syn').textContent; return s; })()")
+        assert len(first) >= 60
+        p.locator("[data-duelskip]").click()
+        assert "C'était" in p.locator("#duelMsg").inner_text()
+        skipped = p.locator("#duelMsg").inner_text().split("« ")[1].rstrip(" ».")
+        p.locator("#duelQ").fill(skipped[:6])
+        p.locator("#duelSug [data-duelp]").first.wait_for()
+        p.wait_for_function("() => Object.values(__fixture.prives || {}).some(m => /^duel:/.test(m.film) && m.to === 'test-autre')", timeout=15000)
+        sent = p.evaluate("Object.values(__fixture.prives).find(m => /^duel:/.test(m.film))")
+        assert sent["titre"].isdigit() and "défie" in sent["texte"], sent
+        # L'autre relève le défi : un bouton apparaît sur son message, avec la même graine.
+        p.locator("[data-duelx]").click()
+        p.evaluate("__fixturePut('prives','du2',{from:'test-autre',to:CC.uid,texte:'⚔️ défi',ajout:new Date().toISOString(),lu:false,film:'duel:123456',titre:'3',annee:''})")
+        p.locator('[data-duelplay="123456|test-autre|3"]').wait_for()
+        # 17 décembre (idée 69) : une demande de conseil en message privé porte « Lui conseiller des films », qui ouvre
+        # « Conseiller des films » avec la personne choisie et mes films les mieux notés.
+        p.evaluate("__fixturePut('prives','dm3',{from:'test-autre',to:CC.uid,texte:'🙋 Je cherche un conseil : un film doux',ajout:new Date().toISOString(),lu:false,film:'',titre:'',annee:''})")
+        p.locator('#chatList [data-chatrep="test-autre"]').click()
+        p.locator("#msheet .mlist[aria-label='Mes films les mieux notés'] [data-mfadd]").first.click()
+        p.locator("#msheet .mfchip").first.wait_for()
+        assert p.locator("#ccMultiGo").is_enabled() and "Camille" in p.locator("#ccMultiGo").inner_text()
         assert not errors and not unexpected, (errors, unexpected)
         browser.close()
-    print("Devine le film : seul, score, devinette dans le chat : OK")
+    print("Devine le film : seul, score, devinette dans le chat, duel à deux, demande de conseil : OK")
 
 
 if __name__ == "__main__":

@@ -87,6 +87,19 @@ def run():
         page.locator('[data-sx="asie"], [data-m1="asie"]').first.click()
         txt = page.locator("#drill").inner_text()
         assert "K-drama" in txt and "Korean Boys Love" in txt, txt[:300]
+        # Idée 96 : une courte description du courant, et « Les courants en bref » pour toute la période.
+        page.locator('#drill [data-showsel]').first.click()
+        page.wait_for_selector("#main details.vue-a")
+        page.locator("#main details.vue-a summary").click()
+        assert "séries coréennes" in page.locator("#main details.vue-a").inner_text()
+        page.locator('#main .vue-mv[data-m2="k-drama"]').click()
+        page.wait_for_function("() => (document.querySelector('#main p.vue-a') || {}).textContent && document.querySelector('#main .vue-t').textContent.includes('K-drama')")
+        assert "romance" in page.locator("#main p.vue-a").inner_text()
+        # Idée 115 : la vieille science-fiction qui a vu juste.
+        page.goto(page.url.split("#")[0])
+        ready(page)
+        page.locator("#q").fill("Metropolis")
+        page.wait_for_selector('#main .film[data-id="metropolis-1927"]')
         assert not errors, errors
         print("Notes du 8 décembre : Mon carnet, Mon compte, taille du texte, boussole, playlist, liens, avis, merci, courants : OK", flush=True)
         browser.close()

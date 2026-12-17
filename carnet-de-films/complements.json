@@ -17481,6 +17481,184 @@
      "r": "La suite de La Danza de la realidad : sa jeunesse de poète à Santiago, filmée par Christopher Doyle."
     }
    ]
+  },
+  "s69-sf-visionnaire": {
+   "famille": "themes",
+   "ordre": 1.3706,
+   "titre": "La vieille science-fiction qui a vu juste",
+   "sous_titre": "Des films d'avant l'an 2000 qui avaient imaginé notre monde : écrans partout, machines qui parlent, vies filmées, surveillance. Sous chaque film, ce qu'il avait vu venir.",
+   "parties": [
+    {
+     "titre": "Écrans, télé et publicité",
+     "aide": "Ce que les écrans font de nous",
+     "ids": [
+      "network-1976",
+      "the-truman-show-1998",
+      "videodrome-1983",
+      "invasion-los-angeles-1988",
+      "capricorn-one-1977"
+     ]
+    },
+    {
+     "titre": "Machines qui pensent",
+     "aide": "Ordinateurs, robots et êtres artificiels",
+     "ids": [
+      "metropolis-1927",
+      "alphaville-1965",
+      "2001-l-odyssee-de-l-espace-1968",
+      "blade-runner-1982",
+      "ghost-in-the-shell-1995"
+     ]
+    },
+    {
+     "titre": "Mondes virtuels",
+     "aide": "Simulations, jeux et souvenirs enregistrés",
+     "ids": [
+      "le-monde-sur-le-fil-1973",
+      "strange-days-1995",
+      "existenz-1999",
+      "matrix-1999"
+     ]
+    },
+    {
+     "titre": "Surveillance et fichage",
+     "aide": "Être vu, compté, trié",
+     "ids": [
+      "le-prisonnier-serie-1967",
+      "1984-1984",
+      "brazil-1985",
+      "gattaca-1997"
+     ]
+    }
+   ],
+   "films": [
+    {
+     "id": "metropolis-1927",
+     "t": "Metropolis",
+     "y": 1927,
+     "d": "Fritz Lang",
+     "r": "Un robot à visage humain, des appels en vidéo et des villes en hauteur, dès 1927."
+    },
+    {
+     "id": "alphaville-1965",
+     "t": "Alphaville",
+     "y": 1965,
+     "d": "Jean-Luc Godard",
+     "r": "Une ville gouvernée par un ordinateur qui efface les mots dont il ne veut plus."
+    },
+    {
+     "id": "le-prisonnier-serie-1967",
+     "t": "Le Prisonnier (série)",
+     "y": 1967,
+     "d": "Patrick McGoohan",
+     "r": "Un village où chacun n'est plus qu'un numéro, surveillé en permanence."
+    },
+    {
+     "id": "2001-l-odyssee-de-l-espace-1968",
+     "t": "2001 : l'Odyssée de l'espace",
+     "y": 1968,
+     "d": "Stanley Kubrick",
+     "r": "Un ordinateur qui parle et décide, des tablettes, des appels en vidéo."
+    },
+    {
+     "id": "le-monde-sur-le-fil-1973",
+     "t": "Le Monde sur le fil (téléfilm)",
+     "y": 1973,
+     "d": "Rainer Werner Fassbinder",
+     "r": "Un monde entier simulé par ordinateur, dont les habitants ignorent tout."
+    },
+    {
+     "id": "network-1976",
+     "t": "Network",
+     "y": 1976,
+     "d": "Sidney Lumet",
+     "r": "La télé qui vit de la colère en direct : bien avant les chaînes d'info en continu."
+    },
+    {
+     "id": "capricorn-one-1977",
+     "t": "Capricorn One",
+     "y": 1977,
+     "d": "Peter Hyams",
+     "r": "Un exploit inventé de toutes pièces pour les caméras : la fausse information."
+    },
+    {
+     "id": "blade-runner-1982",
+     "t": "Blade Runner",
+     "y": 1982,
+     "d": "Ridley Scott",
+     "r": "Des êtres artificiels presque humains, et des villes couvertes d'écrans publicitaires."
+    },
+    {
+     "id": "videodrome-1983",
+     "t": "Vidéodrome",
+     "y": 1983,
+     "d": "David Cronenberg",
+     "r": "Des images si fortes qu'on ne peut plus s'en passer : l'écran qui rend accro."
+    },
+    {
+     "id": "1984-1984",
+     "t": "1984",
+     "y": 1984,
+     "d": "Michael Radford",
+     "r": "Des écrans qui surveillent chaque foyer et une vérité réécrite chaque jour."
+    },
+    {
+     "id": "brazil-1985",
+     "t": "Brazil",
+     "y": 1985,
+     "d": "Terry Gilliam",
+     "r": "Une erreur de fichier informatique, et un innocent broyé par l'administration."
+    },
+    {
+     "id": "invasion-los-angeles-1988",
+     "t": "Invasion Los Angeles",
+     "y": 1988,
+     "d": "John Carpenter",
+     "r": "Des lunettes révèlent les ordres cachés derrière la publicité : « obéis », « consomme »."
+    },
+    {
+     "id": "ghost-in-the-shell-1995",
+     "t": "Ghost in the Shell",
+     "y": 1995,
+     "d": "Mamoru Oshii",
+     "r": "Corps augmentés, esprits connectés au réseau, et pirates qui s'y introduisent."
+    },
+    {
+     "id": "strange-days-1995",
+     "t": "Strange Days",
+     "y": 1995,
+     "d": "Kathryn Bigelow",
+     "r": "Enregistrer ce qu'on voit et le revivre, et des caméras qui filment la police."
+    },
+    {
+     "id": "gattaca-1997",
+     "t": "Gattaca",
+     "y": 1997,
+     "d": "Andrew Niccol",
+     "r": "Trier les gens selon leur ADN : un débat bien réel aujourd'hui."
+    },
+    {
+     "id": "the-truman-show-1998",
+     "t": "The Truman Show",
+     "y": 1998,
+     "d": "Peter Weir",
+     "r": "Une vie filmée jour et nuit pour le public : la télé-réalité, puis les influenceurs."
+    },
+    {
+     "id": "existenz-1999",
+     "t": "eXistenZ",
+     "y": 1999,
+     "d": "David Cronenberg",
+     "r": "Un jeu vidéo branché sur le corps, où l'on ne sait plus où finit le réel."
+    },
+    {
+     "id": "matrix-1999",
+     "t": "Matrix",
+     "y": 1999,
+     "d": "Lana et Lilly Wachowski",
+     "r": "Vivre sans le savoir dans un monde virtuel : la question revient avec l'IA et la réalité virtuelle."
+    }
+   ]
   }
  },
  "fiches": {

@@ -54,6 +54,10 @@ def run():
         page.wait_for_selector("#rsOuv .ouv-p")
         txt = page.locator("#rsOuv .ouv").inner_text()
         assert "Abonnement" in txt and "Netflix" in txt and "Location" in txt and "JustWatch" in txt, txt
+        # Idée 101 : chaque plateforme connue ouvre la recherche du film chez elle.
+        hrefs = page.locator("#rsOuv .ouv-p").evaluate_all("l => l.map(a => a.href)")
+        assert any(h.startswith("https://www.netflix.com/search?q=Mulholland") for h in hrefs), hrefs
+        assert any(h.startswith("https://tv.apple.com/fr/search?term=Mulholland") for h in hrefs), hrefs
         page.screenshot(path=str(captures / "ou-le-voir-telephone.png"))
         # Le lien « Autres façons de choisir » mène au Canon.
         page.locator("#rsClose").click()

@@ -524,6 +524,33 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(.97);}
 .allb[aria-pressed="true"]{background:var(--fg,var(--fb));}
 .vue-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 8px;}
 .vue-t{font:600 14px/1.3 var(--font);color:var(--muted);min-width:0;}
+.vue-a{margin:-2px 4px 10px;font:14px/1.45 var(--font);color:var(--muted);}
+details.vue-a summary{cursor:pointer;font-weight:600;color:var(--ink);}
+details.vue-a ul{margin:6px 0 0;padding-left:18px;}
+details.vue-a li{margin:3px 0;}
+.vue-mv{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;}
+.rep-next{margin:6px 0;padding-left:18px;}
+.mbr-st{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;}
+.mbr-st span{flex:1 1 70px;text-align:center;font:13px/1.3 var(--font);color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 4px;}
+.mbr-st b{display:block;font:700 18px/1.2 var(--font);color:var(--ink);}
+.chx-bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:6px 0;}
+.chx-bar i{display:block;height:100%;background:var(--accent,#7E22CE);border-radius:99px;}
+.chx{display:flex;gap:12px;align-items:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:16px;background:var(--paper);}
+.chx .chx-i{font:44px/1 var(--font);flex:none;}
+.chx b{display:block;font:700 18px/1.25 var(--font);color:var(--ink);}
+.chx span{display:block;font:14px/1.4 var(--font);color:var(--ink);}
+.chx small{display:block;margin-top:4px;font:12.5px/1.35 var(--font);color:var(--muted);}
+.chx-new{animation:chxIn .9s cubic-bezier(.2,1.4,.4,1);}
+@keyframes chxIn{0%{transform:scale(.6) rotate(-8deg);opacity:0;}100%{transform:none;opacity:1;}}
+@media (prefers-reduced-motion:reduce){.chx-new{animation:none;}}
+.chx-l{margin:6px 0 0;padding-left:4px;list-style:none;font-size:14px;}
+.chx-l li{margin:3px 0;}
+.bdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;}
+.bdg-i{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:8px 6px;border:1px dashed var(--line);border-radius:14px;opacity:.55;filter:grayscale(1);}
+.bdg-i.on{opacity:1;filter:none;border-style:solid;background:var(--paper);}
+.bdg-i span{font-size:28px;line-height:1.1;}
+.bdg-i b{font:600 13.5px/1.25 var(--font);color:var(--ink);}
+.bdg-i small{font:12px/1.3 var(--font);color:var(--muted);}
 .vue-x{flex:none;font:600 14px/1 var(--font);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:99px;padding:8px 12px;cursor:pointer;}
 .addq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 2px 10px;font-size:14.5px;color:var(--muted);}
 .addq-b{font:600 14.5px/1.2 var(--font);color:var(--k-s-7A1F2B);background:var(--paper);border:1.5px dashed var(--k-b-C8963A);border-radius:99px;padding:9px 14px;cursor:pointer;}
@@ -1843,6 +1870,11 @@ html.aff-grand .stars button.part::after,html.aff-calme .stars button.part::afte
 .cmt.ced textarea{width:100%;box-sizing:border-box;font:400 15px/1.35 var(--font);padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical;}
 .ced-b{display:flex;gap:6px;flex-wrap:wrap;}
 .cmt-mod{opacity:.7;font-size:11.5px;}
+/* 17 décembre : avis de recherche retrouvés, rangés en bas. */
+.av-found{margin-top:16px;}
+.av-found>summary{cursor:pointer;font-weight:700;padding:8px 0;}
+.av-arch{opacity:.85;}
+.av-okt{margin:4px 0;}
 /* Notes 37-38 : avis de recherche publié. */
 .av-ok{margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--k-s-D7EFD9);color:var(--k-s-1F5C2E);font:600 14.5px/1.35 var(--font);}
 /* Note 32 : ajouter des films depuis une playlist. */
@@ -2001,6 +2033,15 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
 .debut-s.ok span:not(.debut-c){text-decoration:line-through;}
 .reprise{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px/1.2 var(--font);cursor:pointer;text-align:left;}
 .reprise b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+/* Duel « Devine le film » à deux (17 décembre) */
+.duel-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;}
+.duel-clock{font:700 20px/1 var(--font);font-variant-numeric:tabular-nums;}
+.duel-clock.urg{color:#C0392B;}
+.duel-q input{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);}
+.duel-sug{display:grid;gap:6px;margin-top:6px;}
+.duel-s{text-align:left;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;cursor:pointer;min-height:40px;}
+.duel-s small{opacity:.7;margin-left:4px;}
+.chat-duel{margin-top:6px;}
 /* Devine le film (17 décembre) */
 .dev-syn{margin:0;padding:12px 14px;border-left:3px solid var(--k-b-C8963A);background:color-mix(in srgb,var(--k-s-F9E3A8) 18%,var(--paper));border-radius:4px 12px 12px 4px;font:italic 400 15.5px/1.45 var(--font);}
 .dev-n{margin:0;color:var(--muted);font:600 13px/1.2 var(--font);}
@@ -3151,13 +3192,14 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       var noted = ids2.filter(function(id){ return rep[id].note10; }), others = ids2.filter(function(id){ return !rep[id].note10; });
       var row = function(id){ var x = rep[id]; return '<button type="button" class="mfilm" data-mfilm="' + esc(x.titre || id) + '"><span>' + esc(x.titre || id) + (x.annee ? ' <small>' + esc(x.annee) + '</small>' : "") + '</span><b>' + (x.note10 ? "★ " + fmtN(x.note10) + "/10" : esc(LAB[x.etat] || x.etat)) + '</b></button>'; };
       h = '<button type="button" class="plf-no" data-msel="">‹ Tous les membres</button><h3 class="mprof">' + avaHtml(MSEL, true) + '<span>' + esc(p.pseudo) + '</span></h3>' +
-        (MSEL !== CC.uid && MSEL !== CC.view && !(p.cache && p.cache.rep) ? '<button type="button" class="plf-ok mview" data-mview="' + esc(MSEL) + '">📖 Ouvrir le carnet ' + (/^[aeiouyéèêh]/i.test(p.pseudo) ? "d'" : "de ") + esc(p.pseudo) + '</button>' : "") +
+        (MSEL !== CC.uid && MSEL !== CC.view && !(p.cache && p.cache.rep) ? '<button type="button" class="plf-ok mview" data-mview="' + esc(MSEL) + '">📖 Ouvrir tout le carnet ' + (/^[aeiouyéèêh]/i.test(p.pseudo) ? "d'" : "de ") + esc(p.pseudo) + '</button>' : "") +
         (CC.view && MSEL === CC.uid ? '<button type="button" class="plf-ok mview" data-mback="1">📖 Revenir à mon carnet</button>' : "") +
         (MSEL !== CC.uid && CC.me ? '<button type="button" class="plf-no mview" data-multiconseil="' + esc(MSEL) + '">🎬 Lui conseiller des films</button>' : "") +
         (MSEL !== CC.uid && CC.me && dmCan(MSEL) ? '<button type="button" class="plf-ok mview" data-dmopen="' + esc(MSEL) + '">✉️ Lui écrire</button>' : "") +
         // 17 décembre : si on ne peut pas lui écrire, on dit pourquoi au lieu de cacher le bouton sans explication.
         (MSEL !== CC.uid && CC.me && !dmCan(MSEL) ? '<p class="sh-note">✉️ ' + (me().bulle ? "Tu es dans ta bulle : choisis un autre mode dans « Qui peut voir mon carnet ? » pour lui écrire." : p.bulle ? esc(p.pseudo) + " est dans sa bulle et ne reçoit pas de messages." : "Tu ne peux pas lui écrire.") + '</p>' : "") +
         amiBtns(MSEL) + hiddenNote(p) +
+        mbrCarnet(MSEL, p) +
         profileExtra(MSEL) +
         (CC.admin && MSEL !== CC.uid ? linkHtml(MSEL) : "") +
         '<p class="sh-note">' + noted.length + ' film' + (noted.length > 1 ? "s" : "") + ' noté' + (noted.length > 1 ? "s" : "") + ' · ' + others.length + ' autre' + (others.length > 1 ? "s" : "") + ' réponse' + (others.length > 1 ? "s" : "") + '. Touche un film pour le retrouver dans le carnet.</p>' +
@@ -3165,6 +3207,29 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
         (others.length ? '<div class="mh">Sans note</div><div class="mlist">' + others.map(row).join("") + '</div>' : "") +
         (!ids2.length && !(p.cache && p.cache.rep) ? '<p class="sh-note">Pas encore de réponse.</p>' : "");
     }
+    return h;
+  }
+  // Idée 110 : le carnet d'un membre, ici même, sans changer de Ciné-club : ses chiffres, ce qu'il aime le plus, ses playlists.
+  function mbrCarnet(u, p){
+    if (u === CC.uid) return "";
+    var rep = p.cache && p.cache.rep ? {} : (p.rep || {}), ids = Object.keys(rep), h = "";
+    if (ids.length) {
+      var vus = ids.filter(function(id){ var e = rep[id].etat; return rep[id].note10 || e === "vu" || e === "pas_fini" || e === "oublie"; }).length;
+      var nt = ids.filter(function(id){ return rep[id].note10; }), moy = nt.length ? nt.reduce(function(t, id){ return t + rep[id].note10; }, 0) / nt.length : 0;
+      var aVoir = ids.filter(function(id){ return rep[id].etat === "pas_vu"; }).length;
+      var cnt = function(fn){ var c = {}; nt.forEach(function(id){ if (rep[id].note10 < 7) return; var fi = CC.filmInfo && CC.filmInfo(id), k = fi && fn(fi); if (k) c[k] = (c[k] || 0) + 1; });
+        return Object.keys(c).filter(function(k){ return c[k] >= 2; }).sort(function(a, b){ return c[b] - c[a]; }).slice(0, 3); };
+      var mvs = cnt(function(fi){ return fi.mv; }), dec;
+      dec = cnt(function(fi){ return fi.y ? String(Math.floor(fi.y / 10) * 10) : ""; }).map(function(d){ return "années " + (+d >= 2000 ? d : d.slice(2)); });
+      h += '<div class="mh">📊 Son carnet en chiffres</div><div class="mbr-st">' +
+        '<span><b>' + vus + '</b>vu' + (vus > 1 ? "s" : "") + '</span><span><b>' + nt.length + '</b>noté' + (nt.length > 1 ? "s" : "") + '</span>' +
+        (moy ? '<span><b>' + fmtN(Math.round(moy * 10) / 10) + '</b>de moyenne</span>' : "") + (aVoir ? '<span><b>' + aVoir + '</b>pas encore vu' + (aVoir > 1 ? "s" : "") + '</span>' : "") + '</div>' +
+        (mvs.length ? '<p class="sh-note">❤️ Ses courants préférés : ' + esc(mvs.join(", ")) + '</p>' : "") +
+        (dec.length ? '<p class="sh-note">🗓 Ses époques préférées : ' + esc(dec.join(", ")) + '</p>' : "");
+    }
+    var pid = CC.pidOf(p), pls = (CC.plList ? CC.plList() : []).filter(function(x){ return (x.prenom && x.prenom === pid) || (pid === "licia" && (x.id === "ressemble" || /cauchemar/.test(x.id))); });
+    if (pls.length) h += '<div class="mh">🎵 Ses playlists</div><div class="subs">' + pls.map(function(x){
+      return '<button type="button" class="sub" data-cplay="' + esc(x.id) + '"><span class="sl">' + esc(x.titre) + '</span>' + (x.stats ? "" : '<span class="sc">' + x.n + '</span>') + '</button>'; }).join("") + '</div>';
     return h;
   }
   // Ce qu'un membre ne me montre pas : dit simplement, avec ses chiffres s'il les partage.
@@ -3180,7 +3245,10 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   function bloques(){ return me().bloques || []; }
   function isBlocked(u){ return bloques().indexOf(u) >= 0; }
   function inBulle(u){ var p = CC.profils[u]; return !!(p && p.bulle); }
-  function masked(type, id){ return !!MASQ[type + "_" + id]; }
+  // Idée 62 : ce qu'on signale disparaît tout de suite pour soi, sur cet appareil, en attendant la décision de l'administratrice.
+  var MYREP_K = "ccSignalesV1", MYREP = {};
+  try { MYREP = JSON.parse(localStorage.getItem(MYREP_K) || "{}") || {}; } catch (e) { MYREP = {}; }
+  function masked(type, id){ return !!MASQ[type + "_" + id] || (!CC.admin && !!MYREP[type + "_" + id]); }
   CC.hidden = function(type, id, author){ return masked(type, id) || (author && isBlocked(author)); };
   function pseudoOf(u){ var p = CC.profils[u]; return (p && p.pseudo) || "Un membre"; }
   function deN(n){ return (/^[aeiouyéèêh]/i.test(n) ? "d'" : "de ") + n; }
@@ -3220,7 +3288,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   }
   function unread(){ return Object.keys(MSG).filter(function(k){ var x = MSG[k]; return x.to === CC.uid && !x.lu && !CC.hidden("msg", x.id, x.from) && (!isAmiMsg(x) || x.type === "ami-dem"); }).length; }
   // Avis de recherche : un film dont on a oublié le titre, décrit à tout le monde ; les réponses arrivent comme des conseils.
-  function isAvis(x){ return x.type === "avis" || x.type === "avis-rep"; }
+  function isAvis(x){ return x.type === "avis" || x.type === "avis-rep" || x.type === "avis-ok"; }
   function unreadOf(av){ return Object.keys(MSG).filter(function(k){ var x = MSG[k]; return x.to === CC.uid && !x.lu && isAvis(x) === av && !CC.hidden("msg", x.id, x.from) && (!isAmiMsg(x) || x.type === "ami-dem"); }).length; }
   // Mise à jour en direct : pendant qu'on écrit dans un champ de la fenêtre, on ne la redessine pas (le champ perdrait le curseur et
   // le clavier se fermerait). Elle se met à jour dès qu'on a fini d'écrire ; ce qui était tapé ailleurs est gardé.
@@ -3426,6 +3494,10 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   }
   var AV = { form:false, kind:"un film", texte:"", rep:"", t:"", y:"", mot:"" }, AV_T = null;
   var AV_KINDS = [["un film", "Un film"], ["une série", "Une série"], ["un épisode", "Un épisode"], ["un documentaire", "Un documentaire"], ["un dessin animé", "Un dessin animé"], ["un court métrage", "Un court métrage"], ["quelque chose", "Je ne sais pas, je ne me souviens plus"]];
+  CC.conseilA = function(u){
+    if (!CC.me) { openLogin(); return; }
+    CC.openCom(TAB); SEND = { multi:true, films:[], tos:u ? [u] : [], ami:false, mot:"", q:"", done:"", dem:u || "" }; renderCom(); $("msheet").scrollTop = 0;
+  };
   CC.openAvis = function(){ if (!CC.me) { openLogin(); return; } AV.form = true; CC.openCom("avis"); };
   function avisSugg(){
     var r = CC.findByClues ? CC.findByClues(AV.texte) : [];
@@ -3451,6 +3523,21 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       '<div class="plf-b"><button type="button" class="plf-ok" data-avsend="1">Publier l\'avis de recherche</button><button type="button" class="plf-no" data-avno="1">Annuler</button></div><p class="sh-note" id="avNote"></p></div>'
       : '<div class="plf-b"><button type="button" class="plf-ok" data-avnew="1">🔎 Lancer un avis de recherche</button></div>';
     if (!avis.length) return h + '<p class="sh-note">Aucun avis de recherche pour l\'instant.</p>';
+    // 17 décembre (idée 107) : un avis « trouvé » n'est plus effacé. Son auteur le marque trouvé (un petit message « avis-ok »,
+    // sans changer les règles de la base) et il descend dans « Films retrouvés », en bas. La poubelle demande confirmation.
+    var OK = {}; all.forEach(function(x){ if (x.type === "avis-ok" && x.ref && MSG[x.ref] && MSG[x.ref].from === x.from) OK[x.ref] = x; });
+    var found = avis.filter(function(a){ return OK[a.id]; }); avis = avis.filter(function(a){ return !OK[a.id]; });
+    var trash = function(a){ return a.from !== CC.uid ? "" : AV.del === a.id
+      ? '<button type="button" class="plf-ok ccsm av-del" data-avdel="' + esc(a.id) + '">🗑 Oui, supprimer</button><button type="button" class="plf-no ccsm" data-avdelno="1">Non</button>'
+      : '<button type="button" class="plf-no ccsm" data-avdelask="' + esc(a.id) + '" aria-label="Supprimer mon avis de recherche">🗑</button>'; };
+    var foundHtml = !found.length ? "" : '<details class="av-found"' + (AV.foundOpen ? " open" : "") + '><summary>📦 Films retrouvés (' + found.length + ')</summary>' + found.map(function(a){
+      var ok = OK[a.id], mine = a.from === CC.uid;
+      return '<div class="cthread avis av-arch"><div class="cth">' + esc(mine ? "Votre avis de recherche" : pseudoOf(a.from) + " cherchait " + (a.genre || "un film")) + '<small>' + esc(ago(a.ajout)) + '</small></div>' +
+        '<p class="av-t">« ' + esc(a.texte || a.mot || "") + ' »</p>' +
+        '<p class="av-okt">✓ Retrouvé' + (ok.titre ? " : <b>" + esc(ok.titre) + "</b>" + (ok.annee ? " (" + esc(ok.annee) + ")" : "") : "") + '</p>' +
+        '<div class="plf-b">' + (ok.titre ? filmBtn(ok.film, ok.titre) : "") + trash(a) + '</div></div>';
+    }).join("") + '</details>';
+    if (!avis.length) return h + '<p class="sh-note">Aucun avis de recherche en cours.</p>' + foundHtml;
     return h + avis.map(function(a){
       var mine = a.from === CC.uid, rs = reps.filter(function(r){ return r.ref === a.id; }), open = AV.rep === a.id;
       var head = mine ? "Votre avis de recherche" : pseudoOf(a.from) + " cherche " + (a.genre || "un film");
@@ -3459,16 +3546,17 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
         rs.map(function(r){
           var by = r.from === CC.uid ? "Vous proposez" : pseudoOf(r.from) + " propose";
           return '<div class="cmsg' + (r.from === CC.uid ? " moi" : "") + '"><b>' + esc(by) + '</b> ' + esc(r.titre || "?") + (r.annee ? " (" + esc(r.annee) + ")" : "") + (r.mot ? " : « " + esc(r.mot) + " »" : "") +
-            '<div class="plf-b">' + (r.film ? filmBtn(r.film, r.titre) : mine ? '<button type="button" class="plf-no ccsm" data-avadd="' + esc(r.id) + '">➕ Ajouter ce film au carnet</button>' : "") +
+            '<div class="plf-b">' + (mine ? '<button type="button" class="plf-ok ccsm" data-avok="' + esc(a.id) + '" data-avokr="' + esc(r.id) + '">✓ C\'est ce film !</button>' : "") +
+            (r.film ? filmBtn(r.film, r.titre) : mine ? '<button type="button" class="plf-no ccsm" data-avadd="' + esc(r.id) + '">➕ Ajouter ce film au carnet</button>' : "") +
             flagBtn("msg", r.id, r.from === CC.uid ? "" : r.from, r.titre + " " + (r.mot || "")) + '</div></div>';
         }).join("") +
         (open ? '<div class="crep avr"><label class="ccl"><span>Le titre, d\'après vous</span><input id="avRepT" class="ccin" maxlength="120" value="' + esc(AV.t) + '"></label>' +
           '<label class="ccl"><span>L\'année <i>(si vous la connaissez)</i></span><input id="avRepY" class="ccin" inputmode="numeric" maxlength="4" value="' + esc(AV.y) + '"></label>' +
           '<label class="ccl"><span>Un mot <i>(facultatif)</i></span><textarea id="avRepMot" class="ccin" maxlength="200" rows="2" placeholder="Pourquoi vous pensez à ce film">' + esc(AV.mot) + '</textarea></label>' +
           '<div class="plf-b"><button type="button" class="plf-ok ccsm" data-avrepsend="' + esc(a.id) + '">Envoyer ma réponse</button><button type="button" class="plf-no ccsm" data-avrepno="1">Annuler</button></div><p class="sh-note" id="avRepNote"></p></div>' : "") +
-        '<div class="plf-b">' + (mine ? '<button type="button" class="plf-no ccsm" data-avdel="' + esc(a.id) + '">✓ Trouvé : retirer mon avis</button>' : open ? "" : '<button type="button" class="plf-ok ccsm" data-avrep="' + esc(a.id) + '">💡 Je crois savoir</button>') +
+        '<div class="plf-b">' + (mine ? '<button type="button" class="plf-no ccsm" data-avok="' + esc(a.id) + '">✓ Trouvé</button>' + trash(a) : open ? "" : '<button type="button" class="plf-ok ccsm" data-avrep="' + esc(a.id) + '">💡 Je crois savoir</button>') +
         (mine ? "" : flagBtn("msg", a.id, a.from, a.texte || a.mot).replace('class="ccflag"', 'class="ccflag lab"').replace('>⚑<', '>⚑ Signaler<')) + '</div></div>';
-    }).join("");
+    }).join("") + foundHtml;
   }
   function avisNote(id, m){ var n = $(id); if (n) n.textContent = m; }
   document.addEventListener("input", function(ev){
@@ -3479,7 +3567,17 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     else if (t.id === "avRepT") AV.t = t.value; else if (t.id === "avRepY") AV.y = t.value; else if (t.id === "avRepMot") AV.mot = t.value;
   });
   document.addEventListener("click", function(ev){
-    var t = ev.target.closest && ev.target.closest("[data-avopen],[data-avnew],[data-avno],[data-avk],[data-avsend],[data-avrep],[data-avrepno],[data-avrepsend],[data-avdel],[data-avadd]"); if (!t) return;
+    var t = ev.target.closest && ev.target.closest("[data-avopen],[data-avnew],[data-avno],[data-avk],[data-avsend],[data-avrep],[data-avrepno],[data-avrepsend],[data-avdel],[data-avadd],[data-avok],[data-avdelask],[data-avdelno],.av-found > summary"); if (!t) return;
+    if (t.tagName === "SUMMARY") { AV.foundOpen = !t.parentNode.open; return; }
+    if (t.dataset.avdelask) { AV.del = t.dataset.avdelask; renderCom(); return; }
+    if (t.dataset.avdelno) { AV.del = ""; renderCom(); return; }
+    if (t.dataset.avok) {
+      var r0 = t.dataset.avokr ? MSG[t.dataset.avokr] || {} : {};
+      t.disabled = true;
+      fs.collection("messages").add({ from:CC.uid, to:"*", type:"avis-ok", ref:t.dataset.avok, film:r0.film || "", titre:String(r0.titre || "").slice(0, 120), annee:r0.annee || "", mot:"", ajout:new Date().toISOString(), lu:true })
+        .then(renderCom, function(){ t.disabled = false; alert("Pas enregistré, réessayez dans un instant."); });
+      return;
+    }
     if (t.dataset.avopen) { CC.openAvis(); return; }
     if (t.dataset.avnew) { AV.form = true; renderCom(); var ta = $("avTxt"); if (ta) ta.focus(); return; }
     if (t.dataset.avno) { AV.form = false; renderCom(); return; }
@@ -3504,7 +3602,11 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
         .then(function(){ AV.rep = ""; renderCom(); }, function(e){ t.disabled = false; avisNote("avRepNote", "Pas envoyé : " + ((e && e.code) || "réessayez dans un instant") + "."); });
       return;
     }
-    if (t.dataset.avdel) { fs.collection("messages").doc(t.dataset.avdel).delete().then(renderCom, function(){ alert("Pas retiré, réessayez dans un instant."); }); return; }
+    if (t.dataset.avdel) {
+      var did = t.dataset.avdel; AV.del = "";
+      Object.keys(MSG).forEach(function(k){ var x = MSG[k]; if (x.type === "avis-ok" && x.ref === did && x.from === CC.uid) fs.collection("messages").doc(x.id).delete().catch(function(){}); });
+      fs.collection("messages").doc(did).delete().then(renderCom, function(){ alert("Pas supprimé, réessayez dans un instant."); }); return;
+    }
     if (t.dataset.avadd) {
       var r = MSG[t.dataset.avadd]; if (!r || !CC.addMissing) return;
       var av = MSG[r.ref] || {};
@@ -3555,14 +3657,20 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     var P = CC.profils, ids = Object.keys(P).filter(function(u){ return u !== CC.uid && P[u] && P[u].pseudo && !isBlocked(u); })
       .sort(function(a, b){ return String(P[a].pseudo).localeCompare(String(P[b].pseudo), "fr"); });
     var nf = SEND.films.length, nt = SEND.tos.length;
-    return '<h3>Conseiller des films</h3>' + (SEND.done ? '<p class="sh-note ok">' + esc(SEND.done) + '</p>' : "") +
+    // Mes films les mieux notés, à ajouter d'un toucher (surtout quand on répond à une demande de conseil).
+    var myR = (CC.me && CC.me.rep) || {}, have0 = SEND.films.map(function(f){ return f.k; });
+    var top = Object.keys(myR).filter(function(id){ return myR[id] && myR[id].note10 && have0.indexOf(id) < 0 && CC.filmInfo && CC.filmInfo(id); })
+      .sort(function(a, b){ return myR[b].note10 - myR[a].note10; }).slice(0, SEND.dem ? 10 : 6);
+    var topHtml = top.length && nf < MF_MAX ? '<div class="mh">⭐ Mes films les mieux notés</div><div class="mlist" role="group" aria-label="Mes films les mieux notés">' + top.map(function(id){ var fi = CC.filmInfo(id);
+      return '<button type="button" class="mfilm" data-mfadd="' + esc(id) + '"><span>' + esc(fi.t) + (fi.y ? ' <small>' + esc(fi.y) + '</small>' : "") + ' <small>★ ' + esc(String(myR[id].note10).replace(".", ",")) + '</small></span><b>＋</b></button>'; }).join("") + '</div>' : "";
+    return '<h3>Conseiller des films</h3>' + (SEND.dem && !SEND.done ? '<p class="sh-note">🙋 ' + esc(pseudoOf(SEND.dem)) + ' cherche un conseil. Choisis dans tes films les mieux notés, ou cherche un titre, puis envoie.</p>' : "") + (SEND.done ? '<p class="sh-note ok">' + esc(SEND.done) + '</p>' : "") +
       '<div class="mh">À qui ?</div>' + (ids.length ? '<div class="mlist" role="group" aria-label="Membres du Ciné-club">' + pickRows(ids) + '</div>' : '<p class="sh-note">Pas encore d\'autre membre.</p>') +
       '<div class="plf-b"><button type="button" class="chip mfami" data-mfami="1" aria-pressed="' + !!SEND.ami + '">' + (SEND.ami ? "✓ " : "") + '📲 Par SMS, WhatsApp, Instagram…</button></div>' +
       (SEND.ami ? '<p class="sh-note">Pour un ami qui n\'est pas dans le Ciné-club, ou pour prévenir quelqu\'un autrement : un message prêt à envoyer, avec les films et où les regarder.</p>' : "") +
       '<div class="mh">Quels films ?</div>' +
       (nf ? '<div class="mfchips">' + SEND.films.map(function(f){ return '<span class="mfchip"><span>' + esc(f.t) + (f.y ? ' <small>' + esc(f.y) + '</small>' : "") + '</span><button type="button" data-mfdel="' + esc(f.k) + '" aria-label="Retirer ' + esc(f.t) + '">✕</button></span>'; }).join("") + '</div>' : "") +
       '<label class="ccl"><span>' + (nf ? "Ajouter un autre film" : "Chercher un film") + '</span><input id="ccMfQ" class="ccin" type="search" autocomplete="off" maxlength="80" placeholder="Le titre, ou le cinéaste" value="' + esc(SEND.q || "") + '"></label>' +
-      '<div id="ccMfRes">' + mfResults() + '</div>' +
+      '<div id="ccMfRes">' + mfResults() + '</div>' + topHtml +
       '<label class="ccl"><span>Un mot (facultatif)</span><textarea id="ccSendTxt" class="ccin" maxlength="200" rows="3" placeholder="Pourquoi ces films ? 200 caractères au plus">' + esc(SEND.mot || "") + '</textarea></label>' +
       (nf ? pfToggleHtml() : "") +
       '<div class="plf-b">' + (nt ? '<button type="button" class="plf-ok" id="ccMultiGo"' + (nf ? "" : " disabled") + '>' + (nt > 1 ? "Envoyer à " + nt + " personnes" : "Envoyer à " + esc(pseudoOf(SEND.tos[0]))) + '</button>' : "") +
@@ -3650,7 +3758,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   }
   function renderReport(){
     return '<h3>Signaler</h3><p class="sh-note">« ' + esc(REPORT.extrait || "Ce contenu") + ' »</p>' +
-      '<p class="sh-note">L’administratrice du Ciné-club le verra et pourra le masquer pour tout le monde.</p>' +
+      '<ul class="sh-note rep-next"><li>Il disparaît tout de suite pour toi.</li><li>L’administratrice du Ciné-club le relit : elle le masque pour tout le monde s’il ne respecte pas les règles, sinon elle le laisse visible.</li><li>La personne ne sait pas qui l’a signalé.</li></ul>' +
       '<label class="ccsw"><input type="checkbox" id="ccBlock"> Ne plus voir les messages de ' + esc(pseudoOf(REPORT.author)) + ' (il ou elle ne pourra plus te conseiller de film)</label>' +
       '<div class="plf-b"><button type="button" class="plf-ok" id="ccReportGo">Signaler</button><button type="button" class="plf-no" data-reportno="1">Annuler</button></div><p class="sh-note" id="ccRepNote"></p>';
   }
@@ -3833,6 +3941,20 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       (pick && !mine ? '<p class="dev-r">' + (pick === id ? "✓ Bravo, c'est bien « " + esc(f.t) + " » !" : "✗ C'était « " + esc(f.t) + " ».") + '</p>' : "") +
       (pick ? '<button type="button" class="chat-f" data-mfilm="' + esc(f.t) + '">🎬 ' + esc(f.t) + (f.y ? ' <small>' + esc(f.y) + '</small>' : "") + '</button>' : "");
   }
+  // 17 décembre (idée 41) : duel à deux, dans les messages privés. Le message porte « duel:<graine> » et le score.
+  function duelRes(seed, u){ return Object.keys(DM).map(function(k){ return DM[k]; }).filter(function(x){ return x.film === "duel:" + seed && x.from === u; }).sort(function(a, b){ return String(a.ajout).localeCompare(String(b.ajout)); })[0]; }
+  function chatDuelHtml(m, mine){
+    var seed = String(m.film).slice(5), other = mine ? m.to : m.from, me0 = duelRes(seed, CC.uid), them = duelRes(seed, other);
+    if (mine || !them || them.id !== m.id) return "";
+    if (!me0) return '<button type="button" class="plf-ok ccsm chat-duel" data-duelplay="' + esc(seed) + '|' + esc(other) + '|' + esc(m.titre || "0") + '">⚔️ Relever le défi</button>';
+    var a = +me0.titre || 0, b = +them.titre || 0;
+    return '<p class="dev-r">' + esc("Toi " + a + " · " + pseudoOf(other) + " " + b + (a > b ? " : tu gagnes ! 🏆" : a < b ? " : " + pseudoOf(other) + " gagne." : " : égalité 🤝")) + '</p>';
+  }
+  CC.duelSend = function(vs, seed, n, defi){
+    var nom = pseudoOf(vs), txt = defi == null ? "⚔️ Je te défie au duel « Devine le film » : j'ai retrouvé " + n + " film" + (n > 1 ? "s" : "") + " en 2 minutes. À toi de jouer !"
+      : "⚔️ Duel « Devine le film » : j'ai retrouvé " + n + " film" + (n > 1 ? "s" : "") + " (toi " + defi + "). " + (n > defi ? "J'ai gagné !" : n < defi ? "Bravo, tu as gagné !" : "Égalité !");
+    return fs.collection("prives").add({ from:CC.uid, to:vs, texte:txt, ajout:new Date().toISOString(), lu:false, film:"duel:" + seed, titre:String(n), annee:"" });
+  };
   CC.devinePost = function(){
     var id = CC.devPick && CC.devPick(); CHAT_DM = "";
     if (!id) { chatOpen(); chatNote("Note d'abord quelques films vus (avec ⚡ Express) pour lancer une devinette.", true); return; }
@@ -3841,13 +3963,13 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     fs.collection("chat").add({ uid:CC.uid, texte:txt, ajout:new Date().toISOString(), film:String(id).slice(0, 120), titre:"", annee:"" }).then(function(){ chatNote(""); }, function(){ chatNote("Pas envoyé, réessaie dans un instant.", true); });
   };
   function chatMsgHtml(m){
-    var mine = m.uid === CC.uid, del = mine || CC.admin, sure = CHAT_ASK === m.id, dev = !m.dm && m.film && DEV_RE.test(m.texte || "");
+    var mine = m.uid === CC.uid, del = mine || CC.admin, sure = CHAT_ASK === m.id, dev = !m.dm && m.film && DEV_RE.test(m.texte || ""), duel = m.dm && /^duel:/.test(m.film || "");
     return '<div class="chat-m' + (mine ? " mine" : "") + '" data-cid="' + esc(m.id) + '">' +
       (mine ? "" : '<b class="chat-n">' + esc(pseudoOf(m.uid)) + '</b>') +
       '<div class="chat-t">' + esc(m.texte) + '</div>' +
-      (!m.dm && !mine && CHAT_DEM.test(m.texte || "") ? '<button type="button" class="chip chat-rep" data-chatrep="' + esc(m.uid) + '">💡 Lui conseiller un film</button>' : "") +
-      (dev ? chatDevHtml(m, mine) : "") +
-      (m.titre && !dev ? '<button type="button" class="chat-f" data-mfilm="' + esc(m.titre) + '" aria-label="Voir le film ' + esc(m.titre) + '">🎬 ' + esc(m.titre) + (m.annee ? ' <small>' + esc(m.annee) + '</small>' : "") + '</button>' : "") +
+      (!mine && CHAT_DEM.test(m.texte || "") ? '<button type="button" class="chip chat-rep" data-chatrep="' + esc(m.uid) + '">💡 Lui conseiller des films</button>' : "") +
+      (dev ? chatDevHtml(m, mine) : "") + (duel ? chatDuelHtml(m, mine) : "") +
+      (m.titre && !dev && !duel ? '<button type="button" class="chat-f" data-mfilm="' + esc(m.titre) + '" aria-label="Voir le film ' + esc(m.titre) + '">🎬 ' + esc(m.titre) + (m.annee ? ' <small>' + esc(m.annee) + '</small>' : "") + '</button>' : "") +
       '<span class="chat-s"><small>' + esc(chatHM(m.ajout)) + (m.dm && mine && m.lu ? " · lu" : "") + '</small>' + flagBtn(m.dm ? "prive" : "chat", m.id, m.uid, m.texte) +
       ((m.dm ? mine : del) ? '<button type="button" class="chat-x' + (sure ? " sure" : "") + '" data-chatdel="' + esc(m.id) + '"' + (sure ? ' aria-label="Confirmer : retirer ce message"' : "") + '>' + (sure ? "Confirmer" : "Retirer") + '</button>' : "") + '</span></div>';
   }
@@ -3886,7 +4008,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     b.innerHTML = CHAT_FILM
       ? '<span class="mfchip"><span>🎬 ' + esc(CHAT_FILM.t) + (CHAT_FILM.y ? ' <small>' + esc(CHAT_FILM.y) + '</small>' : "") + '</span><button type="button" data-chatfilmx="1" aria-label="Ne plus citer ce film">✕</button></span>'
       : '<button type="button" class="chip" data-chatfilm="1" aria-pressed="' + !!CHAT_FIND + '">🎬 Parler d\'un film</button>' +
-        (CHAT_DM ? "" : '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button><button type="button" class="chip" data-chatdev="1">🎬 Devinette</button>');
+        (CHAT_DM ? '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button><button type="button" class="chip" data-chatduel="1">⚔️ Duel « Devine le film »</button>' : '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button><button type="button" class="chip" data-chatdev="1">🎬 Devinette</button>');
     var r = $("chatRes"); if (r && CHAT_FIND) r.innerHTML = chatResHtml();
     chatRepin(pin);
   }
@@ -3968,19 +4090,21 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     var dc = t.closest("[data-devc]");
     if (dc) { var dp = dc.dataset.devc.split("|"); if (!DEV_ANS[dp[0]]) { DEV_ANS[dp[0]] = dp[1]; chatPaintList(); } return; }
     if (t.closest("[data-chatdev]")) { CC.devinePost(); return; }
+    if (t.closest("[data-chatduel]") && CHAT_DM && CC.duelStart) {
+      if (!dmCan(CHAT_DM)) { chatNote(pseudoOf(CHAT_DM) + " ne reçoit pas de messages pour l'instant.", true); return; }
+      CC.duelStart(CHAT_DM); return;
+    }
+    var dpl = t.closest("[data-duelplay]");
+    if (dpl && CC.duelStart) { var dq = dpl.dataset.duelplay.split("|"); CC.duelStart(dq[1], dq[0], +dq[2] || 0); return; }
     if (t.closest("[data-chatdem]")) {
       var td = $("chatTxt"); if (!td) return;
       if (!CHAT_DEM.test(td.value)) td.value = CHAT_DEM_TXT + String(td.value || "").replace(/^\s+/, "");
       td.focus({ preventScroll:true }); try { td.setSelectionRange(td.value.length, td.value.length); } catch (e) {} chatGrow(); return;
     }
+    // 17 décembre (idée 69) : répondre à une demande de conseil ouvre « Conseiller des films », la personne déjà choisie,
+    // avec mes films les mieux notés à portée de main et la recherche pour en trouver d'autres ; on peut en envoyer plusieurs.
     var rp = t.closest("[data-chatrep]");
-    if (rp) {
-      var tr = $("chatTxt"); if (!tr) return;
-      var at = "@" + pseudoOf(rp.dataset.chatrep) + " ";
-      if (tr.value.indexOf(at) !== 0) tr.value = at + "je te conseille ";
-      CHAT_FILM = null; CHAT_FIND = true; chatToolsPaint(); chatGrow();
-      var qr = $("chatQ"); if (qr) qr.focus(); return;
-    }
+    if (rp && CC.conseilA) { chatHide(); CC.conseilA(rp.dataset.chatrep); return; }
     if (t.closest("[data-chatfilm]")) { CHAT_FIND = !CHAT_FIND; chatToolsPaint(); if (CHAT_FIND) { var q = $("chatQ"); if (q) q.focus(); } return; }
     if (t.closest("[data-chatfilmx]")) { CHAT_FILM = null; chatToolsPaint(); return; }
     var pk = t.closest("[data-chatpick]");
@@ -4184,7 +4308,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       var R = REPORT, blk = $("ccBlock") && $("ccBlock").checked, rn = $("ccRepNote");
       fs.collection("signalements").add({ uid:CC.uid, type:R.type, cible:R.id, auteur:R.author, extrait:String(R.extrait).slice(0, 140), ajout:new Date().toISOString() })
         .then(function(){ return blk ? fs.collection("profils").doc(CC.uid).update({ bloques:firebase.firestore.FieldValue.arrayUnion(R.author) }) : null; })
-        .then(function(){ REPORT = null; renderCom(); var n = $("msheetBody"); n.insertAdjacentHTML("afterbegin", '<p class="sh-note ok">Merci, c\'est signalé.' + (blk ? " Tu ne verras plus ses messages." : "") + '</p>'); CC.hooks.forEach(function(f){ try { f(); } catch (e) {} }); if (CHAT_BACK) { chatOpen(); chatNote("Merci, c'est signalé." + (blk ? " Tu ne verras plus ses messages." : "")); } },
+        .then(function(){ MYREP[R.type + "_" + R.id] = Date.now(); try { localStorage.setItem(MYREP_K, JSON.stringify(MYREP)); } catch (e) {} REPORT = null; renderCom(); var n = $("msheetBody"); n.insertAdjacentHTML("afterbegin", '<p class="sh-note ok">Merci, c\'est signalé : il a disparu pour toi.' + (blk ? " Tu ne verras plus ses messages." : "") + '</p>'); CC.hooks.forEach(function(f){ try { f(); } catch (e) {} }); if (CHAT_BACK) { chatOpen(); chatNote("Merci, c'est signalé : il a disparu pour toi." + (blk ? " Tu ne verras plus ses messages." : "")); } },
           function(){ rn.textContent = "Pas envoyé, réessaie dans un instant."; rn.className = "sh-note err"; });
       return;
     }
@@ -5118,6 +5242,18 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     var q = String(f.t || "").replace(/\s*\((série|série, \d{4})\)$/, "");
     return '<div class="ouv-g"><b>Avec Stremio</b><a class="ouv-p mine" href="https://web.stremio.com/#/search?search=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">▶ Chercher « ' + esc(q) + ' » dans Stremio</a></div>';
   }
+  // Idée 101 : un lien qui ouvre directement la recherche du film sur la plateforme, quand on connaît son adresse ; sinon la page JustWatch du film.
+  var OUV_DIRECT = [
+    [/netflix/, "https://www.netflix.com/search?q="], [/amazon|prime video/, "https://www.primevideo.com/search?phrase="],
+    [/disney/, "https://www.disneyplus.com/search?q="], [/apple tv/, "https://tv.apple.com/fr/search?term="],
+    [/^youtube/, "https://www.youtube.com/results?search_query="], [/google play/, "https://play.google.com/store/search?c=movies&q="],
+    [/mubi/, "https://mubi.com/fr/search/films?query="], [/^arte/, "https://www.arte.tv/fr/search/?q="]];
+  function ouvHref(name, id, dflt){
+    var f = films[id], n = String(name || "").toLowerCase(); if (!f) return dflt;
+    var q = String(f.t || "").replace(/\s*\((série|téléfilm|série, \d{4})\)$/, "");
+    for (var i = 0; i < OUV_DIRECT.length; i++) if (OUV_DIRECT[i][0].test(n)) return OUV_DIRECT[i][1] + encodeURIComponent(q);
+    return dflt;
+  }
   function ouvInner(r, id){
     var st = id ? ouvStremio(id) : "";
     if (st && r && !r.none && !r.groups.length) return st + '<p class="fimg-n">Sur aucune autre plateforme en France pour l\'instant.</p>';
@@ -5131,7 +5267,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       l = l.filter(function(x){ return x.m; }).concat(l.filter(function(x){ return !x.m; }));
       if (g[0] !== "Location" && g[0] !== "Achat") l.forEach(function(x){ if (x.m && now.indexOf(x.p.n) < 0) now.push(x.p.n); });
       return '<div class="ouv-g"><b>' + esc(g[0]) + '</b>' + l.map(function(x){
-        return '<a class="ouv-p' + (x.m ? " mine" : "") + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + (x.p.logo ? '<img src="https://image.tmdb.org/t/p/w92' + esc(x.p.logo) + '" alt="" loading="lazy">' : "") + (x.m ? "✓ " : "") + esc(x.p.n) + '</a>'; }).join("") + '</div>'; }).join("");
+        return '<a class="ouv-p' + (x.m ? " mine" : "") + '" href="' + esc(ouvHref(x.p.n, id, href)) + '" target="_blank" rel="noopener">' + (x.p.logo ? '<img src="https://image.tmdb.org/t/p/w92' + esc(x.p.logo) + '" alt="" loading="lazy">' : "") + (x.m ? "✓ " : "") + esc(x.p.n) + '</a>'; }).join("") + '</div>'; }).join("");
     return (now.length ? '<p class="ouv-mine">✓ Tu peux le regarder sur ' + esc(now.join(", ")) + '</p>' : "") + out + st +
       '<a class="fimg-s" href="' + esc(href) + '" target="_blank" rel="noopener" title="Données JustWatch, via TMDB">En France · source : JustWatch</a>';
   }
@@ -5554,7 +5690,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
 
   // Les autres membres qui ont répondu pour ce film (leur note, ou vu / pas vu).
   function ccSendBtn(f){ return window.CC && CC.me && !GUEST ? '<button type="button" class="chip cc-send" data-cconseil="' + esc(f.id) + '">📣 Le conseiller…</button>' : ""; }
-  if (window.CC) CC.filmInfo = function(id){ var f = films[id]; return f ? { t:f.t, y:f.y, d:f.d || "" } : null; };
+  if (window.CC) CC.filmInfo = function(id){ var f = films[id]; return f ? { t:f.t, y:f.y, d:f.d || "", mv:(MV_INFO[f.mv] || {}).label || "", c:f.c || "" } : null; };
   // Choisir des films à conseiller : le titre (sans accents ni article) ou le cinéaste, les plus proches d'abord.
   if (window.CC) CC.searchFilms = function(q, n){
     var k = tkey(q), raw = norm(q).replace(/\s+/g, " ").trim(); if (raw.length < 2) return [];
@@ -5569,19 +5705,26 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   };
   // Avis de recherche : les films du catalogue qui ressemblent à ce que la personne raconte.
   var CLUE_STOP = "dans avec pour film films serie series dont elle elles etait etaient avait avaient plus comme mais tout tous toute tres cette leur leurs quand alors apres avant entre sans sous souviens souvient rappelle rappelais personnage personnages histoire scene scenes jeune jeunes femme homme hommes femmes enfant enfants quelqu chose choses vers fois aussi encore deja bien vraiment peut etre pense crois sais savoir titre annee annees vieux ancien episode documentaire".split(" ");
+  var CLUE_STOP3 = "les des une qui que est pas son ses sur par mon ton lui elle ils eux nos vos aux ont fut etc oui non car ces cet tes mes leur sont dit fait peu".split(" ");
   if (window.CC) CC.findByClues = function(text){
-    var words = norm(String(text || "")).replace(/[^a-z0-9]+/g, " ").split(" ").filter(function(w){ return w.length >= 4 && CLUE_STOP.indexOf(w) < 0; });
+    // 17 décembre (idée 108) : les mots courts comptent aussi (« mer », « roi », « île »), comparés au mot entier ; les mots longs
+    // par leur début (« fantômes » trouve « fantôme », « hantée » trouve « hanté »). Un mot du titre départage.
+    var words = norm(String(text || "")).replace(/[^a-z0-9]+/g, " ").split(" ").filter(function(w){ return w.length >= 3 && CLUE_STOP.indexOf(w) < 0 && CLUE_STOP3.indexOf(w) < 0; });
     words = words.filter(function(w, i){ return words.indexOf(w) === i; });
-    if (words.length < 2) return [];
+    if (!words.length) return [];
+    var stems = words.map(function(w){ return w.length >= 6 ? w.slice(0, w.length >= 8 ? 6 : 5) : w.replace(/(s|x)$/, ""); });
     var out = [];
-    // Un mot compte s'il apparaît dans le résumé, les thèmes, le titre, le cinéaste ou le pays (sans tenir compte du pluriel) ;
-    // il faut au moins deux mots différents pour proposer un film.
-    var stems = words.map(function(w){ return w.replace(/(s|x)$/, ""); });
     Object.keys(films).forEach(function(id){
       var f = films[id]; if (!f || !f.t) return;
-      var hay = norm([f.t || "", f.d || "", f.p || "", (f.th || []).join(" "), (f.k || []).join(" "), f.c || ""].join(" "));
-      var n = 0; stems.forEach(function(w){ if (hay.indexOf(w) >= 0) n++; });
-      if (n >= 2) out.push({ id:id, t:f.t, y:f.y, d:f.d || "", sc:n + (f.e || 0) / 100 });
+      var tt = " " + norm(f.t || "").replace(/[^a-z0-9]+/g, " ") + " ";
+      var hay = " " + norm([f.t || "", f.d || "", f.p || DESC[id] || "", (f.th || []).join(" "), (f.k || []).map(function(k){ return LABEL_OF[k] || k; }).join(" "), f.c || ""].join(" ")).replace(/[^a-z0-9]+/g, " ") + " ";
+      var n = 0, inT = 0;
+      stems.forEach(function(w){
+        var hit = w.length >= 5 ? hay.indexOf(" " + w) >= 0 : new RegExp(" " + w + "s? ").test(hay);
+        if (hit) { n += w.length >= 5 ? 1 : .6; if (tt.indexOf(" " + w) >= 0) inT++; }
+      });
+      // Deux mots différents au moins, ou un seul s'il est dans le titre et que la personne a écrit peu de mots.
+      if (n >= 1.6 || (inT && words.length <= 2)) out.push({ id:id, t:f.t, y:f.y, d:f.d || "", sc:n + .2 * inT + (f.e || 0) / 100 });
     });
     return out.sort(function(a, b){ return b.sc - a.sc; }).slice(0, 5);
   };
@@ -5882,6 +6025,72 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
           '<div class="pf-k">' + r.b + ' % bien notés · ' + r.x + ' % pas aimés</div>' : "") + '</div>';
     }).join("") + '</div><details class="st-why"><summary>Comment c\'est calculé ?</summary><p class="st-note">Chaque film est réparti entre les familles (par exemple 60 % esthétique, 40 % sombre) et compte une seule fois au total : « ≈ 20 films » additionne ces parts. Bien notés : 7 et plus ; pas aimés : moins de 5. Familles de goûts d\'après Rentfrow, Goldberg et Zilca (2011).</p></details>';
   }
+  // Idée 102 : le Choixpeau. Après assez de notes, il t'envoie dans une des cinq maisons, celle de la famille de films que tu notes le mieux.
+  var CHX_MIN = 20, CHX_KEY = "ccChoixpeauV1";
+  var CHX = {
+    esthetique:["🦚", "Maison Lumière", "Pour toi, un film est d'abord une image qui reste longtemps."],
+    sombre:["🦇", "Maison Minuit", "Tu n'as pas peur de regarder ce qui dérange, et tu en ressors grandi·e."],
+    frisson:["🐆", "Maison Tempête", "Le cœur qui bat, le souffle coupé : c'est là que tu te sens vivant·e."],
+    reflexion:["🦉", "Maison Boussole", "Tu sors d'un film avec des questions plein la tête, et tu adores ça."],
+    relations:["🦊", "Maison Cœur", "Ce sont les personnages que tu emportes avec toi après le générique."]
+  };
+  function choixHouse(){
+    var R = [];
+    Object.keys(films).forEach(function(id){ var n = +((answers[id] || {}).note10) || 0; if (n) R.push({ n:n, w:famW(films[id]) }); });
+    if (R.length < CHX_MIN) return { n:R.length };
+    var mu = R.reduce(function(t, x){ return t + x.n; }, 0) / R.length, best = null;
+    PF.forEach(function(p, k){
+      var W = 0, S = 0; R.forEach(function(x){ var w = x.w[k]; if (w) { W += w; S += w * x.n; } });
+      var d = W >= 2 ? (S / W - mu) * W / (W + 2) : -99;
+      if (!best || d > best.d) best = { k:p[0], d:d, m:W ? S / W : 0 };
+    });
+    return { n:R.length, k:best.k, m:best.m };
+  }
+  function choixHtml(){
+    var h = choixHouse();
+    if (!h.k) return '<p class="st-note">🎩 Le Choixpeau attend de mieux te connaître : encore <b>' + (CHX_MIN - h.n) + '</b> film' + (CHX_MIN - h.n > 1 ? "s" : "") + ' à noter.</p>' +
+      '<div class="chx-bar" role="img" aria-label="' + h.n + ' sur ' + CHX_MIN + '"><i style="width:' + Math.round(h.n / CHX_MIN * 100) + '%"></i></div>';
+    var c = CHX[h.k], seen = false; try { seen = localStorage.getItem(CHX_KEY) === h.k; } catch (e) {}
+    if (!seen && isMine()) return '<p class="st-note">🎩 Tu as noté assez de films : le Choixpeau est prêt à choisir ta maison.</p><button type="button" class="chip chx-go" data-chx="' + esc(h.k) + '">🎩 Mettre le Choixpeau</button>';
+    return '<div class="chx' + (seen ? "" : " chx-new") + '"><span class="chx-i" aria-hidden="true">' + c[0] + '</span><div><b>' + esc(c[1]) + '</b><span>' + esc(c[2]) + '</span>' +
+      '<small>Ta famille préférée : ' + esc((PF.filter(function(p){ return p[0] === h.k; })[0] || [])[1] || "") + ', ' + fr1(h.m) + '/10 en moyenne. Le Choixpeau peut changer d\'avis si tes goûts changent.</small></div></div>' +
+      '<details class="st-why"><summary>Les cinq maisons</summary><ul class="chx-l">' + PF.map(function(p){ var x = CHX[p[0]]; return '<li>' + x[0] + ' <b>' + esc(x[1]) + '</b> : ' + esc(p[3]) + '</li>'; }).join("") + '</ul></details>';
+  }
+  // Idée 100 : des badges clins d'œil, gagnés en notant ; ceux qui restent à gagner disent comment les obtenir.
+  function badgesHtml(){
+    var vus = 0, oub = 0, pf = 0, notes = [], pays = {}, mvs = {}, vieux = 0, sombre7 = 0;
+    Object.keys(films).forEach(function(id){
+      var a = answers[id] || {}, f = films[id], n = +a.note10 || 0;
+      if (a.etat === "oublie") oub++;
+      if (a.etat === "pas_fini") pf++;
+      if (!(n || a.etat === "vu" || a.etat === "pas_fini")) return;
+      vus++;
+      String(f.c || "").split(/\s*,\s*/).forEach(function(c){ if (c) pays[c] = 1; });
+      if (f.mv) mvs[f.mv] = 1;
+      if (+f.y && +f.y < 1960) vieux++;
+      if (n) { notes.push(n); if (n >= 7 && famW(f)[1] >= .5) sombre7++; }
+    });
+    var moy = notes.length ? notes.reduce(function(t, x){ return t + x; }, 0) / notes.length : 0;
+    var np = Object.keys(pays).length, nm = Object.keys(mvs).length;
+    var B = [
+      ["🌱", "Cinéphile en herbe", "10 films notés", notes.length >= 10],
+      ["🎞️", "Pellicule d'or", "100 films notés", notes.length >= 100],
+      ["🍿", "Marathon", "50 films vus", vus >= 50],
+      ["🦕", "Archéologue", "5 films d'avant 1960", vieux >= 5],
+      ["🌍", "Globe-trotteur·se", "des films de 10 pays", np >= 10],
+      ["🧭", "Explorateur·rice", "10 courants différents", nm >= 10],
+      ["🎭", "Grand écart", "un film à 9 ou plus, un autre à 3 ou moins", notes.some(function(n){ return n >= 9; }) && notes.some(function(n){ return n <= 3; })],
+      ["🖤", "Cœur bien accroché", "5 films sombres notés 7 ou plus", sombre7 >= 5],
+      ["🫶", "Bon public", "une moyenne de 8 ou plus sur 20 films", notes.length >= 20 && moy >= 8],
+      ["🧐", "Critique exigeant·e", "une moyenne de 5,5 ou moins sur 20 films", notes.length >= 20 && moy <= 5.5],
+      ["🫠", "Mémoire de poisson rouge", "10 films marqués « oublié »", oub >= 10],
+      ["📺", "Zappeur·se", "5 films pas finis", pf >= 5]
+    ];
+    var got = B.filter(function(b){ return b[3]; }).length;
+    return '<p class="st-note">' + got + ' badge' + (got > 1 ? "s" : "") + ' sur ' + B.length + '.</p><div class="bdg">' + B.map(function(b){
+      return '<div class="bdg-i' + (b[3] ? " on" : "") + '" title="' + esc(b[2]) + '"><span aria-hidden="true">' + b[0] + '</span><b>' + esc(b[1]) + '</b><small>' + (b[3] ? "Gagné : " : "Pour l'avoir : ") + esc(b[2]) + '</small></div>';
+    }).join("") + '</div>';
+  }
   function statsHtml(s, i){
     var ids = Object.keys(films), vus = 0, oub = 0, rated = [], sum = 0, byC = {}, byM = {}, seenMv = {};
     ids.forEach(function(id){
@@ -5933,6 +6142,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       '</div>' +
       '<div class="st-b"><div class="st-hd"><h3>Ton top ' + Math.min(TOP_N, Math.max(20, topList.length)) + '</h3>' + (top ? '<button type="button" class="shb" data-sharetop="1" aria-label="Partager ton top 20">↗ Partager</button>' : "") + '</div>' + (top ? '<ol class="st-top">' + top + '</ol>' + topMore : '<p class="st-note">Note des films sur 10 pour voir ton top ici.</p>') + '</div>' +
       '<div class="st-b"><h3>Ton profil de cinéphile</h3>' + profilHtml() + '</div>' +
+      '<div class="st-b"><h3>Le Choixpeau</h3><div class="chx-w">' + choixHtml() + '</div></div>' +
+      '<div class="st-b"><h3>Tes badges</h3>' + badgesHtml() + '</div>' +
       '<div class="st-b"><h3>Tes notes par pays</h3>' + rows(byC, "pays", 2) + '</div>' +
       '<div class="st-b"><h3>Tes notes par mouvement</h3>' + rows(byM, "mv", 2) + '</div>' +
       '<div class="st-b"><h3>Mouvements pas encore explorés</h3>' + (todo.length ? '<div class="st-mv">' + todo.map(function(m){
@@ -5967,7 +6178,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (g) {
       block = '<div class="mv-sub in-g" role="group" aria-label="Courants : ' + esc(g.label) + '">';
       (g.sous || []).forEach(function(s){
-        if (MV_COUNT[s.id]) block += '<button type="button" class="chip" data-m2="' + esc(s.id) + '" aria-pressed="' + (!!SHOW && SHOW.k === "mv" && SHOW.m2 === s.id) + '">' + esc(s.label) + '<span class="cnt">' + MV_COUNT[s.id] + '</span></button>';
+        if (MV_COUNT[s.id]) block += '<button type="button" class="chip" data-m2="' + esc(s.id) + '"' + (s.aide ? ' title="' + esc(s.aide) + '"' : "") + ' aria-pressed="' + (!!SHOW && SHOW.k === "mv" && SHOW.m2 === s.id) + '">' + esc(s.label) + '<span class="cnt">' + MV_COUNT[s.id] + '</span></button>';
       });
       block += allSelB({ k:"mv", m1:mv1 }) + '</div>';
     }
@@ -6566,8 +6777,10 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   function ntListen(){
     if (!NT_WANT) return;
     var r; try { r = new SR(); } catch (e) { ntFail(""); return; }
-    // Sur Android, l'écoute en continu répète les mots : on écoute phrase par phrase et on relance aussitôt.
-    r.lang = "fr-FR"; r.continuous = !NT_ANDROID; r.interimResults = true; r.maxAlternatives = 1;
+    // 17 décembre (idée 112) : sur Android aussi, on écoute en continu. Phrase par phrase, le micro se coupait et se rallumait
+    // sans cesse (avec son petit bip) et perdait les mots dits pendant la relance. Les mots répétés d'Android sont déjà
+    // retirés par ntJoin (chaque résultat qui reprend le précédent en plus long le remplace).
+    r.lang = "fr-FR"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
     var got = "";
     r.onstart = r.onaudiostart = function(){ if (NT_REC === r) ntLive(); };
     r.onresult = function(e){
@@ -7033,15 +7246,21 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       var s0 = 0, w0 = 0; rFeats(f).forEach(function(x){ var g = G[x]; if (g) { s0 += (g[0] + base * 2) / (g[1] + 2); w0++; } });
       return w0 ? (base + 2 * s0 / w0) / 3 : base;
     };
-    var known = free.slice().sort(function(a, b){ return pseen(b) - pseen(a) || tie(a) - tie(b); });
+    // 17 décembre (idées 22 et 32) : parmi les films qu'on a sans doute vus, d'abord ceux qu'on a le plus de chances d'avoir
+    // aimés (estimation de la boussole) : on préfère noter des films aimés, et ces notes affinent mieux les suggestions.
+    var like = function(id){ var e = +estOf(films[id]) || 0; return e ? Math.max(0, Math.min(1, (e - 4) / 5)) : .5; };
+    var PS = {}; free.forEach(function(id){ PS[id] = pseen(id) * (.65 + .35 * like(id)); });
+    var known = free.slice().sort(function(a, b){ return PS[b] - PS[a] || tie(a) - tie(b); });
     var vari = function(id){ var a = notes[id] || []; if (a.length < 2) return 0; var m = a.reduce(function(s, x){ return s + x; }, 0) / a.length; return a.reduce(function(s, x){ return s + (x - m) * (x - m); }, 0) / a.length; };
-    var split = free.filter(function(id){ return (notes[id] || []).length >= 2; }).sort(function(a, b){ return vari(b) - vari(a) || tie(a) - tie(b); });
+    // Les films qui départagent les goûts, eux aussi plutôt parmi ceux qu'on a des chances d'avoir vus.
+    var split = free.filter(function(id){ return (notes[id] || []).length >= 2; }).sort(function(a, b){ return vari(b) * (.3 + PS[b]) - vari(a) * (.3 + PS[a]) || tie(a) - tie(b); });
     var out = [], used = {};
     function add(id){ if (id && !used[id] && films[id]) { used[id] = 1; out.push(id); } }
     (extraFirst || []).forEach(function(id){ if (free.indexOf(id) >= 0) add(id); });
     known.slice(0, 15).forEach(add);
     var i = 0, j = 0;
-    while (out.length < free.length && (i < split.length || j < known.length)) { if (i < split.length) add(split[i++]); if (j < known.length) add(known[j++]); if (j < known.length) add(known[j++]); }
+    // Un film « qui départage » pour trois films connus (avant : un pour deux), pour moins de « Pas vu ».
+    while (out.length < free.length && (i < split.length || j < known.length)) { if (i < split.length) add(split[i++]); for (var q = 0; q < 3 && j < known.length; q++) add(known[j++]); }
     return out;
   }
 
@@ -8620,7 +8839,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       if (!tocMap[fid]) { tocMap[fid] = []; tocFam.push(fid); }
       TOCN[fid] = (TOCN[fid] || 0) + 1;
       var np = s.auto === "conseils" ? propsOf(String(s.prenom || "")).length : 0;
-      (TOCDATA[fid] = TOCDATA[fid] || []).push({ id:s.id, titre:sTitre(s), n:n || 0, np:np, stats:s.auto === "stats", auto:s.auto || "" });
+      (TOCDATA[fid] = TOCDATA[fid] || []).push({ id:s.id, titre:sTitre(s), n:n || 0, np:np, stats:s.auto === "stats", auto:s.auto || "", prenom:s.auto === "conseils" ? String(s.prenom || "") : "" });
       tocMap[fid].push('<button class="chip sec" data-s="' + esc(s.id) + '">' + esc(s.titre) + (n ? '<span class="cnt">' + n + '</span>' : "") +
         (np ? '<span class="nb" title="' + np + ' film' + (np > 1 ? "s" : "") + ' proposé' + (np > 1 ? "s" : "") + ' à ajouter">' + np + '</span>' : "") + '</button>');
     }
@@ -8686,7 +8905,17 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     return (fm ? MINI_L[fm.id] || fLabel(fm) : "") + (s ? " › " + sTitre(s) : "");
   }
   function vueHead(){
-    return '<div class="vue-h"><span class="vue-t">' + esc(showLabel(SHOW)) + '</span><button type="button" class="vue-x" data-shut="1">✕ Fermer</button></div>';
+    return '<div class="vue-h"><span class="vue-t">' + esc(showLabel(SHOW)) + '</span><button type="button" class="vue-x" data-shut="1">✕ Fermer</button></div>' + mvAide(SHOW);
+  }
+  // Idée 96 : une courte description du courant choisi ; pour une période entière, celle de chacun de ses courants.
+  function mvAide(se){
+    if (!se || se.k !== "mv") return "";
+    if (se.m2) { var c = MV_INFO[se.m2]; return c && c.aide ? '<p class="vue-a">' + esc(c.aide) + '</p>' : ""; }
+    var g = MOUVS.filter(function(x){ return x.id === se.m1; })[0]; if (!g) return "";
+    var li = (g.sous || []).filter(function(c){ return c.aide && MV_COUNT[c.id]; }).map(function(c){
+      return '<li><button type="button" class="vue-mv" data-m2="' + esc(c.id) + '">' + esc(c.label) + '</button> : ' + esc(c.aide) + '</li>';
+    }).join("");
+    return li ? '<details class="vue-a"><summary>📖 Les courants en bref</summary><ul>' + li + '</ul></details>' : "";
   }
   function countShow(se){ return globalFilms().filter(function(f){ return matchSt(f) && matchShow(f, se); }).length; }
   // Recherche : un film absent s'ajoute à la base (pour toi), ou part dans les conseils à valider (pour les amis).
@@ -9941,6 +10170,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // Revenir aux seules catégories.
   $("main").addEventListener("click", function(ev){
     if (ev.target.closest("[data-shut]")) { SHOW = null; renderAll(); window.scrollTo({ top:0 }); return; }
+    var vmv = ev.target.closest(".vue-mv[data-m2]");
+    if (vmv) { mv2 = vmv.dataset.m2; SHOW = { k:"mv", m1:(SHOW && SHOW.m1) || mv1, m2:mv2 }; showFilms(); return; }
     if (ev.target.closest("[data-addq]")) {
       ADDQ = {}; renderAll();
       var ti = document.querySelector('form[data-addform] [name="titre"]'); if (ti) { ti.focus({ preventScroll:true }); try { ti.setSelectionRange(ti.value.length, ti.value.length); } catch (e) {} ADDQ.titre = ti.value; addSuggest(ti.value); }
@@ -10088,6 +10319,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // Mes statistiques : un mouvement pas encore exploré affiche ses films.
   $("main").addEventListener("click", function(ev){
     if (ev.target.closest && ev.target.closest("[data-stxp]")) { xpOpen(); return; }
+    var chx = ev.target.closest && ev.target.closest("[data-chx]");
+    if (chx) { try { localStorage.setItem(CHX_KEY, chx.dataset.chx); } catch (e) {} var box = chx.closest(".chx-w"); box.innerHTML = choixHtml(); var nw = box.querySelector(".chx"); if (nw) nw.classList.add("chx-new"); return; }
     var c = ev.target.closest && ev.target.closest("[data-stmv]"); if (c) chooseMv(c.dataset.stmv);
   });
 
@@ -10475,6 +10708,88 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     CC.devPick = function(){ var L = devSeen(); return L.length ? L[Math.floor(Math.random() * L.length)] : ""; };
     CC.devFilm = function(id){ var f = films[id]; return f ? { t:f.t, y:f.y, d:f.d || "" } : null; };
   }
+
+  // ---- 17 décembre (idée 41) : le duel « Devine le film » à deux. Chacun a 2 minutes pour retrouver le plus de films possible
+  // d'après leur résumé : il tape le titre (avec des suggestions) ou passe. Les deux joueurs ont les mêmes résumés, dans le même
+  // ordre, tirés d'une graine : d'abord les films que les deux ont vus, puis les plus vus du club. Le score part en message privé
+  // (« prives », champs film = « duel:<graine> » et titre = le score : les règles de la base ne changent pas).
+  var DUEL = null, DUEL_T = null, DUEL_S = 120;
+  function duelPool(vs, seed){
+    var P = (window.CC && CC.profils) || {}, other = (P[vs] || {}).rep || {}, mine = {}, seenBy = {};
+    Object.keys(answers).forEach(function(id){ var a = answers[id]; if (a && isSeen(a.etat)) mine[id] = 1; });
+    Object.keys(P).forEach(function(u){ var r = (P[u] || {}).rep || {}; Object.keys(r).forEach(function(id){ if (r[id] && isSeen(r[id].etat)) seenBy[id] = (seenBy[id] || 0) + 1; }); });
+    var ok = function(id){ var f = films[id]; return f && f.t && !/épisode|, saison \d/i.test(f.t) && devSyn(id).length >= 60; };
+    var ord = function(a, b){ return devHash(seed + a) - devHash(seed + b); };
+    var both = Object.keys(films).filter(function(id){ return ok(id) && mine[id] && other[id] && isSeen(other[id].etat); }).sort(ord);
+    var pop = Object.keys(films).filter(function(id){ return ok(id) && both.indexOf(id) < 0; }).sort(function(a, b){ return (seenBy[b] || 0) - (seenBy[a] || 0) || ord(a, b); }).slice(0, 60).sort(ord);
+    return both.concat(pop).slice(0, 40);
+  }
+  function duelLeft(){ return DUEL ? Math.max(0, Math.ceil((DUEL.end - Date.now()) / 1000)) : 0; }
+  function duelClock(){ var s = duelLeft(), el = $("duelClock"); if (el) { el.textContent = "⏱ " + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); el.classList.toggle("urg", s <= 15); } if (DUEL && !DUEL.fin && s <= 0) duelEnd(); }
+  function duelPaint(){
+    var b = $("duelBody"), D = DUEL; if (!b || !D) return;
+    var nom = (window.CC && CC.profils && (CC.profils[D.vs] || {}).pseudo) || "ton adversaire";
+    $("duelH").textContent = "⚔️ Duel contre " + nom;
+    if (D.L.length < 5) { b.innerHTML = '<p class="sh-note">Il n\'y a pas assez de films avec un résumé pour jouer. Notez quelques films vus avec ⚡ Express, puis réessayez.</p>'; return; }
+    if (D.fin) {
+      var res = D.defi == null ? "" : D.ok > D.defi ? "🏆 Tu gagnes, " + nom + " avait trouvé " + D.defi + " film" + (D.defi > 1 ? "s" : "") + "." : D.ok < D.defi ? "😅 " + nom + " gagne avec " + D.defi + " film" + (D.defi > 1 ? "s" : "") + "." : "🤝 Égalité, " + D.defi + " partout !";
+      b.innerHTML = '<p class="dev-score">' + D.ok + ' film' + (D.ok > 1 ? "s" : "") + ' trouvé' + (D.ok > 1 ? "s" : "") + '</p>' + (res ? '<p class="dev-r">' + esc(res) + '</p>' : "") +
+        '<p class="sh-note" id="duelSent">' + esc(D.sent === true ? (D.defi == null ? "✓ Ton score est parti à " + nom + " : à son tour de jouer !" : "✓ Ton score est parti à " + nom + ".") : D.sent === false ? "Le score n'a pas pu partir. Réessaie." : "Envoi du score…") + '</p>' +
+        (D.found.length ? '<p class="sh-note">Trouvés : ' + D.found.map(function(id){ return esc(films[id].t); }).join(", ") + '</p>' : "") +
+        '<div class="dev-b">' + (D.sent === false ? '<button type="button" class="plf-ok" data-duelresend="1">Renvoyer mon score</button>' : "") + '<button type="button" class="plf-no" data-duelx="1">Fermer</button></div>';
+      return;
+    }
+    var id = D.L[D.i];
+    b.innerHTML = '<div class="duel-top"><span class="duel-clock" id="duelClock"></span><span>' + D.ok + ' trouvé' + (D.ok > 1 ? "s" : "") + '</span></div>' +
+      '<blockquote class="dev-syn">' + esc(devSyn(id)) + '</blockquote>' +
+      '<div class="duel-q"><input id="duelQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Le titre du film…" aria-label="Le titre du film" value="' + esc(D.q) + '"><div id="duelSug" class="duel-sug"></div></div>' +
+      '<p class="dev-r" id="duelMsg" role="status">' + esc(D.msg || "") + '</p>' +
+      '<div class="dev-b"><button type="button" class="plf-no" data-duelskip="1">Passer ⏭</button></div>';
+    duelClock(); duelSug();
+    var q = $("duelQ"); if (q) q.focus({ preventScroll:true });
+  }
+  function duelSug(){
+    var box = $("duelSug"); if (!box || !DUEL) return;
+    var q = String(DUEL.q || "").trim(), r = q.length >= 2 && window.CC && CC.searchFilms ? CC.searchFilms(q, 5) : [];
+    box.innerHTML = r.map(function(f){ return '<button type="button" class="duel-s" data-duelp="' + esc(f.id) + '"><b>' + esc(f.t) + '</b>' + (f.y ? ' <small>' + esc(f.y) + '</small>' : "") + '</button>'; }).join("");
+  }
+  function duelNext(msg){ DUEL.i++; DUEL.q = ""; DUEL.msg = msg || ""; if (DUEL.i >= DUEL.L.length) { duelEnd(); return; } duelPaint(); }
+  function duelEnd(){
+    if (!DUEL || DUEL.fin) return; DUEL.fin = true; clearInterval(DUEL_T); duelPaint();
+    var D = DUEL; if (window.CC && CC.duelSend) CC.duelSend(D.vs, D.seed, D.ok, D.defi).then(function(){ D.sent = true; if (DUEL === D) duelPaint(); }, function(){ D.sent = false; if (DUEL === D) duelPaint(); });
+  }
+  function duelClose(){ clearInterval(DUEL_T); var s = $("duelSheet"); if (s) s.hidden = true; if (DUEL && !DUEL.fin && DUEL.i > 0) duelEnd(); }
+  document.body.insertAdjacentHTML("beforeend", '<div class="pod-bg dev-bg" id="duelSheet" role="dialog" aria-modal="true" aria-labelledby="duelH" hidden><div class="pod-in"><h2 id="duelH">⚔️ Duel</h2><div id="duelBody"></div></div></div>');
+  if (window.CC) CC.duelStart = function(vs, seed, defi){
+    seed = seed || String(Math.random()).slice(2, 8);
+    DUEL = { vs:vs, seed:seed, defi:defi == null ? null : +defi, L:duelPool(vs, seed), i:0, ok:0, q:"", msg:"", found:[], fin:false, sent:null, end:0, go:false };
+    var b = $("duelBody"), nom = (CC.profils && (CC.profils[vs] || {}).pseudo) || "ton adversaire";
+    $("duelH").textContent = "⚔️ Duel contre " + nom;
+    b.innerHTML = '<p class="sh-note">Tu as <b>2 minutes</b> pour retrouver le plus de films possible d\'après leur résumé : tape le titre et choisis-le dans la liste, ou passe au suivant. ' +
+      (DUEL.defi == null ? nom + " jouera ensuite les mêmes résumés." : nom + " a trouvé <b>" + DUEL.defi + "</b> film" + (DUEL.defi > 1 ? "s" : "") + " : à toi de faire mieux !") + '</p>' +
+      '<div class="dev-b"><button type="button" class="plf-ok" data-duelgo="1">C\'est parti !</button><button type="button" class="plf-no" data-duelx="1">Annuler</button></div>';
+    $("duelSheet").hidden = false;
+  };
+  document.addEventListener("click", function(ev){
+    var t = ev.target; if (!t.closest || !$("duelSheet") || $("duelSheet").hidden) return;
+    if (t.closest("[data-duelx]") || t.id === "duelSheet") { duelClose(); return; }
+    if (!DUEL) return;
+    if (t.closest("[data-duelgo]")) { DUEL.end = Date.now() + (+window.__duelSecs || DUEL_S) * 1000; clearInterval(DUEL_T); DUEL_T = setInterval(duelClock, 500); duelPaint(); return; }
+    if (t.closest("[data-duelskip]") && !DUEL.fin) { duelNext("⏭ C'était « " + films[DUEL.L[DUEL.i]].t + " »."); return; }
+    if (t.closest("[data-duelresend]")) { DUEL.sent = null; duelPaint(); var D = DUEL; CC.duelSend(D.vs, D.seed, D.ok, D.defi).then(function(){ D.sent = true; duelPaint(); }, function(){ D.sent = false; duelPaint(); }); return; }
+    var p = t.closest("[data-duelp]");
+    if (p && !DUEL.fin) {
+      var id = DUEL.L[DUEL.i];
+      if (p.dataset.duelp === id) { DUEL.ok++; DUEL.found.push(id); duelNext("✓ Bravo, « " + films[id].t + " » !"); }
+      else { DUEL.q = ""; DUEL.msg = "✗ Ce n'est pas « " + ((films[p.dataset.duelp] || {}).t || "ce film") + " ». Essaie encore, ou passe."; duelPaint(); }
+    }
+  });
+  document.addEventListener("input", function(ev){ if (ev.target && ev.target.id === "duelQ" && DUEL) { DUEL.q = ev.target.value; duelSug(); } });
+  document.addEventListener("keydown", function(ev){
+    if (!$("duelSheet") || $("duelSheet").hidden) return;
+    if (ev.key === "Escape") { duelClose(); return; }
+    if (ev.key === "Enter" && ev.target && ev.target.id === "duelQ") { ev.preventDefault(); var s = document.querySelector("#duelSug [data-duelp]"); if (s) s.click(); }
+  });
 
   // ---- 17 décembre : l'accueil pose une seule grande question, « Qu'est-ce que tu as envie de regarder ce soir ? ».
   // On répond avec ses mots (ou par la dictée du clavier). Les mots connus deviennent des envies précises (rire, pleurer, peur,
