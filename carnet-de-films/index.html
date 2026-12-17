@@ -5415,7 +5415,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     ["sensoriel", "Lumières clignotantes, caméra qui tremble", null]
   ];
   var AGE_IDX = {}; AGE_G.forEach(function(g, i){ AGE_IDX[g[0]] = i; });
-  var AGE_PAS = [0, 6, 9, 12, 14, 16, 18], AGE_NIV = ["", "évoqué", "montré", "intense"];
+  var AGE_PAS = [0, 6, 9, 12, 14, 16, 18, 21, 25], AGE_NIV = ["", "évoqué", "montré", "intense"];
   // Les anciens avertissements des fiches, traduits dans la grille (estimation provisoire).
   var AV_PA = { "violence explicite":["violence", 3], "violence sexuelle":["sexuel", 2], "suicide":["suicide", 2], "automutilation":["automut", 2],
     "maltraitance":["famille", 2], "drogue":["drogue", 2], "images choquantes":["peur", 3] };
@@ -5435,7 +5435,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var d = DDTD[f.id]; if (tous && d && d.pa) Object.keys(d.pa).forEach(function(k){ if (!out[k]) out[k] = -1; });
     return (f[cle] = out);
   }
-  function agePas(a){ for (var i = 0; i < AGE_PAS.length; i++) if (AGE_PAS[i] > a) return AGE_PAS[i]; return 18; }
+  function agePas(a){ for (var i = 0; i < AGE_PAS.length; i++) if (AGE_PAS[i] > a) return AGE_PAS[i]; return 25; }
   function ageOf(f){
     if (!f) return null;
     if (f.age && f.age.c != null) return { c:+f.age.c, s:f.age.s != null ? +f.age.s : agePas(+f.age.c), src:f.age.src || "", sur:true };
@@ -5452,7 +5452,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (!a && !ks.length) return "";
     var mien = sensHit(f), d = DDTD[f.id];
     return '<details class="fiche-av' + (mien ? " mien" : "") + '"><summary>' + (mien ? "⚠️ Contient un de tes sujets sensibles" : "Âge et contenus sensibles") + '</summary>' +
-      (a ? '<p>Âge conseillé : ' + esc(ageTxt(a)) + ' · enfant sensible : dès ' + a.s + ' ans</p>' : "") +
+      (a ? '<p>Âge conseillé : ' + esc(ageTxt(a)) + ' · personne sensible : dès ' + a.s + ' ans</p>' : "") +
       (ks.length ? '<p>' + ks.map(function(k){ var g = AGE_G[AGE_IDX[k]]; return esc(g[1]) + (g[2] && pa[k] > 0 ? " (" + AGE_NIV[pa[k]] + ")" : ""); }).join(" · ") + '</p>' : "") +
       '<p class="ag-src">' + (a && a.sur ? "Estimation vérifiée" + (a.src ? " : " + esc(a.src) : "") : "Estimation provisoire, à vérifier") + '</p>' +
       (d && d.i ? '<p class="ddtd">Powered by <a href="https://www.doesthedogdie.com/media/' + encodeURIComponent(d.i) + '" target="_blank" rel="noopener">DoesTheDogDie.com</a></p>' : "") +
