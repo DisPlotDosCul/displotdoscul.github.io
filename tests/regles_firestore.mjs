@@ -7,8 +7,8 @@ import { createHash } from "node:crypto";
 import { initializeTestEnvironment, assertSucceeds, assertFails } from "@firebase/rules-unit-testing";
 import { doc, setDoc, getDoc, updateDoc, deleteDoc, collection, query, where, orderBy, limit, getDocs, deleteField, arrayUnion, writeBatch } from "firebase/firestore";
 import fs from "node:fs";
-const ADMIN_TEST = createHash("sha256").update("admin@test.invalid").digest("base64");
-const RULES = fs.readFileSync(new URL("../firestore.rules", import.meta.url), "utf8").replace(/toBase64\(\) == '[^']+'/, "toBase64() == '" + ADMIN_TEST + "'");
+const ADMIN_TEST = createHash("sha256").update("admin@test.invalid").digest("hex");
+const RULES = fs.readFileSync(new URL("../firestore.rules", import.meta.url), "utf8").replace(/toHexString\(\)\.lower\(\) == '[^']+'/, "toHexString().lower() == '" + ADMIN_TEST + "'");
 const env = await initializeTestEnvironment({ projectId: "demo-cineclub", firestore: { rules: RULES, host: "127.0.0.1", port: 8085 } });
 let ok = 0, ko = 0;
 async function t(name, p) { try { await p; ok++; } catch (e) { ko++; console.log("ÉCHEC", name, e.message.slice(0, 200)); } }
