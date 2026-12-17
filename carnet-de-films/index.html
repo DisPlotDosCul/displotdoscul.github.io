@@ -3147,6 +3147,8 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
         (CC.view && MSEL === CC.uid ? '<button type="button" class="plf-ok mview" data-mback="1">📖 Revenir à mon carnet</button>' : "") +
         (MSEL !== CC.uid && CC.me ? '<button type="button" class="plf-no mview" data-multiconseil="' + esc(MSEL) + '">🎬 Lui conseiller des films</button>' : "") +
         (MSEL !== CC.uid && CC.me && dmCan(MSEL) ? '<button type="button" class="plf-ok mview" data-dmopen="' + esc(MSEL) + '">✉️ Lui écrire</button>' : "") +
+        // 17 décembre : si on ne peut pas lui écrire, on dit pourquoi au lieu de cacher le bouton sans explication.
+        (MSEL !== CC.uid && CC.me && !dmCan(MSEL) ? '<p class="sh-note">✉️ ' + (me().bulle ? "Tu es dans ta bulle : choisis un autre mode dans « Qui peut voir mon carnet ? » pour lui écrire." : p.bulle ? esc(p.pseudo) + " est dans sa bulle et ne reçoit pas de messages." : "Tu ne peux pas lui écrire.") + '</p>' : "") +
         amiBtns(MSEL) + hiddenNote(p) +
         profileExtra(MSEL) +
         (CC.admin && MSEL !== CC.uid ? linkHtml(MSEL) : "") +
@@ -3328,7 +3330,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   function tabsHtml(){
     var n = unreadOf(false), na = unreadOf(true), bulle = me().bulle, nc = bulle ? 0 : chatNews(), nd = bulle ? 0 : dmUnread();
     var badge = { accueil:bulle ? 0 : n, discuter:nc + nd, membres:0, activites:bulle ? 0 : na }, cur = grpOf(TAB);
-    var SUB = { chat:"💬 Chat" + (nc ? " · " + nc : ""), prives:"✉️ Messages" + (nd ? " · " + nd : ""), commentes:"🗨️ Commentés",
+    var SUB = { chat:"💬 Chat public" + (nc ? " · " + nc : ""), prives:"✉️ Messages privés" + (nd ? " · " + nd : ""), commentes:"🗨️ Commentés",
       avis:"🔎 Avis de recherche" + (na ? " · " + na : ""), soiree:"🍿 Soirée ciné", devine:"🎬 Devine le film" };
     var h = '<div class="cgrps" role="tablist" aria-label="Espaces de la communauté">' + comGroups().map(function(g){
       var on = g[0] === cur[0], b = badge[g[0]];
@@ -3747,11 +3749,23 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     Object.keys(DM).forEach(function(k){ var x = DM[k], o = x.from === CC.uid ? x.to : x.from; if (!C[o] || String(x.ajout) > String(C[o].ajout)) C[o] = x; });
     return Object.keys(C).map(function(o){ return { u:o, last:C[o] }; }).sort(function(a, b){ return String(b.last.ajout).localeCompare(String(a.last.ajout)); });
   }
+  var DM_PICK = false;
   function dmCan(u){ var p = CC.profils[u] || {}; return !!u && u !== CC.uid && !p.bulle && !me().bulle && (p.bloques || []).indexOf(CC.uid) < 0; }
   function renderDMs(){
     if (DMERR) return '<p class="sh-note">La messagerie privée n\'est pas encore activée : l’administratrice doit publier les nouvelles règles de la base (fichier « firestore.rules »).</p>';
     var L = dmConvs();
-    var h = '<p class="sh-note">Des conversations à deux, que personne d\'autre ne peut lire. Pour écrire à quelqu\'un : onglet « Membres », touche son nom, puis « ✉️ Lui écrire ».</p>';
+    var h = '<p class="sh-note">Des conversations à deux, que personne d\'autre ne peut lire.</p>';
+    // 17 décembre : écrire à quelqu'un directement d'ici, sans passer par « Membres ».
+    if (me().bulle) h += '<p class="sh-note">Tu es dans ta bulle : pour écrire à quelqu\'un, choisis un autre mode dans « Qui peut voir mon carnet ? ».</p>';
+    else if (DM_PICK) {
+      var P = CC.profils || {}, ok = Object.keys(P).filter(function(u){ return P[u] && P[u].pseudo && dmCan(u); })
+        .sort(function(a, b){ return (CC.isAmi(b) ? 1 : 0) - (CC.isAmi(a) ? 1 : 0) || String(P[a].pseudo).localeCompare(String(P[b].pseudo), "fr"); });
+      return h + '<div class="mh">À qui veux-tu écrire ?</div>' +
+        (ok.length ? '<div class="mlist">' + ok.map(function(u){ return '<button type="button" class="mrow mrow-a2" data-dmopen="' + esc(u) + '">' + avaHtml(u) + '<b>' + esc(P[u].pseudo) + (CC.isAmi(u) ? ' <i class="dm-n">ami</i>' : "") + '</b></button>'; }).join("") + '</div>'
+          : '<p class="sh-note">Personne à qui écrire pour l\'instant.</p>') +
+        '<div class="plf-b"><button type="button" class="plf-no" data-dmnew="0">Annuler</button></div>';
+    }
+    else h += '<div class="plf-b"><button type="button" class="plf-ok" data-dmnew="1">✏️ Nouveau message</button></div>';
     if (!L.length) return h + '<p class="sh-note">Aucune conversation pour l\'instant.</p>';
     return h + '<div class="mlist">' + L.map(function(c){
       var n = dmUnread(c.u), x = c.last;
@@ -3884,7 +3898,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   function chatMake(){
     document.body.insertAdjacentHTML("beforeend",
       '<div class="nt-panel chat-panel" id="chatPanel" role="dialog" aria-label="Chat du Ciné-club" hidden>' +
-        '<div class="nt-h"><b>💬 Chat</b><button type="button" class="nt-xl" data-chatclose="1">✕ Fermer</button></div>' +
+        '<div class="nt-h"><b>💬 Chat public</b><button type="button" class="nt-xl" data-chatclose="1">✕ Fermer</button></div>' +
         '<div class="chat-list" id="chatList" role="log" aria-live="polite" aria-label="Messages du chat"></div>' +
         '<div class="chat-find" id="chatFind" hidden><input id="chatQ" class="ccin" type="search" autocomplete="off" maxlength="80" placeholder="Le titre, ou le cinéaste" aria-label="Chercher un film à citer"><div class="mlist" id="chatRes"></div></div>' +
         '<div class="chat-tools" id="chatTools"></div>' +
@@ -3900,7 +3914,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     listenChat();
     var p = $("chatPanel") || chatMake();
     sheetOpen(""); CHAT_STICK = true; CHAT_BACK = false;
-    var hb = p.querySelector(".nt-h b"); if (hb) hb.textContent = CHAT_DM ? "✉️ Avec " + pseudoOf(CHAT_DM) : "💬 Chat";
+    var hb = p.querySelector(".nt-h b"); if (hb) hb.textContent = CHAT_DM ? "✉️ Avec " + pseudoOf(CHAT_DM) : "💬 Chat public";
     p.setAttribute("aria-label", CHAT_DM ? "Conversation privée avec " + pseudoOf(CHAT_DM) : "Chat du Ciné-club");
     var ta0 = $("chatTxt"); if (ta0) ta0.placeholder = CHAT_DM ? "Écris à " + pseudoOf(CHAT_DM) + "…" : "Écris un message…";
     if (CHAT_DM) { listenDM(); dmMarkRead(CHAT_DM); }
@@ -4076,7 +4090,9 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     var wel = t.closest && t.closest("[data-welcome]");
     if (wel) { CC.openDM(wel.dataset.welcome); setTimeout(function(){ var ta = $("chatTxt"); if (ta && !ta.value) { ta.value = "Bienvenue au Ciné-club ! 🎬 Hâte de découvrir tes films préférés."; ta.dispatchEvent(new Event("input", { bubbles:true })); } }, 400); return; }
     var dmo = t.closest && t.closest("[data-dmopen]");
-    if (dmo) { CC.openDM(dmo.dataset.dmopen); return; }
+    if (dmo) { DM_PICK = false; CC.openDM(dmo.dataset.dmopen); return; }
+    var dmn = t.closest && t.closest("[data-dmnew]");
+    if (dmn) { DM_PICK = dmn.dataset.dmnew === "1"; renderCom(); return; }
     var cg = t.closest("[data-cgrp]");
     if (cg) { var G = comGroups().filter(function(g){ return g[0] === cg.dataset.cgrp; })[0]; if (G) { TAB = G[0] === "discuter" ? (CC.me ? "prives" : "commentes") : G[3][0]; MSEL = ""; renderCom(); $("msheet").scrollTop = 0; } return; }
     if (ct && ct.dataset.ctab === "chat") {
