@@ -49,8 +49,8 @@ def run():
         p.locator("[data-chatduel]").wait_for()
         p.locator("[data-chatduel]").click()
         p.locator("[data-duelgo]").click()
-        p.locator("#duelBody .dev-syn").wait_for()
-        first = p.evaluate("(() => { var s = document.querySelector('#duelBody .dev-syn').textContent; return s; })()")
+        p.locator("#dvdBody .dev-syn").wait_for()
+        first = p.evaluate("(() => { var s = document.querySelector('#dvdBody .dev-syn').textContent; return s; })()")
         assert len(first) >= 60
         p.locator("[data-duelskip]").click()
         assert "C'était" in p.locator("#duelMsg").inner_text()
