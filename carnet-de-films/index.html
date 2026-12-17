@@ -524,6 +524,11 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(.97);}
 .allb[aria-pressed="true"]{background:var(--fg,var(--fb));}
 .vue-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 8px;}
 .vue-t{font:600 14px/1.3 var(--font);color:var(--muted);min-width:0;}
+.vue-a{margin:-2px 4px 10px;font:14px/1.45 var(--font);color:var(--muted);}
+details.vue-a summary{cursor:pointer;font-weight:600;color:var(--ink);}
+details.vue-a ul{margin:6px 0 0;padding-left:18px;}
+details.vue-a li{margin:3px 0;}
+.vue-mv{font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;}
 .vue-x{flex:none;font:600 14px/1 var(--font);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:99px;padding:8px 12px;cursor:pointer;}
 .addq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 2px 10px;font-size:14.5px;color:var(--muted);}
 .addq-b{font:600 14.5px/1.2 var(--font);color:var(--k-s-7A1F2B);background:var(--paper);border:1.5px dashed var(--k-b-C8963A);border-radius:99px;padding:9px 14px;cursor:pointer;}
@@ -6044,7 +6049,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (g) {
       block = '<div class="mv-sub in-g" role="group" aria-label="Courants : ' + esc(g.label) + '">';
       (g.sous || []).forEach(function(s){
-        if (MV_COUNT[s.id]) block += '<button type="button" class="chip" data-m2="' + esc(s.id) + '" aria-pressed="' + (!!SHOW && SHOW.k === "mv" && SHOW.m2 === s.id) + '">' + esc(s.label) + '<span class="cnt">' + MV_COUNT[s.id] + '</span></button>';
+        if (MV_COUNT[s.id]) block += '<button type="button" class="chip" data-m2="' + esc(s.id) + '"' + (s.aide ? ' title="' + esc(s.aide) + '"' : "") + ' aria-pressed="' + (!!SHOW && SHOW.k === "mv" && SHOW.m2 === s.id) + '">' + esc(s.label) + '<span class="cnt">' + MV_COUNT[s.id] + '</span></button>';
       });
       block += allSelB({ k:"mv", m1:mv1 }) + '</div>';
     }
@@ -8771,7 +8776,17 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     return (fm ? MINI_L[fm.id] || fLabel(fm) : "") + (s ? " › " + sTitre(s) : "");
   }
   function vueHead(){
-    return '<div class="vue-h"><span class="vue-t">' + esc(showLabel(SHOW)) + '</span><button type="button" class="vue-x" data-shut="1">✕ Fermer</button></div>';
+    return '<div class="vue-h"><span class="vue-t">' + esc(showLabel(SHOW)) + '</span><button type="button" class="vue-x" data-shut="1">✕ Fermer</button></div>' + mvAide(SHOW);
+  }
+  // Idée 96 : une courte description du courant choisi ; pour une période entière, celle de chacun de ses courants.
+  function mvAide(se){
+    if (!se || se.k !== "mv") return "";
+    if (se.m2) { var c = MV_INFO[se.m2]; return c && c.aide ? '<p class="vue-a">' + esc(c.aide) + '</p>' : ""; }
+    var g = MOUVS.filter(function(x){ return x.id === se.m1; })[0]; if (!g) return "";
+    var li = (g.sous || []).filter(function(c){ return c.aide && MV_COUNT[c.id]; }).map(function(c){
+      return '<li><button type="button" class="vue-mv" data-m2="' + esc(c.id) + '">' + esc(c.label) + '</button> : ' + esc(c.aide) + '</li>';
+    }).join("");
+    return li ? '<details class="vue-a"><summary>📖 Les courants en bref</summary><ul>' + li + '</ul></details>' : "";
   }
   function countShow(se){ return globalFilms().filter(function(f){ return matchSt(f) && matchShow(f, se); }).length; }
   // Recherche : un film absent s'ajoute à la base (pour toi), ou part dans les conseils à valider (pour les amis).
@@ -10026,6 +10041,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // Revenir aux seules catégories.
   $("main").addEventListener("click", function(ev){
     if (ev.target.closest("[data-shut]")) { SHOW = null; renderAll(); window.scrollTo({ top:0 }); return; }
+    var vmv = ev.target.closest(".vue-mv[data-m2]");
+    if (vmv) { mv2 = vmv.dataset.m2; SHOW = { k:"mv", m1:(SHOW && SHOW.m1) || mv1, m2:mv2 }; showFilms(); return; }
     if (ev.target.closest("[data-addq]")) {
       ADDQ = {}; renderAll();
       var ti = document.querySelector('form[data-addform] [name="titre"]'); if (ti) { ti.focus({ preventScroll:true }); try { ti.setSelectionRange(ti.value.length, ti.value.length); } catch (e) {} ADDQ.titre = ti.value; addSuggest(ti.value); }
