@@ -1004,7 +1004,8 @@
   "Ajouter à ma liste à voir": "أضف إلى قائمتي",
   "Dans ma liste à voir": "في قائمتي",
   ": ajouté à ma liste à voir": ": أُضيف إلى قائمتي",
-  ": retiré de ma liste à voir": ": أُزيل من قائمتي"
+  ": retiré de ma liste à voir": ": أُزيل من قائمتي",
+  "Grand texte": "نص كبير"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} مُجاب",

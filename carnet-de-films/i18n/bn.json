@@ -1004,7 +1004,8 @@
   "Ajouter à ma liste à voir": "আমার তালিকায় যোগ করো",
   "Dans ma liste à voir": "আমার তালিকায়",
   ": ajouté à ma liste à voir": ": আমার তালিকায় যোগ হলো",
-  ": retiré de ma liste à voir": ": আমার তালিকা থেকে সরানো হলো"
+  ": retiré de ma liste à voir": ": আমার তালিকা থেকে সরানো হলো",
+  "Grand texte": "বড় লেখা"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} উত্তর দেওয়া",

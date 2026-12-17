@@ -1004,7 +1004,8 @@
   "Ajouter à ma liste à voir": "Миний жагсаалтад нэмэх",
   "Dans ma liste à voir": "Миний жагсаалтад",
   ": ajouté à ma liste à voir": ": миний жагсаалтад нэмэгдлээ",
-  ": retiré de ma liste à voir": ": миний жагсаалтаас хасагдлаа"
+  ": retiré de ma liste à voir": ": миний жагсаалтаас хасагдлаа",
+  "Grand texte": "Том үсэг"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} хариулсан",

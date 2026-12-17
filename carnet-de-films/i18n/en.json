@@ -1004,7 +1004,8 @@
   "Ajouter à ma liste à voir": "Add to my list",
   "Dans ma liste à voir": "In my list",
   ": ajouté à ma liste à voir": ": added to my list",
-  ": retiré de ma liste à voir": ": removed from my list"
+  ": retiré de ma liste à voir": ": removed from my list",
+  "Grand texte": "Large text"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} answered",
