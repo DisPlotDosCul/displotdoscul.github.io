@@ -23347,7 +23347,17 @@
     "travail",
     "avidité"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "pa": {
+    "peur": 3,
+    "violence": 2,
+    "danger": 2
+   },
+   "age": {
+    "c": 9,
+    "s": 12,
+    "src": "Common Sense Media 9 ans ; ACCM (Australie) déconseillé avant 8 ans, accompagné jusqu'à 12 ans ; Into Film 8 ans ; Kijkwijzer 6 ans (peur) ; FSK 0"
+   }
   },
   "le-voyeur-1960": {
    "duree": 101,
