@@ -41,7 +41,13 @@ def run():
             page.evaluate("window.__snkFixe = 1")
             assert page.locator("#sqRow #ccCarnet").is_visible()
             assert page.locator("#toc").is_visible() and page.locator("#portes").is_hidden()
-            assert page.locator("#pontFilm").is_visible()
+            # 17 décembre (Licia) : « Communauté » en haut, à gauche de Mon compte, avec sa flèche vers la gauche,
+            # juste sous celle de la recherche.
+            pc, me = page.locator("#topRow #pontCom").bounding_box(), page.locator("#ccMe").bounding_box()
+            assert pc and pc["x"] + pc["width"] <= me["x"] + 1 and abs(pc["y"] - me["y"]) < 4, (pc, me)
+            assert page.locator("#pontCom .c-fl").is_visible() and page.locator("#pontFilm").is_hidden()
+            fa, fb = page.locator("#pontCom .c-fl").bounding_box(), page.locator(".qwrap .q-fl").bounding_box()
+            assert abs(fa["x"] - fb["x"]) < 14, (fa, fb)
             # Retour : on revient aux deux portes.
             page.go_back()
             page.locator("#porteFilm").wait_for()
