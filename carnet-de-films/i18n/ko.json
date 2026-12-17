@@ -1005,7 +1005,12 @@
   "Dans ma liste à voir": "내 목록에 있음",
   ": ajouté à ma liste à voir": ": 내 목록에 추가됨",
   ": retiré de ma liste à voir": ": 내 목록에서 뺌",
-  "Grand texte": "큰 글씨"
+  "Grand texte": "큰 글씨",
+  "Pas encore vus": "아직 안 봄",
+  "À noter": "평가할 영화",
+  "Déjà vus": "이미 봄",
+  "Films marqués « pas vu » ou « oublié »": "\"안 봄\" 또는 \"잊음\"으로 표시한 영화",
+  "Films sans réponse, et films vus pas encore notés sur 10": "답하지 않은 영화와 봤지만 아직 평가하지 않은 영화"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} 답함",

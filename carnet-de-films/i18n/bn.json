@@ -1005,7 +1005,12 @@
   "Dans ma liste à voir": "আমার তালিকায়",
   ": ajouté à ma liste à voir": ": আমার তালিকায় যোগ হলো",
   ": retiré de ma liste à voir": ": আমার তালিকা থেকে সরানো হলো",
-  "Grand texte": "বড় লেখা"
+  "Grand texte": "বড় লেখা",
+  "Pas encore vus": "এখনও দেখা হয়নি",
+  "À noter": "রেটিং দিতে হবে",
+  "Déjà vus": "আগে দেখা",
+  "Films marqués « pas vu » ou « oublié »": "«দেখিনি» বা «ভুলে গেছি» চিহ্নিত ছবি",
+  "Films sans réponse, et films vus pas encore notés sur 10": "উত্তর না দেওয়া ছবি, আর দেখা কিন্তু রেটিং না দেওয়া ছবি"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} উত্তর দেওয়া",

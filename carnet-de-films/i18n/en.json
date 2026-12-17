@@ -1005,7 +1005,12 @@
   "Dans ma liste à voir": "In my list",
   ": ajouté à ma liste à voir": ": added to my list",
   ": retiré de ma liste à voir": ": removed from my list",
-  "Grand texte": "Large text"
+  "Grand texte": "Large text",
+  "Pas encore vus": "Not seen yet",
+  "À noter": "To rate",
+  "Déjà vus": "Already seen",
+  "Films marqués « pas vu » ou « oublié »": "Films marked “not seen” or “forgotten”",
+  "Films sans réponse, et films vus pas encore notés sur 10": "Films without an answer, and films seen but not rated yet"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} answered",

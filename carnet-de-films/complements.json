@@ -17426,6 +17426,61 @@
      "d": "Rod Serling (création)"
     }
    ]
+  },
+  "s68-jodorowsky": {
+   "titre": "Alejandro Jodorowsky",
+   "famille": "themes",
+   "ordre": 9,
+   "cache": true,
+   "sous_titre": "Les films d'Alejandro Jodorowsky, et le documentaire sur son Dune : ils se retrouvent aussi dans « Par réalisateurs ».",
+   "films": [
+    {
+     "id": "fando-et-lis-1968",
+     "t": "Fando et Lis",
+     "y": 1968,
+     "d": "Alejandro Jodorowsky",
+     "r": "Le premier long métrage de Jodorowsky : un couple erre vers une cité mythique, entre tendresse et cruauté."
+    },
+    {
+     "id": "el-topo-1970",
+     "t": "El Topo",
+     "y": 1970,
+     "d": "Alejandro Jodorowsky"
+    },
+    {
+     "id": "la-montagne-sacree-1973",
+     "t": "La Montagne sacrée",
+     "y": 1973,
+     "d": "Alejandro Jodorowsky"
+    },
+    {
+     "id": "santa-sangre-1989",
+     "t": "Santa Sangre",
+     "y": 1989,
+     "d": "Alejandro Jodorowsky"
+    },
+    {
+     "id": "la-danza-de-la-realidad-2013",
+     "t": "La Danza de la realidad",
+     "y": 2013,
+     "d": "Alejandro Jodorowsky",
+     "r": "Jodorowsky revient sur son enfance au Chili, avec ses propres fils dans les rôles de sa famille."
+    },
+    {
+     "id": "jodorowsky-s-dune-2013",
+     "t": "Jodorowsky's Dune",
+     "y": 2013,
+     "d": "Frank Pavich",
+     "r": "Le documentaire sur le Dune que Jodorowsky voulait tourner en 1975 avec Dalí, Mick Jagger, Moebius et Pink Floyd."
+    },
+    {
+     "id": "poesia-sin-fin-2016",
+     "t": "Poesía sin fin",
+     "y": 2016,
+     "d": "Alejandro Jodorowsky",
+     "r": "La suite de La Danza de la realidad : sa jeunesse de poète à Santiago, filmée par Christopher Doyle."
+    }
+   ]
   }
  },
  "fiches": {
@@ -37964,6 +38019,91 @@
     "s": 12,
     "src": "Common Sense Media 9 ans : propos méprisants sur les femmes, homme marié qui poursuit une veuve vulnérable"
    }
+  },
+  "fando-et-lis-1968": {
+   "p": "Fando pousse Lis, paralysée, dans une charrette à travers un paysage de ruines, à la recherche de Tar, une cité où tous les vœux se réalisent. En chemin, ils croisent des fêtards, des sorciers et des souvenirs d'enfance, et leur amour tourne à la cruauté. D'après la pièce de Fernando Arrabal ; le film fit scandale à sa sortie au Mexique.",
+   "c": "Mexique",
+   "k": [
+    "reve",
+    "absurde",
+    "malaise",
+    "noir-et-blanc"
+   ],
+   "mv": "midnight-movies",
+   "e": 7,
+   "duree": 97,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "errance",
+    "amour",
+    "cruauté"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-danza-de-la-realidad-2013": {
+   "p": "Dans le village chilien de Tocopilla, dans les années 1930, le petit Alejandro grandit entre un père communiste et autoritaire, admirateur de Staline, et une mère qui ne parle qu'en chantant l'opéra. Le père part tuer le dictateur Ibáñez et revient transformé. Jodorowsky, âgé de 84 ans, apparaît lui-même pour consoler l'enfant qu'il était.",
+   "c": "Chili, France",
+   "k": [
+    "reve",
+    "famille",
+    "enfance",
+    "couleurs"
+   ],
+   "mv": "auteur-monde",
+   "e": 7,
+   "duree": 130,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "enfance",
+    "père",
+    "guérison"
+   ],
+   "fiab": "à vérifier"
+  },
+  "poesia-sin-fin-2016": {
+   "p": "À Santiago, dans les années 1940-1950, le jeune Alejandro rompt avec son père, qui veut en faire un médecin, et rejoint les artistes et poètes de la ville. Il vit un amour fou avec la poétesse Stella Díaz Varín et cherche sa voie, jusqu'à partir pour Paris. Les décors de carton et les machinistes en noir font du film un théâtre de souvenirs ; image de Christopher Doyle.",
+   "c": "Chili, France",
+   "k": [
+    "reve",
+    "couleurs",
+    "marginaux",
+    "famille"
+   ],
+   "mv": "auteur-monde",
+   "e": 7,
+   "duree": 128,
+   "av": [],
+   "th": [
+    "poésie",
+    "jeunesse",
+    "liberté"
+   ],
+   "fiab": "à vérifier"
+  },
+  "jodorowsky-s-dune-2013": {
+   "p": "En 1975, Jodorowsky prépare une adaptation de Dune de Frank Herbert : Moebius dessine le film plan par plan, Giger et Chris Foss inventent les mondes, Salvador Dalí, Orson Welles et Mick Jagger doivent jouer, Pink Floyd faire la musique. Les studios refusent, le film ne se fait jamais. Le documentaire raconte ce rêve, et comment son livre de préparation a inspiré Alien et bien d'autres films.",
+   "c": "États-Unis",
+   "k": [
+    "documentaire",
+    "sf",
+    "reve"
+   ],
+   "mv": "doc-essai",
+   "e": 8,
+   "duree": 90,
+   "av": [],
+   "th": [
+    "création",
+    "rêve",
+    "science-fiction"
+   ],
+   "fiab": "à vérifier"
   }
  },
  "familles": {
@@ -39155,7 +39295,11 @@
   "film-2026": "20017",
   "film-2023": "30016",
   "nevertheless-2021": "20017",
-  "l-aventure-de-mme-muir-1947": "30016"
+  "l-aventure-de-mme-muir-1947": "30016",
+  "fando-et-lis-1968": "33220",
+  "la-danza-de-la-realidad-2013": "32122",
+  "poesia-sin-fin-2016": "41131",
+  "jodorowsky-s-dune-2013": "30232"
  },
  "familles_ordre": "esthetique,sombre,frisson,reflexion,relations (dixièmes, total 10)",
  "corrections": {
@@ -39170,6 +39314,7 @@
   }
  },
  "realisateurs": {
+  "alejandro jodorowsky": "Westerns mystiques, rêves sanglants et autobiographie en couleurs vives",
   "quentin dupieux": "Absurde français déglingué : objets, tueurs et réalités qui dérapent",
   "joel et ethan coen": "Polars et comédies noires aux dialogues ciselés, où tout dérape",
   "david lynch": "Rêves, cauchemars et banlieues inquiétantes : l'étrange comme logique",

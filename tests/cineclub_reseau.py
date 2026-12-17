@@ -100,7 +100,7 @@ def run():
         assert rep(page, "matrix-1999")["note10"] == 7.5
 
         # Statistiques : la précision de la boussole.
-        page.locator('#toc [data-tile="carnet"]').click()
+        page.locator('#ccCarnet').click()
         page.locator("#toc .sub", has_text="statistiques").first.click()
         assert "précision de ta boussole" in page.locator("#main").inner_text()
         assert not errors and not unexpected, (errors, unexpected)

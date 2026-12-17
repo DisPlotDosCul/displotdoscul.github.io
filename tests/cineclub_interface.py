@@ -25,7 +25,7 @@ def errors_on(page):
 def open_list(page, sid):
     target = page.locator(f'#toc [data-s="{sid}"]')
     if not target.is_visible():
-        page.locator('[data-tile="carnet"]').click()
+        page.locator('#ccCarnet').click()
     target.click()
 
 

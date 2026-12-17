@@ -107,7 +107,7 @@ def run():
         ready(page)
 
         # ---- Avant le quiz : la liste existe dans Mon carnet, avec un bouton pour le faire.
-        page.locator('[data-tile="carnet"]').click()
+        page.locator('#ccCarnet').click()
         page.locator('#toc [data-s="ressemble"]').wait_for(state="visible")
         page.locator('#toc [data-s="ressemble"]').click()
         page.locator("#sec-ressemble").wait_for(state="visible")

@@ -1005,7 +1005,12 @@
   "Dans ma liste à voir": "В моём списке",
   ": ajouté à ma liste à voir": ": добавлен в мой список",
   ": retiré de ma liste à voir": ": убран из моего списка",
-  "Grand texte": "Крупный текст"
+  "Grand texte": "Крупный текст",
+  "Pas encore vus": "Ещё не просмотрены",
+  "À noter": "Оценить",
+  "Déjà vus": "Уже просмотрены",
+  "Films marqués « pas vu » ou « oublié »": "Фильмы с пометкой «не смотрел» или «забыл»",
+  "Films sans réponse, et films vus pas encore notés sur 10": "Фильмы без ответа и просмотренные без оценки"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} отвечено",

@@ -1005,7 +1005,12 @@
   "Dans ma liste à voir": "Миний жагсаалтад",
   ": ajouté à ma liste à voir": ": миний жагсаалтад нэмэгдлээ",
   ": retiré de ma liste à voir": ": миний жагсаалтаас хасагдлаа",
-  "Grand texte": "Том үсэг"
+  "Grand texte": "Том үсэг",
+  "Pas encore vus": "Хараахан үзээгүй",
+  "À noter": "Үнэлэх",
+  "Déjà vus": "Үзсэн",
+  "Films marqués « pas vu » ou « oublié »": "«Үзээгүй» эсвэл «мартсан» гэж тэмдэглэсэн кино",
+  "Films sans réponse, et films vus pas encore notés sur 10": "Хариулаагүй кино, үзсэн ч үнэлээгүй кино"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} хариулсан",
