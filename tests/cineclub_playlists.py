@@ -99,7 +99,7 @@ def run():
 
         # ---- Mon carnet : « Mes playlists » (1), qui s'ouvre sur la liste des playlists.
         page.locator("#fabX").click()
-        page.locator('[data-tile="carnet"]').click()
+        page.locator('#ccCarnet').click()
         head = page.locator("#toc [data-mplc]")
         head.wait_for()
         assert "Mes playlists" in head.inner_text() and head.locator(".sc").inner_text().startswith("1"), head.inner_text()
@@ -148,7 +148,7 @@ def run():
 
         # ---- Créer une playlist depuis Mon carnet : elle s'ouvre, vide, avec son mode d'emploi.
         page.locator("#fabX").click()
-        page.locator('[data-tile="carnet"]').click()
+        page.locator('#ccCarnet').click()
         if page.locator("#toc .mplb").count() == 0:
             page.locator("#toc [data-mplc]").click()
         page.locator("#toc [data-mplnew]").click()

@@ -52,7 +52,7 @@ def run():
             assert page.locator("#toc [data-e1] .sc").count() >= 5
 
             # Mon carnet : les vus, oubliés et notés sont là.
-            page.locator('[data-tile="carnet"]').click()
+            page.locator('#ccCarnet').click()
             assert "oubli" in page.locator("#carnetSt").inner_text()
 
             # Autres façons de choisir : un seul bouton, chaque façon expliquée (« Devine le film » en plus depuis le 17 décembre).

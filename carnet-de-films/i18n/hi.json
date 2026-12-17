@@ -1005,7 +1005,12 @@
   "Dans ma liste à voir": "मेरी सूची में",
   ": ajouté à ma liste à voir": ": मेरी सूची में जोड़ी गई",
   ": retiré de ma liste à voir": ": मेरी सूची से हटाई गई",
-  "Grand texte": "बड़ा टेक्स्ट"
+  "Grand texte": "बड़ा टेक्स्ट",
+  "Pas encore vus": "अभी नहीं देखी",
+  "À noter": "रेटिंग देनी है",
+  "Déjà vus": "पहले देखी",
+  "Films marqués « pas vu » ou « oublié »": "«नहीं देखी» या «भूल गई» वाली फ़िल्में",
+  "Films sans réponse, et films vus pas encore notés sur 10": "बिना जवाब वाली फ़िल्में, और देखी पर रेटिंग नहीं दी"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} जवाब दिए",

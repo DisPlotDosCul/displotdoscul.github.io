@@ -1005,7 +1005,12 @@
   "Dans ma liste à voir": "Na minha lista",
   ": ajouté à ma liste à voir": ": adicionado à minha lista",
   ": retiré de ma liste à voir": ": removido da minha lista",
-  "Grand texte": "Texto grande"
+  "Grand texte": "Texto grande",
+  "Pas encore vus": "Ainda não vistos",
+  "À noter": "Para avaliar",
+  "Déjà vus": "Já vistos",
+  "Films marqués « pas vu » ou « oublié »": "Filmes marcados «não visto» ou «esquecido»",
+  "Films sans réponse, et films vus pas encore notés sur 10": "Filmes sem resposta e filmes vistos ainda sem nota"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} respondidos",

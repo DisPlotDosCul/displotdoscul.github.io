@@ -1005,7 +1005,12 @@
   "Dans ma liste à voir": "في قائمتي",
   ": ajouté à ma liste à voir": ": أُضيف إلى قائمتي",
   ": retiré de ma liste à voir": ": أُزيل من قائمتي",
-  "Grand texte": "نص كبير"
+  "Grand texte": "نص كبير",
+  "Pas encore vus": "لم أشاهدها بعد",
+  "À noter": "للتقييم",
+  "Déjà vus": "شاهدتها من قبل",
+  "Films marqués « pas vu » ou « oublié »": "أفلام عليها «لم أشاهدها» أو «نسيتها»",
+  "Films sans réponse, et films vus pas encore notés sur 10": "أفلام بلا إجابة، وأفلام شاهدتها دون تقييم"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} مُجاب",

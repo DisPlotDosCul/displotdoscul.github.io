@@ -1005,7 +1005,12 @@
   "Dans ma liste à voir": "在我的清单里",
   ": ajouté à ma liste à voir": "：已加入我的清单",
   ": retiré de ma liste à voir": "：已从我的清单移除",
-  "Grand texte": "大字"
+  "Grand texte": "大字",
+  "Pas encore vus": "还没看过",
+  "À noter": "待打分",
+  "Déjà vus": "已看过",
+  "Films marqués « pas vu » ou « oublié »": "标为“没看过”或“忘了”的电影",
+  "Films sans réponse, et films vus pas encore notés sur 10": "未回答的电影，以及看过还没打分的电影"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} 已回答",

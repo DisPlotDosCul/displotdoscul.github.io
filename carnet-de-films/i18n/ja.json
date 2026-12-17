@@ -1005,7 +1005,12 @@
   "Dans ma liste à voir": "マイリストにある",
   ": ajouté à ma liste à voir": "：マイリストに追加しました",
   ": retiré de ma liste à voir": "：マイリストから外しました",
-  "Grand texte": "大きな文字"
+  "Grand texte": "大きな文字",
+  "Pas encore vus": "まだ観ていない",
+  "À noter": "評価する",
+  "Déjà vus": "観た",
+  "Films marqués « pas vu » ou « oublié »": "「観ていない」「忘れた」の映画",
+  "Films sans réponse, et films vus pas encore notés sur 10": "未回答の映画と、観たけれど未評価の映画"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} 回答済み",

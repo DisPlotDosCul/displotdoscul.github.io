@@ -149,6 +149,7 @@ body.autre .fwrap{display:none;}
 .minis{display:grid;grid-template-columns:repeat(var(--mc,4),minmax(0,1fr));gap:6px;}
 @media (min-width:640px){.minis{grid-template-columns:repeat(var(--mcd,8),minmax(0,1fr));}}
 .mini{position:relative;display:grid;justify-items:center;gap:4px;min-width:0;padding:7px 3px 6px;font:600 12.5px/1.1 var(--font);color:var(--fi);background:var(--paper);border:1.5px solid var(--fc);border-radius:14px;cursor:pointer;}
+.mini[hidden]{display:none!important;}
 .mini .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--fic,var(--fi));background:var(--fg,var(--fb));}
 .mini .ic svg{width:22px;height:22px;}
 .mini .ml{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -2125,11 +2126,11 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       <button type="button" class="view" id="view" aria-pressed="false" title="Tous les films à la suite, du plus au moins susceptible de te plaire" hidden>Tout classé</button>
       <div class="fwrap"><button type="button" class="chip fbtn" id="fBtn" aria-expanded="false" aria-controls="filters" aria-haspopup="true">Filtres ▾</button>
     <div class="chips fmenu" id="filters" role="group" aria-label="Filtrer" hidden>
-      <button class="chip" data-f="all" data-tx="filtre.all" aria-pressed="true" title="Tous les films">Tous</button>
-      <button class="chip" data-f="todo" data-tx="filtre.todo" aria-pressed="false" title="Films sans réponse" aria-label="Films sans réponse">Sans réponse</button>
-      <button class="chip" data-f="rate" data-tx="filtre.rate" aria-pressed="false" title="Films vus, pas encore notés sur 10" aria-label="Films vus, pas encore notés sur 10">Vus, pas notés</button>
-      <button class="chip" data-f="seen" data-tx="filtre.seen" aria-pressed="false" title="Films déjà vus">Vus</button>
-      <button class="chip" data-f="no" data-tx="filtre.no" aria-pressed="false">À voir</button>
+      <!-- 17 décembre (idée 113) : quatre filtres seulement. « À noter » réunit les films sans réponse et les films vus pas encore notés. -->
+      <button class="chip" data-f="all" data-tx="filtre.all" aria-pressed="true" title="Tous les films">Tous les films</button>
+      <button class="chip" data-f="no" data-tx="filtre.no" aria-pressed="false" title="Films marqués « pas vu » ou « oublié »">Pas encore vus</button>
+      <button class="chip" data-f="todo" data-tx="filtre.todo" aria-pressed="false" title="Films sans réponse, et films vus pas encore notés sur 10" aria-label="Films sans réponse, et films vus pas encore notés sur 10">À noter</button>
+      <button class="chip" data-f="seen" data-tx="filtre.seen" aria-pressed="false" title="Films déjà vus">Déjà vus</button>
     </div></div>
       <button type="button" class="dice" id="dice" aria-label="Un film au hasard" title="Un film au hasard" aria-haspopup="dialog"><span class="dico">🎲</span><span class="dlb" aria-hidden="true">Hasard</span></button><button type="button" class="dice podb" id="podB" aria-label="Les films qu'on me recommande le plus" title="Les films qu'on me recommande le plus" aria-haspopup="dialog"><span class="dico">⭐</span><span class="dlb" aria-hidden="true">Podium</span></button>
     </div>
@@ -4952,7 +4953,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
 
   function matchSt(f){
     var a = answers[f.id] || {};
-    if (filter === "todo" && a.etat) return false;
+    if (filter === "todo" && a.etat && !(seenish(a) && !a.note10)) return false;
     if (filter === "rate" && !(seenish(a) && !a.note10)) return false;
     if (filter === "seen" && !isSeen(a.etat)) return false;
     if (filter === "no" && a.etat !== "pas_vu" && a.etat !== "oublie") return false;
@@ -6154,7 +6155,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (st && st.cc && st.guard) { navGuard(); return; }
     if (!st || !st.cc) return;
     NAV.busy = true; NAV.i = st.i || 0; NAV.max = Math.max(NAV.max, st.max || 0, NAV.i); NAV.q = false;
-    SHOW = st.show || null; filter = st.f || "all"; TAB = st.tab || "";
+    SHOW = st.show || null; filter = (st.f === "rate" ? "todo" : st.f) || "all"; TAB = st.tab || "";
     if (SHOW && SHOW.k === "sec" && SHOW.sp != null) SUBP[SHOW.id] = SHOW.sp;
     $("q").value = st.q || ""; $("qx").hidden = !st.q; query = norm(String(st.q || "").trim()); ADDQ = null;
     document.documentElement.classList.toggle("qon", !!query);
@@ -6234,13 +6235,15 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var nMv = MOUVS.filter(function(g){ return (g.sous || []).some(function(x){ return MV_COUNT[x.id]; }); }).length;
     // Les catégories, toujours en petites cases : toucher une case ouvre ses sous-catégories juste dessous, la retoucher les referme.
     var key = f ? (f.mouvements ? "mouvements" : f.envies ? "envies" : f.id) : "", body = "", allB = "";
-    var nf = fams.length, mc = nf % 3 === 0 && nf % 4 !== 0 ? 3 : nf % 5 === 0 && nf % 4 !== 0 ? 5 : Math.min(4, nf);
+    // 17 décembre (idée 104) : la case « Mon carnet » est cachée (le bouton 📒 Mon carnet du haut l'ouvre déjà) ; elle reste là, invisible, pour lui.
+    var hideC = function(x){ return x.id === "carnet" && isMine() && !!$("ccCarnet"); };
+    var nf = fams.filter(function(x){ return !hideC(x); }).length || 1, mc = nf % 3 === 0 && nf % 4 !== 0 ? 3 : nf % 5 === 0 && nf % 4 !== 0 ? 5 : Math.min(4, nf);
     // Accueil (rien d'ouvert) : de grands carrés avec une phrase d'accroche ; une catégorie ouverte : les petites cases, pour garder ses listes à portée.
     var big = !f;
     var minis = '<div class="minis' + (big ? " cats" : "") + '" role="group" aria-label="Catégories" style="--mc:' + mc + ';--mcd:' + Math.min(nf, 10) + '">' + fams.map(function(x){
       var k = x.mouvements ? "mouvements" : x.envies ? "envies" : x.id, on = !!f && x.id === f.id;
       var act = !!SHOW && ((x.mouvements && SHOW.k === "mv") || (x.envies && SHOW.k === "env"));
-      return '<button type="button" class="mini" data-tile="' + esc(x.id) + '" aria-pressed="' + on + '" aria-expanded="' + on + '" style="' + famStyle(x) + '"' +
+      return '<button type="button" class="mini" data-tile="' + esc(x.id) + '"' + (hideC(x) ? " hidden" : "") + ' aria-pressed="' + on + '" aria-expanded="' + on + '" style="' + famStyle(x) + '"' +
         ' aria-label="' + esc(fLabel(x)) + (act ? " (filtre actif)" : "") + '">' +
         (big ? '<span class="sq"><span class="ic">' + famIcon(k) + '</span><span class="ml">' + esc(MINI_L[k] || String(x.label).split(" ")[0]) + '</span></span>' +
           (catDesc(k) ? '<span class="md">' + esc(catDesc(k)) + '</span>' : "")
@@ -10320,7 +10323,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     $("rs-h").textContent = f.t;
     rsMeta();
     $("rsP").textContent = f.p || DESC[id] || f.r || "";
-    $("rsOuv").innerHTML = ouvBtn(id, f.t);
+    // 17 décembre (idée 111) : « Images du film » aussi dans cette fiche (ce soir, hasard, podium), comme dans la liste.
+    $("rsOuv").innerHTML = '<button type="button" class="fimg-b" data-rsimg="' + esc(id) + '" aria-expanded="false" aria-label="Images du film ' + esc(f.t) + '">🎞 Images du film</button>' + ouvBtn(id, f.t);
     $("rsDetails").open = true;
     $("rsAv").innerHTML = avBlock(f);
     $("rsThemes").textContent = Array.isArray(f.th) ? f.th.filter(Boolean).join(" · ") : "";
@@ -10563,6 +10567,13 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var m = t.closest("[data-podf]"); if (m) { $("podSheet").hidden = true; pickRandom({ ids:[m.dataset.podf], label:"podium" }); $("rsK").textContent = POD_NOIR ? "🌑 Du côté obscur" : "⭐ Sur ton podium"; $("rsAgain").hidden = true; }
   });
   document.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && $("podSheet") && !$("podSheet").hidden) $("podSheet").hidden = true; });
+  $("rsOuv").addEventListener("click", function(ev){
+    var t = ev.target.closest && ev.target.closest("[data-rsimg]"); if (!t) return;
+    var id = t.dataset.rsimg, box = $("rsOuv").querySelector(".fimg"), open = !box;
+    t.setAttribute("aria-expanded", open ? "true" : "false"); t.textContent = "🎞 " + (open ? "Masquer les images" : "Images du film");
+    if (!open) { box.remove(); return; }
+    t.insertAdjacentHTML("afterend", imgBoxHtml(id)); fillImgs(id, false);
+  });
   $("rsAgain").addEventListener("click", function(){ pickRandom("again"); });
   $("rsClose").addEventListener("click", function(){ $("rsheet").hidden = true; $("dice").focus({ preventScroll:true }); });
   $("rsGo").addEventListener("click", function(){

@@ -1005,7 +1005,12 @@
   "Dans ma liste à voir": "En mi lista",
   ": ajouté à ma liste à voir": ": añadida a mi lista",
   ": retiré de ma liste à voir": ": quitada de mi lista",
-  "Grand texte": "Texto grande"
+  "Grand texte": "Texto grande",
+  "Pas encore vus": "Aún no vistas",
+  "À noter": "Por puntuar",
+  "Déjà vus": "Ya vistas",
+  "Films marqués « pas vu » ou « oublié »": "Películas marcadas «no vista» u «olvidada»",
+  "Films sans réponse, et films vus pas encore notés sur 10": "Películas sin respuesta y películas vistas aún sin nota"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} respondidas",
