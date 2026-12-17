@@ -1,4 +1,4 @@
-name: Ciné-club — dictée sur ordinateur : messages clairs, autorisation, micro muet (5 décembre)
+name: "Ciné-club — dictée sur ordinateur : messages clairs, autorisation, micro muet (5 décembre)"
 on:
   pull_request:
     paths:

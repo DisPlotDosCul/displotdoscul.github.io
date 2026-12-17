@@ -214,7 +214,7 @@ def run():
         props = page.evaluate("() => Object.values(__fixture.propositions || {}).map(p => ({ t: p.titre, uid: p.uid, y: p.annee }))")
         assert {"t": NEW_TITLE, "uid": "test-membre", "y": "2012"} in props, props
         assert not page.evaluate("id => (__fixture.ajouts || {})[id]", NEW_ID)
-        assert "proposé à Licia, ta note l'attend" in toast(page) and "0 film" not in toast(page), toast(page)
+        assert "proposé à l’administratrice, ta note l'attend" in toast(page) and "0 film" not in toast(page), toast(page)
         page.evaluate("CC.openLot()")
         page.locator("#lotPanel details.lot-pend").wait_for(state="attached")
         assert "1 en attente d'ajout" in page.locator("#lotPanel .lot-pend summary").inner_text()
