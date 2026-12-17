@@ -88,7 +88,7 @@ def run():
         page.locator("[data-cgrp='discuter']").click()
         page.locator("[data-ctab='chat']").wait_for(state="visible")
         tabs = page.evaluate("() => [...document.querySelectorAll('#msheetBody .ctabs [data-ctab]')].map(b => b.textContent)")
-        assert tabs == ["💬 Chat", "✉️ Messages", "🗨️ Commentés"], tabs
+        assert tabs == ["💬 Chat public", "✉️ Messages privés", "🗨️ Commentés"], tabs
         page.locator("[data-ctab='chat']").click()
         page.locator("#chatPanel").wait_for(state="visible")
         page.wait_for_function("() => document.querySelector('#msheet').hidden")
@@ -200,7 +200,7 @@ def run():
         assert page.locator("[data-cgrp='discuter'] .cgb").inner_text() == "1"
         page.locator("[data-cgrp='discuter']").click()
         page.locator("[data-ctab='chat']").wait_for(state="visible")
-        assert "💬 Chat · 1" == page.locator("[data-ctab='chat']").inner_text()
+        assert "💬 Chat public · 1" == page.locator("[data-ctab='chat']").inner_text()
         page.locator("[data-ctab='chat']").click()
         page.locator("#chatPanel").wait_for(state="visible")
         assert "·" not in page.locator("#ccMbr").inner_text() and "Tu as vu le nouveau Lanthimos ?" in texts(page)
