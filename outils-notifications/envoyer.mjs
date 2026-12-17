@@ -29,6 +29,20 @@ console.log(abos.size + " compte(s) inscrit(s).");
 for (const doc of abos.docs) {
   const uid = doc.id, a = doc.data() || {}, apps = a.appareils || {};
   numero++;
+  // 17 décembre : « M'envoyer une notification de test » (menu Aa) : une notification sur chaque appareil de ce compte.
+  if (a.test && (!a.testFait || a.test > a.testFait) && Object.keys(apps).length) {
+    const morts = {};
+    for (const [id, ap] of Object.entries(apps)) {
+      try {
+        await webpush.sendNotification({ endpoint: ap.endpoint, keys: { p256dh: ap.p256dh, auth: ap.auth } }, JSON.stringify({ title: "🎬 Test réussi !", body: "Les notifications du Ciné-club arrivent bien sur cet appareil.", url: SITE, tag: "test" }), { TTL: 3600 });
+        console.log("Abonné " + numero + " : test envoyé à un appareil (" + (ap.nom || "?") + ").");
+      } catch (e) {
+        console.log("Abonné " + numero + " : test refusé par un appareil (" + (ap.nom || "?") + ", code " + (e && e.statusCode) + ").");
+        if (e && (e.statusCode === 404 || e.statusCode === 410)) morts["appareils." + id] = admin.firestore.FieldValue.delete();
+      }
+    }
+    await doc.ref.update(Object.assign({ testFait: a.test }, morts));
+  }
   if (!Object.keys(apps).length || (profils[uid] || {}).bulle) { console.log("Abonné " + numero + " : " + (Object.keys(apps).length ? "dans sa bulle" : "aucun appareil") + ", ignoré."); continue; }
   // « vu » : la date du dernier élément déjà annoncé. À la première inscription, on ne rappelle pas le passé.
   const vu = a.vu || new Date(Math.max(premiere, Date.parse(a.inscrit || 0) || premiere)).toISOString();
@@ -73,8 +87,8 @@ for (const doc of abos.docs) {
       console.log("Abonné " + numero + " : envoyée à un appareil (" + (ap.nom || "?") + ").");
     } catch (e) {
       // Appareil désinscrit ou appli désinstallée : on l'oublie.
-      if (e && (e.statusCode === 404 || e.statusCode === 410)) morts["appareils." + id] = admin.firestore.FieldValue.delete();
-      else console.log("Échec d'envoi (" + (e && e.statusCode) + ")");
+      if (e && (e.statusCode === 404 || e.statusCode === 410)) { morts["appareils." + id] = admin.firestore.FieldValue.delete(); console.log("Abonné " + numero + " : appareil désinscrit (" + (ap.nom || "?") + ", code " + e.statusCode + "), oublié."); }
+      else console.log("Abonné " + numero + " : échec d'envoi (" + (ap.nom || "?") + ", code " + (e && e.statusCode) + ").");
     }
   }
   await doc.ref.update(Object.assign({ vu: last }, morts));
