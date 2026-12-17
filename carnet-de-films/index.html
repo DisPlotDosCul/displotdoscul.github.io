@@ -5193,6 +5193,18 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     var q = String(f.t || "").replace(/\s*\((série|série, \d{4})\)$/, "");
     return '<div class="ouv-g"><b>Avec Stremio</b><a class="ouv-p mine" href="https://web.stremio.com/#/search?search=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">▶ Chercher « ' + esc(q) + ' » dans Stremio</a></div>';
   }
+  // Idée 101 : un lien qui ouvre directement la recherche du film sur la plateforme, quand on connaît son adresse ; sinon la page JustWatch du film.
+  var OUV_DIRECT = [
+    [/netflix/, "https://www.netflix.com/search?q="], [/amazon|prime video/, "https://www.primevideo.com/search?phrase="],
+    [/disney/, "https://www.disneyplus.com/search?q="], [/apple tv/, "https://tv.apple.com/fr/search?term="],
+    [/^youtube/, "https://www.youtube.com/results?search_query="], [/google play/, "https://play.google.com/store/search?c=movies&q="],
+    [/mubi/, "https://mubi.com/fr/search/films?query="], [/^arte/, "https://www.arte.tv/fr/search/?q="]];
+  function ouvHref(name, id, dflt){
+    var f = films[id], n = String(name || "").toLowerCase(); if (!f) return dflt;
+    var q = String(f.t || "").replace(/\s*\((série|téléfilm|série, \d{4})\)$/, "");
+    for (var i = 0; i < OUV_DIRECT.length; i++) if (OUV_DIRECT[i][0].test(n)) return OUV_DIRECT[i][1] + encodeURIComponent(q);
+    return dflt;
+  }
   function ouvInner(r, id){
     var st = id ? ouvStremio(id) : "";
     if (st && r && !r.none && !r.groups.length) return st + '<p class="fimg-n">Sur aucune autre plateforme en France pour l\'instant.</p>';
@@ -5206,7 +5218,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       l = l.filter(function(x){ return x.m; }).concat(l.filter(function(x){ return !x.m; }));
       if (g[0] !== "Location" && g[0] !== "Achat") l.forEach(function(x){ if (x.m && now.indexOf(x.p.n) < 0) now.push(x.p.n); });
       return '<div class="ouv-g"><b>' + esc(g[0]) + '</b>' + l.map(function(x){
-        return '<a class="ouv-p' + (x.m ? " mine" : "") + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + (x.p.logo ? '<img src="https://image.tmdb.org/t/p/w92' + esc(x.p.logo) + '" alt="" loading="lazy">' : "") + (x.m ? "✓ " : "") + esc(x.p.n) + '</a>'; }).join("") + '</div>'; }).join("");
+        return '<a class="ouv-p' + (x.m ? " mine" : "") + '" href="' + esc(ouvHref(x.p.n, id, href)) + '" target="_blank" rel="noopener">' + (x.p.logo ? '<img src="https://image.tmdb.org/t/p/w92' + esc(x.p.logo) + '" alt="" loading="lazy">' : "") + (x.m ? "✓ " : "") + esc(x.p.n) + '</a>'; }).join("") + '</div>'; }).join("");
     return (now.length ? '<p class="ouv-mine">✓ Tu peux le regarder sur ' + esc(now.join(", ")) + '</p>' : "") + out + st +
       '<a class="fimg-s" href="' + esc(href) + '" target="_blank" rel="noopener" title="Données JustWatch, via TMDB">En France · source : JustWatch</a>';
   }
