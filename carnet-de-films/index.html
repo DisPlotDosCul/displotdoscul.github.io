@@ -12322,9 +12322,27 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var b = $("ntfB"), n = $("ntfN"); if (!b) return;
     b.textContent = STATE === "on" ? "🔕 Ne plus recevoir de notifications ici" : "🔔 Recevoir les notifications sur cet appareil";
     b.setAttribute("aria-pressed", STATE === "on" ? "true" : "false");
+    var tb = $("ntfT"); if (tb) tb.hidden = STATE !== "on";
     if (n) { n.textContent = msg || (STATE === "on" ? "Activées : conseils reçus, messages privés, demandes d'ami et réponses à tes avis de recherche." : ""); n.className = "aa-ntf-n" + (err ? " err" : ""); n.hidden = !n.textContent; }
   }
-  function refresh(){ current().then(function(s){ STATE = s ? "on" : "off"; paint(); }); }
+  // 17 décembre : un appareil inscrit côté téléphone mais oublié côté base (le robot n'avait plus rien à qui écrire) se réinscrit tout seul.
+  function save(s){
+    var r = ref(); if (!s || !r) return Promise.resolve();
+    var j = s.toJSON(), o = { uid:CC.uid, appareils:{} };
+    o.appareils[idOf(j.endpoint)] = { endpoint:j.endpoint, p256dh:j.keys.p256dh, auth:j.keys.auth, nom:appareil(), ajout:new Date().toISOString() };
+    return r.set(o, { merge:true });
+  }
+  var HEALED = false;
+  function refresh(){ current().then(function(s){ STATE = s ? "on" : "off"; paint(); if (s && !HEALED && window.CC && CC.uid) { HEALED = true; save(s).catch(function(){ HEALED = false; }); } }); }
+  setTimeout(refresh, 4000); setTimeout(refresh, 15000);
+  function test(){
+    var r = ref(); if (!r) { paint("Connecte-toi d'abord à ton compte.", true); return; }
+    paint("Un instant…");
+    current().then(function(s){ if (!s) { STATE = "off"; paint("Active d'abord les notifications sur cet appareil.", true); return; }
+      return save(s).then(function(){ return r.set({ test:new Date().toISOString() }, { merge:true }); })
+        .then(function(){ paint("C'est demandé ! La notification de test arrive dans les 5 minutes, même appli fermée. Si rien n'arrive, vérifie que ce site a le droit d'envoyer des notifications dans les réglages du téléphone."); }); })
+      .catch(function(){ paint("La demande n'est pas partie, réessaie dans un instant.", true); });
+  }
   function turnOn(){
     if (!(window.CC && CC.me)) { paint("Connecte-toi d'abord à ton compte.", true); return; }
     if (IOS && !STANDALONE) { paint("Sur iPhone : touche Partager › « Sur l'écran d'accueil », ouvre le Ciné-club depuis son icône, puis reviens ici.", true); return; }
@@ -12350,8 +12368,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   }
   var menu = $("aamenu"), firstH = menu && menu.querySelector(".aa-h");
   if (menu && firstH) {
-    firstH.insertAdjacentHTML("beforebegin", '<p class="aa-h">Notifications</p><div class="aa-ntf"><button type="button" id="ntfB" aria-pressed="false">🔔 Recevoir les notifications sur cet appareil</button><p class="aa-ntf-n" id="ntfN" role="status" hidden></p></div>');
-    menu.addEventListener("click", function(ev){ var b = ev.target.closest && ev.target.closest("#ntfB"); if (!b) return; ev.stopPropagation(); if (STATE === "on") turnOff(); else turnOn(); });
+    firstH.insertAdjacentHTML("beforebegin", '<p class="aa-h">Notifications</p><div class="aa-ntf"><button type="button" id="ntfB" aria-pressed="false">🔔 Recevoir les notifications sur cet appareil</button><button type="button" id="ntfT" hidden>📨 M\'envoyer une notification de test</button><p class="aa-ntf-n" id="ntfN" role="status" hidden></p></div>');
+    menu.addEventListener("click", function(ev){ if (ev.target.closest && ev.target.closest("#ntfT")) { ev.stopPropagation(); test(); return; } var b = ev.target.closest && ev.target.closest("#ntfB"); if (!b) return; ev.stopPropagation(); if (STATE === "on") turnOff(); else turnOn(); });
     refresh();
   }
   // Une notification touchée ouvre le bon endroit : #com=pourmoi, #com=prives, #dm=<compte>.
