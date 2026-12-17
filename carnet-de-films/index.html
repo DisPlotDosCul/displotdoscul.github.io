@@ -5422,15 +5422,18 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   var K_PA = { "horreur":["peur", 3], "enfants-inquietants":["peur", 2], "violence":["violence", 2] };
   var DDTD = {}, SENS_KEY = "carnetSensiblesV1", SENS = { s:{}, m:false };
   try { var s0 = JSON.parse(localStorage.getItem(SENS_KEY) || "{}") || {}; SENS = { s:s0.s && typeof s0.s === "object" ? s0.s : {}, m:!!s0.m }; } catch (e) {}
-  function paOf(f){
+  // Sujets d'un film. Sans « tous », ceux de Does the Dog Die sont laissés de côté : ils disent si un
+  // sujet est là, pas comment il est montré, et ne comptent donc pas dans l'âge (docs/AGES.md).
+  function paOf(f, tous){
     if (!f) return {};
-    if (f._pa) return f._pa;
+    var cle = tous ? "_paT" : "_pa";
+    if (f[cle]) return f[cle];
     var out = {}, put = function(k, n){ n = Math.max(1, Math.min(3, +n || 0)); if (AGE_IDX[k] != null && n && (!out[k] || out[k] < n)) out[k] = n; };
     (Array.isArray(f.av) ? f.av : []).forEach(function(a){ var m = AV_PA[a]; if (m) put(m[0], m[1]); });
     (f.k || []).forEach(function(k){ var m = K_PA[k]; if (m) put(m[0], m[1]); });
-    var d = DDTD[f.id]; if (d && d.pa) Object.keys(d.pa).forEach(function(k){ put(k, d.pa[k]); });
     if (f.pa && typeof f.pa === "object") Object.keys(f.pa).forEach(function(k){ put(k, f.pa[k]); });
-    return (f._pa = out);
+    var d = DDTD[f.id]; if (tous && d && d.pa) Object.keys(d.pa).forEach(function(k){ if (!out[k]) out[k] = -1; });
+    return (f[cle] = out);
   }
   function agePas(a){ for (var i = 0; i < AGE_PAS.length; i++) if (AGE_PAS[i] > a) return AGE_PAS[i]; return 18; }
   function ageOf(f){
@@ -5443,14 +5446,14 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   }
   function ageTxt(a){ return a.c ? "dès " + a.c + " ans" : "tous âges"; }
   function ageMeta(f){ var a = ageOf(f); return a ? '<span class="ag" title="Âge conseillé par le Ciné-club">' + esc(ageTxt(a)) + '</span>' : ""; }
-  function sensHit(f){ var pa = paOf(f); return Object.keys(pa).some(function(k){ return !!SENS.s[k]; }); }
+  function sensHit(f){ var pa = paOf(f, true); return Object.keys(pa).some(function(k){ return !!SENS.s[k]; }); }
   function avBlock(f){
-    var a = ageOf(f), pa = paOf(f), ks = Object.keys(pa).sort(function(x, y){ return AGE_IDX[x] - AGE_IDX[y]; });
+    var a = ageOf(f), pa = paOf(f, true), ks = Object.keys(pa).sort(function(x, y){ return AGE_IDX[x] - AGE_IDX[y]; });
     if (!a && !ks.length) return "";
     var mien = sensHit(f), d = DDTD[f.id];
     return '<details class="fiche-av' + (mien ? " mien" : "") + '"><summary>' + (mien ? "⚠️ Contient un de tes sujets sensibles" : "Âge et contenus sensibles") + '</summary>' +
       (a ? '<p>Âge conseillé : ' + esc(ageTxt(a)) + ' · enfant sensible : dès ' + a.s + ' ans</p>' : "") +
-      (ks.length ? '<p>' + ks.map(function(k){ var g = AGE_G[AGE_IDX[k]]; return esc(g[1]) + (g[2] ? " (" + AGE_NIV[pa[k]] + ")" : ""); }).join(" · ") + '</p>' : "") +
+      (ks.length ? '<p>' + ks.map(function(k){ var g = AGE_G[AGE_IDX[k]]; return esc(g[1]) + (g[2] && pa[k] > 0 ? " (" + AGE_NIV[pa[k]] + ")" : ""); }).join(" · ") + '</p>' : "") +
       '<p class="ag-src">' + (a && a.sur ? "Estimation vérifiée" + (a.src ? " : " + esc(a.src) : "") : "Estimation provisoire, à vérifier") + '</p>' +
       (d && d.i ? '<p class="ddtd">Powered by <a href="https://www.doesthedogdie.com/media/' + encodeURIComponent(d.i) + '" target="_blank" rel="noopener">DoesTheDogDie.com</a></p>' : "") +
       '</details>';
@@ -11778,8 +11781,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     // 16 décembre : sujets sensibles de Does the Dog Die, récupérés chaque mois par .github/workflows/cineclub-ddtd.yml.
     fetch("ddtd.json", { cache:"no-cache" }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
       if (!j || !j.films) return; DDTD = j.films;
-      Object.keys(films).forEach(function(id){ if (films[id]) delete films[id]._pa; });
-      sections.forEach(function(sx){ (sx.films || []).forEach(function(f){ delete f._pa; }); });
+      Object.keys(films).forEach(function(id){ if (films[id]) delete films[id]._paT; });
+      sections.forEach(function(sx){ (sx.films || []).forEach(function(f){ delete f._paT; }); });
       if (sections.length) renderAll();
     }).catch(function(){});
     if (window.CC) CC.hooks.push(function(){ if (LASTCAT) { var anc = anchors(null); setSections(compDocs(catDocs())); restore(anc); } });

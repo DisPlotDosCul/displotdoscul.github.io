@@ -37,10 +37,14 @@ Ils s'additionnent ; pour un même sujet, l'intensité la plus forte l'emporte.
    intense, images choquantes → images effrayantes intenses, maltraitance → violences
    familiales, les autres → sujet montré. Mots-clés `horreur`, `enfants-inquietants`, `violence`.
 2. `carnet-de-films/ddtd.json` : Does the Dog Die, lu chaque mois par
-   `.github/workflows/cineclub-ddtd.yml` (`outils-ddtd/recuperer.py`). Un sujet compte quand
-   les « oui » dépassent les « non » ; l'intensité vient des votes de sévérité. La mention
-   « Powered by DoesTheDogDie.com » s'affiche sur les fiches concernées, comme l'exigent
-   leurs conditions.
+   `.github/workflows/cineclub-ddtd.yml` (`outils-ddtd/recuperer.py`), et aussitôt qu'on change
+   la traduction des sujets. Un sujet compte avec au moins 3 « oui » et deux fois plus de « oui »
+   que de « non ». **Ces sujets servent aux signalements et à « Mes sujets sensibles », pas au
+   calcul de l'âge** : Does the Dog Die dit si un sujet est là, pas comment il est montré
+   (le premier passage, le 17 décembre, donnait 16 ans au *Voyage de Chihiro*). Les votes bruts
+   sont gardés dans `outils-ddtd/brut.json` (non chargé par le site) pour recalibrer plus tard
+   avec les votes de sévérité, sans nouvelle requête. La mention « Powered by DoesTheDogDie.com »
+   s'affiche sur les fiches concernées, comme l'exigent leurs conditions.
 3. `complements.json → fiches → pa` : sujets vérifiés à la main.
 4. `complements.json → fiches → age` : `{ "c": âge conseillé, "s": enfant sensible, "src": sources }`,
    vérifié à partir des organismes spécialisés (Common Sense Media, Kijkwijzer, BBFC, FSK, Benshi) ;

@@ -118,7 +118,8 @@ def browser_checks():
             page.wait_for_function("document.querySelector('#main .film:not(.lz) .t')?.textContent === '1917'")
             row = page.locator('#main .film[data-id="1917-2019"]')
             assert "121 minutes" in row.locator(".m").inner_text()
-            assert row.locator(".fiche-av").count() == 0
+            # Plus d'avertissements maison ; il ne reste que les signalements de Does the Dog Die, sans âge.
+            assert "Âge conseillé" not in "".join(row.locator(".fiche-av").all_inner_texts())
             assert row.locator(".fiche-themes").count() == 0
             assert row.locator(".fiche-fiab").count() == 0
 
