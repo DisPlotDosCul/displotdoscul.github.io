@@ -3,12 +3,20 @@ rules_version = '2';
 // Version du 12 novembre 2026 : carnets privés (public, privé, personnalisé, bulle), amis, films ajoutés par les membres,
 // chacun modifie sa propre playlist et seulement la sienne. Pas de limite de longueur ajoutée aux textes.
 // L'administratrice est reconnue par l'empreinte SHA-256 de son adresse e-mail vérifiée : l'adresse n'est pas écrite ici.
+// 8 décembre 2026 : l'empreinte est comparée en hexadécimal. En base64, Firebase utilise la variante « base64url » (- et _ au lieu de + et /),
+// si bien que l'ancienne comparaison ne reconnaissait jamais l'administratrice.
+// Mise à jour du 3 décembre 2026 : l'administratrice peut LIRE (jamais modifier) tous les carnets et tous les commentaires
+// réservés, pour la sauvegarde complète du Ciné-club (bouton « 💾 Tout sauvegarder ») : sans cela, une panne ferait perdre les carnets privés.
+// Mise à jour du 5 décembre 2026 : le chat commun des membres (collection « chat »).
+// Mise à jour du 8 décembre 2026 : la messagerie privée (collection « prives ») et les notifications (collection « abonnements »).
+// Mise à jour du 10 décembre 2026 : les notes pour Claude, chiffrées (collection « pourclaude »).
+// Mise à jour du 15 décembre 2026 : La Clairière et Le Chapiteau (collections « musiques », « spectacles » et leurs avis).
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
     function isAdmin() {
       return signedIn() && request.auth.token.get('email_verified', false) == true
-        && hashing.sha256(request.auth.token.get('email', '').lower()).toBase64() == 'ZceI5qzxvNBqyoj9L/XQV9safr6QBBnC2uw+Ncd2c6I=';
+        && hashing.sha256(request.auth.token.get('email', '').lower()).toHexString().lower() == '65c788e6acf1bcd06aca88fd2ff5d057db1a7ebe900419c2daec3e35c77673a2';
     }
     function perso(col) { return col in ['commentaires', 'idees', 'propositions']; }
     function profil(uid) { return get(/databases/$(database)/documents/profils/$(uid)).data; }
@@ -18,6 +26,14 @@ service cloud.firestore {
       return p.get('pid', p.get('slug', ''));
     }
     function audience(v) { return v in ['tous', 'amis', 'proches', 'moi']; }
+
+    // 10 décembre 2026 : notes de l'administratrice pour Claude (« Mes idées pour le site »), chiffrées dans le navigateur
+    // avec la clé publique de la tâche du soir : tout le monde peut lire, mais seul Claude peut déchiffrer.
+    match /pourclaude/{id} {
+      allow read: if true;
+      allow create, update: if isAdmin() && request.resource.data.keys().hasOnly(['k', 'iv', 'c', 'd', 'maj', 'v']);
+      allow delete: if isAdmin();
+    }
 
     // Catalogue : lu par tous (même sans compte), écrit par l'administratrice seulement.
     match /films/{id} {
@@ -45,8 +61,10 @@ service cloud.firestore {
     // Carnets : notes (rep), liste, questionnaire (quiz), phrase de goûts (gouts), chiffres (stats) et réglages de chacun,
     // un document par partie : « compte__partie ». Lu par son propriétaire, par tout membre si « vis » vaut « tous »,
     // sinon seulement par les comptes de « lect » (ses amis ou ses proches). Écrit par son seul propriétaire.
+    // Sauvegarde : l'administratrice les lit tous (lecture seule, elle ne peut rien y écrire ni y supprimer).
     match /carnets/{id} {
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || resource.data.vis == 'tous' || request.auth.uid in resource.data.get('lect', []));
+      allow read: if isAdmin();
       allow create, update: if signedIn() && request.resource.data.uid == request.auth.uid
         && request.resource.data.part in ['rep', 'liste', 'quiz', 'gouts', 'stats', 'reglages']
         && id == request.auth.uid + '__' + request.resource.data.part
@@ -55,9 +73,11 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.uid == request.auth.uid;
     }
 
-    // Commentaires réservés à des amis ou des proches : lus par leur auteur et les comptes de « lect ».
+    // Commentaires réservés à des amis ou des proches : lus par leur auteur et les comptes de « lect »,
+    // et par l'administratrice pour la sauvegarde (lecture seule).
     match /commentairesPrives/{id} {
       allow read: if signedIn() && (resource.data.uid == request.auth.uid || request.auth.uid in resource.data.get('lect', []));
+      allow read: if isAdmin();
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid && audience(request.resource.data.vis) && request.resource.data.lect is list;
       allow update: if signedIn() && resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid
         && audience(request.resource.data.vis) && request.resource.data.lect is list;
@@ -83,6 +103,13 @@ service cloud.firestore {
       allow update: if signedIn() && resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid;
       allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
       allow write: if isAdmin();
+    }
+
+    // Boîte à idées : lecture ouverte à tous, sans compte, pour qu'une vérification automatisée
+    // (ou un ami non connecté) puisse voir les nouvelles idées. L'écriture reste réservée aux
+    // membres connectés (règle « perso » ci-dessous) : aucun changement côté sécurité pour écrire.
+    match /idees/{id} {
+      allow read: if true;
     }
 
     // Commentaires publics, idées, propositions : créés avec le bon identifiant d'auteur,
@@ -117,6 +144,92 @@ service cloud.firestore {
       allow delete: if signedIn() && (resource.data.from == request.auth.uid || isAdmin());
     }
 
+    // Chat : une conversation commune à tous les membres, un message de 1000 caractères au plus, avec en option un film cité.
+    // Lu par les membres connectés ; écrit au nom de son auteur seulement, et pas depuis la bulle (comme le fil) ;
+    // jamais modifié ; retiré par son auteur ou par l'administratrice. Signalements et masquage : comme pour les commentaires.
+    match /chat/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'texte', 'ajout', 'film', 'titre', 'annee'])
+        && request.resource.data.texte is string && request.resource.data.texte.size() > 0 && request.resource.data.texte.size() <= 1000
+        && request.resource.data.ajout is string
+        && request.resource.data.get('film', '') is string && request.resource.data.get('film', '').size() <= 120
+        && request.resource.data.get('titre', '') is string && request.resource.data.get('titre', '').size() <= 200
+        && request.resource.data.get('annee', '') is string && request.resource.data.get('annee', '').size() <= 12
+        && profil(request.auth.uid).get('bulle', false) != true;
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+
+    // Messagerie privée (8 décembre 2026) : une conversation à deux. Lue seulement par l'expéditeur et le destinataire
+    // (l'administratrice ne la lit pas ; un message signalé lui parvient par le signalement). 1000 caractères au plus,
+    // jamais vers quelqu'un qui reste dans sa bulle ou qui a bloqué l'expéditeur, ni depuis sa propre bulle.
+    // Le destinataire peut seulement le marquer « lu » ; l'expéditeur peut le retirer.
+    match /prives/{id} {
+      allow read: if signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.from == request.auth.uid
+        && request.resource.data.keys().hasOnly(['from', 'to', 'texte', 'ajout', 'lu', 'film', 'titre', 'annee'])
+        && request.resource.data.to is string && request.resource.data.to != request.auth.uid
+        && request.resource.data.texte is string && request.resource.data.texte.size() > 0 && request.resource.data.texte.size() <= 1000
+        && request.resource.data.lu == false
+        && request.resource.data.get('film', '') is string && request.resource.data.get('film', '').size() <= 120
+        && request.resource.data.get('titre', '') is string && request.resource.data.get('titre', '').size() <= 200
+        && request.resource.data.get('annee', '') is string && request.resource.data.get('annee', '').size() <= 12
+        && profil(request.auth.uid).get('bulle', false) != true
+        && profil(request.resource.data.to).get('bulle', false) != true
+        && !(request.auth.uid in profil(request.resource.data.to).get('bloques', []));
+      allow update: if signedIn() && resource.data.to == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lu']);
+      allow delete: if signedIn() && resource.data.from == request.auth.uid;
+    }
+
+    // Notifications (8 décembre 2026) : les appareils inscrits d'un compte, lus et écrits par ce compte seulement.
+    // Le robot GitHub qui envoie les notifications passe par une clé de service (hors de ces règles).
+    match /abonnements/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // 15 décembre 2026 : La Clairière (musiques) et Le Chapiteau (spectacles), conseils entre amis.
+    // « vis » : tous (les membres), amis ou qqn (seulement les comptes de « lect »), moi (gardé pour soi).
+    // Écrit et supprimé par son auteur ; un conseil ne se modifie pas. L'administratrice peut supprimer.
+    function clubLu(d) { return d.uid == request.auth.uid || d.vis == 'tous' || request.auth.uid in d.lect; }
+    function texte(v, n) { return v is string && v.size() <= n; }
+    function clubConseil(d) {
+      return d.keys().hasOnly(['uid', 'vis', 'lect', 'mot', 'ajout', 'titre', 'par', 'img', 'lien', 'ref', 'genre', 'lieu', 'ville', 'debut', 'fin', 'prix'])
+        && d.uid == request.auth.uid && d.vis in ['tous', 'amis', 'qqn', 'moi'] && d.lect is list && d.lect.size() <= 200
+        && (d.vis in ['amis', 'qqn'] || d.lect.size() == 0)
+        && texte(d.titre, 200) && d.titre.size() > 0 && texte(d.mot, 500) && texte(d.ajout, 40)
+        && texte(d.par, 200) && texte(d.img, 600) && texte(d.lien, 600) && texte(d.ref, 200) && texte(d.genre, 200)
+        && texte(d.lieu, 200) && texte(d.ville, 200) && texte(d.debut, 200) && texte(d.fin, 200) && texte(d.prix, 200)
+        && (d.vis == 'moi' || profil(request.auth.uid).get('bulle', false) != true);
+    }
+    // Avis sur un conseil : un par personne et par conseil (« conseil__compte »), visible par les mêmes personnes que le conseil.
+    function clubAvis(id, d, c) {
+      return d.keys().hasOnly(['uid', 'reco', 'vis', 'lect', 'v', 'e', 'mot', 'ajout'])
+        && d.uid == request.auth.uid && id == d.reco + '__' + request.auth.uid && clubLu(c) && d.vis == c.vis
+        && d.lect == (c.vis == 'tous' ? [] : c.lect.concat([c.uid]))
+        && texte(d.v, 10) && d.e is bool && texte(d.mot, 500) && texte(d.ajout, 40);
+    }
+    match /musiques/{id} {
+      allow read: if signedIn() && clubLu(resource.data);
+      allow create: if signedIn() && clubConseil(request.resource.data);
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+    match /spectacles/{id} {
+      allow read: if signedIn() && clubLu(resource.data);
+      allow create: if signedIn() && clubConseil(request.resource.data);
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+    match /avisMusiques/{id} {
+      allow read: if signedIn() && clubLu(resource.data);
+      allow create, update: if signedIn() && clubAvis(id, request.resource.data, get(/databases/$(database)/documents/musiques/$(request.resource.data.reco)).data);
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+    match /avisSpectacles/{id} {
+      allow read: if signedIn() && clubLu(resource.data);
+      allow create, update: if signedIn() && clubAvis(id, request.resource.data, get(/databases/$(database)/documents/spectacles/$(request.resource.data.reco)).data);
+      allow delete: if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+    }
+
     // Signalements : créés par un membre connecté, lus et traités par l'administratrice seulement.
     match /signalements/{id} {
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
@@ -127,6 +240,11 @@ service cloud.firestore {
     match /masques/{id} {
       allow read: if signedIn();
       allow write: if isAdmin();
+    }
+
+    // Cap Logement (17 décembre 2026) : les données d'un compte, lues et écrites par ce compte seulement.
+    match /caplog/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
     }
   }
 }

@@ -50,6 +50,8 @@ def run():
         assert page.locator("#xpBody .xp-card").get_attribute("data-film") == second
         page.locator('#xpBody [data-xp="skip"]').click()
         for v in ["7", "2", "vu", "9", "5", "pv", "9", "2", "7"]:  # Adoré 9, Bien 7, Bof 5, Pas aimé 2 (15 novembre)
+            if page.locator("#xpBody .xp-ask").count():                  # la question de la Boussole, toutes les six réponses
+                page.locator("#xpBody [data-xpqskip]").click()
             page.locator(f'#xpBody [data-xp="{v}"]').first.click()
         # Toutes les dix réponses : la récompense, avec l'affinité.
         page.locator("#xpBody .xp-reward").wait_for()
@@ -64,6 +66,7 @@ def run():
         assert "d'affinité" in txt and "adorés tous les deux" in txt, txt[:300]
 
         # Soirée ciné : des films qu'aucun des deux n'a vus, avec une estimation pour chacun.
+        page.locator('[data-cgrp="activites"]').click()
         page.locator('[data-ctab="soiree"]').click()
         page.locator("[data-soi]").first.click()
         films = page.locator("#msheetBody .soi-f")
@@ -74,7 +77,7 @@ def run():
         assert "Toi" in films.first.inner_text() and "Camille (test)" in films.first.inner_text()
 
         # Invitation : un lien qui emporte une partie de mes notes.
-        page.locator('[data-ctab="membres"]').click()
+        page.locator('.cgrp[data-cgrp="membres"]').click()
         page.locator("[data-invite]").click()
         page.wait_for_function("window.__shared && __shared.includes('#compare=')")
         link = page.evaluate("__shared").split("\n")[-1]

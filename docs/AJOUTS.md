@@ -374,3 +374,69 @@ du catalogue qui racontent une vie vraie y sont ; 15 ajoutés, vérifiés sur TM
 Ed Wood, I'm Not There, Control, Séraphine, Mr. Turner, Grizzly Man, Amy, Sugar Man, Truman Capote, Barbara (Amalric),
 Gainsbourg (Vie héroïque), Stories We Tell, Man on the Moon. Ceux qui se passent dans le passé sont aussi rangés dans
 « Films historiques ».
+
+## 1er décembre 2026 : thème « Le sourire non-Duchenne »
+
+Idée de Licia : le sourire non-Duchenne (du nom du neurologue Guillaume Duchenne de Boulogne), où la bouche sourit
+mais pas les yeux, joué par un personnage principal ou important. Nouveau thème `s58-sourire-non-duchenne`
+(famille Thèmes), 45 films en quatre sous-catégories : Manipulateurs et tueurs au sourire aimable (17), Sourires
+forcés, esprits qui craquent (11), Communautés trop accueillantes (9), Doubles, poupées et créatures (8).
+42 films étaient déjà au catalogue (dont Vivarium, signalé par Licia) ; 3 ajoutés, cinéastes et durées vérifiés
+en ligne le 1er décembre 2026 (American Film Institute, Danish Film Institute, LaCinetek) :
+
+| Film | Année | Cinéaste | Durée |
+|---|---|---|---|
+| Les Femmes de Stepford | 1975 | Bryan Forbes | 115 min |
+| Full Metal Jacket | 1987 | Stanley Kubrick | 116 min |
+| Speak No Evil | 2022 | Christian Tafdrup | 97 min |
+
+Nightcrawler n'est pas ajouté : il est déjà au catalogue sous son titre français, Night Call (`night-call-2014`).
+
+Rangés aussi ailleurs : Night Call dans « Malaise et folie › Tueurs et regards froids » ; Full Metal Jacket dans
+« Films historiques › Décolonisation, droits civiques et Vietnam » ; Les Femmes de Stepford dans « Théories du
+complot › Sociétés secrètes et sectes » ; Speak No Evil dans « Malaise et folie › Familles et maisons closes » et
+« Sous la menace › Malaise et rire nerveux ».
+
+## 5 décembre 2026 : frères Coen, John Hughes, « Le quatrième mur », « Pour enfants, mais traumatisants »
+
+Idées de la liste de Licia du 5 décembre, ajoutées dans `complements.json`. Les deux listes de cinéastes sont cachées
+(`cache: true`) : leurs films se trouvent dans « Par réalisateurs ». Les deux autres sont de nouveaux thèmes (famille « Thèmes »).
+
+
+| Liste | Films | Sous-catégories |
+|---|---|---|
+| `s59-freres-coen` Joel et Ethan Coen (cachée) | 10 (dont Sang pour sang, Miller's Crossing, O'Brother, Inside Llewyn Davis) | — |
+| `s60-john-hughes` John Hughes (cachée) | 7 (dont The Breakfast Club, La Folle Journée de Ferris Bueller) | — |
+| `s61-quatrieme-mur` Le quatrième mur (thème) | 16 | Il te regarde dans les yeux (9), Le film sait qu'il est un film (4), Tu es complice (3) |
+| `s62-enfants-traumatisants` Pour enfants, mais traumatisants (thème) | 17 | Seul face à des adultes dangereux (4), Une mort qu'on n'oublie pas (4), Des mondes qui basculent (6), Mignon… puis sanglant (3) |
+
+- 58 synopsis écrits pour des films qui n'en avaient pas (Pearl, American Psycho…) : la note d'une liste ne remplace plus le synopsis.
+- « Par réalisateurs » affiche une ligne sur la manière de chaque cinéaste (clé `realisateurs`, 193 cinéastes).
+- Le Feu follet passe de la Nouvelle Vague à la Modernité européenne (mécanisme `corrections`).
+- Un film des compléments déjà présent dans la base sous un autre identifiant prend l'identifiant de la base (pas de doublon).
+
+Vérifié par `tests/cineclub_catalogue.py`.
+
+## 8 décembre 2026 : quatre thèmes, musique acoustique, K-drama et Korean Boys Love, séries
+
+Notes de Licia du 8 décembre (partie rapide), dans `complements.json`. Les films ajoutés ont été vérifiés sur TMDB
+(identifiant, année, durée, pays, cinéaste, affiche) ; la clé `tmdb` des compléments donne le bon film ou la bonne série
+pour les images et « Où le voir ».
+
+| Liste | Films | Ajoutés |
+|---|---|---|
+| `s63-second-degre` Humour au second degré | 24 | Y a-t-il un pilote dans l'avion ?, La Cité de la peur, La Classe américaine, Kung Fury, The Rocky Horror Picture Show, Priscilla folle du désert, The Room |
+| `s64-desert` Dans le désert | 20 | Gerry, El Topo, Fata Morgana, Bagdad Café |
+| `s65-policier` Policiers et enquêtes | 35 | aucun (films du catalogue) |
+| `s66-surnaturel` Surnaturel | 38 | aucun (films du catalogue) |
+| Musique de film › Musique acoustique | 11 | — |
+
+- Courants : « K-drama » et « Korean Boys Love (KBL) » rejoignent « Cinéma d'Asie » (clé `mouvements_ajouts`).
+  K-drama : My Mister, Reply 1988, Signal, Kingdom, Squid Game, Move to Heaven, Crash Landing on You, Nevertheless.
+  KBL : Semantic Error, Unintentional Love Story, Light on Me, The 8th Sense. Ils sont aussi dans « Cinéma coréen ».
+- Séries : Blade Runner 2099 (2026), La Quatrième Dimension (1959, noir et blanc) et La Cinquième Dimension (1985, couleur).
+- Clé `ajouts_masques` : trois ajouts des membres ne s'affichent plus : `the-eight-sense-2023` (doublon de
+  `film-2023`), `la-quatrieme-dimension-sans-annee` (reconnu comme un court métrage de 1936) et
+  `the-twilight-zone-sans-annee` (reconnu comme un épisode spécial de Noël). Ils restent dans la base Firebase.
+
+Vérifié par `tests/cineclub_fiches.py` et `tests/cineclub_notes_8_decembre.py`.

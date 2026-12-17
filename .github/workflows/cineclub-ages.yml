@@ -1,0 +1,32 @@
+name: Ciné-club — âges et sujets sensibles
+
+on:
+  pull_request:
+    paths:
+      - carnet-de-films/**
+      - donnees/catalogue-films.csv
+      - tests/cineclub_*.py
+      - outils-ddtd/**
+      - .github/workflows/cineclub-ages.yml
+
+permissions:
+  contents: read
+
+jobs:
+  ages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Préparer le navigateur de test
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Vérifier les âges et les sujets sensibles
+        run: python tests/cineclub_ages.py

@@ -79,6 +79,7 @@ def run():
 
         # Un carnet privé : cadenas et chiffres partagés, pas de notes, pas d'ouverture du carnet.
         page.locator("#ccMbr").click()
+        page.locator('#msheet .cgrp[data-cgrp="membres"]').click()
         row = page.locator('#msheet [data-msel="test-prive"]')
         row.wait_for()
         assert "42 vus" in row.inner_text(), row.inner_text()
@@ -102,7 +103,7 @@ def run():
         # Une demande reçue arrive en haut de « Pour moi » ; accepter l'ajoute et prévient l'autre.
         page.evaluate("__fixturePut('messages', 'dem1', { from:'test-prive', to:'test-membre', type:'ami-dem', mot:'', ajout:new Date().toISOString() })")
         page.locator("#ccMbr").click()
-        page.locator('#msheet [data-ctab="pourmoi"]').click()
+        page.locator('#msheet [data-cgrp="accueil"]').click()
         page.locator("#msheet .cthread").get_by_text("te demande en ami").wait_for()
         page.locator('#msheet [data-amiok="test-prive"]').first.click()
         page.wait_for_function("(__fixture.profils['test-membre'].amis || []).includes('test-prive') && Object.values(__fixture.messages).some(m => m.type === 'ami-ok' && m.from === 'test-membre' && m.to === 'test-prive') && __fixture.messages.dem1.lu === true")

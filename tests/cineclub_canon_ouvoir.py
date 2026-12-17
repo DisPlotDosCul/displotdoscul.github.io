@@ -44,7 +44,7 @@ def run():
         page.locator('.tab[data-v="auteurs"]').click()
         assert page.locator(".group h3", has_text="David Lynch").count() == 1
         # La fiche s'ouvre dans le Ciné-club.
-        page.goto("https://cineclub.test/carnet-de-films/#film=mulholland-drive-2001", wait_until="networkidle")
+        page.goto("https://cineclub.test/carnet-de-films/#film=mulholland-drive-2001&from=canon", wait_until="networkidle")
         page.wait_for_function("window.CC && CC.filmInfo && CC.filmInfo('mulholland-drive-2001')")
         page.locator("#rsheet").wait_for(state="visible")
         assert page.locator("#rs-h").inner_text() == "Mulholland Drive"

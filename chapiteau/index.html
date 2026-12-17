@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Chapiteau · spectacles entre amis</title>
+<meta name="description" content="Les spectacles à l'affiche en ce moment, et ceux que tes amis te conseillent.">
+<meta name="theme-color" content="#c8102e"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Work+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../clubs/club.css">
+<style>
+:root{color-scheme:light;--fond:#ffd24a;--encre:#2b0a12;--carte:#fffaf0;--surcarte:#2b0a12;--creux:#ffe9a8;--trait:#d9b98a;--champ:#fff;--vif:#c8102e;--survif:#fff;--fort:#b00d28;
+--barre:#2b0a12;--surbarre:#fff3d9;--feuille:#fffaf0;--surfeuille:#2b0a12;--coin:8px;--rond:10px;--gras:400;--titre:Chango,"Cooper Black",serif;--texte:"Work Sans","Segoe UI",sans-serif}
+h2{font-size:25px}
+#scene .haut{color:#fff}
+#scene .haut a{background:#2b0a12cc;padding:8px 12px;border-radius:8px}
+#scene h1{font-size:clamp(33px,9.4vw,74px);padding-top:clamp(62px,10vh,84px);color:#fff;text-shadow:0 3px 0 #2b0a12,0 -1px 0 #2b0a12,2px 0 0 #2b0a12,-2px 0 0 #2b0a12,0 6px 0 #2b0a12}
+#scene .gros{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;background:#2b0a12}
+.s{display:block}
+.s .im{display:block;position:relative;margin:-14px -14px 12px;border-radius:10px 10px 0 0;overflow:hidden;background:repeating-linear-gradient(90deg,#c8102e 0 26px,#fff3d9 26px 52px);aspect-ratio:16/9}
+.c .tete+.s .im{margin-top:0;border-radius:0}
+.s .im img{width:100%;height:100%;object-fit:cover;display:block}
+.s .ti{display:block;font-size:20px;line-height:1.15;overflow-wrap:anywhere}
+.s .lieu{display:block;margin-top:7px;font-weight:600}
+.s .date{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-top:10px;padding-top:10px;border-top:3px dotted var(--trait)}
+.s .date b{font-size:18px}.s .date em{font-style:normal;background:var(--vif);color:#fff;border-radius:6px;padding:1px 8px;font-weight:700;font-size:15px}
+.s a{display:inline-block;padding:9px 0 3px;color:var(--fort);font-weight:700}
+.s p{margin:8px 0 0}
+#apercu .s .im,.apercu .im{display:none}
+.aff .gros{width:100%;margin-top:10px}
+.filtres select{flex:1;max-width:230px;padding-right:8px;background:var(--carte)}
+.filtres input{flex:1;min-height:44px!important;border:0!important;border-radius:8px!important}
+@media(min-width:700px){#scene{height:max(400px,34vw)}#scene h1{text-align:left;padding-left:4vw;font-size:clamp(40px,5vw,70px);max-width:7em;line-height:.95}}
+</style></head><body>
+<header id="scene"><svg id="toile" viewBox="0 0 800 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<div class="haut"><a href="../">← Applis</a><a href="../clairiere/">La Clairière →</a></div>
+<h1>Le Chapiteau</h1><button type="button" class="gros" data-conseille>Conseiller un spectacle</button></header>
+<nav id="nav" aria-label="Pages"></nav><main id="vue"></main>
+<footer>À l’affiche : « Que faire à Paris », Ville de Paris (données ouvertes, ODbL) · <a href="../a-propos/">À propos et confidentialité</a></footer>
+<dialog id="feuille" aria-label="Fenêtre"><button type="button" data-ferme>Fermer</button><div id="feuilleIn"></div></dialog><div id="dit" role="status" hidden></div>
+<script>
+{
+// La toile vue des gradins : rayures, guirlande, projecteur, piste, équilibriste.
+const N=26,ray=Array.from({length:N},(_,i)=>{const a=i/N*Math.PI*2,b=(i+1)/N*Math.PI*2,r=900,p=t=>`${400+Math.cos(t)*r} ${-30+Math.sin(t)*r}`;return `<path d="M400 -30L${p(a)}L${p(b)}Z" fill="${i%2?'#fff3d9':'#d3142f'}"/>`}).join('');
+document.getElementById('toile').innerHTML=`<defs><radialGradient id="o" cx=".5" cy=".62" r=".7"><stop offset=".35" stop-color="#2b0a12" stop-opacity="0"/><stop offset="1" stop-color="#2b0a12" stop-opacity=".72"/></radialGradient><linearGradient id="j" x2="0" y2="1"><stop stop-color="#fff6c8" stop-opacity=".15"/><stop offset="1" stop-color="#fff6c8" stop-opacity=".85"/></linearGradient></defs>
+${ray}<rect width="800" height="440" fill="url(#o)"/>
+<path d="M0 318Q400 262 800 318V440H0Z" fill="#7d0c20"/>${Array.from({length:44},(_,i)=>{const x=i*19-8,y=309-46*(1-((x-400)/400)**2)*.62;return `<circle cx="${x}" cy="${y}" r="${8+i*7%3}" fill="${['#4a0b1a','#5d0e20','#3a0714'][i%3]}"/>`}).join('')}
+<path d="M395 -20L270 372H530L405 -20Z" fill="url(#j)"/>
+<ellipse cx="400" cy="392" rx="330" ry="62" fill="#a80d27"/><ellipse cx="400" cy="384" rx="330" ry="60" fill="#e9243f"/><ellipse cx="400" cy="382" rx="300" ry="50" fill="#e8b86a"/><ellipse cx="400" cy="378" rx="140" ry="24" fill="#fff0b8"/>
+<g transform="translate(400 360)"><ellipse cx="0" cy="2" rx="52" ry="8" fill="#9a6a2a" opacity=".55"/><path d="M-38 0L-30-26H30L38 0Z" fill="#1f4fd1"/><path d="M-30-26H30L27-34H-27Z" fill="#4b7bff"/>
+<g fill="none" stroke="#2b0a12" stroke-linecap="round" stroke-linejoin="round"><path d="M-9-36L-8-66L-3-86" stroke-width="7"/><path d="M9-36L8-66L3-86" stroke-width="7"/><path d="M0-86Q7-108 1-128" stroke-width="17"/><path d="M-1-130Q-30-150-62-146" stroke-width="9"/><path d="M3-130Q18-158 8-196" stroke-width="9"/></g><circle cx="3" cy="-70" r="9.500" fill="#2b0a12"/></g>`;
+
+// « Que faire à Paris » : lu en direct. Les heures y sont écrites à l'heure de Paris, le décalage affiché est à ignorer.
+const API='https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/que-faire-a-paris-/records?',GE=['Cirque','Danse','Théâtre','Humour','Spectacle musical'];
+const jour=d=>new Intl.DateTimeFormat('fr-CA',{timeZone:'Europe/Paris'}).format(d),auj=()=>jour(new Date()),dans=n=>jour(new Date(Date.now()+n*864e5));
+const D=s=>new Date(s+'T12:00:00'),fd=(s,o)=>D(s).toLocaleDateString('fr-FR',o||{weekday:'short',day:'numeric',month:'short'}).replace(/\.(?= |$)/g,'');
+const mnt=()=>new Date(Date.now()-18e5).toLocaleString('sv-SE',{timeZone:'Europe/Paris'}).slice(0,16).replace(' ','T');
+const lis=x=>{const s=String(x.occurrences||'').split(';').map(o=>o.slice(0,16)).filter(o=>o>=mnt()).sort(),p=s[0];return{fini:!!x.occurrences&&!p,titre:x.title,par:'',img:x.cover_url,lien:x.url,ref:String(x.id),genre:String(x.qfap_tags||'').split(';').filter(g=>GE.includes(g)).join(', '),lieu:x.address_name,ville:[x.address_zipcode,x.address_city].filter(Boolean).join(' '),
+  debut:String(x.date_start||'').slice(0,10),fin:s.length?s[s.length-1].slice(0,10):String(x.date_end||'').slice(0,10),prix:/^gratuit$/.test(x.price_type||'')?'Gratuit':/condition/.test(x.price_type||'')?'Gratuit sous condition':'',proch:p||'',jours:s,texte:x.lead_text}};
+const demande=(q,genre,n,o)=>{const ech=s=>String(s).replace(/["\\]/g,' '),g=genre?[genre]:GE;
+ const w=`(${g.map(t=>`qfap_tags like "${t}"`).join(' or ')}) and not qfap_tags like "Atelier" and date_end >= date'${auj()}' and date_start <= date'${dans(q?300:45)}'`+(q?` and search(title,lead_text,address_name,"${ech(q)}")`:'');
+ return fetch(API+new URLSearchParams({where:w,limit:n||100,offset:o||0,order_by:'date_end',select:'id,title,lead_text,date_start,date_end,occurrences,cover_url,address_name,address_zipcode,address_city,price_type,url,qfap_tags'})).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>({n:d.total_count,L:d.results.map(lis).filter(r=>!r.fini&&!/^\s*(stages?|cours|ateliers?|bootcamp|initiation)\b/i.test(r.titre))}))};
+// Tout le programme, par pages de cent, trié par prochaine date.
+const tout=g=>demande('',g).then(a=>Promise.all(Array.from({length:Math.min(6,Math.ceil(a.n/100)-1)},(_,i)=>demande('',g,100,(i+1)*100))).then(R=>({L:[...new Map([a,...R].flatMap(d=>d.L).map(r=>[r.ref,r])).values()].sort((x,y)=>(x.proch||x.debut)<(y.proch||y.debut)?-1:1)})));
+let genre='',quand='',max=40,cache={},ici='';try{genre=localStorage.chapiteauGenre||''}catch(e){}if(!GE.includes(genre))genre='';
+const dates=r=>{const t=auj(),f=r.fin||r.debut;if(!f&&!r.debut)return'';const b=[];let x='';
+ if(r.proch)x=(r.proch.slice(0,10)===t?'Aujourd’hui':r.proch.slice(0,10)===dans(1)?'Demain':fd(r.proch.slice(0,10)))+', '+r.proch.slice(11,16).replace(':','h').replace('h00','h');
+ const j=r.debut&&f&&r.debut!==f?(r.debut>t?`Du ${fd(r.debut,{day:'numeric',month:'short'})} au `:'Jusqu’au ')+fd(f,{day:'numeric',month:'short'}):!x?fd(f||r.debut,{weekday:'long',day:'numeric',month:'long'}):'';
+ if(f&&f<t)b.push('Terminé');else if(f===t)b.push('Dernier jour');else if(f<=dans(4)&&r.debut<t)b.push('Derniers jours');
+ return `<span class="date">${x?`<b>${CLUB.esc(x[0].toUpperCase()+x.slice(1))}</b>`:''}<span>${CLUB.esc(j)}</span>${b.map(y=>`<em>${y}</em>`).join('')}</span>`};
+window.CLUB={id:'chapiteau',nom:'Le Chapiteau',col:'spectacles',avis:'avisSpectacles',onglets:[['affiche','À l’affiche'],['fil','Le fil'],['liste','À voir'],['membres','Amis']],
+ votes:[['va','J’y vais','Y vont :'],['adore','Vu, adoré','Vu et adoré par'],['non','Vu, bof','Bof pour']],envie:'À voir',envieNoms:'Veulent le voir :',
+ demande:'Quel spectacle ?',exemple:'Titre, compagnie ou salle',exempleMot:'On y va ensemble ?',
+ videTitre:'La piste est vide',videTexte:'Conseille le premier spectacle.',videListe:'Les spectacles que tu mets de côté arrivent ici.',invitation:'On se conseille des spectacles dans Le Chapiteau :',
+ champs:[['titre','Spectacle','text',1],['par','Compagnie ou artiste','text'],['lieu','Salle','text',1],['ville','Ville','text',1],['debut','Première date','date'],['fin','Dernière date','date',1],['lien','Lien','url']],
+ manuel:o=>(o.debut=o.debut||o.fin,o),
+ sous:x=>[x.lieu,x.fin?'jusqu’au '+fd(x.fin,{day:'numeric',month:'short'}):''].filter(Boolean).join(' · '),
+ passe:r=>!!r.fin&&r.fin<auj(),
+ chercher:q=>demande(q,'',30).then(d=>d.L),
+ corps:r=>{const e=CLUB.esc,im=CLUB.url(r.img),l=CLUB.url(r.lien);return `<div class="s"><span class="im">${im?`<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${e(im)}" onerror="this.remove()">`:''}</span><span class="ti">${e(r.titre)}</span>${r.par?`<span class="lieu">${e(r.par)}</span>`:''}<span class="lieu">${e([r.lieu,r.ville].filter(Boolean).join(', '))}</span>${r.texte?`<p>${e(r.texte)}</p>`:''}${dates(r)}${r.genre||r.prix?`<p>${e([r.genre,r.prix].filter(Boolean).join(' · '))}</p>`:''}${l?`<a href="${e(l)}" target="_blank" rel="noopener noreferrer">Voir les détails</a>`:''}</div>`},
+ affiche:v=>{const k=genre,tete=`<div class="filtres"><select id="genre" aria-label="Genre"><option value="">Tous les genres</option>${GE.map(g=>`<option${g===genre?' selected':''}>${g}</option>`).join('')}</select><select id="quand" aria-label="Quand">${[['','En ce moment'],['0','Aujourd’hui'],['we','Ce week-end'],['7','Cette semaine']].map(o=>`<option value="${o[0]}"${o[0]===quand?' selected':''}>${o[1]}</option>`).join('')}</select></div>`;
+  if(!cache[k]){v.innerHTML=tete+'<p class="vide">J’ouvre le programme…</p>';cache[k]='…';tout(genre).then(d=>{cache[k]=d;CLUB.peint()},()=>{delete cache[k];v.innerHTML=tete+'<div class="vide"><p>Le programme de la Ville de Paris ne répond pas.</p><button type="button" class="gros" data-relance>Réessayer</button></div>'});return}
+  if(cache[k]==='…')return;
+  let L=cache[k].L;const jo=new Date(D(auj())).getDay(),sam=dans(jo===0?-1:6-jo),dim=dans(jo===0?0:7-jo),a=quand==='we'?(sam<auj()?auj():sam):auj(),b=quand==='0'?auj():quand==='7'?dans(7):dim;
+  if(quand)L=L.filter(r=>r.proch&&(r.jours||[r.proch]).some(p=>p.slice(0,10)>=a&&p.slice(0,10)<=b));
+  ici=L;v.innerHTML=tete+(L.length?`<div class="pile">${L.slice(0,max).map((r,i)=>`<div class="c aff">${CLUB.corps(r)}<button type="button" class="gros" data-aff="${i}">Conseiller</button></div>`).join('')}</div>${L.length>max?`<button type="button" class="lien" data-plus>En voir plus (${L.length-max})</button>`:''}`:'<div class="vide"><h2>Rien à ces dates</h2><p>Essaie un autre genre ou une autre période.</p></div>')},
+ clic:b=>{if(b.dataset.aff)CLUB.conseille(ici[+b.dataset.aff]);else if(b.dataset.plus!==undefined){max+=40;CLUB.peint()}else if(b.dataset.relance!==undefined)CLUB.peint()}};
+addEventListener('change',e=>{const t=e.target;if(t.id==='genre'||t.id==='quand'){max=40;if(t.id==='genre'){genre=t.value;try{localStorage.chapiteauGenre=genre}catch(x){}}else quand=t.value;t.blur();CLUB.peint()}});
+}
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="../clubs/club.js?v=1"></script>
+</body></html>

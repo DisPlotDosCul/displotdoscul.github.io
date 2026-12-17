@@ -1,0 +1,10 @@
+{
+  "name": "cineclub-notifications",
+  "private": true,
+  "type": "module",
+  "description": "Robot du Ciné-club : envoie les notifications sur les téléphones (lancé par GitHub toutes les 10 minutes).",
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "web-push": "^3.6.7"
+  }
+}

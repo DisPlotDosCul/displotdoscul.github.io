@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2F6B62">
+<title>Cap Logement · Mon compte</title>
+<style>
+:root{--bg:#EEF2F0;--surface:#F8FAF9;--surface-2:#E7EDEA;--line:#D3DCD8;--ink:#1F2B29;--ink-2:#44524F;--muted:#66746F;--accent:#2F6B62;--accent-ink:#FFFFFF;--accent-soft:#DCEBE6;--bad:#9C4A36;--ok:#2F6B45}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141B1A;--surface:#1B2322;--surface-2:#232D2B;--line:#33403D;--ink:#E5EEEB;--ink-2:#B6C4C0;--muted:#8E9C98;--accent:#86C7B8;--accent-ink:#10201C;--accent-soft:#24413B;--bad:#E39A86;--ok:#8FCB9F}}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:640px;margin:0 auto;padding:16px 16px 100px}
+h1{font-size:1.5rem;margin:14px 0 2px}
+h2{font-size:1.15rem;margin:0 0 4px}
+p.lead{color:var(--muted);margin:0 0 18px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top .sp{flex:1}
+a.back{color:var(--muted);text-decoration:none;font-size:14px}
+a.back:hover{color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px;margin-bottom:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;width:100%;max-width:360px;margin:40px auto;display:grid;gap:12px}
+.btn{min-height:44px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent}
+.btn:hover{border-color:var(--accent)}
+input[type=email],input[type=text],input[type=number],select{width:100%;min-height:44px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px;color:var(--ink-2)}
+.champ{display:grid;gap:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.msg{min-height:1.3em;font-size:14.5px;color:var(--ink-2)}.msg.bad{color:var(--bad);font-weight:700}
+.aide{font-size:13.5px;color:var(--muted);margin:0}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.tag.oui{background:var(--accent-soft);color:var(--ok)}
+.tag.non{background:var(--surface-2);color:var(--muted)}
+.lrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lrow .adr{flex:1;min-width:140px;font-weight:600}
+.lrow .eff{font-variant-numeric:tabular-nums}
+.lrow .eff.haut{color:var(--bad);font-weight:700}
+.sup{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px;min-width:32px;min-height:32px;border-radius:50%}
+.sup:hover{background:var(--surface-2);color:var(--bad)}
+.src{font-size:12.5px;color:var(--muted)}
+.src a{color:inherit}
+[hidden]{display:none!important}
+#load{display:grid;place-items:center;min-height:60vh;color:var(--muted)}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+</head>
+<body>
+
+<div id="load"><p>Chargement…</p></div>
+
+<main id="gateWrap" hidden>
+  <div class="top"><a class="back" href="index.html">← Cap Logement</a></div>
+  <form class="box" id="login">
+    <h1>Mon compte</h1>
+    <p class="lead" style="margin:0">Gratuit, pour tout le monde. Sert à calculer ton éligibilité au logement social et le taux d'effort des logements que tu repères — séparément du calculateur privé de Licia.</p>
+    <button type="button" class="btn main" id="btnGoogle"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.2c0-.7-.1-1.3-.2-1.9H12v3.6h5a4.3 4.3 0 01-1.9 2.8v2.3h3A9 9 0 0021 12.2z"/><path fill="currentColor" d="M12 21a8.9 8.9 0 006.1-2.2l-3-2.3a5.5 5.5 0 01-8.2-2.9H3.8v2.4A9 9 0 0012 21z"/><path fill="currentColor" d="M6.9 13.6a5.4 5.4 0 010-3.4V7.8H3.8a9 9 0 000 8.2z"/><path fill="currentColor" d="M12 6.6c1.4 0 2.6.5 3.6 1.4l2.7-2.7A9 9 0 003.8 7.8l3.1 2.4A5.4 5.4 0 0112 6.6z"/></svg>Continuer avec Google</button>
+    <div class="or">ou</div>
+    <div class="champ"><label for="email">Adresse e-mail</label><input type="email" id="email" autocomplete="email" placeholder="toi@exemple.fr"></div>
+    <button type="submit" class="btn">Recevoir un lien de connexion</button>
+    <p class="msg" id="lmsg" role="status"></p>
+  </form>
+  <form class="box" id="confirm" hidden>
+    <h1>Confirme ton adresse</h1>
+    <p class="lead" style="margin:0">Pour terminer la connexion depuis ce lien.</p>
+    <div class="champ"><label for="email2">Adresse e-mail</label><input type="email" id="email2" autocomplete="email" required></div>
+    <button type="submit" class="btn main">Continuer</button>
+    <p class="msg" id="cmsg" role="status"></p>
+  </form>
+</main>
+
+<main id="app" hidden>
+  <div class="top">
+    <a class="back" href="index.html">← Cap Logement</a><span class="sp"></span>
+    <span class="aide" id="who"></span>
+    <button type="button" class="btn ghost" id="btnOut">Se déconnecter</button>
+  </div>
+  <h1>Mon compte</h1>
+  <p class="lead">Tes critères et les logements que tu suis, pour toi seul·e (l'administratrice de Cap Logement peut aussi les voir, pour t'aider en cas de souci).</p>
+
+  <section class="card">
+    <h2>Mes critères</h2>
+    <div class="grid2">
+      <div class="champ"><label for="foyer">Personnes dans le foyer</label><input type="number" id="foyer" min="1" max="20" step="1" value="1"></div>
+      <div class="champ"><label for="zone">Zone</label>
+        <select id="zone">
+          <option value="paris">Paris et communes limitrophes</option>
+          <option value="idf">Île-de-France (hors Paris)</option>
+          <option value="autre">Autres régions</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="champ"><label for="rfr">Revenu fiscal de référence du foyer (année 2024, en €/an)</label><input type="number" id="rfr" min="0" step="1" placeholder="ex. 18000"></div>
+      <div class="champ"><label for="revMens">Revenu net mensuel du foyer (en €)</label><input type="number" id="revMens" min="0" step="1" placeholder="ex. 1800"></div>
+    </div>
+    <div class="champ"><label for="budget">Budget loyer + charges souhaité (en €/mois)</label><input type="number" id="budget" min="0" step="1" placeholder="ex. 900"></div>
+    <p class="msg" id="critMsg" role="status"></p>
+  </section>
+
+  <section class="card">
+    <h2>Éligibilité au logement social</h2>
+    <p class="aide" style="margin:0">D'après ton revenu fiscal de référence, ta zone et la taille du foyer ci-dessus.</p>
+    <table>
+      <thead><tr><th scope="col">Catégorie</th><th scope="col">Plafond pour ton foyer</th><th scope="col">Toi</th></tr></thead>
+      <tbody id="eligBody"></tbody>
+    </table>
+    <p class="src" id="eligSrc"></p>
+  </section>
+
+  <section class="card">
+    <h2>Mes logements</h2>
+    <p class="aide" style="margin:0">Le taux d'effort (loyer + charges ÷ revenu net mensuel) est un repère courant utilisé par les bailleurs et garants — au-delà de 33 %, le dossier est souvent plus difficile à faire passer. Ce n'est pas une règle officielle.</p>
+    <div id="logList" style="display:grid;gap:8px"></div>
+    <form id="addLog" class="grid2" style="margin-top:4px">
+      <div class="champ" style="grid-column:1/-1"><label for="lAdr">Adresse / ville</label><input type="text" id="lAdr" placeholder="ex. 12 rue des Lilas, Bondy" required></div>
+      <div class="champ"><label for="lLoyer">Loyer (€/mois)</label><input type="number" id="lLoyer" min="0" step="1" required></div>
+      <div class="champ"><label for="lCharges">Charges (€/mois)</label><input type="number" id="lCharges" min="0" step="1" value="0"></div>
+      <div class="champ"><label for="lSurf">Surface (m²)</label><input type="number" id="lSurf" min="0" step="1"></div>
+      <div class="champ"><label for="lLien">Lien de l'annonce (facultatif)</label><input type="text" id="lLien" placeholder="https://…"></div>
+      <button type="submit" class="btn main" style="grid-column:1/-1">Ajouter ce logement</button>
+    </form>
+  </section>
+</main>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+notesUi();
+const CFG=(window.CAP_FIREBASE||{});
+if(!CFG.apiKey){
+  $("load").innerHTML="<p>Les comptes ne sont pas encore activés sur ce site (configuration Firebase manquante). Reviens un peu plus tard.</p>";
+  return;
+}
+firebase.initializeApp(CFG);
+const auth=firebase.auth(), db=firebase.firestore();
+auth.languageCode="fr";
+try{ db.enablePersistence({synchronizeTabs:true}).catch(function(){}); }catch(e){}
+
+function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); if(v===null) localStorage.removeItem(k); else localStorage.setItem(k,v); }catch(e){ return null; } }
+
+/* ---------- Plafonds de ressources du logement social ----------
+   En vigueur depuis le 1er janvier 2026 (arrêté du 19 décembre 2025, JO du 24 décembre 2025).
+   Comparés au revenu fiscal de référence du foyer de l'année 2024 (N-2).
+   Sources : anil.org/aj-plafonds-ressources-2026-logement-social/ (PLAI, PLUS) et
+   anil.org/aj-plafond-pls-2026/ (PLS). À revérifier chaque année : ces plafonds sont révisés au 1er janvier. */
+const PLAF={
+  maj:"24 décembre 2025", annee:2026,
+  source:"https://www.anil.org/aj-plafonds-ressources-2026-logement-social/",
+  sourcePLS:"https://www.anil.org/aj-plafond-pls-2026/",
+  PLAI:{ paris:[14811,24140,31643,34637,41203,46369,5166], idf:[14811,24140,29018,31860,37719,42444,4727], autre:[12870,18753,22551,25092,29359,33086,3689] },
+  PLUS:{ paris:[26920,40233,52740,62968,74919,84304,9394], idf:[26920,40233,48362,57930,68577,77171,8598], autre:[23403,31254,37584,45374,53376,60156,6710] },
+  PLS: { paris:[34996,52303,68562,81858,97395,109595,12212], idf:[34996,52303,62871,75309,89150,100322,11177], autre:[30424,40630,48859,58986,69389,78203,8723] }
+};
+function plafond(table,zone,n){ const a=table[zone]; if(!a) return null; n=Math.max(1,Math.round(n)||1); const i=Math.min(n,6)-1; return n<=6?a[i]:a[5]+(n-6)*a[6]; }
+const euros=n=>(n==null||isNaN(n))?"—":Math.round(n).toLocaleString("fr-FR")+" €";
+
+function msg(id,text,bad){ const m=$(id); if(!m) return; m.textContent=text||""; m.classList.toggle("bad",!!bad); }
+
+/* ---------- Connexion ---------- */
+let linkDone=Promise.resolve();
+if(auth.isSignInWithEmailLink(location.href)){
+  const saved=ls("caplogEmail");
+  if(saved){
+    linkDone=auth.signInWithEmailLink(saved,location.href).then(()=>{ ls("caplogEmail",null); history.replaceState(null,"",location.pathname); }).catch(e=>{ msg("lmsg","Le lien n'est plus valable, redemandes-en un.",true); });
+  }else{
+    $("load").hidden=true; $("gateWrap").hidden=false; $("login").hidden=true; $("confirm").hidden=false;
+    linkDone=new Promise(res=>{
+      $("confirm").addEventListener("submit",function h(e){
+        e.preventDefault();
+        const em=$("email2").value.trim(); if(!em) return;
+        auth.signInWithEmailLink(em,location.href).then(()=>{ history.replaceState(null,"",location.pathname); res(); }).catch(()=>{ msg("cmsg","Ça n'a pas marché, vérifie l'adresse.",true); });
+      },{once:true});
+    });
+  }
+}
+
+function google(){
+  const p=new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(p).catch(e=>{
+    if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")) auth.signInWithRedirect(p);
+    else if(!(e&&e.code==="auth/popup-closed-by-user")) msg("lmsg","La connexion Google n'a pas marché, essaie le lien par e-mail.",true);
+  });
+}
+$("btnGoogle").addEventListener("click",google);
+$("login").addEventListener("submit",function(e){
+  e.preventDefault();
+  const em=$("email").value.trim(); if(!em){ msg("lmsg","Écris ton adresse e-mail.",true); return; }
+  msg("lmsg","Envoi…");
+  auth.sendSignInLinkToEmail(em,{url:location.origin+location.pathname,handleCodeInApp:true}).then(()=>{
+    ls("caplogEmail",em); msg("lmsg","Lien envoyé : regarde ta boîte mail (et les spams).");
+  }).catch(e=>{ msg("lmsg","L'envoi n'a pas marché, réessaie dans un instant.",true); });
+});
+$("btnOut").addEventListener("click",()=>auth.signOut());
+
+/* ---------- Compte et données ---------- */
+let ref=null, unsub=null, S={foyer:1,zone:"idf",rfr:null,revMens:null,budget:null,logements:[]}, saveT=null;
+
+function render(){
+  $("foyer").value=S.foyer||1; $("zone").value=S.zone||"idf";
+  $("rfr").value=S.rfr??""; $("revMens").value=S.revMens??""; $("budget").value=S.budget??"";
+  const n=Number(S.foyer)||1, zone=S.zone||"idf", rfr=S.rfr;
+  const lignes=[["PLAI (prioritaire)",PLAF.PLAI],["PLUS (logement social classique)",PLAF.PLUS],["PLS (loyer un peu plus élevé)",PLAF.PLS]];
+  $("eligBody").innerHTML=lignes.map(([nom,table])=>{
+    const p=plafond(table,zone,n), ok=(rfr!=null&&rfr!=="")?Number(rfr)<=p:null;
+    const tag=ok==null?'<span class="tag non">renseigne ton revenu</span>':ok?'<span class="tag oui">✓ sous le plafond</span>':'<span class="tag non">au-dessus</span>';
+    return "<tr><td>"+nom+"</td><td>"+euros(p)+" / an</td><td>"+tag+"</td></tr>";
+  }).join("");
+  $("eligSrc").innerHTML='Plafonds en vigueur depuis le 1er janvier '+PLAF.annee+' (à jour au '+PLAF.maj+') — <a href="'+PLAF.source+'" target="_blank" rel="noopener">ANIL, PLAI/PLUS</a> et <a href="'+PLAF.sourcePLS+'" target="_blank" rel="noopener">PLS</a>. Les plafonds changent chaque année : revérifie avant toute démarche.';
+  const revM=Number(S.revMens)||0;
+  $("logList").innerHTML=(S.logements||[]).map(l=>{
+    const tot=(Number(l.loyer)||0)+(Number(l.charges)||0);
+    const eff=revM>0?(tot/revM*100):null;
+    const effTxt=eff==null?"revenu manquant":eff.toFixed(0)+" % d'effort";
+    return '<div class="card" style="padding:10px 12px;margin:0"><div class="lrow"><span class="adr">'+esc(l.adresse)+'</span>'+
+      '<span class="eff'+(eff!=null&&eff>33?" haut":"")+'">'+effTxt+'</span>'+
+      '<button type="button" class="sup" data-id="'+l.id+'" aria-label="Supprimer">✕</button></div>'+
+      '<div class="aide">'+euros(tot)+'/mois'+(l.surface?" · "+l.surface+" m²":"")+(l.lien?' · <a class="src" href="'+esc(l.lien)+'" target="_blank" rel="noopener">voir l’annonce</a>':"")+"</div></div>";
+  }).join("")||'<p class="aide">Aucun logement ajouté pour l’instant.</p>';
+}
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function save(patch){
+  Object.assign(S,patch);
+  render();
+  if(!ref) return;
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{ ref.set(S,{merge:true}).then(()=>msg("critMsg","Enregistré.")).catch(()=>msg("critMsg","L'enregistrement n'a pas marché, réessaie.",true)); },500);
+}
+["foyer","zone","rfr","revMens","budget"].forEach(id=>{
+  $(id).addEventListener("change",()=>{
+    save({ foyer:Number($("foyer").value)||1, zone:$("zone").value, rfr:$("rfr").value===""?null:Number($("rfr").value),
+      revMens:$("revMens").value===""?null:Number($("revMens").value), budget:$("budget").value===""?null:Number($("budget").value) });
+  });
+});
+$("addLog").addEventListener("submit",function(e){
+  e.preventDefault();
+  const l={ id:"l"+Date.now().toString(36), adresse:$("lAdr").value.trim(), loyer:Number($("lLoyer").value)||0, charges:Number($("lCharges").value)||0,
+    surface:$("lSurf").value?Number($("lSurf").value):null, lien:$("lLien").value.trim()||null, cree:new Date().toISOString() };
+  if(!l.adresse) return;
+  save({ logements:(S.logements||[]).concat([l]) });
+  this.reset(); $("lCharges").value="0";
+});
+$("logList").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-id]"); if(!b) return;
+  save({ logements:(S.logements||[]).filter(l=>l.id!==b.dataset.id) });
+});
+
+function showApp(u){
+  $("load").hidden=true; $("gateWrap").hidden=true; $("app").hidden=false;
+  $("who").textContent=u.email||"";
+  ref=db.collection("recherches").doc(u.uid);
+  if(unsub) unsub();
+  ref.get().then(snap=>{
+    if(!snap.exists) return ref.set(Object.assign({cree:firebase.firestore.FieldValue.serverTimestamp()},S));
+  }).then(()=>{
+    unsub=ref.onSnapshot(snap=>{ const d=snap.data(); if(d) S=Object.assign(S,d); render(); }, ()=>{ msg("critMsg","Impossible de lire tes données, recharge la page.",true); });
+  });
+}
+function showGate(){
+  $("load").hidden=true; $("app").hidden=true; $("gateWrap").hidden=false;
+  if(unsub){ unsub(); unsub=null; } ref=null;
+}
+linkDone.then(()=>{
+  auth.onAuthStateChanged(u=>{ u?showApp(u):showGate(); });
+});
+
+/* ---------- Crayon d'amélioration ---------- */
+function notesUi(){
+  if(document.getElementById("cptNtTab")) return;
+  const K="caplog-compte-notes";
+  const get=()=>{try{return JSON.parse(localStorage.getItem(K)||"[]")}catch(e){return []}};
+  const put=a=>{try{localStorage.setItem(K,JSON.stringify(a))}catch(e){}};
+  document.body.insertAdjacentHTML("beforeend",
+    '<button id="cptNtTab" type="button" aria-label="Noter une amélioration" title="Noter une amélioration" style="position:fixed;right:0;top:45%;z-index:100;border:0;border-radius:7px 0 0 7px;padding:9px 6px;background:#2F6B62;color:#fff;font:17px system-ui;box-shadow:0 2px 0 rgba(0,0,0,.35);cursor:pointer">✏️<span id="cptNtN" style="display:block;font:700 11px system-ui;margin-top:2px"></span></button>'+
+    '<div id="cptNtP" role="dialog" aria-label="Notes d’amélioration" style="position:fixed;right:8px;top:12px;bottom:12px;z-index:101;width:min(360px,calc(100vw - 16px));display:none;flex-direction:column;gap:8px;padding:12px;border-radius:14px;background:#F8FAF9;color:#1F2B29;border:1px solid #D3DCD8;box-shadow:0 8px 30px rgba(0,0,0,.3);font:14px/1.4 system-ui,sans-serif">'+
+    '<div style="display:flex;align-items:center;gap:8px"><b style="flex:1">✏️ Améliorations à faire</b><button type="button" id="cptNtX" aria-label="Fermer" style="border:0;background:none;font-size:20px;cursor:pointer;color:inherit">✕</button></div>'+
+    '<textarea id="cptNtT" rows="3" maxlength="1000" placeholder="Ce qui ne va pas, ce qui manque, une idée…" style="font:inherit;font-size:16px;padding:8px;border:1px solid #D3DCD8;border-radius:9px;resize:vertical"></textarea>'+
+    '<div style="display:flex;gap:8px"><button type="button" id="cptNtAdd" style="flex:1;padding:9px;border:0;border-radius:9px;background:#2F6B62;color:#fff;font:700 14px inherit;cursor:pointer">Noter</button>'+
+    '<a id="cptNtMail" href="#" style="padding:9px 12px;border:1px solid #D3DCD8;border-radius:9px;color:inherit;text-decoration:none;font-size:13px">✉️ Envoyer</a>'+
+    '<button type="button" id="cptNtCp" style="padding:9px 12px;border:1px solid #D3DCD8;border-radius:9px;background:none;color:inherit;font-size:13px;cursor:pointer">Copier</button></div>'+
+    '<p id="cptNtM" style="margin:0;font-size:12.5px;color:#66746F"></p><ol id="cptNtL" style="margin:0;padding:0 0 0 18px;overflow:auto;flex:1;display:grid;gap:6px;align-content:start"></ol></div>');
+  const T=$("cptNtTab"),P=$("cptNtP"),A=$("cptNtT"),L=$("cptNtL"),M=$("cptNtM");
+  function txt(){return get().map((n,i)=>(i+1)+". ["+new Date(n.at).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+"] "+n.t).join("\n")}
+  function draw(){
+    const a=get(); $("cptNtN").textContent=a.length||"";
+    L.innerHTML=a.map((n,i)=>'<li>'+esc(n.t)+' <button type="button" data-d="'+i+'" style="border:0;background:none;color:#9C4A36;cursor:pointer">✕</button></li>').join("")||'<li style="list-style:none;color:#66746F">Aucune note pour l’instant.</li>';
+    L.querySelectorAll("[data-d]").forEach(b=>b.addEventListener("click",()=>{const a=get();a.splice(+b.dataset.d,1);put(a);draw()}));
+    $("cptNtMail").href="mailto:?subject="+encodeURIComponent("Cap Logement (compte public) · améliorations à faire")+"&body="+encodeURIComponent(txt());
+  }
+  T.addEventListener("click",()=>{const on=P.style.display!=="flex";P.style.display=on?"flex":"none";if(on){draw();A.focus()}});
+  $("cptNtX").addEventListener("click",()=>{P.style.display="none"});
+  $("cptNtAdd").addEventListener("click",()=>{const v=A.value.trim();if(!v)return;const a=get();a.push({t:v,at:new Date().toISOString()});put(a);A.value="";M.textContent="Noté.";draw()});
+  $("cptNtCp").addEventListener("click",()=>{const t=txt();if(!t){M.textContent="Rien à copier.";return}try{navigator.clipboard.writeText(t).then(()=>{M.textContent="Copié."},()=>{M.textContent="Copie impossible ici."})}catch(x){M.textContent="Copie impossible ici."}});
+  draw();
+}
+if(document.readyState==="loading") addEventListener("DOMContentLoaded",notesUi); else notesUi();
+})();
+</script>
+</body></html>

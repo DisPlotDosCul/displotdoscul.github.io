@@ -1,14 +1,14 @@
-// Vérifie firestore.rules dans l'émulateur Firestore (12 novembre) : 59 cas (profils, carnets privés, amis,
-// commentaires privés, playlists, films ajoutés, messages, catalogue).
+// Vérifie firestore.rules dans l'émulateur Firestore (12 novembre) : 89 cas (profils, carnets privés, amis,
+// commentaires privés, playlists, films ajoutés, messages, chat, catalogue).
 // Lancer : npm i firebase-tools @firebase/rules-unit-testing firebase
 //          npx firebase emulators:exec --project demo-cineclub --only firestore "node tests/regles_firestore.mjs"
 // L'adresse de l'administratrice n'est jamais écrite : pour le test, son empreinte est remplacée par celle d'une adresse fictive.
 import { createHash } from "node:crypto";
 import { initializeTestEnvironment, assertSucceeds, assertFails } from "@firebase/rules-unit-testing";
-import { doc, setDoc, getDoc, updateDoc, deleteDoc, collection, query, where, getDocs, deleteField, arrayUnion, writeBatch } from "firebase/firestore";
+import { doc, setDoc, getDoc, updateDoc, deleteDoc, collection, query, where, orderBy, limit, getDocs, deleteField, arrayUnion, writeBatch } from "firebase/firestore";
 import fs from "node:fs";
-const ADMIN_TEST = createHash("sha256").update("admin@test.invalid").digest("base64");
-const RULES = fs.readFileSync(new URL("../firestore.rules", import.meta.url), "utf8").replace(/toBase64\(\) == '[^']+'/, "toBase64() == '" + ADMIN_TEST + "'");
+const ADMIN_TEST = createHash("sha256").update("admin@test.invalid").digest("hex");
+const RULES = fs.readFileSync(new URL("../firestore.rules", import.meta.url), "utf8").replace(/== '[0-9a-f]{64}'/, "== '" + ADMIN_TEST + "'");
 const env = await initializeTestEnvironment({ projectId: "demo-cineclub", firestore: { rules: RULES, host: "127.0.0.1", port: 8085 } });
 let ok = 0, ko = 0;
 async function t(name, p) { try { await p; ok++; } catch (e) { ko++; console.log("ÉCHEC", name, e.message.slice(0, 200)); } }
@@ -66,9 +66,22 @@ await t("mise à jour d'une note", assertSucceeds(updateDoc(doc(A, "carnets/alic
 await t("changer ses lecteurs", assertSucceeds(setDoc(doc(A, "carnets/alice__rep"), { uid: "alice", part: "rep", vis: "amis", lect: ["bob"] }, { merge: true })));
 await t("le public ne voit plus", assertFails(getDoc(doc(C, "carnets/alice__rep"))));
 await t("bob voit", assertSucceeds(getDoc(doc(B, "carnets/alice__rep"))));
+// Sauvegarde : l'administratrice lit tout, sans rien pouvoir écrire dans les carnets des autres
+await t("admin lit un carnet réservé aux amis", assertSucceeds(getDoc(doc(admin, "carnets/bob__rep"))));
+await t("admin lit des réglages (personne d'autre)", assertSucceeds(getDoc(doc(admin, "carnets/bob__reglages"))));
+await t("admin lit tous les carnets d'un coup", assertSucceeds(getDocs(collection(admin, "carnets"))));
+await t("admin n'écrit pas dans le carnet d'un autre", assertFails(setDoc(doc(admin, "carnets/bob__rep"), { uid: "bob", part: "rep", vis: "tous", lect: [] })));
+await t("admin ne modifie pas le carnet d'un autre", assertFails(updateDoc(doc(admin, "carnets/bob__rep"), { vis: "tous" })));
+await t("admin ne supprime pas le carnet d'un autre", assertFails(deleteDoc(doc(admin, "carnets/bob__rep"))));
+await t("un membre ne lit pas tous les carnets d'un coup", assertFails(getDocs(collection(C, "carnets"))));
+await t("sans compte : pas tous les carnets", assertFails(getDocs(collection(Z, "carnets"))));
 // Commentaires privés
 await t("commentaire privé lu par l'ami", assertSucceeds(getDoc(doc(A, "commentairesPrives/c1"))));
 await t("commentaire privé caché aux autres", assertFails(getDoc(doc(C, "commentairesPrives/c1"))));
+await t("admin lit un commentaire réservé", assertSucceeds(getDoc(doc(admin, "commentairesPrives/c1"))));
+await t("admin lit tous les commentaires réservés", assertSucceeds(getDocs(collection(admin, "commentairesPrives"))));
+await t("admin ne modifie pas le commentaire d'un autre", assertFails(updateDoc(doc(admin, "commentairesPrives/c1"), { texte: "x" })));
+await t("un membre ne lit pas tous les commentaires réservés", assertFails(getDocs(collection(C, "commentairesPrives"))));
 await t("requête commentaires privés", assertSucceeds(getDocs(query(collection(A, "commentairesPrives"), where("lect", "array-contains", "alice")))));
 await t("créer un commentaire privé", assertSucceeds(setDoc(doc(A, "commentairesPrives/c2"), { uid: "alice", film: "x", texte: "t", vis: "proches", lect: ["bob"] })));
 await t("commentaire privé au nom d'un autre", assertFails(setDoc(doc(A, "commentairesPrives/c3"), { uid: "bob", film: "x", texte: "t", vis: "amis", lect: [] })));
@@ -97,6 +110,25 @@ await t("Bob marque lu", assertSucceeds(updateDoc(doc(B, "messages/m2"), { lu: t
 await t("Bob ne change pas le type", assertFails(updateDoc(doc(B, "messages/m2"), { type: "x" })));
 await t("Carol annule sa demande", assertSucceeds(deleteDoc(doc(C, "messages/m2"))));
 await t("conseil à tous", assertSucceeds(setDoc(doc(C, "messages/m5"), m("*", "conseil", { mot: "x" }))));
+// Chat
+const ch = (uid, extra) => Object.assign({ uid, texte: "J'ai adoré ce film !", ajout: "2026-12-05T10:00:00.000Z" }, extra || {});
+await t("chat : écrire un message", assertSucceeds(setDoc(doc(A, "chat/c1"), ch("alice"))));
+await t("chat : citer un film", assertSucceeds(setDoc(doc(B, "chat/c2"), ch("bob", { film: "matrix-1999", titre: "Matrix", annee: "1999" }))));
+await t("chat : un autre membre le lit", assertSucceeds(getDoc(doc(C, "chat/c1"))));
+await t("chat : lire les derniers messages", assertSucceeds(getDocs(query(collection(C, "chat"), orderBy("ajout", "desc"), limit(200)))));
+await t("chat : sans compte, rien", assertFails(getDoc(doc(Z, "chat/c1"))));
+await t("chat : sans compte, pas d'écriture", assertFails(setDoc(doc(Z, "chat/c3"), ch("alice"))));
+await t("chat : au nom d'un autre", assertFails(setDoc(doc(A, "chat/c4"), ch("bob"))));
+await t("chat : message vide", assertFails(setDoc(doc(A, "chat/c5"), ch("alice", { texte: "" }))));
+await t("chat : plus de 1000 caractères", assertFails(setDoc(doc(A, "chat/c6"), ch("alice", { texte: "a".repeat(1001) }))));
+await t("chat : exactement 1000 caractères", assertSucceeds(setDoc(doc(A, "chat/c7"), ch("alice", { texte: "a".repeat(1000) }))));
+await t("chat : champ inconnu refusé", assertFails(setDoc(doc(A, "chat/c8"), ch("alice", { admin: true }))));
+await t("chat : titre de film trop long", assertFails(setDoc(doc(A, "chat/c9"), ch("alice", { film: "x", titre: "t".repeat(201), annee: "2000" }))));
+await t("chat : depuis la bulle", assertFails(setDoc(doc(db("bulle"), "chat/c10"), ch("bulle"))));
+await t("chat : message modifié", assertFails(updateDoc(doc(A, "chat/c1"), { texte: "autre" })));
+await t("chat : retirer le message d'un autre", assertFails(deleteDoc(doc(B, "chat/c1"))));
+await t("chat : retirer son message", assertSucceeds(deleteDoc(doc(A, "chat/c1"))));
+await t("chat : l'administratrice retire un message", assertSucceeds(deleteDoc(doc(admin, "chat/c2"))));
 // Catalogue
 await t("catalogue lu sans compte", assertSucceeds(getDoc(doc(Z, "films/x"))));
 await t("catalogue écrit par un membre", assertFails(setDoc(doc(A, "films/x"), { a: 1 })));

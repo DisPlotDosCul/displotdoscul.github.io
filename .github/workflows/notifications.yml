@@ -1,0 +1,30 @@
+name: Ciné-club — notifications sur les téléphones
+
+# Toutes les 10 minutes : prévient les membres inscrits (conseil reçu, message privé, demande d'ami, réponse à un avis).
+# Secrets à créer une fois dans GitHub (Settings › Secrets and variables › Actions) : FIREBASE_SA et VAPID_PRIVATE.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: notifications
+  cancel-in-progress: false
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: outils-notifications
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: node envoyer.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          VAPID_PRIVATE: ${{ secrets.VAPID_PRIVATE }}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Clairière · musiques entre amis</title>
+<meta name="description" content="Conseiller des musiques à ses amis, écouter un extrait, dire ce qu'on en pense.">
+<meta name="theme-color" content="#06120f"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;600&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="../clubs/club.css">
+<style>
+:root{color-scheme:dark;--fond:#06120f;--encre:#eaf6e6;--carte:#102720;--surcarte:#eaf6e6;--creux:#1d3d33;--trait:#2f5548;--champ:#0a1c17;--vif:#ff8a3c;--survif:#1c0a00;--fort:#ffb05c;
+--barre:#06120f;--surbarre:#eaf6e6;--feuille:#14302a;--surfeuille:#eaf6e6;--coin:26px;--rond:26px;--gras:600;--titre:"Grenze Gotisch","Luminari",fantasy;--texte:"Alegreya Sans","Trebuchet MS",sans-serif}
+body{background:linear-gradient(#06120f,#0a211b 900px) #0a211b}
+#scene h1{font-size:clamp(58px,15vw,104px);padding-top:clamp(46px,8vh,76px);color:#fff3d6;text-shadow:0 0 34px #ffb35c88}
+#scene .gros{position:absolute;z-index:2;left:50%;bottom:26px;transform:translateX(-50%);white-space:nowrap}
+.lum circle{animation:lum 4.2s ease-in-out infinite alternate}.lum circle:nth-child(3n){animation-delay:-1.4s}.lum circle:nth-child(3n+1){animation-delay:-2.9s}
+@keyframes lum{from{opacity:.38}to{opacity:1}}
+body.joue .lum circle{animation-duration:.43s}
+.m{display:flex;gap:14px;align-items:center}
+.m .d{position:relative;width:104px;height:104px;flex:none;border-radius:50%;border:0;padding:0;background:radial-gradient(circle,#2c5a4b,#12332a);overflow:hidden;display:grid;place-items:center}
+.m .d img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.m .d svg{position:relative;width:44px;height:44px;padding:11px;border-radius:50%;background:#06120fd9;fill:#fff}
+.m.on .d{box-shadow:0 0 0 4px var(--vif)}.m.on .d img{animation:tour 9s linear infinite}@keyframes tour{to{transform:rotate(1turn)}}
+.m .ti{display:block;font-size:27px;font-weight:600;overflow-wrap:anywhere}
+.m .par{display:block;font-size:17px;margin-top:3px}
+.m a{display:inline-block;margin-top:3px;padding:6px 0;color:var(--fort);font-weight:700}
+.filtres .tout{margin-left:auto;background:none;color:var(--fort);padding:0 4px}
+</style></head><body>
+<header id="scene"><svg id="bois" viewBox="0 0 800 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<div class="haut"><a href="../">← Applis</a><a href="../chapiteau/">Le Chapiteau →</a></div>
+<h1>La Clairière</h1><button type="button" class="gros" data-conseille>Conseiller un morceau</button></header>
+<nav id="nav" aria-label="Pages"></nav><main id="vue"></main>
+<footer>Recherche et extraits : Deezer · <a href="../a-propos/">À propos et confidentialité</a></footer>
+<dialog id="feuille" aria-label="Fenêtre"><button type="button" data-ferme>Fermer</button><div id="feuilleIn"></div></dialog><div id="dit" role="status" hidden></div>
+<script>
+{
+// Le bois : trois rangs de sapins, la guirlande, les champignons lumineux.
+let g=7;const al=()=>(g=(g*16807)%2147483647)/2147483647;
+const sapin=(x,y,h,c)=>{const w=h*.36;let p=`M${x} ${y-h}`;for(let i=1;i<=5;i++){const k=i/5;p+=`Q${x+w*k*.3} ${y-h+h*k*.8} ${x+w*k*.62} ${y-h+h*k*.9}L${x+w*k*.28} ${y-h+h*k*.88}`}p+=`L${x+h*.02} ${y}H${x-h*.02}`;for(let i=5;i>=1;i--){const k=i/5;p+=`L${x-w*k*.28} ${y-h+h*k*.88}L${x-w*k*.62} ${y-h+h*k*.9}Q${x-w*k*.3} ${y-h+h*k*.8} ${x-w*(k-.2)*.26} ${y-h+h*(k-.2)*.86}`}return `<path d="${p}Z" fill="${c}"/>`};
+const rang=(n,y,h,c,trou)=>Array.from({length:n},(_,i)=>{const x=i/(n-1)*860-30+al()*26,m=Math.abs(x-400)/400;return m<trou?'':sapin(x,y+al()*14,h*(.62+m*.5+al()*.3),c)}).join('');
+const CO=['#ff4f9a','#ffb52e','#3fe0c4','#ff6b3c','#b68cff','#7fe34a'];
+const fil=(x1,y1,x2,y2,f,n)=>{const P=t=>[x1+(x2-x1)*t,(1-t)*(1-t)*y1+2*t*(1-t)*f+t*t*y2];return `<path d="M${x1} ${y1}Q${(x1+x2)/2} ${f} ${x2} ${y2}" fill="none" stroke="#0a1a15" stroke-width="2"/><g class="lum">`+Array.from({length:n},(_,i)=>{const[x,y]=P((i+.5)/n),c=CO[i%6];return `<circle cx="${x}" cy="${y+6}" r="17" fill="${c}" fill-opacity=".2"/><circle cx="${x}" cy="${y+6}" r="5.5" fill="${c}"/>`}).join('')+'</g>'};
+const champi=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-34" rx="62" ry="44" fill="${c}" opacity=".16"/><path d="M-7 0Q-3-18-8-36H8Q4-18 8 0Z" fill="#e9dcc0"/><path d="M-34-32Q-32-68 0-70Q32-68 34-32Q0-22-34-32Z" fill="${c}"/><g fill="#fff3d6"><circle cx="-13" cy="-50" r="5"/><circle cx="8" cy="-58" r="4"/><circle cx="17" cy="-42" r="5"/></g></g>`;
+document.getElementById('bois').innerHTML=`<defs><linearGradient id="ciel" x2="0" y2="1"><stop stop-color="#081a24"/><stop offset=".62" stop-color="#17463f"/><stop offset="1" stop-color="#3b6a3f"/></linearGradient><radialGradient id="feu" cx=".5" cy=".86" r=".5"><stop stop-color="#ffb35c" stop-opacity=".75"/><stop offset=".5" stop-color="#ff7a3c" stop-opacity=".22"/><stop offset="1" stop-color="#ff7a3c" stop-opacity="0"/></radialGradient></defs><rect width="800" height="440" fill="url(#ciel)"/>`
++Array.from({length:46},()=>`<circle cx="${al()*800}" cy="${al()*190}" r="${.6+al()*1.3}" fill="#fff" opacity="${.3+al()*.6}"/>`).join('')
++rang(26,372,190,'#1f564b',.0)+`<rect width="800" height="440" fill="url(#feu)"/>`+rang(20,396,250,'#0f3a32',.3)
++fil(-20,150,400,196,240,14)+fil(400,196,820,140,236,14)
++`<path d="M0 384Q210 352 400 362T800 378V440H0Z" fill="#12352a"/>`+champi(214,398,.8,'#ff4f9a')+champi(262,406,.5,'#3fe0c4')+champi(592,400,.9,'#b68cff')+champi(546,410,.5,'#ffb52e')
++rang(14,436,330,'#071b16',.58)+`<path d="M0 418Q400 392 800 418V440H0Z" fill="#06120f"/>`;
+
+// Deezer ne répond qu'en JSONP : son script tourne dans un cadre isolé (origine opaque), jamais dans cette page ; on n'en reçoit que des données.
+const deezer=ch=>new Promise((ok,non)=>{const f=document.createElement('iframe');f.hidden=true;f.setAttribute('sandbox','allow-scripts');
+ const fin=(fn,v)=>{clearTimeout(t);removeEventListener('message',re);f.remove();fn(v)},t=setTimeout(()=>fin(non,new Error('délai')),9000);
+ const re=e=>{if(e.source===f.contentWindow)e.data&&e.data.ok&&!e.data.ok.error?fin(ok,e.data.ok):fin(non,new Error('deezer'))};addEventListener('message',re);
+ const u='https://api.deezer.com/'+ch+(ch.includes('?')?'&':'?')+'output=jsonp&callback=cb';
+ f.srcdoc='<script>function cb(d){parent.postMessage({ok:d},"*")}<\/script><script onerror="parent.postMessage({},\'*\')" src="'+u.replace(/&/g,'&amp;').replace(/"/g,'%22')+'"><\/script>';document.body.append(f)});
+const son=new Audio();let joue='',file=[];
+const peins=()=>{document.body.classList.toggle('joue',!!joue);document.querySelectorAll('.m').forEach(m=>{const on=!!joue&&m.dataset.ref===joue;m.classList.toggle('on',on);const b=m.querySelector('[data-son]');if(b){b.querySelector('path').setAttribute('d',on?'M4 3h6v18H4zM14 3h6v18h-6z':'M6 3l15 9-15 9z');b.setAttribute('aria-label',on?'Arrêter':'Écouter un extrait')}});const t=document.querySelector('.tout');if(t)t.textContent=joue&&file.length?'Arrêter':'Tout écouter'};
+const stop=()=>{son.pause();joue='';file=[];peins()};
+const lance=async ref=>{joue=ref;peins();try{const t=await deezer('track/'+ref);if(joue!==ref)return;const p=CLUB.url(t.preview);if(!p)throw 0;son.src=p;await son.play()}catch(e){if(joue!==ref)return;if(file.length)suite();else{stop();CLUB.dit('Pas d’extrait pour ce morceau.')}}};
+const suite=()=>{const n=file.shift();n?lance(n):stop()};
+son.onended=suite;
+window.CLUB={id:'clairiere',nom:'La Clairière',col:'musiques',avis:'avisMusiques',onglets:[['fil','Le fil'],['liste','À écouter'],['membres','Membres']],
+ votes:[['adore','Adoré','Adoré par'],['bien','Bien','Bien pour'],['non','Pas pour moi','Pas pour']],envie:'À écouter',envieNoms:'Veulent l’écouter :',
+ demande:'Quel morceau ?',exemple:'Titre, artiste, ou lien Bandcamp',exempleMot:'À écouter au casque, la nuit…',
+ videTitre:'La clairière est calme',videTexte:'Conseille le premier morceau.',videListe:'Les morceaux que tu mets de côté arrivent ici.',invitation:'On se conseille des musiques dans La Clairière :',
+ champs:[['titre','Titre','text',1],['par','Artiste','text',1],['lien','Lien (Bandcamp, YouTube, SoundCloud…)','url']],
+ sous:x=>x.par,
+ chercher:q=>deezer('search?limit=20&q='+encodeURIComponent(q)).then(d=>(d.data||[]).map(t=>({titre:t.title,par:(t.artist||{}).name,img:(t.album||{}).cover_medium,lien:t.link,ref:/^\d+$/.test(t.id)?String(t.id):'',genre:(t.album||{}).title}))),
+ corps:r=>{const e=CLUB.esc,im=CLUB.url(r.img),l=CLUB.url(r.lien),ref=/^\d+$/.test(r.ref||'')?r.ref:'',on=ref&&ref===joue,pic=im?`<img alt="" loading="lazy" referrerpolicy="no-referrer" src="${e(im)}">`:'';
+  let h='';try{h=l?new URL(l).hostname.replace(/^www\./,''):''}catch(x){}
+  return `<div class="m${on?' on':''}" data-ref="${ref}">${ref?`<button type="button" class="d" data-son="${ref}" aria-label="${on?'Arrêter':'Écouter un extrait'}">${pic}<svg viewBox="0 0 24 24"><path d="${on?'M4 3h6v18H4zM14 3h6v18h-6z':'M6 3l15 9-15 9z'}"/></svg></button>`:`<span class="d">${pic}<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13a3 3 0 1 1-2-3V7l-7 1.300V18a3 3 0 1 1-2-3z"/></svg></span>`}<div><span class="ti">${e(r.titre)}</span><span class="par">${e(r.par)}</span>${l?`<a href="${e(l)}" target="_blank" rel="noopener noreferrer">${h.includes('deezer')?'Deezer':e(h)}</a>`:''}</div></div>`},
+ enTeteFil:L=>L.some(r=>/^\d+$/.test(r.ref||''))?`<button type="button" class="tout" data-toutjouer>${joue&&file.length?'Arrêter':'Tout écouter'}</button>`:'',
+ clic:b=>{const D=b.dataset;if(D.son){const r=D.son;if(joue===r)stop();else{file=[];lance(r)}}else if(D.toutjouer!==undefined){if(joue)stop();else{file=CLUB.S.file.map(r=>r.ref).filter(r=>/^\d+$/.test(r||''));suite()}}}};
+}
+</script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="../clubs/club.js?v=1"></script>
+</body></html>

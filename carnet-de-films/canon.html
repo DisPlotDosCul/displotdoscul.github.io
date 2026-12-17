@@ -1,6 +1,6 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Le Canon des artistes · Ciné-club</title>
-<meta name="description" content="Les meilleurs films selon les cinéastes, les directeurs photo et les monteurs.">
+<meta name="description" content="Les meilleurs films selon les cinéastes, les directeurs photo, les monteurs et les scénaristes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
@@ -9,6 +9,7 @@
   --bg:#EDEFF2; --surface:#F9FAFB; --ink:#15171C; --muted:#5B6270; --line:#D6DAE1;
   --dir:#A3203A; --img:#A86A12; --cut:#1B6A79;
   --dir-soft:#F4E1E5; --img-soft:#F5EAD8; --cut-soft:#DDEEF1;
+  --scn:#2F6B2A; --scn-soft:#E2F0DF;
   --new:#4B3DA3; --new-soft:#E6E3F6;
   --tab:#15171C; --tab-ink:#F9FAFB; --seen:#E3E6EB;
   --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
@@ -20,6 +21,7 @@
     --bg:#111318; --surface:#1A1D24; --ink:#ECEEF2; --muted:#9AA1AE; --line:#2B303B;
     --dir:#E8768B; --img:#E6AE55; --cut:#5DBBCB;
     --dir-soft:#3A1C24; --img-soft:#3A2C16; --cut-soft:#17323A;
+    --scn:#8FD089; --scn-soft:#1D3320;
     --new:#AFA3F2; --new-soft:#26223F;
     --tab:#ECEEF2; --tab-ink:#111318; --seen:#242833;
   }
@@ -67,6 +69,7 @@ li.is-seen{opacity:.55;}
 .c-dir{background:var(--dir-soft);color:var(--dir);}
 .c-img{background:var(--img-soft);color:var(--img);}
 .c-cut{background:var(--cut-soft);color:var(--cut);}
+.c-scn{background:var(--scn-soft);color:var(--scn);}
 .c-new{background:var(--new-soft);color:var(--new);}
 .c-cc{background:transparent;color:var(--ink);border:1px solid var(--line);text-decoration:none;}
 .seen{font:600 13px/1 var(--body);border:1.5px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:8px 11px;cursor:pointer;white-space:nowrap;}
@@ -86,11 +89,12 @@ footer a{color:inherit;}
   <div class="strip" aria-hidden="true"></div>
   <header>
     <h1>Le Canon des artistes</h1>
-    <p class="lede">Les meilleurs films selon ceux qui les fabriquent : les cinéastes, les directeurs de la photographie, les monteurs, et les artistes qui ont voté pour le cinéma d'après 2000.</p>
+    <p class="lede">Les meilleurs films selon ceux qui les fabriquent : les cinéastes, les directeurs de la photographie, les monteurs, les scénaristes, et les artistes qui ont voté pour le cinéma d&#39;après 2000.</p>
     <div class="tabs" role="tablist" id="tabs">
       <button class="tab" role="tab" data-v="cineastes" aria-selected="true">Cinéastes</button>
       <button class="tab" role="tab" data-v="image" aria-selected="false">Directeurs photo</button>
       <button class="tab" role="tab" data-v="montage" aria-selected="false">Monteurs</button>
+      <button class="tab" role="tab" data-v="scenario" aria-selected="false">Scénaristes</button>
       <button class="tab" role="tab" data-v="siecle" aria-selected="false">Depuis 2000</button>
       <button class="tab" role="tab" data-v="auteurs" aria-selected="false">Par cinéaste</button>
       <button class="tab" role="tab" data-v="consensus" aria-selected="false">Cités plusieurs fois</button>

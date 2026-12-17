@@ -102,25 +102,24 @@ def browser_checks():
                 row = search(page, "A History of Violence")
                 assert row.get_attribute("data-id") == "a-history-of-violence-2005"
                 assert "96 minutes" in row.locator(".m").inner_text()
-                assert row.locator(".xtra").is_hidden()
+                assert row.locator(".more").count() == 0
+                assert row.locator(".xtra").is_visible()
                 page.locator("#q").blur()
                 page.screenshot(path=CAPTURES / f"{device}-{theme}.png", full_page=True, animations="disabled")
-                row.locator(".more").click()
-                assert row.locator(".xtra").is_visible()
                 assert "identité" in row.locator(".fiche-themes").inner_text()
                 row.locator(".fiche-av summary").click()
-                assert "violence sexuelle" in row.locator(".fiche-av p").inner_text()
+                # 16 décembre : les avertissements sont rangés dans la grille des âges (docs/AGES.md).
+                assert "Violences sexuelles" in row.locator(".fiche-av p").nth(1).inner_text()
                 assert_no_overflow(page)
                 page.screenshot(path=CAPTURES / f"{device}-{theme}-details.png", full_page=True, animations="disabled")
-                row.locator(".more").click()
 
             # Une valeur vide dans Firebase doit aussi prendre la priorité.
             row = search(page, "1917")
             page.wait_for_function("document.querySelector('#main .film:not(.lz) .t')?.textContent === '1917'")
             row = page.locator('#main .film[data-id="1917-2019"]')
             assert "121 minutes" in row.locator(".m").inner_text()
-            assert row.locator(".fiche-av").count() == 0
-            row.locator(".more").click()
+            # Plus d'avertissements maison ; il ne reste que les signalements de Does the Dog Die, sans âge.
+            assert "Âge conseillé" not in "".join(row.locator(".fiche-av").all_inner_texts())
             assert row.locator(".fiche-themes").count() == 0
             assert row.locator(".fiche-fiab").count() == 0
 
@@ -129,8 +128,13 @@ def browser_checks():
             page.wait_for_function("document.querySelector('#main .film:not(.lz) .t')?.textContent === 'A History of Violence'")
             row.locator('[data-a="vu"]').click()
             row = page.locator('#main .film[data-id="a-history-of-violence-2005"]')
-            row.locator('[data-n="9"]').click()
+            # 8 décembre (note 25) : le bord droit d'une étoile donne la note entière, le reste de l'étoile les dixièmes.
+            row.locator('[data-n="9"]').click(position={"x": 24, "y": 12})
             page.wait_for_function("__fixture.profils['test-membre'].rep['a-history-of-violence-2005'].note10 === 9")
+            row = page.locator('#main .film[data-id="a-history-of-violence-2005"]')
+            row.locator('[data-n="8"]').click(position={"x": 11, "y": 12})
+            page.wait_for_function("__fixture.profils['test-membre'].rep['a-history-of-violence-2005'].note10 === 7.4")
+            assert page.locator('#main .film[data-id="a-history-of-violence-2005"] .stars button.part').count() == 1
             assert page.evaluate("__fixtureWrites.every(w => w.collection === 'profils' && w.id === 'test-membre')")
             assert_no_overflow(page)
 

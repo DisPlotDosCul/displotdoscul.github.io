@@ -1,10 +1,11 @@
-/* Le Canon des artistes, dans le Ciné-club : les quatre classements, et un lien vers la fiche quand le film est au catalogue. */
+/* Le Canon des artistes, dans le Ciné-club : les cinq classements (scénaristes ajoutés le 16 décembre), et un lien vers la fiche quand le film est au catalogue. */
 (function(){
-var inDir = {}, inImg = {}, inCut = {}, inNyt = {};
+var inDir = {}, inImg = {}, inCut = {}, inNyt = {}, inScn = {};
 DIR.forEach(function(id,i){ inDir[id] = i+1; });
 NYT.forEach(function(id,i){ inNyt[id] = i+1; });
 IMG.forEach(function(r,i){ inImg[r[0]] = { rank: i < 10 ? i+1 : null, who: r[1] }; });
 CUT.forEach(function(r){ inCut[r[1]] = { rank: r[0], who: r[2] }; });
+SCEN.forEach(function(r){ inScn[r[1]] = { rank: r[0], who: r[2] }; });
 
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 function norm(s){ return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
@@ -44,16 +45,18 @@ function chips(id){
   if (inDir[id]) h += '<span class="chip c-dir">Cinéastes ' + inDir[id] + "</span>";
   if (inImg[id]) h += '<span class="chip c-img">Image ' + (inImg[id].rank ? inImg[id].rank : "sélection") + "</span>";
   if (inCut[id]) h += '<span class="chip c-cut">Montage ' + inCut[id].rank + "</span>";
+  if (inScn[id]) h += '<span class="chip c-scn">Scénario ' + inScn[id].rank + "</span>";
   if (inNyt[id]) h += '<span class="chip c-new">Depuis 2000 ' + inNyt[id] + "</span>";
-  if (CC[id]) h += '<a class="chip c-cc" href="./#film=' + encodeURIComponent(CC[id]) + '">Fiche ↗</a>';
+  if (CC[id]) h += '<a class="chip c-cc" href="./#film=' + encodeURIComponent(CC[id]) + '&from=canon">Fiche ↗</a>';
   return h;
 }
-function nLists(id){ return (inDir[id]?1:0) + (inImg[id]?1:0) + (inCut[id]?1:0) + (inNyt[id]?1:0); }
+function nLists(id){ return (inDir[id]?1:0) + (inImg[id]?1:0) + (inCut[id]?1:0) + (inNyt[id]?1:0) + (inScn[id]?1:0); }
 
 function rows(view){
   if (view === "cineastes") return DIR.map(function(id,i){ return { id:id, rank:String(i+1) }; });
   if (view === "image") return IMG.map(function(r,i){ return { id:r[0], rank: i<10 ? String(i+1) : "·", small: i>=10, credit:"Image : " + r[1] }; });
   if (view === "montage") return CUT.map(function(r){ return { id:r[1], rank:String(r[0]), credit:"Montage : " + r[2] }; });
+  if (view === "scenario") return SCEN.map(function(r){ return { id:r[1], rank:String(r[0]), credit:"Scénario : " + r[2] }; });
   if (view === "siecle") return NYT.map(function(id,i){ return { id:id, rank:String(i+1) }; });
   var ids = Object.keys(F).filter(function(id){ return nLists(id) >= 2; });
   ids.sort(function(a,b){
@@ -61,9 +64,10 @@ function rows(view){
     var ra = inDir[a] || 999, rb = inDir[b] || 999; if (ra !== rb) return ra - rb;
     var na = inNyt[a] || 999, nb = inNyt[b] || 999; if (na !== nb) return na - nb;
     var ca = inCut[a] ? inCut[a].rank : 999, cb = inCut[b] ? inCut[b].rank : 999; if (ca !== cb) return ca - cb;
+    var sa = inScn[a] ? inScn[a].rank : 999, sb = inScn[b] ? inScn[b].rank : 999; if (sa !== sb) return sa - sb;
     return F[a][2] - F[b][2];
   });
-  return ids.map(function(id){ return { id:id, rank: nLists(id) + "/4", small:true }; });
+  return ids.map(function(id){ return { id:id, rank: nLists(id) + "/5", small:true }; });
 }
 
 function filmsBy(name){
@@ -72,6 +76,7 @@ function filmsBy(name){
       if (inDir[id]) return inDir[id];
       if (inNyt[id]) return 100 + inNyt[id];
       if (inCut[id]) return 200 + inCut[id].rank;
+      if (inScn[id]) return 250 + inScn[id].rank;
       return 300 + (inImg[id].rank || 50);
     }
     return key(a) - key(b);
@@ -98,7 +103,7 @@ try { seen = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { s
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch(e) {} }
 
 var view = "cineastes";
-var valid = { cineastes:1, image:1, montage:1, siecle:1, auteurs:1, consensus:1 };
+var valid = { cineastes:1, image:1, montage:1, scenario:1, siecle:1, auteurs:1, consensus:1 };
 var h = (location.hash || "").slice(1);
 if (valid[h]) view = h;
 
@@ -125,7 +130,7 @@ function render(){
   function rowHtml(r){
     var f = F[r.id];
     var alt = f[1] ? ' · <i>' + esc(f[1]) + '</i>' : "";
-    var title = CC[r.id] ? '<a href="./#film=' + encodeURIComponent(CC[r.id]) + '">' + esc(f[0]) + '</a>' : esc(f[0]);
+    var title = CC[r.id] ? '<a href="./#film=' + encodeURIComponent(CC[r.id]) + '&from=canon">' + esc(f[0]) + '</a>' : esc(f[0]);
     return '<li class="' + (seen[r.id] ? "is-seen" : "") + '">' +
       '<div class="rank' + (r.small ? " small" : "") + '">' + esc(r.rank) + '</div>' +
       '<div><div class="t">' + title + ' <span class="y">' + f[2] + '</span></div>' +

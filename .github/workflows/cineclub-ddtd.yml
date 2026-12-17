@@ -1,0 +1,44 @@
+name: Ciné-club — sujets sensibles Does the Dog Die
+
+# Chaque mois, les sujets sensibles de chaque film sont relus sur Does the Dog Die
+# (clé gratuite dans le secret DDTD_API_KEY, voir docs/AGES.md) et écrits dans
+# carnet-de-films/ddtd.json. Sans clé, le travail s'arrête tout de suite sans rien changer.
+on:
+  schedule:
+    - cron: '23 3 2 * *'
+  workflow_dispatch:
+  # Une nouvelle traduction des sujets relit tout de suite tous les films (une requête par film).
+  push:
+    branches: [main]
+    paths:
+      - outils-ddtd/recuperer.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cineclub-ddtd
+  cancel-in-progress: false
+
+jobs:
+  ddtd:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Lire Does the Dog Die
+        env:
+          DDTD_API_KEY: ${{ secrets.DDTD_API_KEY }}
+        run: python outils-ddtd/recuperer.py
+      - name: Enregistrer les nouveautés
+        run: |
+          if git diff --quiet -- carnet-de-films/ddtd.json && [ -z "$(git status --porcelain -- outils-ddtd/brut.json)" ]; then echo "Rien de nouveau."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898732+github-actions[bot]@users.noreply.github.com"
+          git add carnet-de-films/ddtd.json outils-ddtd/brut.json
+          git commit -m "Ciné-club : sujets sensibles Does the Dog Die"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

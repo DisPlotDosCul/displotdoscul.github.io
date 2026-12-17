@@ -49,3 +49,6 @@ comme les époques. Chaque cinéaste qui a au moins deux films devient une sous-
 Dans chaque région, les cinéastes vont du plus présent au moins présent. Les noms sont rapprochés sans accents
 (Yórgos Lánthimos = Yorgos Lanthimos) ; un prénom seul suivi d'un nom reste un duo (« Joel et Ethan Coen »),
 deux noms complets comptent pour chacun (« Jean-Pierre Jeunet et Marc Caro »).
+
+Depuis le 5 décembre 2026, chaque cinéaste a aussi une ligne sur sa manière (clé `realisateurs` de `complements.json`,
+193 cinéastes), affichée sous son nom dans la liste. Les films des frères Coen et de John Hughes y sont rangés comme les autres.

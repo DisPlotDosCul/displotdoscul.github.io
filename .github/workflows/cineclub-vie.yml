@@ -1,0 +1,25 @@
+name: Ciné-club — Quiz Films qui me ressemblent, mots libres, lequel te ressemble, profil privé (5 décembre)
+on:
+  pull_request:
+    paths:
+      - carnet-de-films/**
+      - donnees/catalogue-films.csv
+      - tests/cineclub_vie.py
+      - tests/cineclub_fixture.py
+      - tests/cineclub_interface.py
+      - .github/workflows/cineclub-vie.yml
+permissions:
+  contents: read
+jobs:
+  vie:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - run: python tests/cineclub_vie.py

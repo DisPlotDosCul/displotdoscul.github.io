@@ -718,6 +718,8 @@ html,body{margin:0;height:100%;font-family:Inter,system-ui,sans-serif;color:var(
 .pinA b{background:var(--c);color:#fff;font:700 11px Inter,sans-serif;padding:3px 7px;border-radius:9px;white-space:nowrap;box-shadow:0 1px 4px #0006}
 .pinA i{width:2px;height:7px;background:var(--c)}
 .pinsmall .pinA{transform:translate(-50%,-50%)}.pinsmall .pinA b{font-size:0;padding:0;width:11px;height:11px;border-radius:50%;border:2px solid #fff}.pinsmall .pinA i{display:none}
+.plab{transform:translate(-50%,-50%);background:var(--c);color:#fff;font:700 11px Inter,sans-serif;padding:3px 8px;border-radius:10px;white-space:nowrap;box-shadow:0 1px 4px #0006;width:max-content;cursor:pointer}
+.pr{display:flex;gap:7px;align-items:center;margin-top:8px;font-size:12.5px;font-weight:600}
 #load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2000;background:var(--bg);font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -731,6 +733,7 @@ html,body{margin:0;height:100%;font-family:Inter,system-ui,sans-serif;color:var(
  </div>
 </div>
 <div class="top2">
+  <button class="chip" data-p="1"><span class="dot" style="display:inline-block;background:#12813a;margin-right:4px"></span>Promenades</button>
   <button class="chip" data-x="M">Métro</button>
   <button class="chip" data-x="R">RER</button>
   <button class="chip" data-x="T">Tram</button>
@@ -754,11 +757,12 @@ map.attributionControl.setPrefix('').addAttribution('© OpenStreetMap · donnée
 const pane=(n,z,blend)=>{const p=map.createPane(n);p.style.zIndex=z;if(blend)p.style.mixBlendMode=blend;return L.canvas({pane:n,padding:.3})};
 const R={land:pane('land',200),zon:pane('zon',300,'multiply'),rb:pane('rb',395),rc:pane('rc',400),rf:pane('rf',410),line:pane('line',450)};R.road=R.rf;
 map.createPane('lab').style.zIndex=500;const RT=pane('tr',470);map.createPane('stl').style.zIndex=520;map.createPane('pin').style.zIndex=600;
+const PR=pane('prom',440);
 const layers={};let base,archi,segIdx=new Map(),zonesDec=[],catOn={A:1,B:1,C:1,D:1,E:1};
 
 let tr,trOn={M:1,R:1,T:1,names:0};
 let cells,cellMap=new Map(),tiles=new Map();
-Promise.all(['base.json','archi.json','transit.json','cells.json'].map(f=>fetch(f).then(r=>r.json()))).then(([b,a,t,c])=>{base=b;archi=a;tr=t;cells=c;c.c.forEach(x=>cellMap.set(x[0]+':'+x[1],x));build();buildTr();document.getElementById('load').remove()})
+Promise.all(['base.json','archi.json','transit.json','cells.json'].map(f=>fetch(f).then(r=>r.json())).concat(fetch('promenades.json').then(r=>r.ok?r.json():null).catch(()=>null))).then(([b,a,t,c,p])=>{prom=p;base=b;archi=a;tr=t;cells=c;c.c.forEach(x=>cellMap.set(x[0]+':'+x[1],x));build();buildProm();buildTr();document.getElementById('load').remove()})
 .catch(e=>{document.getElementById('load').textContent='Erreur de chargement : '+e});
 function build(){
  // fond
@@ -810,7 +814,7 @@ function build(){
  legend();
 }
 function restyle(){const z=map.getZoom();
- const W=[[2.2,3,4.5,7,10,13,16],[1.6,2.4,3.6,6,9,12,15],[1.1,1.8,3,5,8,11,14],[.6,1.2,2.2,4,7,10,13],[0,0,1.2,2.6,5,8,11]];
+ const W=[[2.2,3,4.5,7,10,13,16],[1.6,2.4,3.6,6,9,12,15],[1.1,1.8,3,5,8,11,14],[.6,1.2,2.2,4,7,10,13],[0,1.2,2.6,5,8,11]];
  const zi=Math.max(0,Math.min(6,z-12));let added=false;
  layers.roads.forEach(r=>{const w=W[r.ci][zi];
   const want={fil:w>0,cas:w>0&&z>=13,bri:w>0&&z>=13};
@@ -848,15 +852,44 @@ const gps=ll=>ll.lat.toFixed(5)+', '+ll.lng.toFixed(5);
 function card(html){const c=document.getElementById('card');document.getElementById('cc').innerHTML=html;c.style.display='block'}
 document.getElementById('cx').onclick=()=>document.getElementById('card').style.display='none';
 function streetLine(ll){const s=nearest(ll);return s&&s.m<120?`📍 ${s.n}`:'📍 —'}
-async function showAt(ll){const c=cellAt(ll);let bh='';
+async function showAt(ll){const hitP=promHit(ll);if(hitP){showProm(hitP,ll);return}const c=cellAt(ll);let bh='';
  if(map.getZoom()>=16){const b=await bldAt(ll);if(b){const k=b[0];bh=`<div class="k" style="margin-top:2px">Ce bâtiment</div><h3><span class="dot" style="background:${k<6?EP[k][1]:'#c9c5bd'}"></span>${k<6?EP[k][0]:'Non daté'}</h3><p>${b[2]?'Construit vers '+b[2]:'Date inconnue'}${b[1]?' · '+b[1]+' m de haut (≈ '+Math.max(1,Math.round(b[1]/3))+' niveaux)':''}${k<6?'<br>'+EP[k][2]:''}</p>`}}
  if(!c||c[2]<0){card(bh+`<div class="k">Sans bâti</div><h3>${c&&c[2]<0?'Bâtiments non datés':'Rien de construit ici'}</h3><p>${c&&c[2]<0?'Les données ne donnent pas l\'année de construction de ces bâtiments.':'Vert : parc, bois, jardin ou cimetière · gris : voies ferrées · bleu : eau.'}</p><div class="meta"><span>${streetLine(ll)}</span><span>${gps(ll)}</span></div>`);return}
  const k=pcls(c[2]);
  const rows=EP.map((e,i)=>[e,c[4+i]]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]);
  card(bh+`<div class="k">Autour de ce point (≈ 150 m)</div><h3><span class="dot" style="background:${PA[k][2]}"></span>${PA[k][0]} · ${c[2]} %</h3>
  <div class="bar">${rows.map(r=>`<i style="width:${r[1]}%;background:${r[0][1]}"></i>`).join('')}</div>
- <div class="rows">${rows.map(r=>`<span class="dot" style="background:${r[0][1]}"></span><span>${r[0][0]}</span><b>${r[1]} %</b>`).join('')}</div>
+ <div class="rows">${rows.map(r=>`<span class="dot" style="background:${r[0][1]}"></span><span>${r[0][0]}</span><b>${r[1]} %</b>`).join('')}</div>${promLine(ll)}
  <div class="meta"><span>${streetLine(ll)}</span><span>${gps(ll)}</span></div>`)}
+// ---- Petite Ceinture et Coulée verte (tracés : Ville de Paris et SNCF, données ouvertes) ----
+var prom=null,promOn=true,promSeg=[];
+const PRC={pc:'#12813a',cv:'#5f9e00'};
+const PRT={pc:['Petite Ceinture','Promenade ouverte','Ancienne voie ferrée qui fait le tour de Paris. Ici, le tronçon est aménagé et ouvert à la promenade (horaires affichés à l’entrée).'],
+ pf:['Petite Ceinture','Tronçon non ouvert','Ancienne voie ferrée qui fait le tour de Paris. Ici, pas de promenade ouverte : tranchée, tunnel, talus ou voie encore utilisée par le train.'],
+ cv:['Coulée verte René-Dumont','Promenade ouverte','Promenade plantée de Bastille au bois de Vincennes (12e), en partie en hauteur, au-dessus du Viaduc des Arts.']};
+function buildProm(){if(!prom)return;
+ const O=prom.pc.o.map(dec),F=prom.pc.f.map(dec),P=prom.pc.p.map(x=>x.map(dec)),C=prom.cv.p.map(x=>x.map(dec)),b={renderer:PR,interactive:false,lineCap:'round',lineJoin:'round'};
+ const seg=(k,ls)=>ls.forEach(l=>{for(let i=0;i<l.length-1;i++)promSeg.push([k,l[i],l[i+1]])});
+ seg('pf',F);seg('pc',O);seg('pc',P.flat());seg('cv',C.flat());
+ const g=layers.prom=L.layerGroup();
+ const add=(o,w)=>{o.w=w;o.addTo(g)};
+ add(L.polyline(F,Object.assign({color:'#fff',opacity:.85},b)),1.9);add(L.polyline(F,Object.assign({color:PRC.pc,dashArray:'2 7'},b)),1);
+ add(L.polygon(P.concat(C),Object.assign({color:'#fff',fill:false},b)),2.3);add(L.polyline(O,Object.assign({color:'#fff'},b)),2.3);
+ add(L.polygon(P,Object.assign({color:PRC.pc,fillColor:PRC.pc,fillOpacity:.75},b)),1.35);add(L.polyline(O,Object.assign({color:PRC.pc},b)),1.35);
+ add(L.polygon(C,Object.assign({color:PRC.cv,fillColor:PRC.cv,fillOpacity:.75},b)),1.35);
+ [[48.8259,2.3085,'pc','Petite Ceinture'],[48.8974,2.3435,'pc','Petite Ceinture'],[48.8634,2.3990,'pc','Petite Ceinture'],[48.8447,2.3822,'cv','Coulée verte']].forEach(p=>{
+  const m=L.marker([p[0],p[1]],{pane:'stl',icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="plab" style="--c:${PRC[p[2]]}">${p[3]}</div>`})}).addTo(g);m.on('click',e=>{L.DomEvent.stopPropagation(e);showProm(p[2],e.latlng)})});
+ const st=()=>{const z=map.getZoom(),w=z<13?2.6:z<15?3.6:4.4;g.eachLayer(l=>{if(!l.w)return;l.setStyle({weight:w*l.w*(z>=15&&l.options.fill?.5:1)})})};
+ map.on('zoomend',st);st();g.addTo(map);
+ const bt=document.querySelector('[data-p]');bt.onclick=()=>{promOn=!promOn;promOn?g.addTo(map):map.removeLayer(g);if(promOn)st();bt.classList.toggle('off',!promOn)};
+ map.attributionControl.addAttribution('promenades : Ville de Paris, SNCF (ODbL)')}
+function promDist(ll,ks){const kx=111320*Math.cos(ll.lat*Math.PI/180),ky=110574;let best=1e9,bk=null;
+ for(const [k,a,b] of promSeg){if(ks&&!ks.includes(k))continue;const x1=(a[1]-ll.lng)*kx,y1=(a[0]-ll.lat)*ky,dx=(b[1]-a[1])*kx,dy=(b[0]-a[0])*ky;let t=-(x1*dx+y1*dy)/(dx*dx+dy*dy||1);t=Math.max(0,Math.min(1,t));const d=Math.hypot(x1+t*dx,y1+t*dy);if(d<best){best=d;bk=k}}
+ return{k:bk,m:best}}
+function promHit(ll){if(!prom||!promOn)return null;const px=40075016*Math.cos(ll.lat*Math.PI/180)/Math.pow(2,map.getZoom()+8),lim=Math.max(6,px*9);const o=promDist(ll,['pc','cv']);if(o.m<lim)return o.k;const f=promDist(ll,['pf']);return f.m<lim?'pf':null}
+function promLine(ll){if(!prom)return'';const d=promDist(ll,['pc','cv']);if(!d.k||d.m>3000)return'';const m=d.m<60?'juste à côté':d.m<1000?'à '+Math.round(d.m/50)*50+' m':'à '+(d.m/1000).toFixed(1).replace('.',',')+' km';
+ return`<div class="pr"><span class="dot" style="background:${PRC[d.k]}"></span><span>${PRT[d.k][0]} ${m}${d.m<60?'':' (à vol d’oiseau)'}</span></div>`}
+function showProm(k,ll){const t=PRT[k];card(`<div class="k">${t[1]}</div><h3><span class="dot" style="background:${PRC[k==='cv'?'cv':'pc']}"></span>${t[0]}</h3><p>${t[2]}</p><div class="meta"><span>${streetLine(ll)}</span><span>${gps(ll)}</span></div>`)}
 function showLine(l,ll){const lab=l.y?'Enceinte · '+l.y:l.k==='mar'?'Début de la brique rouge':l.k==='paris'?'Pour se repérer':'Limite architecturale';
  card(`<div class="k">${lab}</div><h3>${l.n}</h3><p>${l.t}</p><div class="meta"><span>${gps(ll)}</span></div>`)}
 function showPt(p){card(`<div class="k">Repère</div><h3>${p[3]}</h3><p>${p[4]}</p><div class="meta"><span>${p[1].toFixed(4)}, ${p[2].toFixed(4)}</span></div>`)}
@@ -898,7 +931,7 @@ function setPins(list){if(PINS)map.removeLayer(PINS);PINS=L.layerGroup();
  (list||[]).forEach(a=>{if(!a.c)return;const col=a.g==='s'?'#7a3fb0':'#0f766e';
   const m=L.marker(a.c,{pane:'pin',icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="pinA" style="--c:${col}"><b>${a.p?a.p+' €':'🏠'}</b><i></i></div>`})});
   m.on('click',e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e);const ll=L.latLng(a.c[0],a.c[1]);const c=cellAt(ll);const k=c&&c[2]>=0?pcls(c[2]):null;
-   card(`<div class="k">${a.g==='s'?'Logement social':'Annonce'}</div><h3>${esc_(a.n)}</h3><p>${a.p?'<b>'+a.p+' € / mois</b> (coût réel du calculateur)<br>':''}${k!=null?'Quartier : '+PA[k][0].toLowerCase()+' ('+c[2]+' %)':(c?'':'Hors de la zone couverte par les données bâtiments')}</p><div class="meta"><button class="chip" id="openF" style="background:#0f766e;color:#fff;border:0">Ouvrir la fiche</button><span>${streetLine(ll)}</span></div>`);
+   card(`<div class="k">${a.g==='s'?'Logement social':'Annonce'}</div><h3>${esc_(a.n)}</h3><p>${a.p?'<b>'+a.p+' € / mois</b> (coût réel du calculateur)<br>':''}${k!=null?'Quartier : '+PA[k][0].toLowerCase()+' ('+c[2]+' %)':(c?'':'Hors de la zone couverte par les données bâtiments')}</p>${promLine(ll)}<div class="meta"><button class="chip" id="openF" style="background:#0f766e;color:#fff;border:0">Ouvrir la fiche</button><span>${streetLine(ll)}</span></div>`);
    document.getElementById('openF').onclick=()=>parent.postMessage({t:'fiche',id:a.id},location.origin)});
   m.addTo(PINS)});
  PINS.addTo(map);pinZoom()}
