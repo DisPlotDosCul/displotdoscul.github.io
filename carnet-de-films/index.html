@@ -2006,6 +2006,17 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
 .dev-score{margin:0;text-align:center;font:400 54px/1 "Limelight","Jost",serif;color:var(--k-s-7A1F2B);}
 .chat-dev{margin-top:6px;}
 .chat-m .dev-r{font-size:14px;margin-top:4px;}
+/* Photo de profil (17 décembre) */
+img.ava{object-fit:cover;padding:0;}
+.ph-w{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px;}
+.ph-pick{cursor:pointer;}
+#phStyles{flex-basis:100%;}
+.ph-h{margin:6px 0;font:700 15px/1.2 var(--font);}
+.ph-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.ph-o{display:grid;justify-items:center;gap:4px;padding:6px;border-radius:14px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;font:600 12px/1.2 var(--font);}
+.ph-o[aria-pressed="true"]{border-color:var(--k-b-C8963A);box-shadow:0 0 0 2px var(--k-b-C8963A);}
+.ph-c{display:block;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;}
+.ph-cv{width:100%;height:100%;display:block;}
 /* Fil (14 décembre) */
 .fil-new{display:grid;gap:6px;}
 .fil-hi{justify-self:start;}
@@ -2570,7 +2581,7 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
         '<input type="text" id="ccPseudo" class="ccin" maxlength="30" autocomplete="nickname" placeholder="Prénom" value="' + esc(CC.admin ? "Licia" : (CC.user && CC.user.displayName || "").split(" ")[0]) + '">' +
         '<div class="plf-b"><button type="button" class="plf-ok" id="ccSave">Entrer</button><button type="button" class="plf-no" id="ccOut">Se déconnecter</button></div>';
     } else {
-      h = '<h3>' + esc(CC.me.pseudo) + '</h3><p class="sh-note">Connecté' + (CC.user && CC.user.email ? " avec " + esc(CC.user.email) : "") + (CC.admin ? " · tu gères le carnet" : "") + '</p>' +
+      h = '<h3 class="mprof">' + avaHtml(CC.uid, true) + '<span>' + esc(CC.me.pseudo) + '</span></h3>' + phHtml() + '<p class="sh-note">Connecté' + (CC.user && CC.user.email ? " avec " + esc(CC.user.email) : "") + (CC.admin ? " · tu gères le carnet" : "") + '</p>' +
         (CC.admin ? '<p class="sh-note"><button type="button" class="chip" id="admTest">🔧 Tester l\'accès administratrice</button> <span id="admRes"></span></p>' : "") +
         '<label class="ccl"><span>Changer de pseudo</span><input type="text" id="ccPseudo" class="ccin" maxlength="30" value="' + esc(CC.me.pseudo) + '"></label>' +
         '<label class="ccl"><span>Mes goûts en une phrase</span><textarea id="ccGouts" class="ccin" maxlength="140" rows="2" placeholder="Par exemple : le cinéma qui dérange et les films d\'animation">' + esc(CC.me.gouts || "") + '</textarea></label>' +
@@ -2799,6 +2810,112 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
         '<div class="cmsg">« ' + esc(x.extrait || "") + ' »</div><div class="plf-b"><button type="button" class="plf-ok ccsm" data-masq="' + esc(x.id) + '">Masquer pour tous</button><button type="button" class="plf-no ccsm" data-laisse="' + esc(x.id) + '">Laisser visible</button></div></div>';
     }).join("") + '</div>';
   }
+  // ---------- 17 décembre : photo de profil, redessinée dans un style de cinéma (crayon, bande dessinée, film noir…) ----------
+  // Tout se fait sur l'appareil : la photo d'origine ne part nulle part, seule la version dessinée (160 px) est enregistrée
+  // dans le profil, visible par les membres connectés.
+  function phOf(u){ var p = (u === CC.uid ? CC.me : CC.profils[u]) || {}, s = p.photo; return typeof s === "string" && /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+\/=]+$/.test(s) && s.length < 90000 ? s : ""; }
+  var PH = null, PH_S = [["crayon", "✏️ Crayon"], ["couleur", "🖍️ Crayons de couleur"], ["bd", "💥 Bande dessinée"], ["noir", "🎞️ Film noir"], ["techni", "🌈 Technicolor"], ["neon", "💜 Néon"]];
+  function phHtml(){
+    var has = !!phOf(CC.uid);
+    return '<div class="ph-w"><label class="chip ph-pick">📷 ' + (has ? "Changer ma photo" : "Ajouter ma photo") + '<input type="file" id="phIn" accept="image/*" hidden></label>' +
+      (has ? '<button type="button" class="chip" data-phdel="1">Retirer</button>' : "") + '<div id="phStyles"></div></div>';
+  }
+  function phLum(d, i){ return .299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2]; }
+  function phBlur(a, w, h, r){
+    var o = new Float32Array(a.length), tmp = new Float32Array(a.length), x, y, k, s, n;
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) { s = 0; n = 0; for (k = -r; k <= r; k++) { var xx = x + k; if (xx >= 0 && xx < w) { s += a[y * w + xx]; n++; } } tmp[y * w + x] = s / n; }
+    for (y = 0; y < h; y++) for (x = 0; x < w; x++) { s = 0; n = 0; for (k = -r; k <= r; k++) { var yy = y + k; if (yy >= 0 && yy < h) { s += tmp[yy * w + x]; n++; } } o[y * w + x] = s / n; }
+    return o;
+  }
+  function phEdges(g, w, h){
+    var e = new Float32Array(g.length);
+    for (var y = 1; y < h - 1; y++) for (var x = 1; x < w - 1; x++) {
+      var i = y * w + x, gx = -g[i - w - 1] - 2 * g[i - 1] - g[i + w - 1] + g[i - w + 1] + 2 * g[i + 1] + g[i + w + 1], gy = -g[i - w - 1] - 2 * g[i - w] - g[i - w + 1] + g[i + w - 1] + 2 * g[i + w] + g[i + w + 1];
+      e[i] = Math.sqrt(gx * gx + gy * gy);
+    }
+    return e;
+  }
+  function phStyle(src, style){
+    var S = src.width, c = document.createElement("canvas"); c.width = c.height = S;
+    var x = c.getContext("2d"); x.drawImage(src, 0, 0);
+    var im = x.getImageData(0, 0, S, S), d = im.data, N = S * S, g = new Float32Array(N), i, j;
+    for (i = 0; i < N; i++) g[i] = phLum(d, i * 4);
+    if (style === "crayon" || style === "couleur") {
+      // Le croquis : le gris divisé par son négatif flouté (« densité couleur »), puis un léger grain de papier.
+      var inv = new Float32Array(N); for (i = 0; i < N; i++) inv[i] = 255 - g[i];
+      var b = phBlur(inv, S, S, Math.round(S / 40) + 2);
+      for (i = 0; i < N; i++) {
+        var v = Math.min(255, g[i] * 255 / Math.max(1, 255 - b[i])); v = 255 - Math.pow((255 - v) / 255, .8) * 255 * 1.15; v = Math.max(0, Math.min(255, v + (Math.random() - .5) * 10));
+        j = i * 4;
+        if (style === "crayon") { d[j] = d[j + 1] = d[j + 2] = v; }
+        else { var k = v / 255; d[j] = Math.min(255, (d[j] * .55 + 255 * .45) * k); d[j + 1] = Math.min(255, (d[j + 1] * .55 + 255 * .45) * k); d[j + 2] = Math.min(255, (d[j + 2] * .55 + 255 * .45) * k); }
+      }
+    } else if (style === "bd") {
+      // Aplats de couleur (couleurs lissées puis réduites à quelques teintes) et contours noirs.
+      var ch = [0, 1, 2].map(function(o){ var a = new Float32Array(N); for (var q = 0; q < N; q++) a[q] = d[q * 4 + o]; return phBlur(phBlur(a, S, S, 2), S, S, 2); });
+      var e = phEdges(phBlur(g, S, S, 1), S, S), lv = 5;
+      for (i = 0; i < N; i++) { j = i * 4;
+        for (var o = 0; o < 3; o++) { var cv = ch[o][i] * 1.08; d[j + o] = Math.min(255, Math.round(cv / 255 * (lv - 1)) * (255 / (lv - 1))); }
+        if (e[i] > 95) { d[j] = d[j + 1] = d[j + 2] = 22; }
+      }
+    } else if (style === "noir") {
+      // Noir et blanc très contrasté, vignette et grain de pellicule.
+      for (i = 0; i < N; i++) { var px = i % S, py = (i / S) | 0, dx = px / S - .5, dy = py / S - .45, vg = 1 - Math.min(.75, (dx * dx + dy * dy) * 1.9);
+        var u = g[i] / 255; u = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u); u = u * vg + (Math.random() - .5) * .09; j = i * 4; d[j] = d[j + 1] = d[j + 2] = Math.max(0, Math.min(255, u * 255)); }
+    } else if (style === "techni") {
+      // Couleurs saturées et chaudes des vieux films en Technicolor.
+      for (i = 0; i < N; i++) { j = i * 4; var l = g[i];
+        var r = l + (d[j] - l) * 1.7, gg = l + (d[j + 1] - l) * 1.5, bb = l + (d[j + 2] - l) * 1.6;
+        r = r * 1.08 + 10; gg = gg * 1.0 + 2; bb = bb * .9;
+        var cc = function(z){ z = z / 255; z = z * z * (3 - 2 * z); return Math.max(0, Math.min(255, z * 255)); };
+        d[j] = cc(r); d[j + 1] = cc(gg); d[j + 2] = cc(bb); }
+    } else if (style === "neon") {
+      // Les contours en lumière rose et bleue sur la nuit, le visage à peine visible derrière.
+      var e2 = phBlur(phEdges(phBlur(g, S, S, 1), S, S), S, S, 1);
+      for (i = 0; i < N; i++) { j = i * 4; var t2 = Math.min(1, e2[i] / 150), py2 = ((i / S) | 0) / S, base = g[i] * .14;
+        d[j] = Math.min(255, base * .6 + 12 + t2 * (255 - py2 * 140)); d[j + 1] = Math.min(255, base * .5 + 6 + t2 * (60 + py2 * 150)); d[j + 2] = Math.min(255, base + 30 + t2 * (200 + py2 * 55)); }
+    }
+    x.putImageData(im, 0, 0);
+    return c;
+  }
+  function phLoad(file){
+    var box = $("phStyles"); if (!box || !file) return;
+    if (!/^image\//.test(file.type || "")) { note("Choisis une image (photo).", true); return; }
+    box.innerHTML = '<p class="sh-note">Je dessine ta photo…</p>';
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      // Un carré au centre (un peu plus haut : le visage est souvent dans le haut de la photo), en 256 px.
+      var s = Math.min(img.naturalWidth, img.naturalHeight), sx = (img.naturalWidth - s) / 2, sy = Math.max(0, (img.naturalHeight - s) * .35);
+      var c = document.createElement("canvas"); c.width = c.height = 256; c.getContext("2d").drawImage(img, sx, sy, s, s, 0, 0, 256, 256);
+      URL.revokeObjectURL(url);
+      PH = { src:c, out:{}, pick:"" };
+      setTimeout(function(){
+        PH_S.forEach(function(st){ PH.out[st[0]] = phStyle(c, st[0]); });
+        box.innerHTML = '<p class="ph-h">Choisis ton style</p><div class="ph-g">' + PH_S.map(function(st){ return '<button type="button" class="ph-o" data-phs="' + st[0] + '" aria-pressed="false"><span class="ph-c" data-phc="' + st[0] + '"></span><small>' + esc(st[1]) + '</small></button>'; }).join("") + '</div>' +
+          '<div class="plf-b"><button type="button" class="plf-ok" data-phsave="1" disabled>Enregistrer cette photo</button></div>';
+        PH_S.forEach(function(st){ var cv = PH.out[st[0]], holder = box.querySelector('[data-phc="' + st[0] + '"]'); if (holder) { cv.className = "ph-cv"; holder.appendChild(cv); } });
+      }, 30);
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); box.innerHTML = '<p class="sh-note">Cette image ne s\'ouvre pas : essaie une autre photo.</p>'; };
+    img.src = url;
+  }
+  function phSave(){
+    if (!PH || !PH.pick || !CC.uid) return;
+    var c = document.createElement("canvas"); c.width = c.height = 160; c.getContext("2d").drawImage(PH.out[PH.pick], 0, 0, 160, 160);
+    var data = c.toDataURL("image/jpeg", .82);
+    note("Enregistrement…");
+    fs.collection("profils").doc(CC.uid).update({ photo:data }).then(function(){ CC.me.photo = data; PH = null; note("Ta photo est enregistrée."); renderLogin && renderLogin(); }, function(){ note("Photo pas enregistrée, réessaie dans un instant.", true); });
+  }
+  document.addEventListener("change", function(ev){ if (ev.target && ev.target.id === "phIn" && ev.target.files && ev.target.files[0]) phLoad(ev.target.files[0]); });
+  document.addEventListener("click", function(ev){
+    var t = ev.target.closest ? ev.target : null; if (!t) return;
+    var o = t.closest("[data-phs]");
+    if (o && PH) { PH.pick = o.dataset.phs; document.querySelectorAll("[data-phs]").forEach(function(b){ b.setAttribute("aria-pressed", b === o ? "true" : "false"); }); var sv = document.querySelector("[data-phsave]"); if (sv) sv.disabled = false; return; }
+    if (t.closest("[data-phsave]")) { phSave(); return; }
+    if (t.closest("[data-phdel]")) {
+      fs.collection("profils").doc(CC.uid).update({ photo:firebase.firestore.FieldValue.delete() }).then(function(){ delete CC.me.photo; note("Photo retirée."); renderLogin && renderLogin(); }, function(){ note("Pas fait, réessaie dans un instant.", true); });
+    }
+  });
   function saveProfile(){
     var p = ($("ccPseudo").value || "").trim().replace(/\s+/g, " ").slice(0, 30);
     if (!p) { note("Écris un prénom ou un pseudo.", true); return; }
@@ -3198,6 +3315,7 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
   }
   // Petit rond avec l'initiale, d'une couleur propre à chaque membre (toujours la même).
   function avaHtml(u, big){
+    var ph = phOf(u); if (ph) return '<img class="ava ph' + (big ? " big" : "") + '" src="' + ph + '" alt="" aria-hidden="true">';
     var ps = String(pseudoOf(u) || "?").trim(), c = (Array.from(ps)[0] || "?").toUpperCase(), hsh = 0;
     for (var i = 0; i < String(u).length; i++) hsh = (hsh * 31 + String(u).charCodeAt(i)) % 100003;
     hsh = Math.round(hsh * 137.508) % 360; // l'angle d'or : deux membres proches n'ont pas la même couleur
