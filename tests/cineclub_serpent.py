@@ -1,3 +1,4 @@
+import json
 """Idée 106 : Sésame, le serpent qui aide quand on est perdu. Toujours dans un coin ; il parle tout seul après une hésitation,
 des retours répétés ou une recherche sans résultat ; quand on le touche : où l'on est, puis que faire. On peut le faire taire."""
 from pathlib import Path
@@ -53,9 +54,35 @@ def run():
         page.locator("#snkBub [data-snkcat]").click()
         page.wait_for_function("!document.querySelector('#q').value")
         page.locator("#toc .minis").wait_for()
+        # 17 décembre (Licia) : « Pour bien commencer » n'est plus sur la page, il est chez Sésame (point rouge tant qu'il reste des pas).
+        assert page.locator("#debutBox .debut").count() == 0
+        assert "snk-dot" in (snk.get_attribute("class") or "")
+        snk.click()
+        assert "Pour bien commencer" in page.locator("#snkP").inner_text()
+        page.locator('#snkP [data-debut="co"]').click()
+        page.wait_for_function("!document.getElementById('msheet').hidden")
+        assert page.locator("#snkP").is_hidden()
+        assert "snk-dot" not in (snk.get_attribute("class") or "")
+        # Il flotte doucement (sauf en mode Calme) et se déplace au doigt ; un simple toucher l'ouvre toujours.
+        page.evaluate("document.getElementById('msheet').hidden = true")
+        anim = page.evaluate("(() => { const w = document.getElementById('snk'); w.classList.remove('fixe'); const a = getComputedStyle(document.getElementById('snkB')).animationName; w.classList.add('fixe'); return a; })()")
+        assert anim == "snkFlot", anim
+        bb = snk.bounding_box(); x, y = bb["x"] + 30, bb["y"] + 30
+        page.mouse.move(x, y); page.mouse.down()
+        for k in range(1, 11): page.mouse.move(x + k * 28, y - k * 40)
+        page.mouse.up(); page.wait_for_timeout(400)
+        assert page.locator("#snkP").is_hidden(), "Glisser ne doit pas ouvrir Sésame"
+        pos = json.loads(page.evaluate("localStorage.getItem('ccSesamePosV1')"))
+        assert pos["c"] == "d" and 0.2 < pos["y"] < 0.6, pos
+        bb2 = snk.bounding_box(); assert bb2["x"] > 300 and bb2["y"] < bb["y"] - 200, bb2
+        snk.click(); assert page.locator("#snkP").is_visible()
+        pb = page.locator("#snkP").bounding_box(); assert pb["x"] >= 0 and pb["x"] + pb["width"] <= 391 and pb["y"] + pb["height"] <= 861, pb
+        page.locator("#snkP [data-snkx]").click()
+        page.reload(); ready(page)
+        assert snk.bounding_box()["x"] > 300, "Sésame doit rester où on l'a posé"
         assert not errors, errors
         page.screenshot(path=str(cf.ROOT / "docs/captures/serpent-telephone.png"))
-        print("Serpent Sésame : coin, où es-tu, que faire, aide après une recherche vide, silence, question du soir : OK", flush=True)
+        print("Serpent Sésame : coin, où es-tu, que faire, aide après une recherche vide, silence, question du soir, premiers pas, flotte et se déplace : OK", flush=True)
         browser.close()
 
 
