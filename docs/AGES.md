@@ -69,14 +69,14 @@ Trois champs de plus dans `complements.json → fiches`, affichés dans « Âge 
 - `espoir` : une phrase. Affiche l'étiquette « Espoir » pour tout le monde, à côté de l'âge, quand un
   personnage traverse une crise et s'en sort (effet Papageno).
 
-Les âges vérifiés du 17 décembre viennent de Common Sense Media (âge et raisons) ; quand le site n'a pas
+Les âges vérifiés du 17 décembre viennent de Common Sense Media (âge et raisons), ou de Benshi pour des classiques français ; quand aucun des deux n'a
 de fiche, la source utilisée est écrite dans `src`.
 
 ## Recalibrage de Does the Dog Die
 
 `python3 outils-ddtd/recalibrer.py` compare l'âge que donneraient les votes de sévérité de Does the Dog Die
 aux âges vérifiés, sans requête réseau, et écrit `outils-ddtd/recalibrage.md`. Résultat du 17 décembre :
-aucune règle ne tombe à 2 ans près pour plus de 42 % des films, les votes de sévérité sont trop rares
+sur 134 films, aucune règle ne tombe à 2 ans près pour plus de 40 % d'entre eux (écart moyen de 4 ans), les votes de sévérité sont trop rares
 (un seul vote pour près des deux tiers des sujets notés). Does the Dog Die reste donc réservé aux signalements.
 
 ## Mes sujets sensibles

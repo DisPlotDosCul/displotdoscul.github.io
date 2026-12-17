@@ -18851,7 +18851,12 @@
     "héritage"
    ],
    "fiab": "à vérifier",
-   "p": "Un documentaire construit à partir des archives de Jacques-Yves Cousteau : l'invention du scaphandre autonome, la Calypso, les films sous-marins, puis l'engagement pour la protection des océans. Il n'en cache pas les contradictions : les premiers films maltraitaient les récifs qu'ils montraient, et la vie de famille a souffert des expéditions."
+   "p": "Un documentaire construit à partir des archives de Jacques-Yves Cousteau : l'invention du scaphandre autonome, la Calypso, les films sous-marins, puis l'engagement pour la protection des océans. Il n'en cache pas les contradictions : les premiers films maltraitaient les récifs qu'ils montraient, et la vie de famille a souffert des expéditions.",
+   "age": {
+    "c": 10,
+    "s": 12,
+    "src": "Common Sense Media 10 ans : chasse sous-marine, mort sanglante d'une baleine, tabac et alcool"
+   }
   },
   "beetlejuice-1988": {
    "duree": 92,
@@ -19495,7 +19500,12 @@
    "fiab": "à vérifier",
    "rech": [
     "tca"
-   ]
+   ],
+   "age": {
+    "c": 8,
+    "s": 9,
+    "src": "Common Sense Media 8 ans : enfants punis de façon spectaculaire (l'une gonfle, un autre aspiré dans un tuyau), souvenirs effrayants"
+   }
   },
   "chasing-coral-2017": {
    "duree": 93,
@@ -19507,7 +19517,12 @@
     "coraux",
     "engagement écologique"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 9,
+    "s": 12,
+    "src": "Common Sense Media 9 ans : moments tristes sur les récifs qui meurent, jurons légers"
+   }
   },
   "chinatown-1974": {
    "duree": 130,
@@ -20129,7 +20144,12 @@
     "prédation",
     "abysses"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 6,
+    "s": 9,
+    "src": "Common Sense Media 6 ans : prédateurs qui chassent et mangent leurs proies, un bébé baleine attaqué et tué"
+   }
   },
   "delicatessen-1991": {
    "duree": 99,
@@ -20460,7 +20480,12 @@
    "rech": [
     "deuil",
     "maltraitance"
-   ]
+   ],
+   "age": {
+    "c": 8,
+    "s": 9,
+    "src": "Common Sense Media 8 ans : scènes sombres, cruauté envers les animaux, homme écrasé, séparation d'une mère et de son petit"
+   }
   },
   "dune-2021": {
    "duree": 155,
@@ -21212,7 +21237,12 @@
     "conscience",
     "cybernétique"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 15,
+    "s": 16,
+    "src": "Common Sense Media 15 ans : violence crue et gore, nudité animée fréquente"
+   }
   },
   "girl-2018": {
    "duree": 105,
@@ -21335,7 +21365,12 @@
     "élevage",
     "exploitation animale"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 5,
+    "s": 6,
+    "src": "Common Sense Media 5 ans : fin triste : la truie séparée de ses petits ; animaux marqués à l'oreille"
+   }
   },
   "haewon-et-les-hommes-2013": {
    "duree": 90,
@@ -22494,7 +22529,12 @@
    "p": "Dans un théâtre ambulant, le docteur Parnassus, un immortel qui a jadis parié avec le diable, fait entrer les spectateurs dans un miroir qui mène à leur imagination. Pour sauver sa fille avant son seizième anniversaire, il doit gagner un nouveau pari. Dernier film d'Heath Ledger, dont le rôle a été achevé par Johnny Depp, Jude Law et Colin Farrell.",
    "rech": [
     "suicide"
-   ]
+   ],
+   "age": {
+    "c": 15,
+    "s": 16,
+    "src": "Common Sense Media 15 ans : images sombres et cauchemardesques, héroïne de 16 ans et sexualité, alcool"
+   }
   },
   "l-innocence-2023": {
    "duree": 127,
@@ -22622,7 +22662,12 @@
    "fiab": "à vérifier",
    "rech": [
     "sexuel"
-   ]
+   ],
+   "age": {
+    "c": 9,
+    "s": 12,
+    "src": "Benshi (guide du cinéma pour enfants) dès 9 ans : langage fleuri, violence atténuée ; un homme tente d'attirer l'enfant (scène suggérée)"
+   }
   },
   "l-ile-2000": {
    "duree": 90,
@@ -22651,7 +22696,12 @@
     "attente",
     "mémoire"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 13,
+    "s": 14,
+    "src": "Common Sense Media 13 ans : arme en forme de croix, œuf brisé, chute mortelle, monde post-apocalyptique inquiétant"
+   }
   },
   "la-antena-2007": {
    "duree": 99,
@@ -22673,7 +22723,12 @@
     "sacrifice",
     "amour"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 6,
+    "s": 9,
+    "src": "Benshi (guide du cinéma pour enfants) dès 6 ans : apparence monstrueuse de la Bête, père menacé de mort"
+   }
   },
   "la-belle-et-la-bete-disney-1991": {
    "duree": 84,
@@ -22778,7 +22833,12 @@
    "fiab": "à vérifier",
    "rech": [
     "suicide"
-   ]
+   ],
+   "age": {
+    "c": 16,
+    "s": 18,
+    "src": "Common Sense Media 16 ans : images cauchemardesques, enfants enlevés et en danger, empalement : un conte qui n'est pas pour les enfants"
+   }
   },
   "la-corde-1948": {
    "duree": 80,
@@ -23259,7 +23319,12 @@
     "interdépendance",
     "mer"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 8,
+    "s": 9,
+    "src": "Common Sense Media 8 ans : prédateurs, la pieuvre perd un bras, sa mort à la fin de son cycle de vie"
+   }
   },
   "la-secretaire-2002": {
    "duree": 111,
@@ -23614,7 +23679,12 @@
     "amour unilatéral",
     "spectacle"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 5,
+    "s": 6,
+    "src": "Benshi (guide du cinéma pour enfants) dès 5 ans : pauvreté, solitude, scène de funambule périlleuse"
+   }
   },
   "le-comte-de-monte-cristo-2024": {
    "duree": 178,
@@ -23968,7 +24038,12 @@
    "rech": [
     "automut"
    ],
-   "espoir": "Nathan, autiste, s'ouvre aux autres après la mort de son père."
+   "espoir": "Nathan, autiste, s'ouvre aux autres après la mort de son père.",
+   "age": {
+    "c": 13,
+    "s": 14,
+    "src": "Common Sense Media 13 ans : accident de voiture du père, deuil, automutilation (bras griffés au compas)"
+   }
   },
   "le-monde-du-silence-1956": {
    "duree": 86,
@@ -24002,7 +24077,12 @@
     "ingéniosité",
     "guerre"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 6,
+    "s": 9,
+    "src": "Benshi (guide du cinéma pour enfants) dès 6 ans : guerre, poursuites en train, cascades périlleuses"
+   }
   },
   "le-mepris-1963": {
    "duree": 103,
@@ -24211,7 +24291,12 @@
     "liberté",
     "amour"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 6,
+    "s": 9,
+    "src": "Benshi (guide du cinéma pour enfants) dès 6 ans : tyran, police et thème de la dictature"
+   }
   },
   "le-roi-lion-1994": {
    "duree": 88,
@@ -24455,7 +24540,12 @@
     "paternité",
     "dignité"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 8,
+    "s": 9,
+    "src": "Benshi (guide du cinéma pour enfants) dès 8 ans : triste et dur : pauvreté, chômage, un père humilié devant son fils"
+   }
   },
   "le-voyage-dans-la-lune-1902": {
    "duree": 14,
@@ -24685,7 +24775,12 @@
    "fiab": "à vérifier",
    "rech": [
     "suicide"
-   ]
+   ],
+   "age": {
+    "c": 10,
+    "s": 12,
+    "src": "Common Sense Media 10 ans : fin en suicide romantisé (sous un train, hors champ)"
+   }
   },
   "les-contes-de-la-lune-vague-apres-la-pluie-1953": {
    "duree": 97,
@@ -24728,7 +24823,12 @@
     "amour",
     "création musicale"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 7,
+    "s": 9,
+    "src": "Benshi (guide du cinéma pour enfants) dès 7 ans : histoires d'amour ; un fait divers macabre évoqué en chanson"
+   }
   },
   "les-dents-de-la-mer-1975": {
    "duree": 124,
@@ -24989,7 +25089,12 @@
     "mémoire",
     "sacrifice"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 8,
+    "s": 9,
+    "src": "Benshi (guide du cinéma pour enfants) dès 8 ans : sang, armes, intrigue dense"
+   }
   },
   "les-noces-funebres-2005": {
    "duree": 77,
@@ -25862,7 +25967,12 @@
    "fiab": "à vérifier",
    "rech": [
     "sexuel"
-   ]
+   ],
+   "age": {
+    "c": 16,
+    "s": 18,
+    "src": "Common Sense Media 16 ans : coups de feu, tentative de viol, nudité"
+   }
   },
   "mise-a-mort-du-cerf-sacre-2017": {
    "duree": 121,
@@ -25971,7 +26081,12 @@
     "famille",
     "conformisme"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 6,
+    "s": 9,
+    "src": "Benshi (guide du cinéma pour enfants) dès 6 ans : comédie burlesque, rien d'effrayant signalé"
+   }
   },
   "monde-de-gloire-1991": {
    "duree": 16,
@@ -26266,7 +26381,12 @@
     "transmission",
     "représentation"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 12,
+    "s": 14,
+    "src": "Common Sense Media 12 ans : chasse crue (phoques, morses tués et dépecés), chiens de traîneau frappés"
+   }
   },
   "ne-coupez-pas-2017": {
    "duree": 96,
@@ -27046,7 +27166,12 @@
     "transformation",
     "ingéniosité"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 5,
+    "s": 6,
+    "src": "Benshi (guide du cinéma pour enfants) dès 5 ans : reine cruelle et sorcière"
+   }
   },
   "princesse-mononoke-1997": {
    "duree": 134,
@@ -28999,7 +29124,12 @@
     "perception",
     "communication"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 10,
+    "s": 12,
+    "src": "Common Sense Media 10 ans : agressivité d'enfants, exclusions scolaires, menaces contre des enfants handicapés évoquées"
+   }
   },
   "the-strangers-2016": {
    "duree": 156,
@@ -30226,7 +30356,12 @@
     "héritage",
     "chasse"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 14,
+    "s": 16,
+    "src": "Common Sense Media 14 ans : violence crue : gorges tranchées, bras coupé à la hache, morsure de loup-garou"
+   }
   },
   "west-side-story-1961": {
    "duree": 153,
@@ -30243,7 +30378,12 @@
    "rech": [
     "suicide",
     "sexuel"
-   ]
+   ],
+   "age": {
+    "c": 11,
+    "s": 12,
+    "src": "Common Sense Media 11 ans : coups de couteau, coup de feu, agression sexuelle, insultes racistes"
+   }
   },
   "whiplash-2014": {
    "duree": 107,
@@ -32406,7 +32546,12 @@
    "rech": [
     "peurs",
     "trauma"
-   ]
+   ],
+   "age": {
+    "c": 12,
+    "s": 14,
+    "src": "The Anime Café (guide pour parents) 10 ans, en cachant certaines scènes jusqu'à 12 ans ; on retient 12 : corps brûlés et qui se désagrègent après la bombe, cadavres ensanglantés"
+   }
   },
   "godzilla-1954": {
    "p": "Réveillé et brûlé par les essais de bombe H dans le Pacifique, un monstre géant ravage Tokyo. Neuf ans après Hiroshima, un film en noir et blanc beaucoup plus grave que ses suites : hôpitaux, enfants irradiés et savant qui hésite à créer une arme pire encore.",
@@ -34497,7 +34642,12 @@
     "grève",
     "droits LGBT"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 13,
+    "s": 14,
+    "src": "Common Sense Media 13 ans : jurons, agression homophobe hors champ, alcool, cannabis"
+   }
   },
   "harvey-milk-2008": {
    "p": "San Francisco, années 1970. Harvey Milk (Sean Penn), New-Yorkais installé dans le quartier de Castro, devient la figure du mouvement gay et le premier élu ouvertement homosexuel de Californie, avant d'être assassiné en 1978 par un ancien collègue du conseil municipal.",
@@ -35109,7 +35259,12 @@
     "État"
    ],
    "fiab": "à vérifier",
-   "mv": "auteur-europeen"
+   "mv": "auteur-europeen",
+   "age": {
+    "c": 15,
+    "s": 16,
+    "src": "Common Sense Media 15 ans : jurons forts, île bombardée, alcool, sexualité et nudité"
+   }
   },
   "gandhi-1982": {
    "p": "La vie du Mahatma Gandhi (Ben Kingsley), du jeune avocat indien jeté d'un train réservé aux Blancs en Afrique du Sud, en 1893, à l'indépendance de l'Inde en 1947, obtenue par la désobéissance civile non violente : boycotts, marche du sel, jeûnes, prison. Le massacre d'Amritsar, la partition et les violences entre hindous et musulmans, jusqu'à son assassinat en 1948. Huit Oscars.",
@@ -37530,7 +37685,12 @@
    "rech": [
     "suicide"
    ],
-   "espoir": "Geu-ru, autiste, traverse le deuil de son père avec son oncle."
+   "espoir": "Geu-ru, autiste, traverse le deuil de son père avec son oncle.",
+   "age": {
+    "c": 15,
+    "s": 16,
+    "src": "Common Sense Media 15 ans : scènes de mort crues (asticots, sang), combats clandestins, violences conjugales"
+   }
   },
   "crash-landing-on-you-serie-2019": {
    "p": "Une riche héritière sud-coréenne, emportée par une tornade en parapente, atterrit en Corée du Nord, dans les bras d'un capitaine de l'armée. Il la cache dans son village, au milieu des voisines curieuses et des soldats attachants, et ils tombent amoureux de part et d'autre d'une frontière infranchissable. 16 épisodes.",
@@ -37553,7 +37713,12 @@
    "duree_episode": true,
    "rech": [
     "suicide"
-   ]
+   ],
+   "age": {
+    "c": 13,
+    "s": 14,
+    "src": "Common Sense Media 13 ans : armes, accidents de voiture, thème du suicide, alcool"
+   }
   },
   "semantic-error-serie-2022": {
    "p": "Sang-woo, étudiant en informatique rigide comme un programme, exclut d'un travail de groupe un camarade qui n'a rien fait. Ce camarade était l'ami du flamboyant Jae-young, designer qui décide de lui rendre la vie impossible. La guerre tourne à l'attirance. Huit épisodes courts, le Korean Boys Love le plus aimé.",
