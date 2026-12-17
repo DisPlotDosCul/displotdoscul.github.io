@@ -586,6 +586,15 @@ body:has(#navb:not([hidden])) .snk{bottom:calc(64px + env(safe-area-inset-bottom
 .snk-a{display:flex;flex-wrap:wrap;gap:6px;}
 .snk-m{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px;color:var(--muted);}
 html.aff-calme .snk{opacity:.85;}
+/* 17 décembre (Licia) : Sésame flotte tout doucement, comme en apesanteur, et se déplace au doigt comme une bulle de messagerie. */
+@keyframes snkFlot{0%{transform:translate(0,0) rotate(0deg);}25%{transform:translate(2px,-4px) rotate(2deg);}50%{transform:translate(-1px,-6px) rotate(-1deg);}75%{transform:translate(-3px,-2px) rotate(-2.5deg);}100%{transform:translate(0,0) rotate(0deg);}}
+.snk-b{animation:snkFlot 9s ease-in-out infinite;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+.snk.tire .snk-b{animation:none;transform:scale(1.08);cursor:grabbing;box-shadow:0 8px 22px rgba(0,0,0,.32);}
+.snk.pose{transition:left .25s ease-out,top .25s ease-out;}
+html.aff-calme .snk-b{animation:none;}
+.snk.fixe .snk-b{animation:none;}
+.snk.droite .snk-bub,.snk.droite .snk-p{left:auto;right:0;}
+.snk.haut .snk-bub,.snk.haut .snk-p{bottom:auto;top:70px;}
 html.portes-on #topStats,html.portes-on #ccMbr,html.portes-on #feedCard,html.portes-on #ccQuiz,html.portes-on #view,html.portes-on #fBtn,html.portes-on #filters,
 html.portes-on #dice,html.portes-on #podB,html.portes-on #envies,html.portes-on #mvinfo,html.portes-on #debutBox,html.portes-on #soir,html.portes-on #toc,
 html.portes-on #mvnav,html.portes-on #ccMoreW,html.portes-on #main,html.portes-on .hint-q{display:none!important;}
@@ -2084,6 +2093,12 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
 .debut-s.ok{opacity:.6;cursor:default;}
 .debut-s.ok .debut-c{background:#5E9E57;border-color:#5E9E57;}
 .debut-s.ok span:not(.debut-c){text-decoration:line-through;}
+.snk-p .debut{margin:8px 0 10px;padding:10px;border-radius:14px;}
+.snk-p .debut-h b{font-size:15px;}
+.snk-p .debut-s{font-size:14px;padding:7px 9px;}
+.debut-p{color:var(--muted);font-size:12.5px;line-height:1.3;}
+#snkB{position:relative;}
+#snkB.snk-dot::after{content:"";position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#E8543A;box-shadow:0 0 0 2px var(--bg);}
 .reprise{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px/1.2 var(--font);cursor:pointer;text-align:left;}
 .reprise b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 /* Duel « Devine le film » à deux (17 décembre) */
@@ -2243,6 +2258,9 @@ html.th-neon:not(.aff-calme) .porte b{color:var(--pc);text-shadow:0 0 8px color-
 html.th-jour:not(.aff-calme) .porte-sq{border-color:color-mix(in srgb,var(--pc) 55%,#7A1F2B);}
 @media (min-width:700px){html.portes-on .portes{max-width:500px;margin-inline:auto;gap:20px;}}
 html.portes-on #ideeW{margin-top:6px;}
+/* 17 décembre (Licia) : un peu plus d'air ; les portes descendent un tout petit peu, la boîte à idées vers le bas de l'écran. */
+html.portes-on .portes{margin-top:30px!important;}
+html.portes-on #ideeW{margin-top:clamp(24px,10vh,96px)!important;}
 /* Sésame pose la question du soir */
 .snk-soir{display:flex;gap:6px;margin-top:10px;}
 .snk-soir input{flex:1;min-width:0;font:15px var(--font);padding:9px 10px;border-radius:12px;border:1.5px solid #5E9441;background:var(--paper);color:var(--ink);}
@@ -6633,7 +6651,9 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     }).join("") + '</div>';
     var top = "";
     var soirB = $("soir"); if (soirB) soirB.hidden = !(!f && !SHOW && !query);
-    var dbx = $("debutBox"); if (dbx) dbx.innerHTML = !f && !SHOW && !query ? debutHtml() : "";
+    // 17 décembre (Licia) : « Pour bien commencer » prenait trop de place ; il passe dans les suggestions de Sésame.
+    var dbx = $("debutBox"); if (dbx) dbx.innerHTML = "";
+    if (typeof snkDot === "function") snkDot();
     if (!f && !SHOW && !query) top = repriseHtml() + top;
     if (!f) { el.innerHTML = top + minis; ideeOut(true); return; }
     ideeOut(false);
@@ -10322,20 +10342,23 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       ["co", "👥 Découvrir la communauté", !!d.co, ""]
     ];
     if (S.every(function(s){ return s[2]; })) return "";
-    return '<div class="debut"><div class="debut-h"><b>Pour bien commencer</b><button type="button" class="debut-x" data-debutx="1" aria-label="Masquer">✕</button></div>' +
+    return '<div class="debut"><div class="debut-h"><b>Pour bien commencer</b><button type="button" class="debut-x" data-debutx="1" aria-label="Ne plus proposer ces premiers pas">✕</button></div>' +
+      '<small class="debut-p">Trois premiers pas pour découvrir le Ciné-club. Je les coche quand c\'est fait.</small>' +
       S.map(function(s){ return '<button type="button" class="debut-s' + (s[2] ? " ok" : "") + '" data-debut="' + s[0] + '"' + (s[2] ? ' aria-disabled="true"' : "") + '><span class="debut-c" aria-hidden="true">' + (s[2] ? "✓" : "") + '</span><span>' + esc(s[1]) + '</span>' + (s[3] && !s[2] ? '<small>' + s[3] + '</small>' : "") + '</button>'; }).join("") + '</div>';
   }
   function debutMark(k){ if (!(window.CC && CC.uid)) return; var key = DEBUT_K + CC.uid, d = {}; try { d = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) {} d[k] = 1; try { localStorage.setItem(key, JSON.stringify(d)); } catch (e) {} }
   document.addEventListener("click", function(ev){
     var t = ev.target.closest ? ev.target : null; if (!t) return;
-    if (t.closest("#ccMbr")) { debutMark("co"); setTimeout(renderToc, 0); }
+    if (t.closest("#ccMbr, #porteCom, #pontCom")) { debutMark("co"); setTimeout(renderToc, 0); }
     var rp = t.closest("[data-reprise]"); if (rp) { SHOW = { k:"sec", id:rp.dataset.reprise }; showFilms(); return; }
-    if (t.closest("[data-debutx]")) { debutMark("x"); renderToc(); return; }
+    if (t.closest("[data-debutx]")) { debutMark("x"); renderToc(); if (!$("snkP").hidden) snkPanel(); return; }
     var db = t.closest("[data-debut]"); if (!db || db.getAttribute("aria-disabled") === "true") return;
     var w = db.dataset.debut;
+    snkOpen(false);
+    if (w === "co") { debutMark("co"); var pc = $("porteCom"); if (pc && pc.offsetParent) pc.click(); else { var m = $("pontCom") || $("ccMbr"); if (m) m.click(); } setTimeout(snkDot, 0); return; }
+    if (w === "xp" || w === "bq") { if (PORTE !== "film" && !(window.CC && CC.view)) { PORTE = "film"; renderAll(); } }
     if (w === "xp") { var x = $("ccXp"); if (x) x.click(); }
     else if (w === "bq") { var q = $("ccQuiz"); if (q) q.click(); }
-    else if (w === "co") { var m = $("ccMbr"); if (m) m.click(); }
   });
   function showFilms(){
     if (SHOW && SHOW.k === "sec") { var rs = sections.filter(function(s){ return s.id === SHOW.id; })[0]; if (rs && rs.titre) try { localStorage.setItem(REPRISE_K, JSON.stringify({ id:rs.id, t:String(rs.titre).slice(0, 60) })); } catch (e) {} }
@@ -12471,7 +12494,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   function snkPanel(){
     var muet = snkMuet();
     $("snkP").innerHTML = '<div class="snk-h"><b>Sssalut, je suis Sésame 🐍</b><button type="button" class="snk-x" data-snkx="1" aria-label="Fermer">✕</button></div>' +
-      '<p class="snk-ou"><b>Où es-tu ?</b> ' + esc(snkOu()) + '</p><p class="snk-q"><b>Que veux-tu faire ?</b></p><div class="snk-a">' +
+      '<p class="snk-ou"><b>Où es-tu ?</b> ' + esc(snkOu()) + '</p>' + debutHtml() + '<p class="snk-q"><b>Que veux-tu faire ?</b></p><div class="snk-a">' +
       SNK_ACT.filter(function(a){ return a[0] !== "membres" || ($("ccMbr") && !$("ccMbr").hidden); }).filter(function(a){ return a[0] !== "carnet" || $("ccCarnet"); })
         .map(function(a){ return '<button type="button" class="chip" data-snka="' + a[0] + '">' + esc(a[1]) + '</button>'; }).join("") + '</div>' +
       '<button type="button" class="chip snk-tour" data-snktour="1">🧭 Explorer le site : la visite, du plus utile au plus loufoque</button>' +
@@ -12520,9 +12543,11 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     snkFilm(); renderAll();
     setTimeout(function(){ var t = $("toc"); if (t) t.scrollIntoView({ block:"start", behavior:"smooth" }); snkCible("#toc .minis"); }, 60);
   }
+  function snkDot(){ var b = $("snkB"); if (b) b.classList.toggle("snk-dot", !!debutHtml()); }
   function snkOpen(on){
     $("snkBub").hidden = true; $("snk").classList.remove("parle");
     if (on) snkPanel();
+    if (on) { var rb = $("snkB").getBoundingClientRect(), hh = $("snk").classList.contains("haut") ? window.innerHeight - rb.bottom - 16 : rb.top - 16; $("snkP").style.maxHeight = Math.max(220, Math.round(hh)) + "px"; }
     $("snkP").hidden = !on; $("snkB").setAttribute("aria-expanded", on ? "true" : "false");
   }
   function snkGo(a){
@@ -12540,6 +12565,51 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       else if (a === "xp") { var x = $("ccXp"); if (x) x.click(); }
     }, 80);
   }
+  // Glisser du doigt : on le pose où l'on veut ; il se colle au bord le plus proche et s'en souvient.
+  // Un simple toucher l'ouvre toujours (il faut bouger d'au moins 10 px pour le déplacer).
+  var SNK_POS = "ccSesamePosV1", SNK_DRAG = null, SNK_JUST = 0;
+  function snkPlace(pos){
+    var w = $("snk"); if (!w) return;
+    if (!pos) { w.style.left = w.style.top = w.style.right = w.style.bottom = ""; w.classList.remove("droite", "haut"); return; }
+    var H = window.innerHeight, W = window.innerWidth, sz = 64, y = Math.max(10, Math.min(H - sz - 70, pos.y * H));
+    w.style.right = ""; w.style.bottom = "auto"; w.style.top = y + "px";
+    w.style.left = (pos.c === "d" ? W - sz - 10 : 10) + "px";
+    w.classList.toggle("droite", pos.c === "d"); w.classList.toggle("haut", y < H * 0.45);
+  }
+  function snkPosLue(){ try { var p = JSON.parse(localStorage.getItem(SNK_POS) || "null"); return p && typeof p.y === "number" ? p : null; } catch (e) { return null; } }
+  snkPlace(snkPosLue());
+  if (window.__snkFixe) $("snk").classList.add("fixe"); // tests automatiques : un bouton immobile se touche sans attendre
+  window.addEventListener("resize", function(){ snkPlace(snkPosLue()); });
+  $("snkB").addEventListener("pointerdown", function(ev){
+    if (ev.button > 0) return;
+    var r = $("snk").getBoundingClientRect();
+    SNK_DRAG = { id:ev.pointerId, x0:ev.clientX, y0:ev.clientY, dx:ev.clientX - r.left, dy:ev.clientY - r.top, on:false };
+  });
+  window.addEventListener("pointermove", function(ev){
+    var d = SNK_DRAG; if (!d || d.id !== ev.pointerId) return;
+    if (!d.on) {
+      if (Math.abs(ev.clientX - d.x0) + Math.abs(ev.clientY - d.y0) < 10) return;
+      d.on = true; try { $("snkB").setPointerCapture(ev.pointerId); } catch (e) {}
+      snkOpen(false); $("snk").classList.remove("pose"); $("snk").classList.add("tire");
+    }
+    ev.preventDefault();
+    var w = $("snk"), W = window.innerWidth, H = window.innerHeight;
+    w.style.right = ""; w.style.bottom = "auto";
+    w.style.left = Math.max(0, Math.min(W - 64, ev.clientX - d.dx)) + "px";
+    w.style.top = Math.max(0, Math.min(H - 64, ev.clientY - d.dy)) + "px";
+  });
+  function snkLache(ev){
+    var d = SNK_DRAG; if (!d || d.id !== ev.pointerId) return; SNK_DRAG = null; if (!d.on) return;
+    var w = $("snk"), r = w.getBoundingClientRect();
+    var pos = { c:(r.left + r.width / 2 > window.innerWidth / 2) ? "d" : "g", y:r.top / window.innerHeight };
+    try { localStorage.setItem(SNK_POS, JSON.stringify(pos)); } catch (e) {}
+    w.classList.remove("tire"); w.classList.add("pose"); snkPlace(pos);
+    setTimeout(function(){ w.classList.remove("pose"); }, 300);
+    SNK_JUST = Date.now();
+  }
+  window.addEventListener("pointerup", snkLache);
+  window.addEventListener("pointercancel", snkLache);
+  $("snkB").addEventListener("click", function(ev){ if (Date.now() - SNK_JUST < 400) { ev.stopPropagation(); ev.preventDefault(); } }, true);
   $("snk").addEventListener("click", function(ev){
     var t = ev.target;
     if (t.closest("#snkB")) { snkOpen($("snkP").hidden); return; }
