@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Contrôle</title>
+<meta name="description" content="Quatre petites applis rétrofuturistes inspirées d'un monde où tout est mesuré. Contrôle : une minute de mesures (geste, attention, temps, code), une machine qui prédit le résultat suivant et qu'on essaie de déjouer. Invalide : renverser un « tu n'y arriveras jamais » avec des preuves. Souffle : carnet d'apnée et respiration. Escalier : un objectif monté marche par marche.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#d6dfca;--pane:#e8eddd;--ink:#0f2f2d;--soft:#45605a;--line:#a9b99f;--deep:#0c2b2a;--lamp:#f3a712;--red:#b8301c;--ok:#0d6b57}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.4 Jost,'Century Gothic',Futura,sans-serif;padding-bottom:96px;-webkit-tap-highlight-color:transparent}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+main{max-width:640px;margin:0 auto;padding:22px 18px 24px}
+h1{font-size:34px;line-height:1.05;font-weight:600;letter-spacing:-.01em;margin:0 0 16px}
+h2{font-size:20px;font-weight:600;margin:30px 0 8px}
+p{margin:0 0 10px}.soft{color:var(--soft)}small{font-size:15px}
+nav{position:fixed;z-index:3;left:0;right:0;bottom:0;background:var(--deep);padding:8px max(8px,calc(50% - 310px)) calc(8px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+nav a{color:#c5d5c6;text-decoration:none;text-align:center;font-weight:500;font-size:16px;padding:13px 2px;border-radius:6px}
+nav a[aria-current]{background:var(--lamp);color:var(--deep)}nav a:focus-visible{outline-color:#fff}
+.b{border:0;border-radius:6px;background:var(--deep);color:#eef3e4;font-weight:600;min-height:54px;padding:8px 18px;width:100%}
+.b.l{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.b.lamp{background:var(--lamp);color:var(--deep);font-size:21px;min-height:64px}
+.b:disabled{opacity:.4;cursor:default}
+.t{border:0;background:none;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:500;color:var(--ink)}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.ch{border:0;border-radius:6px;min-height:48px;background:var(--pane);font-weight:500;padding:4px 6px;line-height:1.15}
+.ch[aria-pressed=true]{background:var(--deep);color:#eef3e4}
+label,.lb{display:block;font-weight:600;margin:16px 0 6px}
+input[type=text],textarea{width:100%;border:0;border-bottom:3px solid var(--ink);background:var(--pane);border-radius:6px 6px 0 0;padding:13px 14px;min-height:54px}
+textarea{min-height:96px;resize:vertical;display:block}
+::placeholder{color:#5b736c;opacity:1}
+.pane{background:var(--pane);border-radius:8px;padding:16px;margin:0 0 10px}
+/* contrôle */
+.ms{display:grid;grid-template-columns:40px 1fr auto;gap:2px 12px;align-items:center;padding:12px 0;border-top:2px solid var(--line)}
+.ms .L{grid-row:span 2;font-size:36px;font-weight:700;line-height:1}.ms .v{font-weight:600;font-size:20px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ms .w{font-size:15px;color:var(--soft);text-align:right}.up{color:var(--ok)!important;font-weight:600}.dn{color:var(--red)!important;font-weight:600}
+.sc{position:relative;height:14px}.sc i{position:absolute;top:4px;height:6px;border-radius:3px;background:#b9c7ac}.sc .z{background:var(--soft);opacity:.6}.sc b{position:absolute;top:0;width:6px;height:14px;margin-left:-3px;background:var(--red);border-radius:2px}
+.gel{display:block;width:100%;height:auto;background:var(--deep);border-radius:8px}
+.stamp{display:inline-block;border:4px solid currentColor;border-radius:6px;padding:4px 14px;font-weight:700;font-size:26px;line-height:1.15;transform:rotate(-3deg);margin:6px 0 18px;color:var(--ok)}
+.stamp.r{color:var(--red)}
+/* épreuve */
+#lab{position:fixed;inset:0;z-index:9;background:var(--deep);color:#eef3e4;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 18px calc(22px + env(safe-area-inset-bottom,0px));user-select:none;-webkit-user-select:none;touch-action:none}
+#lab :focus-visible{outline-color:#fff}
+#say{text-align:center;font-size:26px;font-weight:600;line-height:1.15;min-height:64px;margin:0;max-width:20em}
+#disc{width:min(72vw,44vh,360px);aspect-ratio:1;border-radius:50%;border:0;background:#174341;color:#eef3e4;font-size:30px;font-weight:600;touch-action:none;position:relative;padding:20px;line-height:1.1}
+#disc.on{background:var(--lamp);color:var(--deep);box-shadow:0 0 90px #f3a71299}
+#disc.big{font-size:min(36vw,22vh);font-weight:700}
+#tick{display:flex;gap:8px;min-height:12px;flex-wrap:wrap;justify-content:center}#tick i{width:12px;height:12px;border-radius:50%;background:#2d5a56}#tick i.f{background:var(--lamp)}
+#keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:420px}#keys button{border:0;border-radius:6px;background:#174341;color:#eef3e4;min-height:76px;font-size:34px;font-weight:700}#keys button:active{background:var(--lamp);color:var(--deep)}
+#quit{border:0;background:none;color:#c5d5c6;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#low{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;min-height:130px;justify-content:flex-end}
+/* invalide */
+.vd{width:100%;text-align:left;border:0;background:var(--pane);border-radius:8px;padding:16px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.vd b{font-size:20px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}.vd span{font-size:28px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}.vd.k span{font-size:18px;color:var(--ok)}
+.q{font-size:26px;line-height:1.2;font-weight:600;overflow-wrap:anywhere;margin:0 0 14px}
+.pc{font-size:84px;line-height:1;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.bar{height:16px;border-radius:3px;background:#b9c7ac;margin:8px 0 18px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);transition:width .7s}
+ol,ul{margin:0;padding:0;list-style:none}li{overflow-wrap:anywhere;padding:10px 0;border-top:2px solid var(--line)}
+/* souffle */
+#air{display:block;width:100%;border:0;background:var(--deep);color:#eef3e4;border-radius:8px;height:290px;position:relative;overflow:hidden;padding:0}
+#air i{position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px;border-radius:50%;background:#2c7c78;transform:scale(.42)}
+#air span{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:600}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}.dots i{width:11px;height:11px;border-radius:50%;background:#b9c7ac}.dots i.f{background:var(--ok)}
+/* escalier */
+#st{display:block;width:100%;height:min(48vh,460px);background:linear-gradient(#f0d48c,#d7b25c 70%,#b98d3c);border-radius:8px}
+#cam,#who{transition:transform .9s cubic-bezier(.4,0,.2,1)}
+dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px}dialog::backdrop{background:#0c2b2ab8}
+dialog h1{font-size:28px}
+#toast{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:92px;background:var(--deep);color:#eef3e4;border-radius:6px;padding:6px 8px 6px 18px;min-height:56px;display:flex;align-items:center;gap:8px;white-space:nowrap}#toast button[hidden]+*,#toast span{padding-right:10px}#toast button{border:0;background:none;color:var(--lamp);font-weight:600;min-height:44px;padding:0 12px}
+.home{text-align:center;margin:0 0 8px}.home a{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="v"></main>
+<p class="home"><small><a href="/">← Mes applis</a> · <a href="/a-propos/#confidentialite">Confidentialité</a></small></p>
+<nav aria-label="Applis"><a href="#controle">Contrôle</a><a href="#invalide">Invalide</a><a href="#souffle">Souffle</a><a href="#escalier">Escalier</a></nav>
+<section id="lab" aria-label="Épreuve" hidden><p id="say" role="status"></p><button id="disc" type="button"></button><div id="low"><div id="tick"></div><div id="keys" hidden></div><button id="quit" type="button">Arrêter</button></div></section>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">Annuler</button></div>
+<script>
+const $=s=>document.querySelector(s),V=$('#v'),dlg=$('#dlg');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const when=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length, sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(x=>(x-m)**2)))}, med=a=>{const s=[...a].sort((x,y)=>x-y),n=s.length;return n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2};
+
+/* --- mémoire : sur l'appareil seulement (sur le site, pas de base en ligne) --- */
+const KEY='controle.v1',all=new Map();let rev=0;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');(s.all||[]).forEach(i=>all.set(i.id,i))}catch{}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify({all:[...all.values()]}))}catch{}};
+const of=k=>[...all.values()].filter(i=>i.k===k).sort((a,b)=>a.at-b.at);
+function put(i){all.set(i.id,i);++rev;keep()}
+function del(id){const was=all.get(id);all.delete(id);++rev;keep();toast('Supprimé',()=>{put(was);route()})}
+let tt;function toast(m,undo){const t=$('#toast');t.hidden=false;t.firstChild.textContent=m;const b=t.lastChild;b.hidden=!undo;b.onclick=()=>{t.hidden=true;undo()};clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
+const press=(root,sel,fn)=>root.querySelectorAll(sel).forEach(b=>b.onclick=()=>{root.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)});
+function open(html){dlg.innerHTML=html;dlg.showModal();dlg.scrollTop=0}
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};dlg.onclose=()=>route();
+
+/* ========== CONTRÔLE : quatre mesures, comme les quatre lettres de l'ADN ========== */
+const M={
+  g:{L:'G',n:'Geste',w:'régularité de ton rythme',u:v=>'± '+f(v,1)+' %',lo:true,min:1.2,lim:[1,25]},
+  a:{L:'A',n:'Attention',w:'temps de réaction',u:v=>Math.round(v)+' ms',lo:true,min:14,lim:[180,600]},
+  t:{L:'T',n:'Temps',w:'écart sur 10 secondes',u:v=>f(v,2)+' s',lo:true,min:.25,lim:[0,4]},
+  c:{L:'C',n:'Code',w:'lettres retenues',u:v=>f(v,v%1?1:0)+' lettres',lo:false,min:.6,lim:[2,10]}};
+const f=(v,d)=>v.toFixed(d).replace('.',',');
+const NU=['mauvaise','moyenne','bonne'],HU=['basse','moyenne','haute'];
+// Pronostic : moyenne des 12 derniers contrôles, les plus récents comptent davantage ; la nuit décale un peu le chiffre quand elle a assez de points.
+function predict(list,nuit){
+  if(list.length<3)return null;const L=list.slice(-12),r={};
+  for(const k in M){const v=L.map(x=>x.v[k]),w=v.map((_,i)=>.82**(v.length-1-i)),W=w.reduce((a,b)=>a+b,0);let m=v.reduce((s,x,i)=>s+x*w[i],0)/W;const s=Math.max(M[k].min,Math.sqrt(v.reduce((q,x,i)=>q+w[i]*(x-m)**2,0)/W));
+    if(nuit!=null){const same=list.filter(x=>x.s===nuit).map(x=>x.v[k]);if(same.length>=3)m+=(mean(same)-mean(list.map(x=>x.v[k])))*.5}
+    r[k]=[Math.max(0,m-s*.8),m,m+s*.8]}
+  return r}
+const side=(k,v,p)=>!p?0:v<p[0]?(M[k].lo?1:-1):v>p[2]?(M[k].lo?-1:1):0;
+function bars(v,p){return Object.keys(M).map(k=>{const q=M[k],x=n=>Math.max(0,Math.min(100,(n-q.lim[0])/(q.lim[1]-q.lim[0])*100)),s=v?side(k,v[k],p&&p[k]):0;
+  return `<div class="ms"><span class="L">${q.L}</span><span><b>${q.n}</b> <small class="soft">${q.w}</small></span><span class="v">${v?q.u(v[k]):p?q.u(p[k][1]):'?'}</span>
+  <span class="sc" aria-hidden="true"><i style="left:0;right:0"></i>${p?`<i class="z" style="left:${x(p[k][0])}%;width:${Math.max(3,x(p[k][2])-x(p[k][0]))}%"></i>`:''}${v?`<b style="left:${x(v[k])}%"></b>`:''}</span>
+  <span class="w ${s>0?'up':s<0?'dn':''}">${!p?'':!v?'prévu':s>0?'mieux que prévu':s<0?'sous le pronostic':'comme prévu'}</span></div>`}).join('')}
+function gel(L){
+  const N=L.slice(-24),cw=14,W=24*cw+34,H=4*20+16;let s='';
+  Object.keys(M).forEach((k,r)=>{const v=L.map(x=>x.v[k]),a=Math.min(...v),b=Math.max(...v);s+=`<text x="10" y="${r*20+24}" fill="#c5d5c6" font-size="14" font-weight="700">${M[k].L}</text>`;
+    for(let i=0;i<24;i++){const x=N[i];let q=0;if(x){q=b>a?(x.v[k]-a)/(b-a):.5;if(M[k].lo)q=1-q}s+=`<rect x="${30+i*cw}" y="${r*20+11}" width="${cw-3}" height="15" rx="1.5" fill="${x?'#f3a712':'#174341'}" opacity="${x?(.18+.82*q).toFixed(2):1}"/>`}});
+  return `<svg class="gel" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tes ${N.length} derniers contrôles : plus c’est lumineux, meilleure est la mesure par rapport à toi-même">${s}</svg>`}
+function finds(L){
+  const r=[],U={g:['geste plus régulier','geste moins régulier'],a:['réactions plus rapides','réactions plus lentes'],t:['meilleur sens du temps','sens du temps moins juste'],c:['meilleure mémoire','mémoire plus courte']};
+  const tests=[['après une mauvaise nuit',x=>x.s===0,x=>x.s>0],['quand ton humeur est basse',x=>x.h===0,x=>x.h>0],['quand ton humeur est haute',x=>x.h===2,x=>x.h<2],['le matin',x=>new Date(x.at).getHours()<12,x=>new Date(x.at).getHours()>=12],['le soir',x=>new Date(x.at).getHours()>=19,x=>new Date(x.at).getHours()<19]];
+  for(const [n,A,B] of tests)for(const k in M){const a=L.filter(A).map(x=>x.v[k]),b=L.filter(B).map(x=>x.v[k]);if(a.length<4||b.length<4)continue;const d=mean(a)-mean(b),s=sd(L.map(x=>x.v[k]))||1;if(Math.abs(d)/s>.8)r.push([Math.abs(d)/s,`${U[k][(d<0)===M[k].lo?0:1]} ${n}`,`${M[k].u(mean(a))} contre ${M[k].u(mean(b))}`])}
+  return r.sort((a,b)=>b[0]-a[0]).slice(0,3)}
+let pre={s:1,h:1};
+function vControle(){
+  const L=of('ctl'),p=predict(L,pre.s),last=L[L.length-1],n=L.length,dej=L.filter(x=>x.p).length,win=L.filter(x=>x.p&&Object.keys(M).some(k=>side(k,x.v[k],x.p[k])>0)).length,F=finds(L);
+  V.innerHTML=`<h1>${!n?'Laisse-toi mesurer':p?'La machine a déjà calculé ton résultat':`Encore ${3-n} contrôle${3-n>1?'s':''} et elle saura te prédire`}</h1>
+  <div class="lb" style="margin-top:0">Ma nuit</div><div class="row" id="s">${NU.map((t,i)=>`<button class="ch" data-i="${i}" aria-pressed="${pre.s===i}">${t}</button>`).join('')}</div>
+  <div class="lb">Mon humeur</div><div class="row" id="h">${HU.map((t,i)=>`<button class="ch" data-i="${i}" aria-pressed="${pre.h===i}">${t}</button>`).join('')}</div>
+  <button class="b lamp" id="go" style="margin:18px 0 22px">${p?'La déjouer':'Passer le contrôle'}</button>
+  ${bars(null,p)}
+  ${n?`<h2>Ta séquence</h2>${gel(L)}<p class="soft" style="margin-top:8px"><small>Une colonne par contrôle. Plus c’est lumineux, mieux c’était pour toi.${dej?` Machine déjouée ${win} fois sur ${dej}.`:''}</small></p>`:''}
+  ${F.length?`<h2>Ce qu’elle a remarqué</h2><ul>${F.map(x=>`<li><b>${x[1][0].toUpperCase()+x[1].slice(1)}</b><br><small class="soft">${x[2]}</small></li>`).join('')}</ul><p class="soft"><small>Des pistes tirées de peu de mesures, pas des preuves.</small></p>`:''}
+  ${last?`<button class="t" id="dl">Supprimer le dernier contrôle</button>`:''}`;
+  press(V,'#s .ch',b=>{pre.s=+b.dataset.i;const y=scrollY;vControle();scrollTo(0,y);V.querySelector(`#s [data-i="${pre.s}"]`).focus()});press(V,'#h .ch',b=>{pre.h=+b.dataset.i});
+  $('#go').onclick=run;if(last)$('#dl').onclick=()=>{del(last.id);route()};
+}
+/* l'épreuve */
+const lab=$('#lab'),disc=$('#disc'),say=$('#say'),tick=$('#tick'),keys=$('#keys');let dead=0;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const ticks=(n,d)=>tick.innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<d?'f':''}"></i>`).join('');
+const tap=()=>new Promise(r=>{disc.onpointerdown=e=>{e.preventDefault();disc.onpointerdown=disc.onkeydown=null;r(performance.now())};disc.onkeydown=e=>{if(e.key!==' '&&e.key!=='Enter'||e.repeat)return;e.preventDefault();disc.onpointerdown=disc.onkeydown=null;r(performance.now())}});
+const show=(t,on,big)=>{disc.textContent=t;disc.classList.toggle('on',!!on);disc.classList.toggle('big',!!big)};
+async function ready(title,word){say.textContent=title;show(word||'Prête');tick.innerHTML='';await tap();show('')}
+async function run(){
+  const me=++dead,ok=()=>{if(me!==dead)throw 0};lab.hidden=false;keys.hidden=true;disc.focus({preventScroll:true});const r={};
+  $('#quit').onclick=()=>{dead++;lab.hidden=true;route()};
+  try{
+    // G
+    await ready('Tape un rythme bien régulier, celui que tu veux','Commencer');ok();
+    let T=[performance.now()];ticks(12,1);
+    while(T.length<13){const x=await tap();ok();const d=x-T[T.length-1];if(d<130)continue;if(d>2500){T=[x];say.textContent='On repart, tape sans t’arrêter'}else T.push(x);ticks(12,Math.min(12,T.length-1));disc.classList.add('on');setTimeout(()=>disc.classList.remove('on'),70)}
+    const I=T.slice(1).map((x,i)=>x-T[i]).slice(1);r.g=sd(I)/mean(I)*100;
+    // A
+    await wait(350);ok();await ready('Touche dès que ça s’allume','Commencer');ok();const R=[];ticks(5,0);
+    while(R.length<5){show('');let early=false;const t0=tap().then(x=>{early=true;return x});const w=wait(1100+Math.random()*2100);await Promise.race([t0,w]);ok();
+      if(early){show('Trop tôt');await wait(900);ok();continue}
+      let lit=0;disc.classList.add('on');requestAnimationFrame(x=>lit=performance.now());const x=await t0;ok();const ms=x-(lit||x);if(ms<90){show('Trop tôt');await wait(900);ok();continue}
+      R.push(ms);show(Math.round(ms)+' ms');ticks(5,R.length);await wait(700);ok()}
+    r.a=med(R);
+    // T
+    await ready('Touche, compte 10 secondes dans ta tête, puis touche encore','Départ');ok();const s=performance.now();show('…');const e=await tap();ok();const el=(e-s)/1000;r.t=Math.abs(el-10);show(f(el,2)+' s',true);await wait(1500);ok();
+    // C
+    await ready('Retiens les lettres, dans l’ordre','Commencer');ok();let len=4,miss=0,best=0;
+    while(miss<2&&len<=10){
+      const seq=[];while(seq.length<len){const c='GATC'[Math.random()*4|0];if(seq[seq.length-1]!==c||Math.random()<.3)seq.push(c)}
+      keys.hidden=true;tick.innerHTML='';say.textContent=`${len} lettres`;show('');await wait(700);ok();
+      for(const c of seq){show(c,true,true);await wait(620);ok();show('');await wait(170);ok()}
+      say.textContent='À toi';keys.hidden=false;keys.innerHTML=[...'GATC'].map(c=>`<button type="button">${c}</button>`).join('');const got=[];ticks(len,0);
+      await new Promise((res,rej)=>{const iv=setInterval(()=>{if(me!==dead){clearInterval(iv);rej(0)}},200);keys.querySelectorAll('button').forEach(b=>b.onclick=()=>{got.push(b.textContent);ticks(len,got.length);if(got.length===len||got[got.length-1]!==seq[got.length-1]){clearInterval(iv);res()}})});
+      keys.hidden=true;const good=got.join('')===seq.join('');show(good?'Juste':'Raté',good);if(good){best=len;len++;miss=0}else miss++;await wait(800);ok()}
+    r.c=best||3;
+    const L=of('ctl'),p=predict(L,pre.s),it={id:nid(),k:'ctl',at:Date.now(),v:r,s:pre.s,h:pre.h,...(p?{p}:{})};put(it);
+    show('Calcul…');say.textContent='';tick.innerHTML='';await wait(900);ok();lab.hidden=true;dead++;result(it,L.length+1);
+  }catch(e){if(e!==0){lab.hidden=true;throw e}}
+}
+function result(x,n){
+  const S=Object.keys(M).map(k=>side(k,x.v[k],x.p&&x.p[k])),up=S.filter(s=>s>0).length,held=S.filter(s=>!s).length;
+  open(`${x.p?`<div class="stamp ${up?'':'r'}">${up?'Pronostic déjoué':held>1?'Pronostic tenu':'Petite forme'}</div><p>${up?`Mieux que prévu sur ${up} mesure${up>1?'s':''} sur 4.`:held>1?`Elle avait vu juste sur ${held} mesures sur 4.`:'Elle te voyait plus en forme. Elle se trompe aussi dans ce sens-là.'}</p>`:`<div class="stamp">Contrôle n° ${n}</div><p>${n<3?`Encore ${3-n} et la machine commence ses pronostics.`:'La machine te connaît assez : prochain contrôle, elle annonce ton résultat avant toi.'}</p>`}${bars(x.v,x.p)}<button class="b" id="ok" style="margin-top:14px">Continuer</button>`);$('#ok').onclick=()=>dlg.close()}
+
+/* ========== INVALIDE ========== */
+const PC=[99,74,41,13,0];
+function vInvalide(id){
+  const it=id&&all.get(id);if(it&&it.k==='inv')return oneInv(it);
+  const L=of('inv').reverse();
+  V.innerHTML=`<h1>« Tu n’y arriveras jamais. »</h1>
+  <label for="iv">La phrase à renverser</label><input id="iv" type="text" maxlength="160" placeholder="Je ne saurai jamais…" autocomplete="off"><button class="b" id="ad" style="margin:10px 0 24px">Ouvrir le dossier</button>
+  ${L.map(x=>{const p=PC[Math.min(4,x.pr.length)];return `<button class="vd ${p?'':'k'}" data-id="${x.id}"><b>${esc(x.t)}</b><span>${p?p+' %':'Annulé'}</span></button>`}).join('')}`;
+  const add=()=>{const t=$('#iv').value.trim();if(!t){$('#iv').focus();return}const x={id:nid(),k:'inv',at:Date.now(),t,pr:[],pas:''};put(x);location.hash='invalide/'+x.id};
+  $('#ad').onclick=add;$('#iv').onkeydown=e=>{if(e.key==='Enter')add()};V.querySelectorAll('.vd').forEach(b=>b.onclick=()=>location.hash='invalide/'+b.dataset.id);
+}
+function oneInv(x){
+  const n=Math.min(4,x.pr.length),p=PC[n];
+  V.innerHTML=`<button class="t" id="bk">Tous les dossiers</button><div class="q">${esc(x.t)}</div>
+  ${p?`<div class="pc">${p} %</div><p style="margin:0">d’échec, dit la machine</p>`:`<div class="stamp">Verdict annulé</div>`}<div class="bar" aria-hidden="true"><i style="width:${p}%"></i></div>
+  ${x.pas?`<div class="pane"><p class="soft" style="margin:0">Ton pas du moment</p><p class="q" style="font-size:22px">${esc(x.pas)}</p><button class="b lamp" id="did">C’est fait</button><button class="t" id="ch">Changer de pas</button></div>`:`<label for="ps">Le plus petit pas possible aujourd’hui</label><input id="ps" type="text" maxlength="160" placeholder="Cinq minutes, pas plus" autocomplete="off"><button class="b" id="sp" style="margin-top:10px">C’est mon pas</button>`}
+  <label for="pv">Une preuve que tu as déjà</label><input id="pv" type="text" maxlength="200" placeholder="Une fois où j’ai réussi" autocomplete="off"><button class="b l" id="ap" style="margin-top:10px">Verser au dossier</button>
+  ${x.pr.length?`<h2>Preuves</h2><ul>${[...x.pr].reverse().map(q=>`<li>${esc(q.t)} <small class="soft">${when(q.at)}</small></li>`).join('')}</ul>`:''}
+  <button class="t" id="rm">Supprimer ce dossier</button>`;
+  const save=(d)=>{const y={...all.get(x.id),...d};const won=PC[Math.min(4,y.pr.length)]===0&&p>0;put(y);const s=scrollY;oneInv(y);scrollTo(0,won?0:s);if(won)toast('La machine s’est trompée.')};
+  const proof=t=>[...x.pr,{t,at:Date.now()}];
+  $('#bk').onclick=()=>location.hash='invalide';$('#rm').onclick=()=>{del(x.id);location.hash='invalide'};
+  if(x.pas){$('#did').onclick=()=>save({pr:proof(x.pas),pas:''});$('#ch').onclick=()=>save({pas:''})}else{const s=()=>{const t=$('#ps').value.trim();t?save({pas:t}):$('#ps').focus()};$('#sp').onclick=s;$('#ps').onkeydown=e=>{if(e.key==='Enter')s()}}
+  const a=()=>{const t=$('#pv').value.trim();t?save({pr:proof(t)}):$('#pv').focus()};$('#ap').onclick=a;$('#pv').onkeydown=e=>{if(e.key==='Enter')a()};
+}
+
+/* ========== SOUFFLE ========== */
+let air=null;
+const dots=n=>`<span class="dots" role="img" aria-label="${n} sur 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'f':''}"></i>`).join('')}</span>`;
+function vSouffle(){
+  const L=of('sou').reverse();
+  V.innerHTML=`<h1>Garde toujours de l’air pour le retour</h1>
+  <button id="air" aria-label="Respirer 3 minutes"><i></i><span>Respirer 3 minutes</span></button>
+  <button class="b" id="ns" style="margin:12px 0 4px">Noter une séance</button>
+  <p class="soft"><small>Jamais seule dans l’eau. Un vertige, des fourmis : tu arrêtes.</small></p>
+  ${L.length?`<h2>Tes séances</h2><ul>${L.map(x=>`<li><b>${when(x.at)} · ${esc(x.l)}</b>${x.w?` avec ${esc(x.w)}`:''}<br>Calme ${dots(x.c)} &nbsp; Réserve ${dots(x.r)}${x.n?`<br>${esc(x.n)}`:''}<br><button class="t" data-rm="${x.id}" style="padding:4px 0">Supprimer</button></li>`).join('')}</ul>`:''}`;
+  V.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{del(b.dataset.rm);route()});
+  $('#air').onclick=()=>air?stopAir():startAir();$('#ns').onclick=()=>{stopAir();newSou()};
+}
+function stopAir(done){if(!air)return;cancelAnimationFrame(air.r);air.lock?.release?.().catch(()=>{});air=null;const s=$('#air span');if(s){s.textContent=done?'Voilà':'Respirer 3 minutes';$('#air i').style.transform=''}}
+function startAir(){air={t:performance.now()};const me=air;navigator.wakeLock?.request('screen').then(l=>{if(air===me)me.lock=l;else l.release()}).catch(()=>{});
+  const go=()=>{if(air!==me)return;const i=$('#air i');if(!i)return stopAir();const e=(performance.now()-me.t)/1000;if(e>=180)return stopAir(true);const q=e%10,k=q<4?q/4:1-(q-4)/6,s=.5-.5*Math.cos(Math.PI*k);i.style.transform=`scale(${still()?.7:.42+.55*s})`;const w=q<4?'Inspire':'Souffle';if($('#air span').textContent!==w)$('#air span').textContent=w;me.r=requestAnimationFrame(go)};go()}
+function newSou(){
+  const d={l:'Piscine',c:3,r:3};const sc=(k,a,b)=>`<div class="row" data-k="${k}">${[1,2,3,4,5].map(i=>`<button class="ch" data-v="${i}" aria-pressed="${i===3}">${i}</button>`).join('')}</div><div style="display:flex;justify-content:space-between" class="soft"><small>${a}</small><small>${b}</small></div>`;
+  open(`<h1>Ta séance</h1><div class="row" id="lx">${['Piscine','Mer','À sec'].map((t,i)=>`<button class="ch" data-v="${t}" aria-pressed="${!i}">${t}</button>`).join('')}</div>
+  <div id="wb"><label for="ww">Avec qui</label><input id="ww" type="text" maxlength="80" autocomplete="off"></div>
+  <div class="lb">Calme</div>${sc('c','agitée','très calme')}<div class="lb">Air gardé pour le retour</div>${sc('r','à la limite','large')}
+  <label for="wn">Ce que tu as senti</label><textarea id="wn" maxlength="1200"></textarea><p id="er" role="alert" style="color:var(--red);font-weight:600;margin:10px 0 0"></p>
+  <button class="b" id="wo" style="margin-top:10px">Garder</button><button class="t" id="wx">Annuler</button>`);
+  press(dlg,'#lx .ch',b=>{d.l=b.dataset.v;$('#wb').hidden=d.l==='À sec'});['c','r'].forEach(k=>press(dlg,`[data-k=${k}] .ch`,b=>d[k]=+b.dataset.v));
+  $('#wx').onclick=()=>dlg.close();$('#wo').onclick=()=>{const w=$('#ww').value.trim();if(d.l!=='À sec'&&!w){$('#er').textContent='Qui te surveillait ? Dans l’eau, jamais seule.';$('#ww').focus();return}put({id:nid(),k:'sou',at:Date.now(),...d,w:d.l==='À sec'?'':w,n:$('#wn').value.trim()});dlg.close()};
+}
+
+/* ========== ESCALIER : on monte à la force des bras, en équilibre ou debout ========== */
+const WHO={bras:'À la force des bras',mains:'Sur les mains',pieds:'Debout'};
+const BODY={
+  bras:'<path d="M6-24 20-34 25-46M6-24 17-27 29-36M7-25-9-8"/><path d="M-9-8-21-13-32-1M-9-8-23-5-35 3"/><circle cx="12" cy="-33" r="6" fill="#0c2b2a" stroke="none"/>',
+  mains:'<path d="M0-20-6 0M0-20 6 0M0-20V-39M0-39-5-54-11-67M0-39 8-53 19-61"/><circle cx="0" cy="-11" r="6" fill="#0c2b2a" stroke="none"/>',
+  pieds:'<path d="M0-25V-43M0-25-7-12-11 0M0-25 9-15 8 0M0-41-9-30M0-41 12-34"/><circle cx="2" cy="-52" r="6" fill="#0c2b2a" stroke="none"/>'};
+const H=38,R=104,CX=180,A0=-.35,DA=.74,SQ=.4;
+const at=i=>{const a=A0+i*DA;return[CX+Math.cos(a)*R*.74,-i*H+Math.sin(a)*R*SQ*.74,Math.sin(a)]};
+function stair(x){
+  const n=x.n,done=x.m.length;let s=[];
+  for(let i=1;i<=n;i++){const a=A0+i*DA,q=.66,y=-i*H,pt=(an,r)=>`${(CX+Math.cos(an)*r).toFixed(1)},${(y+Math.sin(an)*r*SQ).toFixed(1)}`,top=[pt(a-q/2,9),pt(a-q/2,R),pt(a,R*1.02),pt(a+q/2,R),pt(a+q/2,9)].join(' '),lit=i<=done;
+    s.push({z:Math.sin(a),h:`<g data-i="${i}"><polygon points="${top}" fill="${lit?'#6b3f12':'#8d6a2c'}" transform="translate(0 7)"/><polygon points="${top}" fill="${lit?'#f6efd2':'#c79f4b'}"/></g>`})}
+  // la rampe dessine l'hélice : claire derrière, foncée devant
+  const rail=[[],[]];for(let i=.6;i<=n+.4;i+=.1){const a=A0+i*DA,z=Math.sin(a)>=0?1:0,p=o=>`${(CX+Math.cos(A0+o*DA)*R).toFixed(1)} ${(-o*H-34+Math.sin(A0+o*DA)*R*SQ).toFixed(1)}`;rail[z].push(`M${p(i)}L${p(i+.11)}`)}
+  const post=z=>Array.from({length:n},(_,k)=>k+1).filter(k=>(Math.sin(A0+k*DA)>=0)===z).map(k=>{const a=A0+k*DA,x=(CX+Math.cos(a)*R).toFixed(1),y=-k*H+Math.sin(a)*R*SQ;return `M${x} ${y.toFixed(1)}V${(y-34).toFixed(1)}`}).join('');
+  const line=(z,c)=>`<path d="${rail[z].join('')}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="${post(!!z)}" fill="none" stroke="${c}" stroke-width="2"/>`;
+  const yTop=-(n+1.2)*H,back=s.filter(q=>q.z<0).map(q=>q.h).join(''),front=s.filter(q=>q.z>=0).map(q=>q.h).join('');
+  const [px,py]=done?at(done):[CX+64,20],cam=Math.max(0,Math.min((n+2.6)*H+40-330,done*H-120));
+  return `<svg id="st" viewBox="0 0 360 400" role="img" aria-label="Escalier en hélice : ${done} marche${done>1?'s':''} sur ${n}"><g id="cam" style="transform:translateY(${350+cam}px)">
+   <circle cx="${CX}" cy="${yTop-6}" r="${done>=n?64:40}" fill="#fff6cf" opacity="${done>=n?1:.75}"/><rect x="-400" y="24" width="1160" height="80" fill="#8a6321"/>
+   ${back}${line(0,'#b08a3e')}<rect x="${CX-7}" y="${yTop+30}" width="14" height="${-yTop}" fill="#573511"/>${front}${line(1,'#573511')}
+   ${x.who==='bras'?'<g transform="translate(62 24)" fill="none" stroke="#0c2b2a" stroke-width="3.6" stroke-linecap="round"><circle cx="0" cy="-15" r="14"/><circle cx="24" cy="-5" r="4.5"/><path d="M-12-46-8-24H16L22-10H29M-12-46H-19M-6-34H10"/></g>':''}
+   <g id="who" style="transform:translate(${px}px,${py}px)"><g fill="none" stroke="#0c2b2a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" transform="scale(${done&&at(done)[2]>0?-1.3:1.3} 1.3)">${BODY[x.who]||BODY.bras}</g></g></g></svg>`}
+let cur=null;
+function vEscalier(){
+  const L=of('esc');if(!L.length)return editEsc();
+  const x=all.get(cur)?.k==='esc'?all.get(cur):L[L.length-1],d=x.m.length,top=d>=x.n;cur=x.id;
+  V.innerHTML=`<h1 style="overflow-wrap:anywhere">${esc(x.t)}</h1>${stair(x)}
+  <p style="font-weight:600;margin:12px 0 8px">${top?'Tu es en haut.':`Marche ${d} sur ${x.n}`}</p>
+  ${top?'':`<input id="mt" type="text" maxlength="160" placeholder="Ce que j’ai fait (facultatif)" aria-label="Ce que j’ai fait" autocomplete="off"><button class="b lamp" id="up" style="margin-top:8px">Une marche de plus</button>`}
+  ${d?`<h2>Déjà monté</h2><ul>${x.m.map((q,i)=>`<li><b>${i+1}</b> ${esc(q.t||'Une marche')} <small class="soft">${when(q.at)}</small></li>`).reverse().join('')}</ul>`:''}
+  ${L.length>1?`<h2>Mes escaliers</h2>${L.filter(y=>y.id!==x.id).reverse().map(y=>`<button class="vd ${y.m.length>=y.n?'k':''}" data-id="${y.id}"><b>${esc(y.t)}</b><span style="color:var(--ink);font-size:20px">${y.m.length}/${y.n}</span></button>`).join('')}`:''}
+  <button class="b l" id="nw" style="margin-top:18px">Nouvel escalier</button><button class="t" id="rm">Supprimer cet escalier</button>`;
+  if(!top){const up=()=>{const t=$('#mt').value.trim(),y={...x,m:[...x.m,{t,at:Date.now()}]};put(y);const s=scrollY,o=[$('#who').style.transform,$('#cam').style.transform];vEscalier();scrollTo(0,s);const w=$('#who'),c=$('#cam'),nw=[w.style.transform,c.style.transform];if(!still()){w.style.transition=c.style.transition='none';w.style.transform=o[0];c.style.transform=o[1];w.getBoundingClientRect();w.style.transition=c.style.transition='';w.style.transform=nw[0];c.style.transform=nw[1]}($('#up')||$('#nw')).focus({preventScroll:true});toast(y.m.length>=y.n?'Tu es en haut.':'Une marche de plus',()=>{put({...y,m:x.m});vEscalier()})};$('#up').onclick=up;$('#mt').onkeydown=e=>{if(e.key==='Enter')up()}}
+  V.querySelectorAll('.vd').forEach(b=>b.onclick=()=>{cur=b.dataset.id;vEscalier();scrollTo(0,0)});$('#nw').onclick=()=>{editEsc();scrollTo(0,0)};$('#rm').onclick=()=>{del(x.id);cur=null;route()};
+}
+function editEsc(){
+  const d={who:'bras',n:10},any=of('esc').length;
+  const pic=()=>$('#pv').innerHTML=stair({n:4,m:[{},{}],who:d.who});
+  V.innerHTML=`<h1>Qu’est-ce qu’il y a en haut ?</h1><input id="et" type="text" maxlength="120" placeholder="Passer mon niveau 1 d’apnée" aria-label="Ce qu’il y a en haut" autocomplete="off">
+  <div class="lb">Combien de marches</div><div class="row" id="en">${[5,10,15,20].map(n=>`<button class="ch" data-v="${n}" aria-pressed="${n===10}">${n}</button>`).join('')}</div>
+  <div class="lb">Comment on monte</div><div class="row" id="ew">${Object.entries(WHO).map(([k,t])=>`<button class="ch" data-v="${k}" aria-pressed="${k==='bras'}">${t}</button>`).join('')}</div>
+  <div id="pv" style="margin:12px 0"></div><button class="b lamp" id="es">Commencer à monter</button>${any?'<button class="t" id="ex">Annuler</button>':''}`;pic();
+  press(V,'#en .ch',b=>d.n=+b.dataset.v);press(V,'#ew .ch',b=>{d.who=b.dataset.v;pic()});if(any)$('#ex').onclick=route;
+  $('#es').onclick=()=>{const t=$('#et').value.trim();if(!t){$('#et').focus();return}const x={id:nid(),k:'esc',at:Date.now(),t,n:d.n,who:d.who,m:[]};cur=x.id;put(x);vEscalier();scrollTo(0,0)};
+}
+
+/* --- pages --- */
+const PAGES={controle:vControle,invalide:vInvalide,souffle:vSouffle,escalier:vEscalier};let here='';
+function route(){const [p,id]=(location.hash.slice(1)||'controle').split('/'),k=PAGES[p]?p:'controle';stopAir();document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));const s=scrollY,same=here===k+'/'+id;here=k+'/'+id;PAGES[k](id);scrollTo(0,same?s:0)}
+addEventListener('hashchange',()=>{if(dlg.open)dlg.close();$('#toast').hidden=true;route()});route();
+</script>
+</body>
+</html>
