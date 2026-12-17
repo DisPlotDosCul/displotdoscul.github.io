@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT / "outils-ddtd"))
 import recuperer  # noqa: E402
 
 SUJETS = {"peur", "danger", "mort", "violence", "suicide", "automut", "tca", "sexuel", "famille", "drogue", "discri", "sensoriel"}
-AGES = {0, 6, 9, 12, 14, 16, 18}
+AGES = {0, 6, 9, 12, 14, 16, 18, 21, 25}
 
 
 def validate_data():
@@ -23,7 +23,7 @@ def validate_data():
             assert set(fiche["pa"]) <= SUJETS and all(v in (1, 2, 3) for v in fiche["pa"].values()), fid
         if "age" in fiche:
             a = fiche["age"]
-            assert 0 <= a["c"] <= 18 and a["s"] in AGES and a["s"] > a["c"] and a.get("src"), fid
+            assert 0 <= a["c"] <= 25 and a["s"] in AGES and a["s"] > a["c"] and a.get("src"), fid
     assert comp["fiches"]["les-trois-brigands-2007"]["age"] == {**comp["fiches"]["les-trois-brigands-2007"]["age"], "c": 6, "s": 9}
     ddtd = json.loads((ROOT / "carnet-de-films/ddtd.json").read_text())
     assert "Powered by DoesTheDogDie.com" in ddtd["note"]
@@ -88,7 +88,7 @@ def browser_checks():
         assert details.locator("summary").inner_text() == "Âge et contenus sensibles"
         details.locator("summary").click()
         texte = details.inner_text()
-        assert "enfant sensible : dès 9 ans" in texte and "Dangers réalistes (montré)" in texte and "Estimation vérifiée" in texte, texte
+        assert "personne sensible : dès 9 ans" in texte and "Dangers réalistes (montré)" in texte and "Estimation vérifiée" in texte, texte
 
         # Mes sujets sensibles : le film est signalé, puis masqué.
         page.locator("#aab").click()
@@ -108,7 +108,7 @@ def browser_checks():
         assert json.loads(page.evaluate("localStorage.getItem('carnetSensiblesV1')")) == {"s": {"danger": 1}, "m": True}
         assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "Débordement horizontal"
         assert not errors, errors
-        print("Navigateur : âge, enfant sensible, sujets signalés puis masqués : OK", flush=True)
+        print("Navigateur : âge, personne sensible, sujets signalés puis masqués : OK", flush=True)
         context.close()
         browser.close()
 

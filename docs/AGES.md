@@ -1,7 +1,7 @@
 # Âges conseillés et sujets sensibles
 
 Chaque fiche affiche un âge conseillé (« dès 12 ans ») et, dans « Âge et contenus
-sensibles », l'âge pour un enfant sensible et les sujets délicats avec leur intensité.
+sensibles », l'âge pour une personne sensible et les sujets délicats avec leur intensité.
 La classification officielle n'est ni affichée ni utilisée : elle est moins précise, et la
 commission du CNC (Centre national du cinéma et de l'image animée) ne classe que les films
 en salle. La recherche et la grille complète sont dans le doc
@@ -10,7 +10,8 @@ en salle. La recherche et la grille complète sont dans le doc
 ## Grille
 
 Âge conseillé selon l'intensité : 1 évoqué, 2 montré, 3 intense. L'âge du film est le plus
-élevé de ses sujets ; l'âge « enfant sensible » est le palier suivant (6, 9, 12, 14, 16, 18).
+élevé de ses sujets ; l'âge « personne sensible » est le palier suivant (6, 9, 12, 14, 16, 18, 21, 25). Un âge vérifié peut être
+n'importe quel âge de 0 à 25 ans (8, 11, 17, 19…) : le cerveau continue de mûrir jusqu'à 25 ans environ.
 
 | Clé | Sujet | Évoqué | Montré | Intense |
 | --- | --- | --- | --- | --- |
@@ -46,9 +47,9 @@ Ils s'additionnent ; pour un même sujet, l'intensité la plus forte l'emporte.
    avec les votes de sévérité, sans nouvelle requête. La mention « Powered by DoesTheDogDie.com »
    s'affiche sur les fiches concernées, comme l'exigent leurs conditions.
 3. `complements.json → fiches → pa` : sujets vérifiés à la main.
-4. `complements.json → fiches → age` : `{ "c": âge conseillé, "s": enfant sensible, "src": sources }`,
+4. `complements.json → fiches → age` : `{ "c": âge conseillé, "s": personne sensible, "src": sources }`,
    vérifié à partir des organismes spécialisés (Common Sense Media, Kijkwijzer, BBFC, FSK, Benshi) ;
-   il remplace le calcul. Exemple : *Les Trois Brigands*, 6 ans et 9 ans pour un enfant sensible.
+   il remplace le calcul. Exemple : *Les Trois Brigands*, 6 ans et 9 ans pour une personne sensible.
 
 Sans aucun sujet connu, la fiche n'affiche pas d'âge plutôt qu'un « tous âges » non vérifié.
 
@@ -74,5 +75,5 @@ des professionnels), à demander à licensing@doesthedogdie.com.
 
 ```sh
 python3 tests/cineclub_ages.py --donnees-seules   # données, traduction Does the Dog Die, syntaxe
-python3 tests/cineclub_ages.py                    # + navigateur : âge, enfant sensible, signalé puis masqué
+python3 tests/cineclub_ages.py                    # + navigateur : âge, personne sensible, signalé puis masqué
 ```
