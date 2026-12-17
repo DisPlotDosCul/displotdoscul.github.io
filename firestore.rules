@@ -198,5 +198,10 @@ service cloud.firestore {
       allow read: if signedIn();
       allow write: if isAdmin();
     }
+
+    // Cap Logement (17 décembre 2026) : les données d'un compte, lues et écrites par ce compte seulement.
+    match /caplog/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
   }
 }
