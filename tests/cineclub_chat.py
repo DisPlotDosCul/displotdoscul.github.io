@@ -95,7 +95,8 @@ def run():
         assert texts(page) == ["Quelqu'un a vu Mulholland Drive ?", "Oui, trois fois.", "Pas de pastille pour moi"], texts(page)
         # Les jours sont séparés, le plus récent en bas, les messages de l'autre à gauche avec son pseudo.
         seps = page.evaluate("() => [...document.querySelectorAll('#chatList .chat-d')].map(e => e.textContent)")
-        assert len(seps) == 2 and seps[-1] == "Aujourd'hui" and seps[0] != "Aujourd'hui", seps
+        # Juste après minuit, les messages d'il y a quelques minutes tombent encore « Hier » : on accepte les deux.
+        assert len(seps) == 2 and seps[-1] in ("Aujourd'hui", "Hier") and seps[0] != seps[-1], seps
         assert page.locator("#chatList .chat-m:not(.mine) .chat-n").first.inner_text() == "Camille (test)"
         assert page.locator("#chatList .chat-m.mine .chat-n").count() == 0
         theirs, mine = page.locator("#chatList .chat-m:not(.mine)").first.bounding_box(), page.locator("#chatList .chat-m.mine").first.bounding_box()
