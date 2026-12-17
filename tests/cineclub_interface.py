@@ -60,20 +60,27 @@ def run():
                 title = page.locator("h1").bounding_box()
                 q = page.locator("#q").bounding_box()
                 assert q["y"] > title["y"] and q["width"] > 300, q
-                account = [page.locator(f"#{bid}").bounding_box() for bid in ("ccCarnet", "ccMe", "aab")]
+                # 17 décembre (3e passage) : Mon compte et Réglages ; dessous la jauge et Express ; puis Carnet, Podium, Boussole,
+                # Ciel, Dérive en carrés ; le dé à droite de « Filtres », au-dessus des catégories.
+                account = [page.locator(f"#{bid}").bounding_box() for bid in ("ccMe", "aab")]
                 assert len({round(box["y"]) for box in account}) == 1 and account[0]["y"] > q["y"], account
-                assert account[0]["x"] + account[0]["width"] <= account[1]["x"] and account[1]["x"] + account[1]["width"] <= account[2]["x"], account
+                assert account[0]["x"] + account[0]["width"] <= account[1]["x"], account
                 assert all(box["height"] <= 40 for box in account), "la ligne du compte reste fine"
                 open_more(page)
                 assert page.locator("#ccMore").count() == 0 and page.locator("#ccDevine").count() == 0
-                exploration = [page.locator(f"#{bid}").bounding_box() for bid in ("dice", "podB", "ccQuiz", "skyToggle", "drToggle", "ccXp")]
-                assert all(box["y"] > account[0]["y"] for box in exploration)
-                assert all(abs(box["width"] - box["height"]) <= 2 and box["width"] >= 44 for box in exploration), "les petits boutons sont carrés"
                 jauge = page.locator("#topStats .ts-main").bounding_box()
-                assert exploration[-1]["x"] > jauge["x"] + jauge["width"] - 2, "Express est à droite de la jauge"
-                assert page.locator("#fBtn").inner_text().startswith("Filtres") and page.locator("#fBtn").bounding_box()["y"] < page.locator("#toc").bounding_box()["y"]
-                assert page.evaluate("['ccCarnet','ccMe','aab'].every(id => { const b = document.getElementById(id); return b.scrollWidth <= b.clientWidth + 1; })"), "un libellé est coupé"
-                assert page.evaluate("[...document.querySelectorAll('#sqRow .dlb')].every(l => l.scrollWidth <= l.clientWidth + 1)"), "un libellé de carré est coupé"
+                xp = page.locator("#ccXp").bounding_box()
+                assert jauge["y"] > account[0]["y"] and xp["x"] > jauge["x"] + jauge["width"] - 2, "Express est à droite de la jauge, sous le compte"
+                ids = page.evaluate("[...document.querySelectorAll('#sqRow > button:not([hidden])')].map(b => b.id)")
+                assert ids[:5] == ["ccCarnet", "podB", "ccQuiz", "skyToggle", "drToggle"], ids
+                exploration = [page.locator(f"#{bid}").bounding_box() for bid in ids[:5]] + [xp, page.locator("#dice").bounding_box()]
+                assert all(box["y"] > jauge["y"] for box in exploration[:5]), "les carrés sont sous la jauge"
+                assert all(abs(box["width"] - box["height"]) <= 2 and box["width"] >= 44 for box in exploration), "les petits boutons sont carrés"
+                fb = page.locator("#fBtn").bounding_box(); de = exploration[-1]
+                assert page.locator("#fBtn").inner_text().startswith("Filtres") and fb["y"] < page.locator("#toc").bounding_box()["y"]
+                assert de["x"] > fb["x"] + fb["width"] - 2 and abs((de["y"] + de["height"] / 2) - (fb["y"] + fb["height"] / 2)) < 12, "le dé est à droite de Filtres"
+                assert page.evaluate("['ccMe','aab'].every(id => { const b = document.getElementById(id); return b.scrollWidth <= b.clientWidth + 1; })"), "un libellé est coupé"
+                assert page.evaluate("[...document.querySelectorAll('#sqRow .dlb, #dice .dlb')].every(l => l.scrollWidth <= l.clientWidth + 1)"), "un libellé de carré est coupé"
             for theme in ("jour", "neon"):
                 page.evaluate("theme => AMBI.set(theme)", theme)
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

@@ -19,7 +19,7 @@ def run():
             ready(page)
             # Les deux portes, et seulement l'essentiel autour.
             assert page.locator("#porteFilm").is_visible() and page.locator("#porteCom").is_visible()
-            for sel in ["#q", "#ccMe", "#ccCarnet", "#aab", "#ideeW .idb"]:
+            for sel in ["#q", "#ccMe", "#aab", "#ideeW .idb"]:
                 assert page.locator(sel).is_visible(), sel
             for sel in ["#soir", "#toc", "#dice", "#podB", "#ccMbr", "#ccXp", "#topStats", "#ccFoot"]:
                 assert page.locator(sel).is_hidden(), sel
@@ -31,9 +31,15 @@ def run():
             com, film = page.locator("#porteCom").bounding_box(), page.locator("#porteFilm").bounding_box()
             assert abs(com["y"] - film["y"]) < 2 and com["x"] < film["x"], (com, film)
             assert page.locator("#ideeW").bounding_box()["y"] > com["y"]
-            # Voir un film : tout le côté films apparaît, avec un pont vers la communauté.
+            # 17 décembre (Licia) : la porte s'ouvre d'abord sur un ciel étoilé, puis on entre.
+            page.evaluate("window.__snkFixe = 0")
             page.locator("#porteFilm").click()
+            assert "ouvre" in (page.locator("#porteFilm").get_attribute("class") or "")
+            assert page.locator("#portes").is_visible(), "on voit la porte s'ouvrir avant d'entrer"
+            # Voir un film : tout le côté films apparaît, avec un pont vers la communauté ; Mon carnet est le premier carré.
             page.locator("#sqRow #drToggle").wait_for()
+            page.evaluate("window.__snkFixe = 1")
+            assert page.locator("#sqRow #ccCarnet").is_visible()
             assert page.locator("#toc").is_visible() and page.locator("#portes").is_hidden()
             assert page.locator("#pontFilm").is_visible()
             # Retour : on revient aux deux portes.
