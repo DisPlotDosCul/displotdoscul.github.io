@@ -242,6 +242,16 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Bulles d'idées (17 décembre 2026) : les idées et les réglages de voix d'un compte, pour ce compte seulement.
+    match /bulles/users/{uid}/{reste=**} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+    // Carnet SPM (17 décembre 2026) : données de santé. Sauvegarde en ligne réservée à l'administratrice, pour elle-même ;
+    // pour toutes les autres personnes, le carnet reste uniquement sur leur appareil.
+    match /spm/users/{uid}/{reste=**} {
+      allow read, write: if isAdmin() && request.auth.uid == uid;
+    }
+
     // Cap Logement (17 décembre 2026) : les données d'un compte, lues et écrites par ce compte seulement.
     match /caplog/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
