@@ -6566,8 +6566,10 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   function ntListen(){
     if (!NT_WANT) return;
     var r; try { r = new SR(); } catch (e) { ntFail(""); return; }
-    // Sur Android, l'écoute en continu répète les mots : on écoute phrase par phrase et on relance aussitôt.
-    r.lang = "fr-FR"; r.continuous = !NT_ANDROID; r.interimResults = true; r.maxAlternatives = 1;
+    // 17 décembre (idée 112) : sur Android aussi, on écoute en continu. Phrase par phrase, le micro se coupait et se rallumait
+    // sans cesse (avec son petit bip) et perdait les mots dits pendant la relance. Les mots répétés d'Android sont déjà
+    // retirés par ntJoin (chaque résultat qui reprend le précédent en plus long le remplace).
+    r.lang = "fr-FR"; r.continuous = true; r.interimResults = true; r.maxAlternatives = 1;
     var got = "";
     r.onstart = r.onaudiostart = function(){ if (NT_REC === r) ntLive(); };
     r.onresult = function(e){
@@ -7033,15 +7035,21 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       var s0 = 0, w0 = 0; rFeats(f).forEach(function(x){ var g = G[x]; if (g) { s0 += (g[0] + base * 2) / (g[1] + 2); w0++; } });
       return w0 ? (base + 2 * s0 / w0) / 3 : base;
     };
-    var known = free.slice().sort(function(a, b){ return pseen(b) - pseen(a) || tie(a) - tie(b); });
+    // 17 décembre (idées 22 et 32) : parmi les films qu'on a sans doute vus, d'abord ceux qu'on a le plus de chances d'avoir
+    // aimés (estimation de la boussole) : on préfère noter des films aimés, et ces notes affinent mieux les suggestions.
+    var like = function(id){ var e = +estOf(films[id]) || 0; return e ? Math.max(0, Math.min(1, (e - 4) / 5)) : .5; };
+    var PS = {}; free.forEach(function(id){ PS[id] = pseen(id) * (.65 + .35 * like(id)); });
+    var known = free.slice().sort(function(a, b){ return PS[b] - PS[a] || tie(a) - tie(b); });
     var vari = function(id){ var a = notes[id] || []; if (a.length < 2) return 0; var m = a.reduce(function(s, x){ return s + x; }, 0) / a.length; return a.reduce(function(s, x){ return s + (x - m) * (x - m); }, 0) / a.length; };
-    var split = free.filter(function(id){ return (notes[id] || []).length >= 2; }).sort(function(a, b){ return vari(b) - vari(a) || tie(a) - tie(b); });
+    // Les films qui départagent les goûts, eux aussi plutôt parmi ceux qu'on a des chances d'avoir vus.
+    var split = free.filter(function(id){ return (notes[id] || []).length >= 2; }).sort(function(a, b){ return vari(b) * (.3 + PS[b]) - vari(a) * (.3 + PS[a]) || tie(a) - tie(b); });
     var out = [], used = {};
     function add(id){ if (id && !used[id] && films[id]) { used[id] = 1; out.push(id); } }
     (extraFirst || []).forEach(function(id){ if (free.indexOf(id) >= 0) add(id); });
     known.slice(0, 15).forEach(add);
     var i = 0, j = 0;
-    while (out.length < free.length && (i < split.length || j < known.length)) { if (i < split.length) add(split[i++]); if (j < known.length) add(known[j++]); if (j < known.length) add(known[j++]); }
+    // Un film « qui départage » pour trois films connus (avant : un pour deux), pour moins de « Pas vu ».
+    while (out.length < free.length && (i < split.length || j < known.length)) { if (i < split.length) add(split[i++]); for (var q = 0; q < 3 && j < known.length; q++) add(known[j++]); }
     return out;
   }
 
