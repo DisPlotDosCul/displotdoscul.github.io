@@ -23,10 +23,13 @@ const profils = {};
 const nom = (u) => (profils[u] && profils[u].pseudo) || "Un membre";
 const premiere = Date.now() - 15 * 60 * 1000;
 
-let envoyees = 0;
+let envoyees = 0, numero = 0;
+// Journal sans données personnelles (le dépôt est public) : un numéro par abonné, des nombres seulement.
+console.log(abos.size + " compte(s) inscrit(s).");
 for (const doc of abos.docs) {
   const uid = doc.id, a = doc.data() || {}, apps = a.appareils || {};
-  if (!Object.keys(apps).length || (profils[uid] || {}).bulle) continue;
+  numero++;
+  if (!Object.keys(apps).length || (profils[uid] || {}).bulle) { console.log("Abonné " + numero + " : " + (Object.keys(apps).length ? "dans sa bulle" : "aucun appareil") + ", ignoré."); continue; }
   // « vu » : la date du dernier élément déjà annoncé. À la première inscription, on ne rappelle pas le passé.
   const vu = a.vu || new Date(Math.max(premiere, Date.parse(a.inscrit || 0) || premiere)).toISOString();
   const [msgs, prives, idees] = await Promise.all([
@@ -54,6 +57,10 @@ for (const doc of abos.docs) {
     const quoi = String(x.texte || x.nom || "").slice(0, 120);
     items.push({ at: x.fait, title: x.kind === "bug" ? "🛠️ Le souci que tu as signalé est corrigé" : "🎉 Ton idée est en ligne !", body: quoi + " · Merci !", url: SITE, tag: "idee-" + d.id });
   });
+  const ignores = { lus: 0, anciens: 0 };
+  msgs.forEach((d) => { const x = d.data() || {}; if (x.lu) ignores.lus++; else if (x.ajout && x.ajout <= vu) ignores.anciens++; });
+  prives.forEach((d) => { const x = d.data() || {}; if (x.lu) ignores.lus++; else if (x.ajout && x.ajout <= vu) ignores.anciens++; });
+  console.log("Abonné " + numero + " : " + Object.keys(apps).length + " appareil(s), " + items.length + " nouveauté(s) à envoyer, " + ignores.lus + " déjà lue(s), " + ignores.anciens + " déjà annoncée(s) ou trop ancienne(s).");
   if (!items.length) continue;
   items.sort((p, q) => (p.at < q.at ? -1 : 1));
   const last = items[items.length - 1].at;
@@ -63,6 +70,7 @@ for (const doc of abos.docs) {
     try {
       await webpush.sendNotification({ endpoint: ap.endpoint, keys: { p256dh: ap.p256dh, auth: ap.auth } }, JSON.stringify(n), { TTL: 6 * 3600 });
       envoyees++;
+      console.log("Abonné " + numero + " : envoyée à un appareil (" + (ap.nom || "?") + ").");
     } catch (e) {
       // Appareil désinscrit ou appli désinstallée : on l'oublie.
       if (e && (e.statusCode === 404 || e.statusCode === 410)) morts["appareils." + id] = admin.firestore.FieldValue.delete();

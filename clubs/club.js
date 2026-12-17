@@ -44,10 +44,11 @@
   }
   function porte(){
     if (S.etat === "charge") return '<p class="vide">Un instant…</p>';
-    if (S.etat === "panne") return '<div class="vide"><p>La connexion n’a pas pu se faire. Vérifie le réseau.</p><button type="button" class="gros" onclick="location.reload()">Réessayer</button></div>';
-    if (!S.uid) return '<form class="vide porte" id="entre"><h2>Entrer</h2><p>Le même compte que le Ciné-club.</p><button type="button" class="gros" data-google>Continuer avec Google</button><p>ou</p><label for="mail">Recevoir un lien par e-mail</label><input id="mail" type="email" autocomplete="email" placeholder="toi@exemple.fr" required><button class="gros creux">Envoyer le lien</button></form>';
+    if (S.etat === "panne") return '<div class="vide"><p>' + (S.uid ? "La connexion a marché, mais les données n’arrivent pas." : "La page n’arrive pas à joindre le serveur. Vérifie le réseau, ou un bloqueur de publicités.") + (S.code ? " (" + esc(S.code) + ")" : "") + '</p><button type="button" class="gros" onclick="location.reload()">Réessayer</button></div>';
+    if (!S.uid && S.mail) return '<form class="vide porte" id="colleF"><h2>Regarde tes e-mails</h2><p>Un lien est parti à <b>' + esc(S.mail) + "</b> (regarde aussi les indésirables). Touche-le sur cet appareil.</p>" + (S.aide ? '<p id="aide" role="alert">' + esc(S.aide) + "</p>" : "") + '<label for="lienrecu">Il s’ouvre ailleurs ? Copie-le et colle-le ici</label><input id="lienrecu" type="text" inputmode="url" autocomplete="off" required><button class="gros">Entrer</button><button type="button" class="lien" data-retour>Changer d’adresse</button></form>';
+    if (!S.uid) return '<form class="vide porte" id="entre"><h2>Entrer</h2><p>Le même compte que le Ciné-club.</p>' + (S.aide ? '<p id="aide" role="alert">' + esc(S.aide) + "</p>" : "") + '<button type="button" class="gros" data-google>Continuer avec Google</button><p>ou</p><label for="mail">Recevoir un lien par e-mail</label><input id="mail" type="email" autocomplete="email" placeholder="toi@exemple.fr" required><button class="gros creux">Envoyer le lien</button></form>';
     if (!S.moi) return '<form class="vide porte" id="pseudoF"><h2>Ton prénom ou pseudo</h2><label for="pseudo">C’est le nom que verront tes amis</label><input id="pseudo" maxlength="30" autocomplete="nickname" required><button class="gros">Entrer</button></form>';
-    if (S.etat === "ferme") return '<div class="vide"><h2>Bientôt ouvert</h2><p>Les conseils s’activent dès que les nouvelles règles de la base sont publiées.</p></div>';
+    if (S.etat === "ferme") return '<div class="vide"><h2>Connexion réussie</h2><p>Il reste une étape côté administratrice : publier les règles de la base dans Firebase. Les conseils s’ouvriront aussitôt.</p></div>';
     return "";
   }
   function fil(){
@@ -154,6 +155,7 @@
     else if (D.invite !== undefined) partage();
     else if (D.sortir !== undefined) auth.signOut();
     else if (D.google !== undefined) google();
+    else if (D.retour !== undefined) { S.mail = ""; S.aide = ""; peint(); }
     else if (D.r) { C.conseille(dernier[+D.r]); }
     else if (D.main !== undefined) main();
     else if (D.mainlien !== undefined) main($("q").value.trim());
@@ -173,13 +175,31 @@
     else if (f.id === "repF") { var t = $("rep").value.trim(), i = f.dataset.id; ferme(); if (S.recos[i].uid === S.uid || t || monAvis(i).mot) note(i, { mot:t }); }
     else if (f.id === "sigF") { var r = S.recos[f.dataset.id], blk = $("blk").checked; fs.collection("signalements").add({ uid:S.uid, type:C.col, cible:r.id, auteur:r.uid, extrait:(r.titre + " : " + r.mot).slice(0, 140), ajout:new Date().toISOString() }).then(function(){ return blk ? fs.collection("profils").doc(S.uid).update({ bloques:firebase.firestore.FieldValue.arrayUnion(r.uid) }) : null; }).then(function(){ ferme(); dit("Merci, c’est signalé."); }, function(){ dit("Pas envoyé, réessaie."); }); }
     else if (f.id === "entre") lien($("mail").value.trim());
+    else if (f.id === "colleF") colle($("lienrecu").value);
     else if (f.id === "pseudoF") pseudo($("pseudo").value.trim().replace(/\s+/g, " ").slice(0, 30));
   });
   $("feuille").addEventListener("click", function(e){ if (e.target === this) ferme(); });
 
   // ---------- Compte (celui du Ciné-club) ----------
-  function google(){ var p = new firebase.auth.GoogleAuthProvider(); auth.signInWithPopup(p).catch(function(e){ if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) auth.signInWithRedirect(p); else if (!e || e.code !== "auth/popup-closed-by-user") dit("La connexion Google n’a pas marché : essaie le lien par e-mail."); }); }
-  function lien(m){ dit("Envoi du lien…"); auth.sendSignInLinkToEmail(m, { url:location.origin + location.pathname, handleCodeInApp:true }).then(function(){ ls("ccEmail", m); dit("C’est envoyé à " + m + ". Ouvre l’e-mail sur cet appareil (regarde aussi les indésirables)."); }, function(){ dit("Le lien n’a pas pu partir. Vérifie l’adresse."); }); }
+  // Pas de signInWithRedirect : le site et authDomain sont deux domaines différents, et les navigateurs récents (stockage cloisonné)
+  // perdent alors la connexion au retour, sans erreur. Si la fenêtre est bloquée, on le dit et on propose l'e-mail.
+  function google(){
+    S.aide = ""; var p = new firebase.auth.GoogleAuthProvider();
+    auth.signInWithPopup(p).catch(function(e){
+      var c = (e && e.code) || "";
+      if (c === "auth/popup-closed-by-user" || c === "auth/cancelled-popup-request") return;
+      aide(c === "auth/popup-blocked" || c === "auth/operation-not-supported-in-this-environment" ? "Ton navigateur a bloqué la fenêtre Google. Autorise les fenêtres pour ce site, ou passe par l’e-mail juste en dessous."
+        : c === "auth/network-request-failed" ? "Google n’a pas répondu. Vérifie le réseau, ou un bloqueur de publicités."
+        : "La connexion Google n’a pas marché. Passe par l’e-mail juste en dessous. (" + c.replace("auth/", "") + ")");
+    });
+  }
+  function aide(t){ S.aide = t; peint(); var n = $("aide"); if (n) n.scrollIntoView({ block:"center" }); else dit(t); }
+  // Le lien reçu s'ouvre parfois dans le navigateur de la messagerie, où la page d'origine ne voit pas la connexion : on peut le coller ici.
+  function colle(u){
+    u = u.trim(); if (!auth.isSignInWithEmailLink(u)) { aide("Ce n’est pas le lien de connexion : dans l’e-mail, reste appuyé sur le lien, puis « Copier l’adresse du lien »."); return; }
+    auth.signInWithEmailLink(S.mail || ls("ccEmail") || "", u).then(function(){ ls("ccEmail", null); }, function(e){ aide(e && e.code === "auth/invalid-email" ? "L’adresse ne correspond pas à celle qui a reçu le lien." : "Ce lien a déjà servi ou a expiré : demande un nouveau lien."); });
+  }
+  function lien(m){ dit("Envoi du lien…"); auth.sendSignInLinkToEmail(m, { url:location.origin + location.pathname, handleCodeInApp:true }).then(function(){ ls("ccEmail", m); S.mail = m; S.aide = ""; peint(); dit("C’est envoyé à " + m + "."); }, function(e){ var c = (e && e.code) || ""; aide(c === "auth/invalid-email" ? "Cette adresse n’est pas valide." : c === "auth/quota-exceeded" || c === "auth/too-many-requests" ? "Trop d’envois aujourd’hui : essaie avec Google, ou demain." : "Le lien n’a pas pu partir. (" + c.replace("auth/", "") + ")"); }); }
   function pseudo(p){
     if (!p) return; p = p[0].toUpperCase() + p.slice(1);
     if (Object.keys(S.profils).some(function(u){ return norm(S.profils[u].pseudo || "") === norm(p); })) { dit("Ce pseudo est déjà pris : choisis-en un un peu différent."); return; }
@@ -191,7 +211,7 @@
     var fusion = function(a){ return Object.assign({}, a[0], a[1], a[2]); };
     var suivre = function(col, tas, cle){ [["vis", "==", "tous"], ["lect", "array-contains", S.uid], ["uid", "==", S.uid]].forEach(function(q, i){
       fs.collection(col).where(q[0], q[1], q[2]).onSnapshot(function(s){ var m = {}; s.docs.forEach(function(x){ m[x.id] = Object.assign({ lect:[] }, x.data(), { id:x.id }); }); tas[i] = m; S[cle] = fusion(tas); if (S.etat === "charge" || S.etat === "ferme") S.etat = "pret"; peint(); },
-        function(e){ if (cle === "recos") { S.etat = e && e.code === "permission-denied" ? "ferme" : "panne"; peint(); } }); }); };
+        function(e){ if (cle === "recos") { S.code = (e && e.code) || ""; S.etat = S.code === "permission-denied" ? "ferme" : "panne"; peint(); } }); }); };
     suivre(C.col, Q, "recos"); suivre(C.avis, AQ, "avis");
     fs.collection("masques").onSnapshot(function(s){ S.masques = {}; s.docs.forEach(function(x){ S.masques[x.id] = 1; }); peint(); }, function(){});
   }
@@ -204,9 +224,10 @@
     L.then(function(){ var prem = true; auth.onAuthStateChanged(function(u){
       if (!prem) { if ((u ? u.uid : "") !== S.uid) location.reload(); return; } prem = false;
       S.uid = u ? u.uid : ""; if (!u) { S.etat = "pret"; peint(); return; }
-      fs.collection("profils").onSnapshot(function(s){ var P = {}; s.docs.forEach(function(x){ P[x.id] = x.data() || {}; }); S.profils = P; S.moi = P[S.uid] || null; if (S.moi) ecouter(); else if (!s.metadata || !s.metadata.fromCache) S.etat = "pret"; peint(); }, function(){ S.etat = "panne"; peint(); });
+      fs.collection("profils").onSnapshot(function(s){ var P = {}; s.docs.forEach(function(x){ P[x.id] = x.data() || {}; }); S.profils = P; S.moi = P[S.uid] || null; if (S.moi) ecouter(); else if (!s.metadata || !s.metadata.fromCache) S.etat = "pret"; peint(); }, function(e){ S.code = (e && e.code) || ""; S.etat = "panne"; peint(); });
     }); });
   }
   peint(); demarre();
+  setTimeout(function(){ if (S.etat === "charge") { S.etat = "panne"; peint(); } }, 20000);
   if (tab === "fil") va("fil");
 })();
