@@ -14,11 +14,12 @@ main{max-width:760px;margin:0 auto;padding:32px 16px}
 h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 18px}
 .lead{color:var(--muted);margin:0 0 24px}
 .apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-a.app{display:block;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--hi);border-radius:14px;padding:16px;color:inherit;text-decoration:none}
+a.app{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--hi);border-radius:14px;padding:16px;color:inherit;text-decoration:none}
 a.app:hover,a.app:focus-visible{border-color:var(--accent);border-left-color:var(--accent)}
 a.app b{display:block;font-size:18px;margin-bottom:4px}
 a.app span{color:var(--muted);font-size:14px}
 footer{margin-top:28px;color:var(--muted);font-size:14px}footer a{color:var(--accent)}
+a.app img{flex:none;width:56px;height:56px;border-radius:14px;object-fit:cover}
 a.app small{display:block;margin-top:6px;color:var(--muted);font-size:12.5px}
 </style>
 </head>
@@ -26,19 +27,19 @@ a.app small{display:block;margin-top:6px;color:var(--muted);font-size:12.5px}
 <main>
   <h1>Mes applis</h1>
   <div class="apps">
-    <a class="app" href="carnet-de-films/"><b>Ciné-club</b><span>Le carnet de films partagé entre amis.</span><small>Films consultables sans compte · compte gratuit (lien par e-mail ou Google) pour noter et échanger</small></a>
-    <a class="app" href="clairiere/"><b>La Clairière</b><span>Se conseiller des musiques entre amis, avec un extrait à écouter.</span><small>Même compte que le Ciné-club</small></a>
-    <a class="app" href="chapiteau/"><b>Le Chapiteau</b><span>Les spectacles à l’affiche en ce moment à Paris, et ceux que tes amis te conseillent.</span><small>Programme consultable sans compte · même compte que le Ciné-club pour conseiller</small></a>
-    <a class="app" href="bulles/"><b>Bulles d’idées</b><span>Dire ses idées à voix haute : chacune devient une bulle, à relire ou à envoyer plus tard.</span><small>Sans compte · sauvegarde en ligne si tu veux</small></a>
-    <a class="app" href="beethoven/"><b>Beethoven, pièce par pièce</b><span>16 œuvres pour piano dans l’ordre, avec sa vie, son époque et sa surdité qui avance.</span><small>Sans compte</small></a>
-    <a class="app" href="spm/"><b>Carnet SPM</b><span>Syndrome prémenstruel : noter ses symptômes chaque jour, les voir en hélice et préparer sa visite chez la gynécologue.</span><small>Sans compte · tout reste sur ton appareil</small></a>
-    <a class="app" href="boussole-ia/"><b>Boussole des IA</b><span>Comparer les modèles d’intelligence artificielle : top 10 par usage, consommation, rapidité, prix et formules.</span><small>Sans compte</small></a>
-    <a class="app" href="lacher-prise/"><b>Test Lâcher-prise</b><span>Auto-évaluation en 12 concepts, avec bilan récapitulatif à télécharger en PDF.</span><small>Sans compte</small></a>
-    <a class="app" href="cap-logement/"><b>Cap Logement (version ouverte à tous)</b><span>Trouver un logement : coût réel, trajets, visites et chances en logement social. Pensé pour les étudiants.</span><small>Sans compte · compte facultatif pour retrouver ses données sur plusieurs appareils</small></a>
-    <a class="app" href="controle/"><b>Le Contrôle</b><span>Quatre petites applis dans un monde où tout est mesuré : une machine qui prédit tes résultats, un « tu n’y arriveras jamais » à renverser, un carnet d’apnée, un escalier à monter.</span><small>Sans compte · tout reste sur ton appareil</small></a>
-    <a class="app" href="logement/carte/"><b>Carte du logement</b><span>La carte de Paris avec la Petite Ceinture et la Coulée verte, pour voir où l’on habiterait.</span><small>Sans compte</small></a>
-    <a class="app" href="cout-reel/"><b>Le vrai prix du loyer</b><span>Compare des logements sur leur coût réel par mois : loyer, énergie, trajets, aides. Avec les vérifications anti-arnaque et l'encadrement des loyers.</span><small>Sans compte · rien n'est envoyé</small></a>
-    <a class="app" href="logement/"><b>Cap Logement</b><span>Recherche de logement : annonces suivies, critères et prompt de veille pour ChatGPT.</span><small>Privé · accès par code · compte gratuit pour calculer son éligibilité au logement social</small></a>
+    <a class="app" href="carnet-de-films/"><img src="carnet-de-films/icones/icone-192.png" alt="" width="56" height="56" loading="lazy"><div><b>Ciné-club</b><span>Le carnet de films partagé entre amis.</span><small>Films consultables sans compte · compte gratuit (lien par e-mail ou Google) pour noter et échanger</small></div></a>
+    <a class="app" href="clairiere/"><img src="clairiere/icone-192.png" alt="" width="56" height="56" loading="lazy"><div><b>La Clairière</b><span>Se conseiller des musiques entre amis, avec un extrait à écouter.</span><small>Même compte que le Ciné-club</small></div></a>
+    <a class="app" href="chapiteau/"><img src="chapiteau/icone-192.png" alt="" width="56" height="56" loading="lazy"><div><b>Le Chapiteau</b><span>Les spectacles à l’affiche en ce moment à Paris, et ceux que tes amis te conseillent.</span><small>Programme consultable sans compte · même compte que le Ciné-club pour conseiller</small></div></a>
+    <a class="app" href="bulles/"><img src="bulles/icone-192.png" alt="" width="56" height="56" loading="lazy"><div><b>Bulles d’idées</b><span>Dire ses idées à voix haute : chacune devient une bulle, à relire ou à envoyer plus tard.</span><small>Sans compte · sauvegarde en ligne si tu veux</small></div></a>
+    <a class="app" href="beethoven/"><img src="beethoven/icone-192.png" alt="" width="56" height="56" loading="lazy"><div><b>Beethoven, pièce par pièce</b><span>16 œuvres pour piano dans l’ordre, avec sa vie, son époque et sa surdité qui avance.</span><small>Sans compte</small></div></a>
+    <a class="app" href="spm/"><img src="spm/icone-192.png" alt="" width="56" height="56" loading="lazy"><div><b>Carnet SPM</b><span>Syndrome prémenstruel : noter ses symptômes chaque jour, les voir en hélice et préparer sa visite chez la gynécologue.</span><small>Sans compte · tout reste sur ton appareil</small></div></a>
+    <a class="app" href="boussole-ia/"><img src="boussole-ia/icone.svg" alt="" width="56" height="56" loading="lazy"><div><b>Boussole des IA</b><span>Comparer les modèles d’intelligence artificielle : top 10 par usage, consommation, rapidité, prix et formules.</span><small>Sans compte</small></div></a>
+    <a class="app" href="lacher-prise/"><img src="lacher-prise/icone.svg" alt="" width="56" height="56" loading="lazy"><div><b>Test Lâcher-prise</b><span>Auto-évaluation en 12 concepts, avec bilan récapitulatif à télécharger en PDF.</span><small>Sans compte</small></div></a>
+    <a class="app" href="cap-logement/"><img src="logement/icons/icon-192.png" alt="" width="56" height="56" loading="lazy"><div><b>Cap Logement (version ouverte à tous)</b><span>Trouver un logement : coût réel, trajets, visites et chances en logement social. Pensé pour les étudiants.</span><small>Sans compte · compte facultatif pour retrouver ses données sur plusieurs appareils</small></div></a>
+    <a class="app" href="controle/"><img src="controle/icone.svg" alt="" width="56" height="56" loading="lazy"><div><b>Le Contrôle</b><span>Quatre petites applis dans un monde où tout est mesuré : une machine qui prédit tes résultats, un « tu n’y arriveras jamais » à renverser, un carnet d’apnée, un escalier à monter.</span><small>Sans compte · tout reste sur ton appareil</small></div></a>
+    <a class="app" href="logement/carte/"><img src="logement/icons/icon-192.png" alt="" width="56" height="56" loading="lazy"><div><b>Carte du logement</b><span>La carte de Paris avec la Petite Ceinture et la Coulée verte, pour voir où l’on habiterait.</span><small>Sans compte</small></div></a>
+    <a class="app" href="cout-reel/"><img src="logement/icons/icon-192.png" alt="" width="56" height="56" loading="lazy"><div><b>Le vrai prix du loyer</b><span>Compare des logements sur leur coût réel par mois : loyer, énergie, trajets, aides. Avec les vérifications anti-arnaque et l'encadrement des loyers.</span><small>Sans compte · rien n'est envoyé</small></div></a>
+    <a class="app" href="logement/"><img src="logement/icons/icon-192.png" alt="" width="56" height="56" loading="lazy"><div><b>Cap Logement</b><span>Recherche de logement : annonces suivies, critères et prompt de veille pour ChatGPT.</span><small>Privé · accès par code · compte gratuit pour calculer son éligibilité au logement social</small></div></a>
   </div>
   <footer><a href="a-propos/">À propos · mentions légales · confidentialité · crédits</a></footer>
 </main>
