@@ -78,7 +78,7 @@ def run():
         page.keyboard.press("Escape")
 
         # Un carnet privé : cadenas et chiffres partagés, pas de notes, pas d'ouverture du carnet.
-        page.locator("#ccMbr").click()
+        page.locator("#pontCom").click()
         page.locator('#msheet .cgrp[data-cgrp="membres"]').click()
         row = page.locator('#msheet [data-msel="test-prive"]')
         row.wait_for()
@@ -106,7 +106,7 @@ def run():
 
         # Une demande reçue arrive en haut de « Pour moi » ; accepter l'ajoute et prévient l'autre.
         page.evaluate("__fixturePut('messages', 'dem1', { from:'test-prive', to:'test-membre', type:'ami-dem', mot:'', ajout:new Date().toISOString() })")
-        page.locator("#ccMbr").click()
+        page.locator("#pontCom").click()
         page.locator('#msheet [data-cgrp="accueil"]').click()
         page.locator("#msheet .cthread").get_by_text("te demande en ami").wait_for()
         page.locator('#msheet [data-amiok="test-prive"]').first.click()
@@ -175,6 +175,7 @@ def run():
         sec = "#sec-pl-m_test-membre"
         page.locator(sec).wait_for()
         assert "Ta playlist est vide" in page.locator(sec).inner_text()
+        page.locator(sec + " [data-plopen]").evaluate("e => e.scrollIntoView({ block:'center' })")
         page.locator(sec + " [data-plopen]").click()
         page.locator(sec + " form[data-plform] [name=titre]").fill("Un second film du test")
         page.locator(sec + " form[data-plform] [name=annee]").fill("2019")

@@ -177,10 +177,9 @@ FIREBASE_JS = r"""
 
 
 def open_more(page):
-    """Express, Boussole, Dérive et Ciel sont rangés derrière « Autres façons de choisir » (12 novembre)."""
-    page.wait_for_selector("#ccMoreB")
-    if page.locator("#ccMore").is_hidden():
-        page.locator("#ccMoreB").click()
+    """17 décembre : plus de menu « Autres façons de choisir » ; Express, Ciel, Boussole et Dérive ont leur petit carré.
+    On attend seulement que les carrés soient rangés."""
+    page.wait_for_selector("#sqRow #drToggle.sqb")
 
 
 PIXEL_PNG = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==")
@@ -192,7 +191,7 @@ def install_routes(context, fixture=None, complements=None):
     context.add_init_script("window.__fixture = " + json.dumps(fixture) + ";")
     context.add_init_script("localStorage.setItem('ccUid','test-membre');localStorage.setItem('carnetIntroV1','1');localStorage.setItem('ccGuideV1-test-membre','1');localStorage.setItem('ccGuideV2-test-membre','1');")
     # Les anciens tests partent du côté des films (porte « Voir un film » déjà passée) ; cineclub_portes.py teste les deux portes.
-    context.add_init_script("if (window.__portes == null) window.__porteFilm = 1;")
+    context.add_init_script("if (window.__portes == null) window.__porteFilm = 1; if (window.__snkIdle == null) window.__snkIdle = 1e9;")
     unexpected = []
 
     def route(request_route):

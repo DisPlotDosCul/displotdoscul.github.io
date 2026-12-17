@@ -26,7 +26,7 @@ def new_page(browser, deny=None, size=(390, 860), touch=True, fixture=None):
 
 def open_chat(page):
     """Comme une vraie personne : « Communauté », puis l'onglet « 💬 Chat »."""
-    page.locator("#ccMbr").click()
+    page.locator("#pontCom").click()
     page.locator("[data-cgrp='discuter']").click()
     page.locator("[data-ctab='chat']").wait_for(state="visible")
     page.locator("[data-ctab='chat']").click()
@@ -84,7 +84,7 @@ def run():
         page.wait_for_function("() => window.CC && CC.me && CC.searchFilms")
         assert "·" not in page.locator("#ccMbr").inner_text(), "les messages déjà là au premier chargement ne sont pas « non lus »"
 
-        page.locator("#ccMbr").click()
+        page.locator("#pontCom").click()
         page.locator("[data-cgrp='discuter']").click()
         page.locator("[data-ctab='chat']").wait_for(state="visible")
         tabs = page.evaluate("() => [...document.querySelectorAll('#msheetBody .ctabs [data-ctab]')].map(b => b.textContent)")
@@ -198,7 +198,7 @@ def run():
         put_other(page, "n3", "Tu as vu le nouveau Lanthimos ?", minutes=4)
         page.wait_for_function("() => /·\\s*1/.test(document.querySelector('#ccMbr').textContent)")
         assert "1 message du chat non lu" in page.locator("#ccMbr").get_attribute("aria-label")
-        page.locator("#ccMbr").click()
+        page.locator("#pontCom").click()
         assert page.locator("[data-cgrp='discuter'] .cgb").inner_text() == "1"
         page.locator("[data-cgrp='discuter']").click()
         page.locator("[data-ctab='chat']").wait_for(state="visible")
@@ -317,7 +317,7 @@ def run():
         fixture["profils"]["test-membre"]["bulle"] = True
         context, page, errors, unexpected = new_page(browser, deny=[], fixture=fixture)
         ready(page)
-        page.locator("#ccMbr").click()
+        page.locator("#pontCom").click()
         page.locator("#msheetBody .cgrps").wait_for(state="visible")
         assert page.locator("[data-cgrp='discuter']").count() == 0
         assert page.locator("[data-ctab='chat']").count() == 0 and page.locator("[data-ctab='fil']").count() == 0

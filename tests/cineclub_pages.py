@@ -13,12 +13,12 @@ PAGES = {
     "Mon compte": (["#ccMe"], "#lsheet", "#lsheet [data-ccclose]"),
     "Film au hasard": (["#dice"], "#rsheet", "#rsClose"),
     "Express": (["#ccXp"], "#xp", "#xp [data-xpclose]"),
-    "Boussole": (["#ccMoreB", "#ccQuiz"], "#qzPanel", "#qzPanel [data-qzclose]"),
-    "Ciel": (["#ccMoreB", "#skyToggle"], "#sky", "#skyClose"),
-    "Dérive": (["#ccMoreB", "#drToggle"], "#drift", "#drClose"),
-    "Ajouter plusieurs films": (["#ccMoreB", "#ccQuiz", "#qzPanel [data-qzlot]"], "#lotPanel", "#lotPanel [data-lotclose]"),
-    "Départager mes films": (["#ccMoreB", "#ccQuiz", "#qzPanel [data-qzduel]"], "#duelPanel", "#duelPanel [data-duelclose]"),
-    "Films qui me ressemblent": (["#ccMoreB", "#ccQuiz", "#qzPanel [data-qzvie]"], "#viePanel", "#viePanel [data-vieclose]"),
+    "Boussole": (["#ccQuiz"], "#qzPanel", "#qzPanel [data-qzclose]"),
+    "Ciel": (["#skyToggle"], "#sky", "#skyClose"),
+    "Dérive": (["#drToggle"], "#drift", "#drClose"),
+    "Ajouter plusieurs films": (["#ccQuiz", "#qzPanel [data-qzlot]"], "#lotPanel", "#lotPanel [data-lotclose]"),
+    "Départager mes films": (["#ccQuiz", "#qzPanel [data-qzduel]"], "#duelPanel", "#duelPanel [data-duelclose]"),
+    "Films qui me ressemblent": (["#ccQuiz", "#qzPanel [data-qzvie]"], "#viePanel", "#viePanel [data-vieclose]"),
 }
 
 

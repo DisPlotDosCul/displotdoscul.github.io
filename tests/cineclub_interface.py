@@ -48,25 +48,28 @@ def run():
             ready(page)
             assert page.evaluate("CC.auth.languageCode") == "fr"
             assert page.locator('label[for="q"]').is_hidden(), "l'aide au-dessus de la recherche est retirée"
-            assert page.locator(".nbulbs i").count() == 7  # 8 décembre : sept ampoules partout
+            assert page.locator(".nbulbs i").count() == 8  # 17 décembre (Licia) : huit ampoules partout
             assert page.locator(".nbulbs .dead").count() == 1
             assert page.locator("#ccRanger").is_hidden(), "Le rangement reste réservé à l'administratrice"
             if device == "telephone":
                 # Communauté et Mon compte sur une rangée ; dessous, « Autres façons de choisir » ouvre Express, Boussole,
                 # Dérive et Ciel, chacun avec une phrase d'explication (12 novembre) ; chaque libellé tient sur une ligne.
                 # 8 décembre (notes 45-46) : Communauté, Quoi de neuf et Mon carnet ensemble ; Mon compte à côté des Réglages.
-                account = [page.locator(f"#{bid}").bounding_box() for bid in ("ccMbr", "ccCarnet")]
-                assert len({round(box["y"]) for box in account}) == 1, account
-                compte = [page.locator(f"#{bid}").bounding_box() for bid in ("ccMe", "aab")]
-                assert len({round(box["y"]) for box in compte}) == 1 and compte[0]["x"] + compte[0]["width"] <= compte[1]["x"], compte
-                assert page.locator("#ccMore").is_hidden() and page.locator("#ccMoreB").bounding_box()["y"] > account[0]["y"]
+                # 17 décembre (Licia) : sous le titre, Mon carnet, Mon compte et Réglages sur une rangée ;
+                # la recherche sur toute une ligne ; dessous, un petit carré chacun pour Express, hasard, podium, ciel, boussole, dérive.
+                title = page.locator("h1").bounding_box()
+                account = [page.locator(f"#{bid}").bounding_box() for bid in ("ccCarnet", "ccMe", "aab")]
+                assert len({round(box["y"]) for box in account}) == 1 and account[0]["y"] > title["y"], account
+                assert account[0]["x"] + account[0]["width"] <= account[1]["x"] and account[1]["x"] + account[1]["width"] <= account[2]["x"], account
+                q = page.locator("#q").bounding_box()
+                assert q["y"] > account[0]["y"] and q["width"] > 300, q
                 open_more(page)
-                exploration = [page.locator(f"#{bid}").bounding_box() for bid in ("ccQuiz", "skyToggle", "drToggle")]
-                assert exploration[0]["y"] > account[0]["y"]
-                assert page.locator("#ccMore .ccm-d").count() == 5  # Canon ajouté (14 nov.), Express déplacé en haut (15 nov.), Devine le film (17 déc.)
+                assert page.locator("#ccMore").count() == 0 and page.locator("#ccDevine").count() == 0
+                exploration = [page.locator(f"#{bid}").bounding_box() for bid in ("ccXp", "dice", "podB", "skyToggle", "ccQuiz", "drToggle")]
+                assert all(box["y"] > q["y"] for box in exploration)
                 assert all(box["height"] >= 40 and box["width"] >= 44 for box in account + exploration)
-                assert page.evaluate("['ccMbr','ccMe','ccMoreB','ccQuiz','skyToggle','drToggle'].every(id => { const b = document.getElementById(id); return b.scrollWidth <= b.clientWidth + 1; })"), "un libellé est coupé"
-                page.locator("#ccMoreB").click()
+                assert page.evaluate("['ccCarnet','ccMe','aab'].every(id => { const b = document.getElementById(id); return b.scrollWidth <= b.clientWidth + 1; })"), "un libellé est coupé"
+                assert page.evaluate("[...document.querySelectorAll('#sqRow .dlb')].every(l => l.scrollWidth <= l.clientWidth + 1)"), "un libellé de carré est coupé"
             for theme in ("jour", "neon"):
                 page.evaluate("theme => AMBI.set(theme)", theme)
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

@@ -27,7 +27,11 @@ def run():
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path="/usr/bin/chromium" if Path("/usr/bin/chromium").exists() else None, args=["--no-sandbox"])
         context = browser.new_context(service_workers="block", viewport={"width": 390, "height": 860}, has_touch=True)
-        unexpected = install_routes(context, fixture=catalogue_fixture())
+        fx = catalogue_fixture()
+        # Une catégorie École, pour y trouver le Canon des artistes (17 décembre).
+        fx["films"]["fiches-1"]["familles"].append({"id": "ecole", "label": "École de cinéma", "fond": "#DFEAF4", "bord": "#79B6F4", "encre": "#023F6F"})
+        fx["films"]["s31-ecole-test"] = {"titre": "Les classiques", "famille": "ecole", "ordre": 5, "films": fx["films"]["s01-test"]["films"][:3]}
+        unexpected = install_routes(context, fixture=fx)
         context.route("**/api.themoviedb.org/**", tmdb)
         context.route("**/image.tmdb.org/**", tmdb)
         page = context.new_page()
@@ -59,9 +63,9 @@ def run():
         assert any(h.startswith("https://www.netflix.com/search?q=Mulholland") for h in hrefs), hrefs
         assert any(h.startswith("https://tv.apple.com/fr/search?term=Mulholland") for h in hrefs), hrefs
         page.screenshot(path=str(captures / "ou-le-voir-telephone.png"))
-        # Le lien « Autres façons de choisir » mène au Canon.
+        # 17 décembre : le Canon des artistes est rangé dans la catégorie École.
         page.locator("#rsClose").click()
-        page.locator("#ccMoreB").click()
+        page.locator('#toc [data-tile="ecole"]').click()
         assert page.locator("#ccCanon").is_visible()
         assert not errors, errors
         assert not unexpected, unexpected
