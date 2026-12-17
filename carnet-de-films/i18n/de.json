@@ -1004,7 +1004,8 @@
   "Ajouter à ma liste à voir": "Zu meiner Liste hinzufügen",
   "Dans ma liste à voir": "In meiner Liste",
   ": ajouté à ma liste à voir": ": zu meiner Liste hinzugefügt",
-  ": retiré de ma liste à voir": ": von meiner Liste entfernt"
+  ": retiré de ma liste à voir": ": von meiner Liste entfernt",
+  "Grand texte": "Große Schrift"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} beantwortet",

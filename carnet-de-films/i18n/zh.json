@@ -1004,7 +1004,8 @@
   "Ajouter à ma liste à voir": "加入我的清单",
   "Dans ma liste à voir": "在我的清单里",
   ": ajouté à ma liste à voir": "：已加入我的清单",
-  ": retiré de ma liste à voir": "：已从我的清单移除"
+  ": retiré de ma liste à voir": "：已从我的清单移除",
+  "Grand texte": "大字"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} 已回答",

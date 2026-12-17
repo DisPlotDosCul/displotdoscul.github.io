@@ -1203,10 +1203,14 @@ html.xp-on body{overflow:hidden;}
 .tri{clear:both;display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
 .mpb{flex:0 0 auto!important;width:38px;font-size:16px;line-height:1;color:var(--ink);background:transparent;border:1.5px dashed var(--line);border-radius:99px;cursor:pointer;padding:0;}
 .mpb[aria-expanded="true"]{background:var(--k-s-FBDDB8);border-style:solid;}
-@media (max-width:400px){
+@media (max-width:600px){
   .acts.x5{flex-wrap:wrap;}
   .acts.x5 > .lst,.acts.x5 > .plb{flex:1 1 42%;}
   .acts.x5 > .mpb,.acts.x5 > .fsh,.acts.x5 > .cmb{flex:1 1 28%!important;width:auto;min-height:40px;}
+  /* 17 décembre : un mot à côté de chaque icône (une icône seule ne se devine pas). */
+  .acts.x5 > .mpb::after{content:" Playlists";font:600 12.5px/1 var(--font);}
+  .acts.x5 > .fsh.ico::after{content:" Partager";font:600 12.5px/1 var(--font);}
+  .acts.x5 > .cmb::after{content:" Commenter";font:600 12.5px/1 var(--font);}
 }
 .mpl-h{clear:both;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:9px;}
 .mpl-h .np-in{flex:1 1 11em;min-width:0;}
@@ -1854,6 +1858,9 @@ header.top #ccMe.acctb{position:absolute;top:4px;right:auto;z-index:2;height:40p
 html.th-neon:not(.aff-calme) header.top #ccMe.acctb{background:transparent;color:#FFE3B8;border-color:#FFB86B;box-shadow:0 0 12px -4px #FFB86B;}
 html.th-crep:not(.aff-calme) header.top #ccMe.acctb{background:transparent;color:#FFE1B4;border-color:#E2A93B;}
 .bar .ccbar #ccCarnet{grid-column:span 2!important;}
+/* 17 décembre : sans « Quoi de neuf », Communauté et Mon carnet se partagent la ligne. */
+.bar .ccbar #ccMbr:not([hidden])~#feedCard[hidden]~#ccCarnet{grid-column:span 3!important;}
+.bar .ccbar #ccMbr:not([hidden]):has(~#feedCard[hidden]){grid-column:span 3!important;}
 .bar .ccbar #ccMbr[hidden]~#ccCarnet,.bar .ccbar #ccMbr[hidden]~#feedCard~#ccCarnet{grid-column:span 3!important;}
 .bar .ccbar #ccMbr[hidden]~#feedCard[hidden]~#ccCarnet{grid-column:1/-1!important;}
 @media (max-width:640px){ header.top #ccMe.acctb{font-size:13.5px;padding:0 10px;} }
@@ -1971,6 +1978,19 @@ div.fitem{cursor:default;}
 .soir-all{justify-self:center;background:none;border:0;color:var(--muted);font:600 14px/1.2 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px;}
 html.th-neon:not(.aff-calme) .soir-q{color:#FFD0EC;text-shadow:0 0 14px rgba(255,106,203,.45);}
 html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
+/* Premiers pas et reprise (17 décembre) */
+.debut{display:grid;gap:6px;margin:6px 0 12px;padding:12px;border-radius:18px;border:1.5px solid var(--k-b-C8963A);background:var(--paper);}
+.debut-h{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.debut-h b{font:700 16px/1.2 var(--font);}
+.debut-x{border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;min-width:36px;min-height:36px;}
+.debut-s{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 15px/1.2 var(--font);cursor:pointer;}
+.debut-s small{margin-left:auto;color:var(--muted);font-weight:500;}
+.debut-c{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--k-b-C8963A);font-size:13px;color:#fff;}
+.debut-s.ok{opacity:.6;cursor:default;}
+.debut-s.ok .debut-c{background:#5E9E57;border-color:#5E9E57;}
+.debut-s.ok span:not(.debut-c){text-decoration:line-through;}
+.reprise{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px/1.2 var(--font);cursor:pointer;text-align:left;}
+.reprise b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 /* Fil (14 décembre) */
 .fil-new{display:grid;gap:6px;}
 .fil-hi{justify-self:start;}
@@ -2010,7 +2030,7 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
     <div class="aamenu" id="aamenu" role="group" aria-label="Affichage" hidden>
       <button type="button" class="aa-app" id="appInstall" data-appinst="1" hidden><b>📲 Installer l'appli</b><span>Sur ton téléphone, ta tablette ou ton ordinateur</span></button>
       <p class="aa-h">Taille</p>
-      <button type="button" data-taille="grand"><b>Grand confort</b><span>Gros caractères, gros boutons</span></button>
+      <button type="button" data-taille="grand"><b>Grand texte</b><span>Gros caractères, gros boutons</span></button>
       <button type="button" data-taille=""><b>Standard</b><span>L'affichage habituel</span></button>
       <button type="button" data-taille="rapide"><b>Rapide</b><span>Cartes compactes</span></button>
       <p class="aa-h">Ambiance</p>
@@ -2059,6 +2079,7 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
     <p class="mvinfo" id="mvinfo" hidden></p>
   </div>
 
+  <div id="debutBox"></div>
   <section class="soir" id="soir" aria-labelledby="soirQ" hidden>
     <h2 class="soir-q" id="soirQ">Qu'est-ce que tu as envie de regarder ce soir ?</h2>
     <form class="soir-f" id="soirF" role="search"><input id="soirIn" type="search" enterkeyhint="search" autocomplete="off" maxlength="160" aria-labelledby="soirQ" placeholder="Dis-le comme tu veux : drôle et un peu triste, court…"><button type="submit" class="plf-ok">Trouver</button></form>
@@ -2489,7 +2510,8 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
   // ---------- Connexion, pseudo, membres ----------
   function paintBar(){
     var b = $("ccMe"), m = $("ccMbr"); if (!b) return;
-    var fc = $("feedCard"); if (fc) fc.hidden = !CC.me || !!(CC.me && CC.me.bulle);
+    // 17 décembre : « Quoi de neuf » n'est plus en haut : il est dans l'accueil de la Communauté (un bouton de moins sur la première page).
+    var fc = $("feedCard"); if (fc) fc.hidden = true;
     var g = $("gpill"); if (g && CC.view) g.textContent = "📖 Carnet de " + CC.viewName + " · Revenir au mien";
     var tx = function(k, d){ return window.CCTX ? CCTX(k, d) : d; };
     b.textContent = !CC.uid ? "👤 Se connecter" : CC.me ? tx("btn.compte", "👤 Mon compte") : "👤 Choisir mon pseudo";
@@ -3796,7 +3818,7 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
     { sel:"#ccCarnet", t:"📒 Mon carnet", d:"Tes notes, ta liste à voir, tes statistiques et les films qui te ressemblent." },
     { sel:"#ccMbr", t:"👥 La communauté", d:"Ce que les autres regardent, les conseils qu'on t'envoie, le chat et les messages privés." },
     { sel:"#ccMe", t:"Mon compte", d:"Ton pseudo, ce que tu partages et avec qui." },
-    { sel:"#aab", t:"⚙ Réglages", d:"Texte plus grand, mode « Grand confort », ambiance jour ou nuit, langue, et installer l'appli sur ton téléphone." },
+    { sel:"#aab", t:"⚙ Réglages", d:"Grand texte, ambiance jour ou nuit, langue, et installer l'appli sur ton téléphone.", act:["🔠 Passer en grand texte", function(){ var b = document.querySelector('[data-taille="grand"]'); if (b) b.click(); }] },
     { sel:"#navb", alt:"", t:"Retour et Accueil", d:"En bas de l'écran : « ← Retour » revient à l'écran d'avant, « 🏠 Accueil » ramène ici d'un toucher." }
   ];
   var GSTEPS = GALL;
@@ -3807,7 +3829,7 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
     if (!el || el.hidden || !el.getBoundingClientRect().width) el = st.alt ? document.querySelector(st.alt) : null;
     document.querySelectorAll(".ccg-on").forEach(function(x){ x.classList.remove("ccg-on"); });
     if (el) { el.classList.add("ccg-on"); el.scrollIntoView({ block:"center", behavior:"auto" }); }
-    g.innerHTML = '<div class="ccg-n">' + (GI + 1) + ' / ' + GSTEPS.length + '</div><b>' + esc(st.t) + '</b><p>' + esc(st.d) + '</p><div class="plf-b"><button type="button" class="plf-ok" data-gnext="1">' + (GI === GSTEPS.length - 1 ? "Terminé" : "Suivant") + '</button><button type="button" class="plf-no" data-gskip="1">Passer la visite</button></div>';
+    g.innerHTML = '<div class="ccg-n">' + (GI + 1) + ' / ' + GSTEPS.length + '</div><b>' + esc(st.t) + '</b><p>' + esc(st.d) + '</p><div class="plf-b">' + (st.act ? '<button type="button" class="chip" data-gact="1">' + esc(st.act[0]) + '</button>' : "") + '<button type="button" class="plf-ok" data-gnext="1">' + (GI === GSTEPS.length - 1 ? "Terminé" : "Suivant") + '</button><button type="button" class="plf-no" data-gskip="1">Passer la visite</button></div>';
     g.hidden = false;
     var r = el ? el.getBoundingClientRect() : null, H = window.innerHeight;
     g.style.top = r && r.bottom + 12 + 190 < H ? (r.bottom + 12) + "px" : r && r.top - 12 - 190 > 0 ? Math.max(8, r.top - 12 - g.offsetHeight) + "px" : "auto";
@@ -3963,6 +3985,7 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
         .then(function(){ return fs.collection("signalements").doc(x.id).delete(); }).catch(function(){ alert("Pas enregistré, réessaie."); });
       return;
     }
+    if (t.closest("[data-gact]")) { var ga = GSTEPS[GI]; if (ga && ga.act) { ga.act[1](); t.closest("[data-gact]").textContent = "✓ C'est fait"; t.closest("[data-gact]").disabled = true; } return; }
     if (t.closest("[data-gnext]")) { GI++; if (GI >= GSTEPS.length) guideEnd(); else guideShow(); return; }
     if (t.closest("[data-gskip]")) { guideEnd(); return; }
     if (t.closest("[data-guide]")) { var am = $("aamenu"); if (am) { am.hidden = true; var ab = $("aab"); if (ab) ab.setAttribute("aria-expanded", "false"); } CC.startGuide(); return; }
@@ -5972,6 +5995,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     }).join("") + '</div>';
     var top = !f && !SHOW && !query ? '<p class="hint">Catégories</p>' : "";
     var soirB = $("soir"); if (soirB) soirB.hidden = !(!f && !SHOW && !query);
+    var dbx = $("debutBox"); if (dbx) dbx.innerHTML = !f && !SHOW && !query ? debutHtml() : "";
+    if (!f && !SHOW && !query) top = repriseHtml() + top;
     if (!f) { el.innerHTML = top + minis; ideeOut(true); return; }
     ideeOut(false);
     var canRang = ROLE === "proprio" && !GUEST && !f.idees && CCA();
@@ -9601,7 +9626,42 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     SHOW = { k:"sec", id:c.dataset.s }; showFilms();
   });
   // Afficher les films choisis, puis y descendre.
+  // 17 décembre : la dernière liste ouverte, pour la reprendre d'un toucher depuis l'accueil.
+  var REPRISE_K = "ccRepriseV1";
+  function repriseHtml(){
+    var r = null; try { r = JSON.parse(localStorage.getItem(REPRISE_K) || "null"); } catch (e) {}
+    if (!r || !r.id || !sections.some(function(s){ return s.id === r.id; })) return "";
+    return '<button type="button" class="reprise" data-reprise="' + esc(r.id) + '"><span aria-hidden="true">↩</span> Reprendre : <b>' + esc(r.t) + '</b></button>';
+  }
+  // 17 décembre : trois premiers pas pour un nouveau membre, cochés au fur et à mesure ; la carte disparaît une fois tout fait.
+  var DEBUT_K = "ccDebutV1";
+  function debutHtml(){
+    if (!(window.CC && CC.uid && CC.me) || GUEST || CC.view) return "";
+    var d = {}; try { d = JSON.parse(localStorage.getItem(DEBUT_K + CC.uid) || "{}") || {}; } catch (e) {}
+    if (d.x) return "";
+    var n = ratedCount(), S = [
+      ["xp", "⚡ Noter 10 films", n >= 10, Math.min(n, 10) + "/10"],
+      ["bq", "🧭 Remplir ma boussole", typeof qzDone === "function" && qzDone(CC.me.quiz), ""],
+      ["co", "👥 Découvrir la communauté", !!d.co, ""]
+    ];
+    if (S.every(function(s){ return s[2]; })) return "";
+    return '<div class="debut"><div class="debut-h"><b>Pour bien commencer</b><button type="button" class="debut-x" data-debutx="1" aria-label="Masquer">✕</button></div>' +
+      S.map(function(s){ return '<button type="button" class="debut-s' + (s[2] ? " ok" : "") + '" data-debut="' + s[0] + '"' + (s[2] ? ' aria-disabled="true"' : "") + '><span class="debut-c" aria-hidden="true">' + (s[2] ? "✓" : "") + '</span><span>' + esc(s[1]) + '</span>' + (s[3] && !s[2] ? '<small>' + s[3] + '</small>' : "") + '</button>'; }).join("") + '</div>';
+  }
+  function debutMark(k){ if (!(window.CC && CC.uid)) return; var key = DEBUT_K + CC.uid, d = {}; try { d = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) {} d[k] = 1; try { localStorage.setItem(key, JSON.stringify(d)); } catch (e) {} }
+  document.addEventListener("click", function(ev){
+    var t = ev.target.closest ? ev.target : null; if (!t) return;
+    if (t.closest("#ccMbr")) { debutMark("co"); setTimeout(renderToc, 0); }
+    var rp = t.closest("[data-reprise]"); if (rp) { SHOW = { k:"sec", id:rp.dataset.reprise }; showFilms(); return; }
+    if (t.closest("[data-debutx]")) { debutMark("x"); renderToc(); return; }
+    var db = t.closest("[data-debut]"); if (!db || db.getAttribute("aria-disabled") === "true") return;
+    var w = db.dataset.debut;
+    if (w === "xp") { var x = $("ccXp"); if (x) x.click(); }
+    else if (w === "bq") { var q = $("ccQuiz"); if (q) q.click(); }
+    else if (w === "co") { var m = $("ccMbr"); if (m) m.click(); }
+  });
   function showFilms(){
+    if (SHOW && SHOW.k === "sec") { var rs = sections.filter(function(s){ return s.id === SHOW.id; })[0]; if (rs && rs.titre) try { localStorage.setItem(REPRISE_K, JSON.stringify({ id:rs.id, t:String(rs.titre).slice(0, 60) })); } catch (e) {} }
     if (query) { clearTimeout(qTimer); query = ""; $("q").value = ""; $("qx").hidden = true; }
     renderAll();
     var mn = $("main"); if (mn.firstElementChild) jumpTo(mn, 8);

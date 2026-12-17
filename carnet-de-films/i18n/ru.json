@@ -1004,7 +1004,8 @@
   "Ajouter à ma liste à voir": "Добавить в мой список",
   "Dans ma liste à voir": "В моём списке",
   ": ajouté à ma liste à voir": ": добавлен в мой список",
-  ": retiré de ma liste à voir": ": убран из моего списка"
+  ": retiré de ma liste à voir": ": убран из моего списка",
+  "Grand texte": "Крупный текст"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} отвечено",

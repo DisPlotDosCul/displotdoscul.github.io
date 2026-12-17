@@ -1004,7 +1004,8 @@
   "Ajouter à ma liste à voir": "내 목록에 추가",
   "Dans ma liste à voir": "내 목록에 있음",
   ": ajouté à ma liste à voir": ": 내 목록에 추가됨",
-  ": retiré de ma liste à voir": ": 내 목록에서 뺌"
+  ": retiré de ma liste à voir": ": 내 목록에서 뺌",
+  "Grand texte": "큰 글씨"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} 답함",

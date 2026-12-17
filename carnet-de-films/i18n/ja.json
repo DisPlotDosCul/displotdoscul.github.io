@@ -1004,7 +1004,8 @@
   "Ajouter à ma liste à voir": "マイリストに追加",
   "Dans ma liste à voir": "マイリストにある",
   ": ajouté à ma liste à voir": "：マイリストに追加しました",
-  ": retiré de ma liste à voir": "：マイリストから外しました"
+  ": retiré de ma liste à voir": "：マイリストから外しました",
+  "Grand texte": "大きな文字"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} 回答済み",

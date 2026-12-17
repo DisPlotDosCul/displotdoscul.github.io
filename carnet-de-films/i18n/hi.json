@@ -1004,7 +1004,8 @@
   "Ajouter à ma liste à voir": "मेरी सूची में जोड़ो",
   "Dans ma liste à voir": "मेरी सूची में",
   ": ajouté à ma liste à voir": ": मेरी सूची में जोड़ी गई",
-  ": retiré de ma liste à voir": ": मेरी सूची से हटाई गई"
+  ": retiré de ma liste à voir": ": मेरी सूची से हटाई गई",
+  "Grand texte": "बड़ा टेक्स्ट"
  },
  "modeles": {
   "{0} / {1} répondus": "{0} / {1} जवाब दिए",
