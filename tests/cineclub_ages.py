@@ -112,7 +112,7 @@ def browser_checks():
             return r
 
         row = fiche("Pinocchio")
-        row.locator(".fiche-av summary").first.click()
+        row.locator(".fiche-av > summary").click()
         texte = row.locator(".fiche-av").inner_text()
         assert "Peut peser à l'âge adulte" in texte and "Ce que dit la recherche" in texte, texte
         row.locator(".fiche-av .rech summary").click()
@@ -128,7 +128,7 @@ def browser_checks():
         page.keyboard.press("Escape")
         row = brigands().first
         row.wait_for()
-        assert "tes sujets sensibles" in row.locator(".fiche-av summary").inner_text()
+        assert "tes sujets sensibles" in row.locator(".fiche-av > summary").inner_text()
         page.locator("#aab").click()
         page.locator("[data-sensmask]").click()
         page.keyboard.press("Escape")

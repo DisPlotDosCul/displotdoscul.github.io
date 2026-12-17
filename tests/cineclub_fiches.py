@@ -107,7 +107,7 @@ def browser_checks():
                 page.locator("#q").blur()
                 page.screenshot(path=CAPTURES / f"{device}-{theme}.png", full_page=True, animations="disabled")
                 assert "identité" in row.locator(".fiche-themes").inner_text()
-                row.locator(".fiche-av summary").click()
+                row.locator(".fiche-av > summary").click()
                 # 16 décembre : les avertissements sont rangés dans la grille des âges (docs/AGES.md).
                 assert "Violences sexuelles" in row.locator(".fiche-av p").nth(1).inner_text()
                 assert_no_overflow(page)
