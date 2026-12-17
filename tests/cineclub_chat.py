@@ -27,9 +27,8 @@ def new_page(browser, deny=None, size=(390, 860), touch=True, fixture=None):
 def open_chat(page):
     """Comme une vraie personne : « Communauté », puis l'onglet « 💬 Chat »."""
     page.locator("#pontCom").click()
-    page.locator("[data-cgrp='discuter']").click()
-    page.locator("[data-ctab='chat']").wait_for(state="visible")
-    page.locator("[data-ctab='chat']").click()
+    page.locator(".cdb-chat").wait_for(state="visible")
+    page.locator(".cdb-chat").click()
     page.locator("#chatPanel").wait_for(state="visible")
     page.wait_for_function("() => document.querySelector('#msheet').hidden")
 
@@ -85,11 +84,16 @@ def run():
         assert "·" not in page.locator("#ccMbr").inner_text(), "les messages déjà là au premier chargement ne sont pas « non lus »"
 
         page.locator("#pontCom").click()
-        page.locator("[data-cgrp='discuter']").click()
-        page.locator("[data-ctab='chat']").wait_for(state="visible")
-        tabs = page.evaluate("() => [...document.querySelectorAll('#msheetBody .ctabs [data-ctab]')].map(b => b.textContent)")
-        assert tabs == ["💬 Chat public", "✉️ Messages privés", "🗨️ Commentés"], tabs
-        page.locator("[data-ctab='chat']").click()
+        # 17 décembre (idées de la mère de Licia) : d'abord ce qui concerne tout le site, puis le chat public
+        # et les messages privés, bien séparés.
+        page.locator(".cdb-chat").wait_for(state="visible")
+        grps = page.evaluate("() => [...document.querySelectorAll('#msheetBody .cgrps .cgl')].map(b => b.textContent)")
+        assert grps[:2] == ["Accueil", "Membres"] and "Commentaires" in grps and "Chat public" not in grps, grps
+        disc = page.evaluate("() => [...document.querySelectorAll('#msheetBody .cdisc b')].map(b => b.textContent)")
+        assert disc == ["Chat public", "Messages privés"], disc
+        page.locator(".cdb-prives").click()
+        assert "Espace privé" in page.locator("#msheetBody .cpriv").inner_text()
+        page.locator(".cdb-chat").click()
         page.locator("#chatPanel").wait_for(state="visible")
         page.wait_for_function("() => document.querySelector('#msheet').hidden")
         assert texts(page) == ["Quelqu'un a vu Mulholland Drive ?", "Oui, trois fois.", "Pas de pastille pour moi"], texts(page)
@@ -198,12 +202,12 @@ def run():
         put_other(page, "n3", "Tu as vu le nouveau Lanthimos ?", minutes=4)
         page.wait_for_function("() => /·\\s*1/.test(document.querySelector('#ccMbr').textContent)")
         assert "1 message du chat non lu" in page.locator("#ccMbr").get_attribute("aria-label")
+        assert page.locator("#pontCom .com-n .cn-c").inner_text() == "💬 1" and page.locator("#pontCom .com-n .cn-p").count() == 0
         page.locator("#pontCom").click()
-        assert page.locator("[data-cgrp='discuter'] .cgb").inner_text() == "1"
-        page.locator("[data-cgrp='discuter']").click()
-        page.locator("[data-ctab='chat']").wait_for(state="visible")
-        assert "💬 Chat public · 1" == page.locator("[data-ctab='chat']").inner_text()
-        page.locator("[data-ctab='chat']").click()
+        assert page.locator(".cdb-chat .cgb").inner_text() == "1"
+        assert "chat public" in page.locator(".cdb-chat .cgb").get_attribute("aria-label")
+        assert page.locator(".cdb-prives .cgb").count() == 0
+        page.locator(".cdb-chat").click()
         page.locator("#chatPanel").wait_for(state="visible")
         assert "·" not in page.locator("#ccMbr").inner_text() and "Tu as vu le nouveau Lanthimos ?" in texts(page)
 

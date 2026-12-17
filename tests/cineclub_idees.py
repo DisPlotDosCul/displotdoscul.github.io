@@ -148,6 +148,9 @@ def run():
             # Boîte à idées : modifier une suggestion, ajouter un film.
             page.locator("#ideeW .idb").first.click()  # sous « Autres façons de choisir » (15 novembre)
             page.locator('#toc [data-idkind="amelio"]').click()
+            # 17 décembre (Licia) : on peut dire son idée à voix haute, et la détailler (2 000 signes).
+            assert "voix haute" in page.locator("#toc form[data-idform] [data-idmic]").inner_text()
+            assert page.locator("#toc form[data-idform] textarea").get_attribute("maxlength") == "2000"
             page.locator("#toc form[data-idform] textarea").fill("Une idée à corriger")
             page.locator("#toc form[data-idform] button[type=submit]").click()
             page.locator("#toc button[data-idedit]").first.click()

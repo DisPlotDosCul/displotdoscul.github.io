@@ -2025,6 +2025,24 @@ html .pod-bg.noir .pod-1{border-color:#E0322A;box-shadow:0 0 18px -6px #E0322A;}
 .cgrp{position:relative;display:grid;justify-items:center;gap:2px;padding:8px 4px 7px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 13px/1.15 var(--font);cursor:pointer;min-height:56px;}
 .cgrp .cgi{font-size:21px;line-height:1;}
 .cgrp[aria-pressed="true"]{background:var(--k-s-F9E3A8);color:var(--k-s-4A3300);border-color:var(--k-b-C8963A);font-weight:700;}
+.id-mic{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-2px 0 4px;}
+.id-mic small{color:var(--muted);font:12.5px/1.3 var(--font);flex:1;min-width:160px;}
+.id-mic .chip[aria-pressed="true"]{background:#C0392B!important;border-color:#C0392B!important;color:#fff!important;}
+.cdisc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px;padding-top:8px;border-top:1px dashed var(--line);}
+.cdb{position:relative;display:flex;align-items:center;gap:8px;text-align:left;padding:9px 10px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:56px;}
+.cdb .cgi{font-size:20px;line-height:1;}
+.cdb .cdt{display:grid;gap:2px;min-width:0;}
+.cdb b{font:700 13.5px/1.15 var(--font);}
+.cdb small{font:11.5px/1.2 var(--font);color:var(--muted);}
+.cdb-chat{border-color:color-mix(in srgb,#3FA7D6 55%,var(--line));background:color-mix(in srgb,#3FA7D6 9%,var(--paper));}
+.cdb-prives{border-color:color-mix(in srgb,#A46BD6 60%,var(--line));background:color-mix(in srgb,#A46BD6 11%,var(--paper));border-style:dashed;}
+.cdb[aria-pressed="true"]{box-shadow:0 0 0 2px currentColor inset;}
+.cpriv{margin:6px 0 10px;padding:9px 12px;border-radius:12px;border:1.5px dashed color-mix(in srgb,#A46BD6 60%,var(--line));background:color-mix(in srgb,#A46BD6 10%,var(--paper));font:13.5px/1.35 var(--font);}
+.com-n{display:inline-flex;gap:4px;}
+.com-n i{font-style:normal;}
+.com-n .cn-p,.com-n .cn-c{padding:1px 6px;border-radius:99px;font:700 12px/1.4 var(--font);color:#fff;}
+.com-n .cn-p{background:#8A4FC2;}
+.com-n .cn-c{background:#2A86B8;}
 .cgb{position:absolute;top:4px;right:6px;min-width:18px;height:18px;border-radius:9px;background:#D2452F;color:#fff;font:700 11px/18px var(--font);font-style:normal;padding:0 5px;box-sizing:border-box;}
 .csub{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 0 8px;}
 .csub::-webkit-scrollbar{display:none;}
@@ -2242,6 +2260,7 @@ html.aff-grand .bar .sqb{width:68px!important;height:68px!important;}
 html:not(.ed-on) .wrap{padding-bottom:170px;}
 .qwrap .qsug{right:0!important;}
 .com-n{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:6px;padding:0 6px;border-radius:99px;background:#E5484D;color:#fff;font:700 12.5px/1 var(--font);vertical-align:middle;text-shadow:none;}
+.com-n:has(i){display:inline-flex;gap:4px;background:none;padding:0;min-width:0;height:auto;}
 html.portes-on #sqRow{display:none!important;}
 /* Pendant une recherche, les résultats montent juste sous la barre ; les petits carrés reviennent quand on l'efface. */
 html:has(#qx:not([hidden])) #sqRow,html:has(#qx:not([hidden])) #topStats{display:none!important;}
@@ -2253,27 +2272,37 @@ html.portes-on .portes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margi
 .porte b{font:700 18px/1.2 var(--font);color:var(--ink);}
 .porte small{font:13px/1.3 var(--font);color:var(--muted);text-wrap:balance;}
 .porte:active .porte-sq{transform:scale(.97);}
-/* 17 décembre (Licia) : chaque porte est un battant ; quand on la touche, il pivote et s'ouvre sur un ciel étoilé, puis on entre. */
-.porte-sq{position:relative;overflow:hidden;perspective:700px;}
-.porte-ciel{position:absolute;inset:0;border-radius:inherit;opacity:.0;background:
-  radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--pc) 70%,#fff) 0,color-mix(in srgb,var(--pc) 35%,transparent) 18%,transparent 46%),
-  radial-gradient(1.4px 1.4px at 18% 22%,#fff 99%,transparent),radial-gradient(1.2px 1.2px at 72% 16%,#fff 99%,transparent),
-  radial-gradient(1.6px 1.6px at 84% 64%,#fff 99%,transparent),radial-gradient(1.1px 1.1px at 30% 78%,#fff 99%,transparent),
-  radial-gradient(1.3px 1.3px at 58% 86%,#fff 99%,transparent),radial-gradient(1px 1px at 10% 56%,#fff 99%,transparent),
-  radial-gradient(1.2px 1.2px at 44% 34%,#fff 99%,transparent),#05040C;transition:opacity .25s;}
-.porte-batt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;border-radius:inherit;transform-origin:0 50%;backface-visibility:hidden;}
-/* au repos : un fil de lumière filtre sous le bord du battant, et respire */
-.porte-sq::after{content:"";position:absolute;top:12%;bottom:12%;right:7px;width:2px;border-radius:2px;background:var(--pc);opacity:.35;box-shadow:0 0 10px 2px var(--pc);animation:porteFil 4.5s ease-in-out infinite;}
-#porteFilm .porte-sq::after{animation-delay:-2.2s;}
-@keyframes porteFil{0%,100%{opacity:.18;}50%{opacity:.6;}}
-@keyframes porteOuvre{0%{transform:rotateY(0);}100%{transform:rotateY(-104deg);}}
-@keyframes porteEntre{0%{transform:scale(1);}60%{transform:scale(1.04);}100%{transform:scale(1.12);opacity:.0;}}
-.porte.ouvre .porte-ciel{opacity:1;}
-.porte.ouvre .porte-batt{background:color-mix(in srgb,var(--pc) 18%,var(--bg));border:2px solid var(--pc);box-sizing:border-box;animation:porteOuvre .6s cubic-bezier(.5,0,.3,1) forwards;box-shadow:12px 0 24px rgba(0,0,0,.45);}
-.porte.ouvre .porte-sq{animation:porteEntre .9s ease-in .15s forwards;}
-.porte.ouvre .porte-sq::after{display:none;}
-html.aff-calme .porte-sq::after{animation:none;opacity:.25;}
-@media (prefers-reduced-motion:reduce){.porte-sq::after{animation:none;}}
+/* 17 décembre (Licia) : une vraie porte, avec ses panneaux et sa poignée, qui flotte dans le carré. Quand on la touche,
+   elle s'ouvre lentement sur l'espace étoilé, puis on s'y engouffre. (Dessin original.) */
+.porte-sq{position:relative;overflow:hidden;gap:12px!important;}
+.porte-door{position:relative;width:min(56px,36%);aspect-ratio:5/8;perspective:420px;flex:none;border-radius:3px;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 55%,#2A2030),0 0 18px -2px color-mix(in srgb,var(--pc) 70%,transparent);animation:porteFlotte 7s ease-in-out infinite;}
+@keyframes porteFlotte{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-3px) rotate(-1.2deg);}}
+#porteFilm .porte-door{animation-delay:-3.4s;}
+.porte-ciel{position:absolute;inset:0;border-radius:2px;background:
+  radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--pc) 75%,#fff) 0,color-mix(in srgb,var(--pc) 35%,transparent) 22%,transparent 60%),
+  radial-gradient(1.4px 1.4px at 20% 20%,#fff 99%,transparent),radial-gradient(1.2px 1.2px at 75% 14%,#fff 99%,transparent),
+  radial-gradient(1.5px 1.5px at 82% 66%,#fff 99%,transparent),radial-gradient(1.1px 1.1px at 28% 80%,#fff 99%,transparent),
+  radial-gradient(1.2px 1.2px at 60% 88%,#fff 99%,transparent),radial-gradient(1px 1px at 12% 52%,#fff 99%,transparent),#05040C;}
+.porte-batt{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr;gap:5px;padding:6px;box-sizing:border-box;border-radius:2px;transform-origin:0 50%;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 22%,#3A2A22),color-mix(in srgb,var(--pc) 12%,#2A1E18));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);}
+html.th-jour .porte-batt{background:linear-gradient(90deg,color-mix(in srgb,var(--pc) 30%,#8A6040),color-mix(in srgb,var(--pc) 18%,#6E4A30));}
+.porte-pn{display:grid;place-items:center;border-radius:2px;box-shadow:inset 1px 1px 0 rgba(255,255,255,.12),inset -1px -1px 0 rgba(0,0,0,.35);}
+.porte-batt .porte-i{font-size:22px!important;line-height:1;}
+.porte-kn{position:absolute;right:6px;top:54%;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF3C4,#C8963A 60%,#7A5A20);box-shadow:0 0 4px rgba(255,210,120,.6);}
+/* au repos : un fil de lumière filtre par l'entrebâillement, et respire */
+.porte-door::after{content:"";position:absolute;top:0;bottom:0;right:-1px;width:2px;background:var(--pc);box-shadow:0 0 8px 2px var(--pc);opacity:.3;animation:porteFil 4.5s ease-in-out infinite;}
+@keyframes porteFil{0%,100%{opacity:.15;}50%{opacity:.7;}}
+@keyframes porteOuvre{0%{transform:rotateY(0);}12%{transform:rotateY(-8deg);}100%{transform:rotateY(-112deg);}}
+@keyframes porteEntre{0%{transform:scale(1);opacity:1;}100%{transform:scale(7);opacity:0;}}
+@keyframes porteLueur{0%{opacity:.6;}100%{opacity:1;}}
+.porte.ouvre .porte-door,#porteFilm.ouvre .porte-door{animation:porteEntre .8s ease-in 1.7s forwards;}
+.porte.ouvre .porte-door::after{display:none;}
+.porte.ouvre .porte-batt{animation:porteOuvre 1.6s cubic-bezier(.45,0,.25,1) forwards;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),10px 0 18px rgba(0,0,0,.5);}
+.porte.ouvre .porte-ciel{animation:porteLueur 1.6s ease-in forwards;}
+.porte.ouvre b{transition:opacity .4s 1.4s;opacity:0;}
+html.aff-calme .porte-door,html.aff-calme .porte-door::after{animation:none;}
+@media (prefers-reduced-motion:reduce){.porte-door,.porte-door::after{animation:none;}}
 html.th-neon:not(.aff-calme) .porte-sq{background:transparent;box-shadow:0 0 16px -4px var(--pc),inset 0 0 16px -8px var(--pc);}
 html.th-neon:not(.aff-calme) .porte b{color:var(--pc);text-shadow:0 0 8px color-mix(in srgb,var(--pc) 60%,transparent);}
 html.th-jour:not(.aff-calme) .porte-sq{border-color:color-mix(in srgb,var(--pc) 55%,#7A1F2B);}
@@ -2286,6 +2315,18 @@ html.portes-on #ideeW{margin-top:6px;}
 .cathead #dice .dlb{font:600 10px/1.1 var(--font);color:var(--muted);}
 html.th-neon:not(.aff-calme) .cathead #dice{box-shadow:0 0 12px -4px #FF6ACB;}
 .bar .topstats{margin-top:12px;}
+.toprow:has(#pontCom:not([hidden])){display:flex!important;flex-wrap:wrap;justify-content:flex-start;max-width:none!important;margin-inline:0!important;gap:6px!important;}
+.toprow:has(#pontCom:not([hidden]))>button{flex:0 1 auto;font-size:12.5px!important;padding-left:8px!important;padding-right:8px!important;gap:4px;white-space:nowrap;}
+.toprow:has(#pontCom:not([hidden])) #aab{margin-left:auto;}
+@media (max-width:389px){.toprow:has(#pontCom:not([hidden])){gap:4px!important;}.toprow:has(#pontCom:not([hidden]))>button{font-size:11.5px!important;padding-left:5px!important;padding-right:5px!important;letter-spacing:-.1px;}.toprow .pontc{gap:3px!important;}}
+.toprow .pontc{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:6px;padding-left:10px!important;}
+.toprow .pontc .c-fl{display:inline-block;font:700 16px/1 var(--font);color:var(--k-b-C8963A,#C8963A);animation:cFl 1.5s ease-in-out infinite;}
+html.th-neon:not(.aff-calme) .toprow .pontc .c-fl{color:#5CE1FF;text-shadow:0 0 8px #5CE1FF;}
+@keyframes cFl{0%,100%{transform:scaleX(-1) translateX(0);}50%{transform:scaleX(-1) translateX(7px);}}
+html.aff-calme .toprow .pontc .c-fl{animation:none;transform:scaleX(-1);}
+@media (prefers-reduced-motion:reduce){.toprow .pontc .c-fl{animation:none;transform:scaleX(-1);}}
+.toprow .pontc .com-n{position:absolute;top:-9px;right:-4px;margin:0;}
+.toprow .pontc .com-n i{font-size:10.5px;padding:0 5px;}
 .toprow{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:330px;margin-inline:auto!important;}
 .bar .sqrow{margin-top:14px!important;}
 /* 17 décembre (Licia) : un peu plus d'air ; les portes descendent un tout petit peu, la boîte à idées vers le bas de l'écran. */
@@ -2374,7 +2415,7 @@ html.portes-on #ideeW{margin-top:clamp(24px,10vh,96px)!important;}
   </div>
   <div class="pont" id="pontFilm" hidden><button type="button" class="pont-b" id="pontCom">👥 Aller à la communauté →</button></div>
   <div id="debutBox"></div>
-  <div class="portes" id="portes" role="group" aria-label="Que veux-tu faire ?"><button type="button" class="porte" id="porteCom" style="--pc:#5CE1FF"><span class="porte-sq"><span class="porte-ciel" aria-hidden="true"></span><span class="porte-batt"><span class="porte-i" aria-hidden="true">👥</span><b>Voir la communauté</b></span></span><small>Les membres, leurs conseils, le chat et les messages</small></button><button type="button" class="porte" id="porteFilm" style="--pc:#FFB86B"><span class="porte-sq"><span class="porte-ciel" aria-hidden="true"></span><span class="porte-batt"><span class="porte-i" aria-hidden="true">🎬</span><b>Voir un film</b></span></span><small>Les catégories, le hasard, le ciel, la boussole</small></button></div>
+  <div class="portes" id="portes" role="group" aria-label="Que veux-tu faire ?"><button type="button" class="porte" id="porteCom" style="--pc:#5CE1FF"><span class="porte-sq"><span class="porte-door" aria-hidden="true"><span class="porte-ciel"></span><span class="porte-batt"><span class="porte-pn"><span class="porte-i">👥</span></span><span class="porte-pn"></span><i class="porte-kn"></i></span></span><b>Voir la communauté</b></span><small>Les membres, leurs conseils, le chat et les messages</small></button><button type="button" class="porte" id="porteFilm" style="--pc:#FFB86B"><span class="porte-sq"><span class="porte-door" aria-hidden="true"><span class="porte-ciel"></span><span class="porte-batt"><span class="porte-pn"><span class="porte-i">🎬</span></span><span class="porte-pn"></span><i class="porte-kn"></i></span></span><b>Voir un film</b></span><small>Les catégories, le hasard, le ciel, la boussole</small></button></div>
   <section class="soir" id="soir" aria-labelledby="soirQ" hidden>
     <h2 class="soir-q" id="soirQ">Qu'est-ce que tu as envie de regarder ce soir ?</h2>
     <form class="soir-f" id="soirF" role="search"><input id="soirIn" type="search" enterkeyhint="search" autocomplete="off" maxlength="160" aria-labelledby="soirQ" placeholder="Dis-le comme tu veux : drôle et un peu triste, court…"><button type="submit" class="plf-ok">Trouver</button></form>
@@ -2808,6 +2849,7 @@ html.portes-on #ideeW{margin-top:clamp(24px,10vh,96px)!important;}
     var tx = function(k, d){ return window.CCTX ? CCTX(k, d) : d; };
     b.textContent = !CC.uid ? "👤 Se connecter" : CC.me ? tx("btn.compte", "👤 Mon compte") : "👤 Choisir mon pseudo";
     var n = (typeof unread === "function" && CC.me && !CC.me.bulle ? unread() : 0) + (CC.dmUnread && CC.me && !CC.me.bulle ? CC.dmUnread() : 0), nc = typeof chatNews === "function" ? chatNews() : 0;
+    m.dataset.np = n; m.dataset.nc = nc;
     m.textContent = tx("btn.communaute", "👥 Communauté") + (n + nc ? " · " + (n + nc) : "");
     m.setAttribute("aria-label", "Communauté" + (n ? ", " + n + " conseil" + (n > 1 ? "s" : "") + " non lu" + (n > 1 ? "s" : "") : "") + (nc ? ", " + nc + " message" + (nc > 1 ? "s" : "") + " du chat non lu" + (nc > 1 ? "s" : "") : ""));
     m.hidden = !CC.uid || !CC.me;
@@ -3587,24 +3629,35 @@ html.portes-on #ideeW{margin-top:clamp(24px,10vh,96px)!important;}
   // 🏠 Accueil (actions rapides, conseils reçus, quoi de neuf) · 💬 Discuter (chat, messages, commentés) · 👥 Membres · 🎟️ Activités.
   // Les anciens noms d'onglets (TAB) restent : chaque espace en regroupe un ou plusieurs, et les liens existants marchent toujours.
   function comGroups(){
+    // 17 décembre (idées de la mère de Licia) : d'abord ce qui concerne tout le site (Accueil, Membres, Activités,
+    // Commentaires) ; puis, bien à part, le chat public d'un côté et les messages privés de l'autre.
     var bulle = me().bulle, G = [["accueil", "🏠", "Accueil", ["pourmoi", "fil"]]];
-    if (!bulle) G.push(["discuter", "💬", "Discuter", ["chat", "prives", "commentes"]]);
     G.push(["membres", "👥", "Membres", ["membres"]]);
     // 17 décembre (Licia) : « Devine le film » retiré ; il reste le duel en 2 minutes, dans les messages privés.
     var act = (bulle ? [] : ["avis"]).concat(CC.soiree ? ["soiree"] : []);
     if (act.length) G.push(["activites", "🎟️", "Activités", act]);
+    if (!bulle) G.push(["commentes", "🗨️", "Commentaires", ["commentes"]]);
+    if (!bulle) G.push(["chat", "💬", "Chat public", ["chat"], "disc"], ["prives", "🔒", "Messages privés", ["prives"], "disc"]);
     return G;
   }
   function grpOf(tab){ var G = comGroups(); for (var i = 0; i < G.length; i++) if (G[i][3].indexOf(tab) >= 0) return G[i]; return G[0]; }
   function tabsHtml(){
     var n = unreadOf(false), na = unreadOf(true), bulle = me().bulle, nc = bulle ? 0 : chatNews(), nd = bulle ? 0 : dmUnread();
-    var badge = { accueil:bulle ? 0 : n, discuter:nc + nd, membres:0, activites:bulle ? 0 : na }, cur = grpOf(TAB);
+    var badge = { accueil:bulle ? 0 : n, chat:nc, prives:nd, membres:0, commentes:0, activites:bulle ? 0 : na }, cur = grpOf(TAB);
     var SUB = { chat:"💬 Chat public" + (nc ? " · " + nc : ""), prives:"✉️ Messages privés" + (nd ? " · " + nd : ""), commentes:"🗨️ Commentés",
       avis:"🔎 Avis de recherche" + (na ? " · " + na : ""), soiree:"🍿 Soirée ciné" };
-    var h = '<div class="cgrps" role="tablist" aria-label="Espaces de la communauté">' + comGroups().map(function(g){
+    var G0 = comGroups(), site = G0.filter(function(g){ return !g[4]; }), disc = G0.filter(function(g){ return g[4]; });
+    var h = '<div class="cgrps" role="tablist" aria-label="Espaces de la communauté">' + site.map(function(g){
       var on = g[0] === cur[0], b = badge[g[0]];
       return '<button type="button" class="cgrp" role="tab" data-cgrp="' + g[0] + '" aria-selected="' + on + '" aria-pressed="' + on + '"><span class="cgi" aria-hidden="true">' + g[1] + '</span><span class="cgl">' + g[2] + '</span>' +
         (b ? '<i class="cgb" aria-label="' + b + ' nouveau' + (b > 1 ? "x" : "") + '">' + b + '</i>' : "") + '</button>';
+    }).join("") + '</div>';
+    // Discuter : deux portes bien distinctes. Le chat public (tout le monde lit) ; les messages privés (seulement toi et l'autre).
+    if (disc.length) h += '<div class="cdisc" role="group" aria-label="Discuter">' + disc.map(function(g){
+      var on = g[0] === cur[0], b = badge[g[0]], pub = g[0] === "chat";
+      return '<button type="button" class="cdb cdb-' + g[0] + '"' + (pub ? ' data-ctab="chat"' : ' data-cgrp="prives"') + ' aria-pressed="' + on + '"><span class="cgi" aria-hidden="true">' + g[1] + '</span><span class="cdt"><b>' + g[2] + '</b><small>' +
+        (pub ? "Tout le monde lit et répond" : "Seulement toi et la personne") + '</small></span>' +
+        (b ? '<i class="cgb" aria-label="' + b + (pub ? " nouveau" + (b > 1 ? "x" : "") + " dans le chat public" : " message" + (b > 1 ? "s" : "") + " privé" + (b > 1 ? "s" : "") + " non lu" + (b > 1 ? "s" : "")) + '">' + b + '</i>' : "") + '</button>';
     }).join("") + '</div>';
     if (cur[0] !== "accueil" && cur[3].length > 1) h += '<div class="ctabs csub" role="tablist">' + cur[3].map(function(x){
       return '<button type="button" class="chip" role="tab" data-ctab="' + x + '" aria-selected="' + (TAB === x) + '" aria-pressed="' + (TAB === x) + '">' + esc(SUB[x] || x) + '</button>'; }).join("") + '</div>';
@@ -3994,7 +4047,7 @@ html.portes-on #ideeW{margin-top:clamp(24px,10vh,96px)!important;}
       h = tabsHtml();
       if (TAB === "pourmoi" || TAB === "fil") { h += renderAccueil(); markRead(); }
       else if (TAB === "commentes") h += renderCommentes();
-      else if (TAB === "prives") { listenDM(); h += renderDMs(); }
+      else if (TAB === "prives") { listenDM(); h += '<p class="cpriv">🔒 <b>Espace privé.</b> Ici, seuls toi et la personne à qui tu écris voyez les messages. Le chat public est à côté.</p>' + renderDMs(); }
       else if (TAB === "avis") { h += renderAvis(); markRead(true); }
       else if (TAB === "soiree") h += renderSoiree();
       else if (TAB === "playlists") h += renderPlaylists();
@@ -4417,7 +4470,7 @@ html.portes-on #ideeW{margin-top:clamp(24px,10vh,96px)!important;}
     var dmn = t.closest && t.closest("[data-dmnew]");
     if (dmn) { DM_PICK = dmn.dataset.dmnew === "1"; renderCom(); return; }
     var cg = t.closest("[data-cgrp]");
-    if (cg) { var G = comGroups().filter(function(g){ return g[0] === cg.dataset.cgrp; })[0]; if (G) { TAB = G[0] === "discuter" ? (CC.me ? "prives" : "commentes") : G[3][0]; MSEL = ""; renderCom(); $("msheet").scrollTop = 0; } return; }
+    if (cg) { var G = comGroups().filter(function(g){ return g[0] === cg.dataset.cgrp; })[0]; if (G) { TAB = G[0] === "prives" && !CC.me ? "commentes" : G[3][0]; MSEL = ""; renderCom(); $("msheet").scrollTop = 0; } return; }
     if (ct && ct.dataset.ctab === "chat") {
       var dem = !!ct.dataset.cdem; CHAT_DM = ""; comClose(); setTimeout(function(){ chatOpenLater(0); }, 60);
       if (dem) setTimeout(function(){ var ta = $("chatTxt"); if (ta && !CHAT_DEM.test(ta.value)) { ta.value = CHAT_DEM_TXT + ta.value; ta.focus({ preventScroll:true }); try { ta.setSelectionRange(ta.value.length, ta.value.length); } catch (e) {} ta.dispatchEvent(new Event("input", { bubbles:true })); } }, 500);
@@ -6496,15 +6549,29 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (iw && po) { if (on) { if (iw.previousElementSibling !== po) po.after(iw); } else { var tc = $("mvnav") || $("toc"); if (tc && iw.previousElementSibling !== tc) tc.after(iw); } }
     var pf0 = $("pontFilm"), mn = $("main"); if (pf0 && mn && mn.nextElementSibling !== pf0) mn.after(pf0);
     var pf = $("pontFilm"); if (pf) { pf.hidden = on; var pb = $("pontCom"); if (pb) pb.hidden = !mb || mb.hidden; }
+    // 17 décembre (Licia) : « Communauté » monte en haut, à gauche de Mon compte, avec une flèche vers la gauche
+    // qui bouge comme celle de la recherche, juste au-dessus d'elle.
+    var pc2 = $("pontCom"), tr = $("topRow");
+    if (pc2 && tr && pc2.parentNode !== tr) {
+      tr.insertBefore(pc2, tr.firstChild); pc2.className = "chip ccb pontc";
+      pc2.setAttribute("aria-label", "Aller à la communauté");
+      var keep = pc2.querySelector(".com-n");
+      pc2.innerHTML = '<span class="c-fl" aria-hidden="true">➜</span><span class="c-lb">Communauté</span>'; if (keep) pc2.appendChild(keep);
+    }
+    if (pc2) pc2.hidden = on || !mb || mb.hidden;
+    if (pf) pf.hidden = true;
   }
   // Le bouton « Communauté » du haut est retiré (17 décembre) : son compteur de messages non lus passe sur la porte et sur le pont.
   function comBadge(){
-    var mb = $("ccMbr"), m = mb ? (mb.textContent || "").match(/·\s*(\d+)/) : null, n = m ? m[1] : "";
+    // 17 décembre (idée de la mère de Licia) : deux pastilles, pour savoir tout de suite d'où viennent les nouveautés :
+    // 💬 le chat public, ✉️ ce qui m'est adressé à moi seul·e (conseils et messages privés).
+    var mb = $("ccMbr"), np = mb ? +mb.dataset.np || 0 : 0, nc = mb ? +mb.dataset.nc || 0 : 0;
     [["porteCom", "b"], ["pontCom", null]].forEach(function(x){
       var el = $(x[0]); if (!el) return; var host = x[1] ? el.querySelector(x[1]) : el, bd = el.querySelector(".com-n");
-      if (!n) { if (bd) bd.remove(); return; }
+      if (!np && !nc) { if (bd) bd.remove(); return; }
       if (!bd) { bd = document.createElement("span"); bd.className = "com-n"; host.appendChild(bd); }
-      bd.textContent = n; bd.setAttribute("aria-label", n + " non lu" + (n > 1 ? "s" : ""));
+      bd.innerHTML = (np ? '<i class="cn-p">✉️ ' + np + '</i>' : "") + (nc ? '<i class="cn-c">💬 ' + nc + '</i>' : "");
+      bd.setAttribute("aria-label", [np ? np + " pour toi (conseils ou messages privés)" : "", nc ? nc + " dans le chat public" : ""].filter(Boolean).join(", "));
     });
   }
   (function(){ var mb = $("ccMbr"); if (mb) new MutationObserver(comBadge).observe(mb, { childList:true, characterData:true, subtree:true }); })();
@@ -6594,14 +6661,14 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   $("navBack").addEventListener("click", function(){ if (NAV.i > 0) history.back(); });
   $("porteFilm").addEventListener("click", function(){ PORTE = "film"; renderAll(); window.scrollTo({ top:0 }); var si = $("soirIn"); if (si && !matchMedia("(pointer:coarse)").matches) si.focus({ preventScroll:true }); });
   $("porteCom").addEventListener("click", function(){ var m = $("ccMbr"); if (m) m.click(); });
-  // La porte s'ouvre d'abord (0,8 s), puis on entre. Sans animation en mode Calme, si le téléphone en demande moins, et pendant les tests.
+  // La porte s'ouvre lentement d'abord (2,5 s en tout), puis on entre. Sans animation en mode Calme, si le téléphone en demande moins, et pendant les tests.
   $("portes").addEventListener("click", function(ev){
     var b = ev.target.closest && ev.target.closest(".porte"); if (!b || b.dataset.entre) { if (b) delete b.dataset.entre; return; }
-    if (window.__snkFixe || document.documentElement.classList.contains("aff-calme") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.__snkFixe || /aff-(calme|grand|plane)/.test(document.documentElement.className) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (document.querySelector(".porte.ouvre")) { ev.stopImmediatePropagation(); return; }
     ev.stopImmediatePropagation(); ev.preventDefault();
     b.classList.add("ouvre");
-    setTimeout(function(){ b.dataset.entre = "1"; b.click(); setTimeout(function(){ b.classList.remove("ouvre"); }, 400); }, 800);
+    setTimeout(function(){ b.dataset.entre = "1"; b.click(); setTimeout(function(){ b.classList.remove("ouvre"); }, 400); }, 2450);
   }, true);
   $("pontCom").addEventListener("click", function(){ var m = $("ccMbr"); if (m) m.click(); });
   $("topBack").addEventListener("click", function(){ if (NAV.i > 0) history.back(); });
@@ -8688,11 +8755,35 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     return IDSENT;
   }
   function ideeUrl(){
-    var t = idType(IDRAFT.type), nom = idClean(IDRAFT.nom, 80), films = idClean(IDRAFT.films, 200), tx = idClean(IDRAFT.texte, 500);
+    var t = idType(IDRAFT.type), nom = idClean(IDRAFT.nom, 80), films = idClean(IDRAFT.films, 200), tx = idClean(IDRAFT.texte, 2000);
     if (IDRAFT.kind === "amelio") return formUrl({ prenom:idClean(idPrenom(), 30), titre:"✨ Amélioration", mot:tx });
     if (IDRAFT.kind === "bug") return formUrl({ prenom:idClean(idPrenom(), 30), titre:"🐞 Bug", mot:tx + " — " + idTech() });
     return formUrl({ prenom:idClean(idPrenom(), 30), titre:"💡 " + t.l + " : " + nom, mot:films ? "Films : " + films : "" });
   }
+  // Dictée de la boîte à idées : le texte dicté s'ajoute à la suite de ce qui est déjà écrit.
+  var ID_SR = window.SpeechRecognition || window.webkitSpeechRecognition, ID_REC = null;
+  function idMicPaint(){ var b = document.querySelector("[data-idmic]"); if (!b) return; b.setAttribute("aria-pressed", !!ID_REC); b.textContent = ID_REC ? "⏹ J'ai fini de parler" : "🎤 Le dire à voix haute";
+    var sm = b.nextElementSibling; if (sm) sm.textContent = ID_REC ? "Je t'écoute… Parle tranquillement, ton texte s'écrit au-dessus." : "Parle librement, ton texte s'écrit tout seul. Tu le relis avant d'envoyer."; }
+  function idMic(){
+    var ta = document.querySelector('#toc form[data-idform] textarea[name="texte"]');
+    if (!ID_SR) { if (ta) ta.focus(); return; }
+    if (ID_REC) { try { ID_REC.stop(); } catch (e) {} ID_REC = null; idMicPaint(); return; }
+    var r = new ID_SR(); ID_REC = r;
+    r.lang = (document.documentElement.lang || "fr") === "fr" ? "fr-FR" : document.documentElement.lang; r.continuous = true; r.interimResults = false;
+    r.onresult = function(ev){
+      var add = ""; for (var i = ev.resultIndex; i < ev.results.length; i++) if (ev.results[i].isFinal) add += ev.results[i][0].transcript;
+      add = add.trim(); if (!add) return;
+      var t = document.querySelector('#toc form[data-idform] textarea[name="texte"]'); if (!t) return;
+      var v = t.value.replace(/\s+$/, ""); add = add.charAt(0).toUpperCase() + add.slice(1);
+      t.value = (v ? v + (/[.!?…]$/.test(v) ? " " : ". ") : "") + add;
+      t.dispatchEvent(new Event("input", { bubbles:true }));
+    };
+    r.onerror = function(e){ if (e && (e.error === "not-allowed" || e.error === "service-not-allowed")) setStatus("Le micro est bloqué : autorise-le pour ce site, ou utilise le 🎤 du clavier.", true); };
+    r.onend = function(){ if (ID_REC === r) { ID_REC = null; idMicPaint(); } };
+    try { r.start(); } catch (e) { ID_REC = null; }
+    idMicPaint();
+  }
+  document.addEventListener("click", function(ev){ if (ev.target.closest && ev.target.closest("[data-idmic]")) idMic(); });
   function idLink(){ var a = document.querySelector("#toc [data-idsend]"); if (a) a.href = ideeUrl(); }
   // 15 novembre : la Boîte à idées est sous « Autres façons de choisir » (hors du sommaire, qui se redessine souvent).
   function ideeOut(on){
@@ -8777,8 +8868,11 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         : '<button type="submit" class="plf-ok">' + lbl + '</button>'; };
     if (k === "amelio" || k === "bug") return hintP("Que voulez-vous proposer ?") + choix +
       '<form class="idf" data-idform="1" autocomplete="off">' +
-      '<label><span>' + (k === "bug" ? "Que s'est-il passé ?" : d.contact ? "Votre message pour l'équipe du Ciné-club" : "Votre idée pour améliorer le Ciné-club") + '</span><textarea name="texte" maxlength="500" rows="4" placeholder="' +
+      '<label><span>' + (k === "bug" ? "Que s'est-il passé ?" : d.contact ? "Votre message pour l'équipe du Ciné-club" : "Votre idée pour améliorer le Ciné-club") + '</span><textarea name="texte" maxlength="2000" rows="4" placeholder="' +
         (k === "bug" ? "Ex. : dans « Époques », le bouton « Vu » ne répond pas sur mon téléphone" : "Ex. : pouvoir trier ma liste par durée") + '">' + esc(d.texte) + '</textarea></label>' +
+      // 17 décembre (Licia) : dire son idée à voix haute, pour pouvoir détailler ; le texte s'écrit tout seul et se relit avant l'envoi.
+      '<div class="id-mic"><button type="button" class="chip" data-idmic="1" aria-pressed="' + !!ID_REC + '">' + (ID_REC ? "⏹ J'ai fini de parler" : "🎤 Le dire à voix haute") + '</button>' +
+      '<small>' + (ID_SR ? (ID_REC ? "Je t'écoute… Parle tranquillement, ton texte s'écrit au-dessus." : "Parle librement, ton texte s'écrit tout seul. Tu le relis avant d'envoyer.") : "Sur téléphone, touche le 🎤 du clavier pour dicter.") + '</small></div>' +
       prenom + (k === "bug" ? '<p class="id-n">La taille de l\'écran, l\'ambiance et le navigateur sont joints pour aider à corriger.</p>' : "") +
       envoi(k === "bug" ? "🐞 Signaler le bug" : "✨ Envoyer l'idée") + '</form><div class="idsw">' + ideesList() + '</div>';
     // Un film manquant : le même ajout que depuis la recherche (proposé à l'administratrice pour les membres).
@@ -8812,7 +8906,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   }
   function idFocus(name){ var i = document.querySelector('#toc form[data-idform] [name="' + name + '"]'); if (i) i.focus(); }
   function idCheck(){
-    if (IDRAFT.kind !== "categorie") { if (!idClean(IDRAFT.texte, 500)) { setStatus(IDRAFT.kind === "bug" ? "Décrivez ce qui s'est passé." : "Écrivez votre idée.", true); idFocus("texte"); return false; } }
+    if (IDRAFT.kind !== "categorie") { if (!idClean(IDRAFT.texte, 2000)) { setStatus(IDRAFT.kind === "bug" ? "Décrivez ce qui s'est passé." : "Écrivez votre idée.", true); idFocus("texte"); return false; } }
     else if (!idClean(IDRAFT.nom, 80)) { setStatus("Écrivez le nom de votre idée.", true); idFocus("nom"); return false; }
     if (!idMe() && !idClean(idPrenom(), 30)) { setStatus("Écrivez votre prénom.", true); idFocus("prenom"); return false; }
     return true;
@@ -8895,7 +8989,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (sd) {
       if (!idCheck()) { ev.preventDefault(); return; }
       sd.href = ideeUrl();
-      var pr = idClean(idPrenom(), 30), tx0 = idClean(IDRAFT.texte, 500), x = { kind:IDRAFT.kind, type:IDRAFT.type, nom:IDRAFT.kind === "categorie" ? idClean(IDRAFT.nom, 80) : tx0.slice(0, 80), texte:tx0, films:idClean(IDRAFT.films, 200), prenom:pr, ajout:new Date().toISOString() };
+      var pr = idClean(idPrenom(), 30), tx0 = idClean(IDRAFT.texte, 2000), x = { kind:IDRAFT.kind, type:IDRAFT.type, nom:IDRAFT.kind === "categorie" ? idClean(IDRAFT.nom, 80) : tx0.slice(0, 80), texte:tx0, films:idClean(IDRAFT.films, 200), prenom:pr, ajout:new Date().toISOString() };
       try { localStorage.setItem(MONNOM_KEY, pr); } catch (e) {}
       setTimeout(function(){
         IDSENT.push(x); keepIdsent(); IDRAFT = { kind:IDRAFT.kind, type:IDRAFT.type, nom:"", films:"", texte:"", prenom:IDRAFT.prenom };
