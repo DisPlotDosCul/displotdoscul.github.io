@@ -1,4 +1,4 @@
-"""« Devine le film » (17 décembre) : seul (résumés de films vus, quatre titres, score) et en devinette dans le chat."""
+"""Le duel « Devine le film » à deux (17 décembre). Le jeu seul et la nouvelle devinette du chat sont retirés (choix de Licia)."""
 import time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -14,29 +14,14 @@ def run():
         unexpected = cf.install_routes(c, cf.catalogue_fixture())
         p = c.new_page(); errors = errors_on(p); ready(p)
         seen = set(p.evaluate("Object.keys(CC.me.rep).filter(id => CC.me.rep[id].etat === 'vu')"))
-        # 17 décembre : « Devine le film » n'est plus dans les façons de choisir ; il reste dans la Communauté.
+        # 17 décembre (Licia) : « Devine le film » seul et la devinette du chat sont retirés ; il reste le duel à deux.
         assert p.locator("#ccDevine").count() == 0
-        p.evaluate("CC.openCom('devine')")
-        p.locator("#msheet [data-devopen]").click()
-        p.locator("#devBody .dev-syn").wait_for()
-        for _ in range(10):
-            opts = p.locator("#devBody .dev-c")
-            assert opts.count() == 4
-            titles = opts.locator("b").all_inner_texts()
-            assert len(set(titles)) == 4, titles
-            syn = p.locator("#devBody .dev-syn").inner_text()
-            assert len(syn) >= 60
-            opts.first.click()
-            p.locator("#devBody .dev-r").wait_for()
-            assert p.locator("#devBody .dev-c.ok").count() == 1
-            p.locator("#devBody [data-devnext]").click()
-        score = p.locator("#devBody .dev-score").inner_text()
-        assert score.endswith("/ 10"), score
-        # Une devinette dans le chat : le film est caché (pas de titre), les quatre choix sont les mêmes pour tous.
-        p.locator("[data-devchat]").click()
-        p.wait_for_function("() => Object.values(__fixture.chat || {}).some(m => /^🎬 Devine le film/.test(m.texte) && m.film && m.titre === '')")
-        film = p.evaluate("Object.values(__fixture.chat).find(m => /^🎬/.test(m.texte)).film")
-        assert film in seen, "la devinette porte sur un film que j'ai vu"
+        p.evaluate("CC.openCom('avis')")
+        assert p.locator("#msheet [data-devopen]").count() == 0 and p.locator("#msheet [data-devpost]").count() == 0
+        p.evaluate("CC.openChat()")
+        p.locator("#chatList").wait_for()
+        assert p.locator("[data-chatdev]").count() == 0
+        # Les devinettes déjà postées dans le chat restent jouables.
         p.evaluate("__fixturePut('chat','dv2',{uid:'test-autre',texte:'🎬 Devine le film ! Lequel ?\\n« Un test »',ajout:new Date().toISOString(),film:'matrix-1999',titre:'',annee:''})")
         box = p.locator('#chatList [data-cid="dv2"]')
         box.locator(".dev-c").first.wait_for()
@@ -75,7 +60,7 @@ def run():
         assert p.locator("#ccMultiGo").is_enabled() and "Camille" in p.locator("#ccMultiGo").inner_text()
         assert not errors and not unexpected, (errors, unexpected)
         browser.close()
-    print("Devine le film : seul, score, devinette dans le chat, duel à deux, demande de conseil : OK")
+    print("Devine le film : jeu seul retiré, anciennes devinettes jouables, duel à deux, demande de conseil : OK")
 
 
 if __name__ == "__main__":

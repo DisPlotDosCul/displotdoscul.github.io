@@ -3513,7 +3513,8 @@ html.portes-on #ideeW{margin-top:6px;}
     var bulle = me().bulle, G = [["accueil", "🏠", "Accueil", ["pourmoi", "fil"]]];
     if (!bulle) G.push(["discuter", "💬", "Discuter", ["chat", "prives", "commentes"]]);
     G.push(["membres", "👥", "Membres", ["membres"]]);
-    var act = ["devine"].concat(bulle ? [] : ["avis"], CC.soiree ? ["soiree"] : []);
+    // 17 décembre (Licia) : « Devine le film » retiré ; il reste le duel en 2 minutes, dans les messages privés.
+    var act = (bulle ? [] : ["avis"]).concat(CC.soiree ? ["soiree"] : []);
     if (act.length) G.push(["activites", "🎟️", "Activités", act]);
     return G;
   }
@@ -3522,7 +3523,7 @@ html.portes-on #ideeW{margin-top:6px;}
     var n = unreadOf(false), na = unreadOf(true), bulle = me().bulle, nc = bulle ? 0 : chatNews(), nd = bulle ? 0 : dmUnread();
     var badge = { accueil:bulle ? 0 : n, discuter:nc + nd, membres:0, activites:bulle ? 0 : na }, cur = grpOf(TAB);
     var SUB = { chat:"💬 Chat public" + (nc ? " · " + nc : ""), prives:"✉️ Messages privés" + (nd ? " · " + nd : ""), commentes:"🗨️ Commentés",
-      avis:"🔎 Avis de recherche" + (na ? " · " + na : ""), soiree:"🍿 Soirée ciné", devine:"🎬 Devine le film" };
+      avis:"🔎 Avis de recherche" + (na ? " · " + na : ""), soiree:"🍿 Soirée ciné" };
     var h = '<div class="cgrps" role="tablist" aria-label="Espaces de la communauté">' + comGroups().map(function(g){
       var on = g[0] === cur[0], b = badge[g[0]];
       return '<button type="button" class="cgrp" role="tab" data-cgrp="' + g[0] + '" aria-selected="' + on + '" aria-pressed="' + on + '"><span class="cgi" aria-hidden="true">' + g[1] + '</span><span class="cgl">' + g[2] + '</span>' +
@@ -3919,9 +3920,6 @@ html.portes-on #ideeW{margin-top:6px;}
       else if (TAB === "prives") { listenDM(); h += renderDMs(); }
       else if (TAB === "avis") { h += renderAvis(); markRead(true); }
       else if (TAB === "soiree") h += renderSoiree();
-      else if (TAB === "devine") h += '<section class="csec"><h3 class="csh">🎬 Devine le film</h3><p class="sh-note">Le résumé d\'un film que tu as vu, sans son titre : retrouve-le parmi quatre titres. Seul, ou en devinette pour les autres membres dans le chat.</p>' +
-        '<div class="cacts"><button type="button" class="cact" data-devopen="1" data-ccclose="1"><span class="cai" aria-hidden="true">🧠</span><b>Jouer seul</b><small>10 résumés</small></button>' +
-        (me().bulle ? "" : '<button type="button" class="cact" data-devpost="1"><span class="cai" aria-hidden="true">💬</span><b>Devinette dans le chat</b><small>Pour les autres membres</small></button>') + '</div></section>';
       else if (TAB === "playlists") h += renderPlaylists();
       else h += membersHtml();
     }
@@ -4128,7 +4126,7 @@ html.portes-on #ideeW{margin-top:6px;}
     b.innerHTML = CHAT_FILM
       ? '<span class="mfchip"><span>🎬 ' + esc(CHAT_FILM.t) + (CHAT_FILM.y ? ' <small>' + esc(CHAT_FILM.y) + '</small>' : "") + '</span><button type="button" data-chatfilmx="1" aria-label="Ne plus citer ce film">✕</button></span>'
       : '<button type="button" class="chip" data-chatfilm="1" aria-pressed="' + !!CHAT_FIND + '">🎬 Parler d\'un film</button>' +
-        (CHAT_DM ? '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button><button type="button" class="chip" data-chatduel="1">⚔️ Duel « Devine le film »</button>' : '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button><button type="button" class="chip" data-chatdev="1">🎬 Devinette</button>');
+        (CHAT_DM ? '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button><button type="button" class="chip" data-chatduel="1">⚔️ Duel « Devine le film »</button>' : '<button type="button" class="chip" data-chatdem="1">🙋 Demander un conseil</button>');
     var r = $("chatRes"); if (r && CHAT_FIND) r.innerHTML = chatResHtml();
     chatRepin(pin);
   }
@@ -10365,7 +10363,21 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var y = r.getBoundingClientRect().top + window.pageYOffset - 6;
     if (Math.abs(window.pageYOffset - y) > 2) window.scrollTo({ top:Math.max(0, y) });
   }
-  $("q").addEventListener("focus", function(){ diceAway(); document.documentElement.classList.add("qon"); qTop(); });
+  var Q_AUTO = false;
+  $("q").addEventListener("focus", function(){ if (Q_AUTO) { Q_AUTO = false; return; } diceAway(); document.documentElement.classList.add("qon"); qTop(); });
+  // 17 décembre (idée 18, choix de Licia) : sur ordinateur, le curseur clignote dans la recherche dès l'arrivée.
+  // Pas sur téléphone : le clavier s'ouvrirait et cacherait les deux portes.
+  (function(){
+    if (!window.matchMedia || !matchMedia("(pointer:fine)").matches || matchMedia("(pointer:coarse)").matches) return;
+    var n = 0, iv = setInterval(function(){
+      if (++n > 120) { clearInterval(iv); return; }
+      var it = $("intro"), g = $("ccGuide"), a = document.activeElement;
+      if ((it && !it.hidden) || (g && !g.hidden) || !$("q").offsetParent) return;
+      clearInterval(iv);
+      if (a && a !== document.body && a !== document.documentElement) return;
+      Q_AUTO = true; $("q").focus({ preventScroll:true }); setTimeout(function(){ Q_AUTO = false; }, 50);
+    }, 500);
+  })();
   $("q").addEventListener("blur", function(){ if (!query) document.documentElement.classList.remove("qon"); });
   $("q").addEventListener("input", diceAway);
   // Suggestions sous la recherche : un toucher amène directement au film.

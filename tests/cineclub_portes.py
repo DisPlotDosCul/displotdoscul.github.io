@@ -24,6 +24,10 @@ def run():
             for sel in ["#soir", "#toc", "#dice", "#podB", "#ccMbr", "#ccXp", "#topStats", "#ccFoot"]:
                 assert page.locator(sel).is_hidden(), sel
             assert page.locator(".nbulbs i").count() == 8
+            if width > 1000:
+                # Idée 18 (choix de Licia) : sur ordinateur, le curseur clignote dans la recherche dès l'arrivée, sans faire défiler.
+                page.wait_for_function("document.activeElement && document.activeElement.id === 'q'", timeout=8000)
+                assert page.evaluate("scrollY") == 0
             com, film = page.locator("#porteCom").bounding_box(), page.locator("#porteFilm").bounding_box()
             assert abs(com["y"] - film["y"]) < 2 and com["x"] < film["x"], (com, film)
             assert page.locator("#ideeW").bounding_box()["y"] > com["y"]
