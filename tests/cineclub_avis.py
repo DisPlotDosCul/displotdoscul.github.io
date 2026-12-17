@@ -55,12 +55,15 @@ def run():
             page.locator('#ccCarnet').click()
             assert "oubli" in page.locator("#carnetSt").inner_text()
 
-            # Autres façons de choisir : un seul bouton, chaque façon expliquée (« Devine le film » en plus depuis le 17 décembre).
+            # 17 décembre : plus de menu « Autres façons de choisir », chacun son petit carré.
             cf.open_more(page)
-            assert page.locator("#ccMore .ccm-d").count() == 5
+            assert page.locator("#ccMore").count() == 0
 
-            # Pied de page : partager le Ciné-club, écrire à l'équipe (la boîte à idées s'ouvre).
-            assert page.locator("[data-shareapp]").is_visible()
+            # Dans la Communauté : partager le Ciné-club, écrire à l'équipe (la boîte à idées s'ouvre, côté films).
+            page.evaluate("window.scrollTo(0, 0)")
+            page.locator("#pontCom").click()
+            page.locator("#msheet [data-shareapp]").wait_for()
+            assert page.locator("#ccFoot").is_hidden()
             page.locator("[data-contact]").click()
             page.wait_for_selector("#toc form[data-idform] textarea")
             assert "message pour l'équipe" in page.locator("#toc form[data-idform]").inner_text()

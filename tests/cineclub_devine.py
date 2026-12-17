@@ -14,8 +14,10 @@ def run():
         unexpected = cf.install_routes(c, cf.catalogue_fixture())
         p = c.new_page(); errors = errors_on(p); ready(p)
         seen = set(p.evaluate("Object.keys(CC.me.rep).filter(id => CC.me.rep[id].etat === 'vu')"))
-        open_more(p)
-        p.locator("#ccDevine").click()
+        # 17 décembre : « Devine le film » n'est plus dans les façons de choisir ; il reste dans la Communauté.
+        assert p.locator("#ccDevine").count() == 0
+        p.evaluate("CC.openCom('devine')")
+        p.locator("#msheet [data-devopen]").click()
         p.locator("#devBody .dev-syn").wait_for()
         for _ in range(10):
             opts = p.locator("#devBody .dev-c")

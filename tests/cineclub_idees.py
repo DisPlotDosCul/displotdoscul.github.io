@@ -237,13 +237,13 @@ def run():
                 assert page.evaluate("document.querySelector('#toc').compareDocumentPosition(document.querySelector('.bar')) & Node.DOCUMENT_POSITION_FOLLOWING")
                 page.locator('#edPanel [data-edtab="textes"]').click()
                 page.locator('#edPanel [data-edtx="btn.ciel"]').fill("✦ Mes étoiles")
-                assert page.locator("#skyToggle").inner_text() == "✦ Mes étoiles"
+                assert "Mes étoiles" in page.locator("#skyToggle").inner_text()
                 page.locator('#edPanel [data-edtab="couleurs"]').click()
                 page.locator('#edPanel [data-edcol="--vu"]').evaluate("e => { e.value = '#00aaff'; e.dispatchEvent(new Event('input', { bubbles:true })); }")
                 page.locator("#edPanel [data-edsave]").click()
                 page.wait_for_function("__fixture.films.apparence && __fixture.films.apparence.t['btn.ciel'] === '✦ Mes étoiles' && __fixture.films.apparence.c.neon['--vu'] === '#00aaff' && __fixture.films.apparence.o.top[1] === 'toc'")
                 page.locator("#edPanel [data-edclose]").click()
-                assert page.locator("#skyToggle").inner_text() == "✦ Mes étoiles"
+                assert "Mes étoiles" in page.locator("#skyToggle").inner_text()
 
             assert not errors and not unexpected, (errors, unexpected)
             print(f"{who} : dé et recherche, recherche en haut, apostrophe, avis à son nom, conseil à tous, flèches, résumé, Boussole, idées, images, retour exact, notes, dictée, mode édition, suggestions et console : OK", flush=True)

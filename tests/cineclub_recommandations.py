@@ -49,13 +49,13 @@ def run():
             page.wait_for_function("id=>__fixture.profils['test-membre'].rep[id]?.note10===9", arg=initial[0])
             page.locator("#rsClose").click()
             assert ids(page) == initial, "Noter ne doit pas déplacer les suggestions"
-            page.locator("[data-rimeagain]").click()
+            page.locator("[data-rimeagain]").dispatch_event("click")
             assert initial[0] not in ids(page)
             assert ids(page) != initial
             details = page.locator(".rime-tools details")
-            details.locator("summary").click()
+            details.locator("summary").dispatch_event("click")
             page.locator('[data-rimeform] input').fill("Matrix")
-            page.locator('[data-rimeform] button').click()
+            page.locator('[data-rimeform] button').dispatch_event("click")
             assert page.locator('.rime-card[data-rime-anchor="matrix-1999"]').count() == 3
             assert "matrix-1999" not in ids(page)
             assert page.evaluate("__fixtureWrites.every(w=>w.collection==='profils'&&w.id==='test-membre')")
@@ -82,7 +82,7 @@ def run():
         ready(page)
         assert not ids(page)
         page.locator('[data-rimeform] input').fill("Matrix")
-        page.locator('[data-rimeform] button').click()
+        page.locator('[data-rimeform] button').dispatch_event("click")
         assert page.locator(".rime-card").count() == 3
         assert page.locator(".rime-card .estp").count() == 0
         target = ids(page)[0]

@@ -588,7 +588,7 @@ body:has(#navb:not([hidden])) .snk{bottom:calc(64px + env(safe-area-inset-bottom
 html.aff-calme .snk{opacity:.85;}
 html.portes-on #topStats,html.portes-on #ccMbr,html.portes-on #feedCard,html.portes-on #ccQuiz,html.portes-on #view,html.portes-on #fBtn,html.portes-on #filters,
 html.portes-on #dice,html.portes-on #podB,html.portes-on #envies,html.portes-on #mvinfo,html.portes-on #debutBox,html.portes-on #soir,html.portes-on #toc,
-html.portes-on #mvnav,html.portes-on #ccMoreW,html.portes-on #ideeW,html.portes-on #main,html.portes-on .hint-q{display:none!important;}
+html.portes-on #mvnav,html.portes-on #ccMoreW,html.portes-on #main,html.portes-on .hint-q{display:none!important;}
 .portes{display:none;}
 html.portes-on .portes{display:grid;gap:14px;margin:18px 0 22px;}
 .porte{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;align-items:center;text-align:left;padding:20px 18px;border-radius:22px;border:2px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.12);}
@@ -2166,15 +2166,75 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
 (function(){ try { var z = +localStorage.getItem("ccTailleTexteV1"); if (z && z !== 1) document.documentElement.style.zoom = z; } catch (e) {} })();
 </script>
 
+<style>
+/* 17 décembre (Licia) : le titre et ses 8 ampoules tout en haut ; dessous Mon carnet, Mon compte, Réglages ;
+   la recherche sur toute une ligne ; à l'accueil deux grandes portes néon ; côté films, une rangée de petits carrés. */
+header.top{padding-top:0!important;}
+header.top .topback{top:0!important;left:0!important;}
+@media (max-width:420px){header.top .topback{padding:0 10px;font-size:14px;}}
+.toprow{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:2px 0 12px;}
+.toprow>button{position:relative!important;left:auto!important;right:auto!important;top:auto!important;width:auto!important;height:auto!important;min-height:44px;margin:0;padding:6px 8px!important;border-radius:12px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;font:600 14px/1.15 var(--font)!important;letter-spacing:0!important;white-space:nowrap;text-align:center;}
+.toprow>button[hidden]{display:none!important;}
+.toprow #ccMe{background:var(--k-s-F9E3A8);color:var(--k-s-4A3300);border:1.5px solid var(--k-b-C8963A);}
+html.th-neon:not(.aff-calme) .toprow #ccMe{background:transparent;color:#FFE3B8;border-color:#FFB86B;box-shadow:0 0 12px -4px #FFB86B;}
+html.th-crep:not(.aff-calme) .toprow #ccMe{background:transparent;color:#FFE1B4;border-color:#E2A93B;}
+.toprow #ccMe.ico{font-size:14px!important;}
+.toprow #ccMe.ico::before{content:none;}
+.toprow .aamenu{left:auto!important;right:0;top:calc(100% + 6px)!important;width:min(360px,100%);}
+@media (max-width:389px){.toprow{gap:5px;}.toprow>button{font-size:12.5px!important;padding:6px 3px!important;gap:3px;}}
+html.aff-grand .toprow>button,html.aff-plane .toprow>button{white-space:normal;}
+.bar .ccbar #ccMbr{display:none!important;}
+.sqrow{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px;}
+@media (max-width:560px){.sqrow{grid-template-columns:repeat(4,minmax(0,1fr));}}
+.sqrow>[hidden],.sqrow .sqb[hidden]{display:none!important;}
+.sqrow .fwrap{display:block;min-width:0;}
+.bar .sqrow .sqb{box-sizing:border-box;width:100%!important;height:54px!important;min-width:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:3px 1px!important;border-radius:12px!important;}
+.bar .sqrow .sqb .dico{font-size:20px;line-height:1;}
+.bar .sqrow .sqb .dlb{display:block;max-width:100%;font:600 10.5px/1.1 var(--font);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html.aff-grand .bar .sqrow .sqb{height:60px!important;}
+.bar .topstats{margin:12px 0 6px;}
+#soir{display:none!important;}
+#ccFoot:not(:has([data-don]:not([hidden]))){display:none!important;}
+.com-foot{margin-top:14px;}
+/* Sésame et les boutons du bas ne cachent jamais la fin de la page. */
+html:not(.ed-on) .wrap{padding-bottom:170px;}
+.qwrap .qsug{right:0!important;}
+.com-n{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:6px;padding:0 6px;border-radius:99px;background:#E5484D;color:#fff;font:700 12.5px/1 var(--font);vertical-align:middle;text-shadow:none;}
+html.portes-on #sqRow{display:none!important;}
+/* Pendant une recherche, les résultats montent juste sous la barre ; les petits carrés reviennent quand on l'efface. */
+html:has(#qx:not([hidden])) #sqRow,html:has(#qx:not([hidden])) #topStats{display:none!important;}
+html.portes-on .portes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 18px;}
+.porte{display:flex!important;flex-direction:column;align-items:center;gap:8px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-align:center;color:var(--ink);}
+.porte[hidden]{display:none!important;}
+.porte-sq{box-sizing:border-box;width:100%;aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;border-radius:22px;border:2px solid var(--pc);background:color-mix(in srgb,var(--pc) 14%,var(--paper));transition:transform .12s;}
+.porte .porte-i{font-size:46px;line-height:1;}
+.porte b{font:700 18px/1.2 var(--font);color:var(--ink);}
+.porte small{font:13px/1.3 var(--font);color:var(--muted);text-wrap:balance;}
+.porte:active .porte-sq{transform:scale(.97);}
+html.th-neon:not(.aff-calme) .porte-sq{background:transparent;box-shadow:0 0 16px -4px var(--pc),inset 0 0 16px -8px var(--pc);}
+html.th-neon:not(.aff-calme) .porte b{color:var(--pc);text-shadow:0 0 8px color-mix(in srgb,var(--pc) 60%,transparent);}
+html.th-jour:not(.aff-calme) .porte-sq{border-color:color-mix(in srgb,var(--pc) 55%,#7A1F2B);}
+@media (min-width:700px){html.portes-on .portes{max-width:500px;margin-inline:auto;gap:20px;}}
+html.portes-on #ideeW{margin-top:6px;}
+/* Sésame pose la question du soir */
+.snk-soir{display:flex;gap:6px;margin-top:10px;}
+.snk-soir input{flex:1;min-width:0;font:15px var(--font);padding:9px 10px;border-radius:12px;border:1.5px solid #5E9441;background:var(--paper);color:var(--ink);}
+.snk-bub .snk-soir button{margin:0;}
+/* La recherche comprend aussi les envies */
+.q-env{margin:0 0 14px;padding:12px 14px;border:1.5px dashed var(--line);border-radius:16px;}
+.q-env h3{margin:0 0 8px;font:700 15px/1.3 var(--font);}
+</style>
+
 <div class="wrap">
-  <div class="topstats" id="topStats">
-    <div class="ts-row"><div class="ts-main"><div class="stats"><span id="stats">Chargement…</span><span class="status" id="status"></span></div>
-    <div class="progress" aria-hidden="true"><i id="prog"></i></div></div></div>
-  </div>
   <header class="top">
     <h1><span class="nvh">Ciné-club</span><span class="nlet" aria-hidden="true"><span class="nl">C</span><span class="nl">i</span><span class="nl">n</span><span class="nl">é</span><span class="nl">-</span><span class="nl">c</span><span class="nl">l</span><span class="nl">u</span><span class="nl">b</span></span></h1>
-    <div class="nbulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="nbulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <button type="button" class="topback" id="topBack" hidden aria-label="Revenir à l'affichage précédent"><span aria-hidden="true">←</span> Retour</button>
+    <button type="button" class="nuitb ambb" id="nuitb" hidden aria-label="Ambiance" title="Ambiance"><span id="ambIc" class="amb-ic"></span><i class="amb-a" aria-hidden="true">A</i></button>
+</header>
+  <!-- 17 décembre (Licia) : sous le titre, toujours Mon carnet, Mon compte et Réglages. -->
+  <div class="toprow" id="topRow">
+    <button type="button" class="chip ccb" id="ccCarnet" title="Mes notes, ma liste à voir, mes playlists et mes chiffres">📒 Mon carnet</button>
     <button type="button" class="chip ccb acctb" id="ccMe">👤 Se connecter</button>
     <button type="button" class="nuitb aab" id="aab" aria-haspopup="true" aria-expanded="false" aria-controls="aamenu" aria-label="Réglages : taille du texte, ambiance, langue, installer l'appli" title="Réglages"><span class="aab-ic" aria-hidden="true">⚙</span> Réglages</button>
     <div class="aamenu" id="aamenu" role="group" aria-label="Affichage" hidden>
@@ -2206,16 +2266,18 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       <button type="button" class="aa-intro" data-guide="1">🧭 Revoir la visite guidée</button>
       <button type="button" class="aa-intro" data-bugbtn="1">🐞 Signaler un bug</button>
     </div>
-    <button type="button" class="nuitb ambb" id="nuitb" hidden aria-label="Ambiance" title="Ambiance"><span id="ambIc" class="amb-ic"></span><i class="amb-a" aria-hidden="true">A</i></button>
-</header>
+  </div>
 
   <div class="bar">
-    <div class="ccbar"><button type="button" class="chip ccb" id="ccMbr" hidden>👥 Communauté</button><button type="button" class="chip ccb feedchip" id="feedCard" title="Les derniers films notés, conseillés et cherchés par les membres" hidden>📰 Quoi de neuf<span class="fc-n" id="feedN" hidden></span></button><button type="button" class="chip ccb" id="ccCarnet" title="Mes notes, ma liste à voir, mes playlists et mes chiffres">📒 Mon carnet</button><button type="button" class="ccnotif" id="ccNotif" hidden></button><button type="button" class="chip ccb" id="ccQuiz" data-tx="btn.boussole" aria-label="Boussole cinéma" hidden>🧭 Boussole</button></div>
+    <div class="ccbar"><button type="button" class="chip ccb" id="ccMbr" hidden>👥 Communauté</button><button type="button" class="chip ccb feedchip" id="feedCard" title="Les derniers films notés, conseillés et cherchés par les membres" hidden>📰 Quoi de neuf<span class="fc-n" id="feedN" hidden></span></button><button type="button" class="ccnotif" id="ccNotif" hidden></button><button type="button" class="chip ccb" id="ccQuiz" data-tx="btn.boussole" aria-label="Boussole cinéma" hidden>🧭 Boussole</button></div>
     <label class="hint hint-q" for="q"><span class="fl" aria-hidden="true">↓</span> <span data-tx="recherche.aide">Chercher un film, un cinéaste ou un thème</span></label>
     <div class="row-tools">
       <div class="qwrap"><div class="qsug" id="qSug" role="listbox" aria-label="Suggestions de films" hidden></div><input type="search" id="q" data-txph="recherche.champ" placeholder="Film, cinéaste, thème…" aria-label="Chercher un film, un·e cinéaste ou un thème"><button type="button" class="qx" id="qx" aria-label="Effacer la recherche" hidden>✕</button></div>
+    </div>
+    <!-- 17 décembre (Licia) : Express, hasard, podium, ciel, boussole et dérive, chacun son petit carré. -->
+    <div class="sqrow" id="sqRow">
       <button type="button" class="view" id="view" aria-pressed="false" title="Tous les films à la suite, du plus au moins susceptible de te plaire" hidden>Tout classé</button>
-      <div class="fwrap"><button type="button" class="chip fbtn" id="fBtn" aria-expanded="false" aria-controls="filters" aria-haspopup="true">Filtres ▾</button>
+      <div class="fwrap"><button type="button" class="dice sqb fbtn" id="fBtn" aria-expanded="false" aria-controls="filters" aria-haspopup="true">Filtres ▾</button>
     <div class="chips fmenu" id="filters" role="group" aria-label="Filtrer" hidden>
       <!-- 17 décembre (idée 113) : quatre filtres seulement. « À noter » réunit les films sans réponse et les films vus pas encore notés. -->
       <button class="chip" data-f="all" data-tx="filtre.all" aria-pressed="true" title="Tous les films">Tous les films</button>
@@ -2223,7 +2285,11 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       <button class="chip" data-f="todo" data-tx="filtre.todo" aria-pressed="false" title="Films sans réponse, et films vus pas encore notés sur 10" aria-label="Films sans réponse, et films vus pas encore notés sur 10">À noter</button>
       <button class="chip" data-f="seen" data-tx="filtre.seen" aria-pressed="false" title="Films déjà vus">Déjà vus</button>
     </div></div>
-      <button type="button" class="dice" id="dice" aria-label="Un film au hasard" title="Un film au hasard" aria-haspopup="dialog"><span class="dico">🎲</span><span class="dlb" aria-hidden="true">Hasard</span></button><button type="button" class="dice podb" id="podB" aria-label="Les films qu'on me recommande le plus" title="Les films qu'on me recommande le plus" aria-haspopup="dialog"><span class="dico">⭐</span><span class="dlb" aria-hidden="true">Podium</span></button>
+      <button type="button" class="dice sqb" id="dice" aria-label="Un film au hasard" title="Un film au hasard" aria-haspopup="dialog"><span class="dico">🎲</span><span class="dlb" aria-hidden="true">Hasard</span></button><button type="button" class="dice sqb podb" id="podB" aria-label="Les films qu'on me recommande le plus" title="Les films qu'on me recommande le plus" aria-haspopup="dialog"><span class="dico">⭐</span><span class="dlb" aria-hidden="true">Podium</span></button>
+    </div>
+    <div class="topstats" id="topStats">
+      <div class="ts-row"><div class="ts-main"><div class="stats"><span id="stats">Chargement…</span><span class="status" id="status"></span></div>
+      <div class="progress" aria-hidden="true"><i id="prog"></i></div></div></div>
     </div>
     <div class="chips" id="envies" role="group" aria-label="Rechercher par envies" hidden></div>
     <p class="mvinfo" id="mvinfo" hidden></p>
@@ -2231,7 +2297,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
 
   <div class="pont" id="pontFilm" hidden><span>🎬 Voir un film</span><button type="button" class="pont-b" id="pontCom">👥 Aller à la communauté →</button></div>
   <div id="debutBox"></div>
-  <div class="portes" id="portes" role="group" aria-label="Que veux-tu faire ?"><button type="button" class="porte" id="porteFilm"><span class="porte-i" aria-hidden="true">🎬</span><b>Voir un film</b><small>Une envie pour ce soir, les catégories, le hasard, les jeux</small></button><button type="button" class="porte" id="porteCom"><span class="porte-i" aria-hidden="true">👥</span><b>Voir la communauté</b><small>Les membres, leurs conseils, le chat et les messages</small></button></div>
+  <div class="portes" id="portes" role="group" aria-label="Que veux-tu faire ?"><button type="button" class="porte" id="porteCom" style="--pc:#5CE1FF"><span class="porte-sq"><span class="porte-i" aria-hidden="true">👥</span><b>Voir la communauté</b></span><small>Les membres, leurs conseils, le chat et les messages</small></button><button type="button" class="porte" id="porteFilm" style="--pc:#FFB86B"><span class="porte-sq"><span class="porte-i" aria-hidden="true">🎬</span><b>Voir un film</b></span><small>Les catégories, le hasard, le ciel, la boussole</small></button></div>
   <section class="soir" id="soir" aria-labelledby="soirQ" hidden>
     <h2 class="soir-q" id="soirQ">Qu'est-ce que tu as envie de regarder ce soir ?</h2>
     <form class="soir-f" id="soirF" role="search"><input id="soirIn" type="search" enterkeyhint="search" autocomplete="off" maxlength="160" aria-labelledby="soirQ" placeholder="Dis-le comme tu veux : drôle et un peu triste, court…"><button type="submit" class="plf-ok">Trouver</button></form>
@@ -2243,9 +2309,6 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   <nav class="mvnav" id="mvnav" aria-label="Choisir un mouvement cinématographique" hidden></nav>
   <main id="main"><p class="notice">Chargement de la liste de films…</p></main>
   <footer class="ccfoot" id="ccFoot">
-    <button type="button" class="ccf-b" data-shareapp="1"><b>📤 Envoyer le Ciné-club à un ami</b><span>Le lien pour l'ouvrir et l'installer sur son téléphone</span></button>
-    <button type="button" class="ccf-b" data-contact="1"><b>✉️ Écrire à l'équipe du Ciné-club</b><span>Une idée, un souci, une question</span></button>
-    <a class="ccf-b" href="../a-propos/" style="text-decoration:none"><b>ℹ️ À propos et confidentialité</b><span>Ce site utilise l'API de TMDB sans être approuvé ni certifié par TMDB.</span></a>
     <button type="button" class="ccf-b" data-don="1" hidden><b>💛 Soutenir le Ciné-club</b><span>Une cagnotte, seulement pour améliorer la plateforme</span></button>
   </footer>
 </div>
@@ -3863,8 +3926,13 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       else h += membersHtml();
     }
     $("msheetBody").innerHTML = '<div class="com-top"><button type="button" class="com-back" data-ccclose="1" aria-label="Fermer la communauté et revenir"><span aria-hidden="true">←</span> Retour</button><b>Communauté</b></div>' +
-      h + '<div class="plf-b"><button type="button" class="plf-no" data-ccclose="1">Fermer</button></div>';
+      h + COM_FOOT + '<div class="plf-b"><button type="button" class="plf-no" data-ccclose="1">Fermer</button></div>';
   }
+  // 17 décembre (Licia) : envoyer le Ciné-club à un ami, écrire à l'équipe et « À propos » sont rangés dans la Communauté.
+  var COM_FOOT = '<div class="ccfoot com-foot">' +
+    '<button type="button" class="ccf-b" data-shareapp="1"><b>📤 Envoyer le Ciné-club à un ami</b><span>Le lien pour l\'ouvrir et l\'installer sur son téléphone</span></button>' +
+    '<button type="button" class="ccf-b" data-contact="1"><b>✉️ Écrire à l\'équipe du Ciné-club</b><span>Une idée, un souci, une question</span></button>' +
+    '<a class="ccf-b" href="../a-propos/" style="text-decoration:none"><b>ℹ️ À propos et confidentialité</b><span>Ce site utilise l\'API de TMDB sans être approuvé ni certifié par TMDB.</span></a></div>';
   CC.openCom = function(tab){ TAB = tab || TAB || "pourmoi"; SEND = null; REPORT = null; CHAT_BACK = false; renderCom(); sheetOpen("msheet"); $("msheet").scrollTop = 0; comPush();
     if (tab === "fil") setTimeout(function(){ var f = $("comFil"); if (f) f.scrollIntoView({ block:"start" }); }, 30); };
   CC.sendFilm = function(fid){
@@ -4192,17 +4260,12 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   // Les étapes dont le bouton n'est pas là (pas de compte, bulle…) sont simplement sautées.
   var GKEY = "ccGuideV2" + CC.lsKey, GI = -1;
   var GALL = [
-    { sel:"#portes", t:"Deux portes", d:"« 🎬 Voir un film » pour choisir quoi regarder, « 👥 Voir la communauté » pour les membres, leurs conseils et le chat. On passe de l'un à l'autre à tout moment." },
-    { sel:"#soir", t:"Une envie pour ce soir ?", d:"Dis-le avec tes mots : « drôle et un peu triste », « court et doux »… Le Ciné-club te propose des films que tu n'as pas encore vus." },
-    { sel:".qwrap", t:"Chercher un film", d:"Le nom d'un film, d'un cinéaste ou d'un thème." },
-    { sel:"#dice", t:"🎲 Un film au hasard", d:"Pour se laisser surprendre." },
-    { sel:"#podB", t:"⭐ Ton podium", d:"Les trois films qui ont le plus de chances de te plaire, d'après tes notes." },
-    { sel:"#ccXp", t:"⚡ Express", d:"Dis en un toucher si tu as vu un film et s'il t'a plu. Plus tu en notes, plus les conseils sont justes." },
-    { sel:"#toc", t:"Les catégories", d:"Touche un carré pour voir ses films : thèmes, époques, réalisateurs, envies… Sous chaque film, dis si tu l'as vu." },
-    { sel:"#ccCarnet", t:"📒 Mon carnet", d:"Tes notes, ta liste à voir, tes statistiques et les films qui te ressemblent." },
-    { sel:"#ccMbr", t:"👥 La communauté", d:"Ce que les autres regardent, les conseils qu'on t'envoie, le chat et les messages privés." },
-    { sel:"#ccMe", t:"Mon compte", d:"Ton pseudo, ce que tu partages et avec qui." },
-    { sel:"#aab", t:"⚙ Réglages", d:"Grand texte, ambiance jour ou nuit, langue, et installer l'appli sur ton téléphone.", act:["🔠 Passer en grand texte", function(){ var b = document.querySelector('[data-taille="grand"]'); if (b) b.click(); }] },
+    { sel:"#portes", t:"Deux portes", d:"« 👥 Voir la communauté » pour les membres, leurs conseils et le chat ; « 🎬 Voir un film » pour choisir quoi regarder. On passe de l'un à l'autre à tout moment." },
+    { sel:".qwrap", t:"Chercher un film", d:"Un titre, un cinéaste, un acteur, une ambiance ou une envie, même en longue phrase : « drôle et un peu triste »." },
+    { sel:"#topRow", t:"Toujours en haut", d:"📒 Mon carnet (tes notes, ta liste à voir, tes stats), 👤 Mon compte et ⚙ Réglages (grand texte, ambiance, langue, installer l'appli)." },
+    { sel:"#snkB", t:"🐍 Sésame", d:"Le serpent du coin : touche-le si tu es perdu·e. Il te dit où tu es et te demande ce que tu veux voir ce soir." },
+    { sel:"#sqRow", t:"Les petits carrés", d:"⚡ Express pour noter vite, 🎲 un film au hasard, ⭐ ton podium, ✦ le ciel de films, 🧭 ta boussole et ☾ la dérive de film en film." },
+    { sel:"#toc", t:"Les catégories", d:"Touche un carré pour voir ses films : thèmes, époques, réalisateurs, école, envies… Sous chaque film, dis si tu l'as vu." },
     { sel:"#navb", alt:"", t:"Retour et Accueil", d:"En bas de l'écran : « ← Retour » revient à l'écran d'avant, « 🏠 Accueil » ramène ici d'un toucher." }
   ];
   var GSTEPS = GALL;
@@ -6354,8 +6417,21 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var on = PORTE !== "film" && !SHOW && !query && !(window.CC && CC.view);
     document.documentElement.classList.toggle("portes-on", on);
     var pc = $("porteCom"), mb = $("ccMbr"); if (pc) pc.hidden = !mb || mb.hidden;
-    var pf = $("pontFilm"); if (pf) { pf.hidden = PORTE !== "film" || !!SHOW || !!query; var pb = $("pontCom"); if (pb) pb.hidden = !mb || mb.hidden; }
+    var iw = $("ideeW"), po = $("portes");
+    if (iw && po) { if (on) { if (iw.previousElementSibling !== po) po.after(iw); } else { var tc = $("toc"); if (tc && iw.previousElementSibling !== tc) tc.after(iw); } }
+    var pf = $("pontFilm"); if (pf) { pf.hidden = on; var pb = $("pontCom"); if (pb) pb.hidden = !mb || mb.hidden; }
   }
+  // Le bouton « Communauté » du haut est retiré (17 décembre) : son compteur de messages non lus passe sur la porte et sur le pont.
+  function comBadge(){
+    var mb = $("ccMbr"), m = mb ? (mb.textContent || "").match(/·\s*(\d+)/) : null, n = m ? m[1] : "";
+    [["porteCom", "b"], ["pontCom", null]].forEach(function(x){
+      var el = $(x[0]); if (!el) return; var host = x[1] ? el.querySelector(x[1]) : el, bd = el.querySelector(".com-n");
+      if (!n) { if (bd) bd.remove(); return; }
+      if (!bd) { bd = document.createElement("span"); bd.className = "com-n"; host.appendChild(bd); }
+      bd.textContent = n; bd.setAttribute("aria-label", n + " non lu" + (n > 1 ? "s" : ""));
+    });
+  }
+  (function(){ var mb = $("ccMbr"); if (mb) new MutationObserver(comBadge).observe(mb, { childList:true, characterData:true, subtree:true }); })();
   if (window.CC) CC.porteFilm = function(){ if (PORTE === "film") return; PORTE = "film"; renderAll(); };
   try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
   // La position dans la page est notée en continu dans l'étape courante : les flèches y ramènent exactement.
@@ -6552,6 +6628,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         // Chacun a sa playlist (pour conseiller des films à tous) : rangée dans la communauté, elle s'ouvre aussi depuis Mon carnet.
         (f.id === "carnet" && isMine() && CCM() && SELF() && !CC.view ? '<button type="button" class="sub vchip" data-s="pl-' + esc(CC.pid()) + '">' + subIc(["🎁", "#BE185D"]) + '<span class="sl">Ma playlist : je conseille des films à tous</span><span class="sc">' + Object.keys(CONSEILS[CC.pid()] || {}).length + '</span></button>' : "") +
         (f.id === "carnet" && mplCan() ? mplTocHtml() : "") +
+        (f.id === "ecole" ? '<a class="sub vchip" id="ccCanon" href="canon.html" style="text-decoration:none">' + subIc(["🏆", "#B45309"]) + '<span class="sl">Canon des artistes : les classements des cinéastes, directeurs photo et monteurs</span></a>' : "") +
         // 8 décembre (note 41) : proposer d'affiner sa boussole, pour des suggestions plus justes.
         (f.id === "carnet" && isMine() && !CC.view && window.CC && CC.me ? '<button type="button" class="sub vchip affb" data-affiner="1">' + subIc(["🧭", "#B45309"]) + '<span class="sl">Affiner ma boussole : départager mes films, pour des suggestions plus justes</span></button>' : "") + '</div>';
       // 17 décembre (un membre, « la même logique de plan ») : « Voir tout » juste sous le titre, au même endroit dans chaque catégorie.
@@ -7064,9 +7141,9 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   var APP = { t:{}, c:{}, o:{} }, APP_SAVED = { t:{}, c:{}, o:{} }, ED = { on:false, tab:"dispo", q:"" }, ED_T = 0;
   window.CCTX = function(k, d){ var v = APP.t && APP.t[k]; return typeof v === "string" && v.trim() ? v : d; };
   function appCopy(x){ x = x || {}; return { t:Object.assign({}, x.t || {}), c:JSON.parse(JSON.stringify(x.c || {})), o:JSON.parse(JSON.stringify(x.o || {})) }; }
-  var ED_TOP = [["header", "Titre du site", function(){ return [document.querySelector("header.top")]; }], ["bar", "Boutons, recherche et filtres", function(){ return [document.querySelector(".bar")]; }], ["toc", "Catégories", function(){ return [$("toc"), $("mvnav")]; }]];
+  var ED_TOP = [["header", "Titre du site", function(){ return [document.querySelector("header.top"), $("topRow")]; }], ["bar", "Boutons, recherche et filtres", function(){ var po = document.documentElement.classList.contains("portes-on"); return [document.querySelector(".bar"), $("pontFilm"), $("debutBox"), $("portes"), po ? $("ideeW") : null]; }], ["toc", "Catégories", function(){ var po = document.documentElement.classList.contains("portes-on"); return [$("toc"), $("mvnav"), po ? null : $("ideeW")]; }]];
   var ED_BAR = [["comptes", "Boutons (communauté, compte…)", function(){ return [document.querySelector(".ccbar")]; }], 
-    ["recherche", "Recherche", function(){ return [document.querySelector(".hint-q"), document.querySelector(".row-tools")]; }], ["filtres", "Filtres", function(){ return [$("envies"), $("mvinfo")]; }]];
+    ["recherche", "Recherche", function(){ return [document.querySelector(".hint-q"), document.querySelector(".row-tools"), $("sqRow"), $("topStats")]; }], ["filtres", "Filtres", function(){ return [$("envies"), $("mvinfo")]; }]];
   var ED_COL = [["--bg", "Fond de la page"], ["--paper", "Fond des cartes"], ["--ink", "Texte"], ["--muted", "Texte secondaire"], ["--line", "Bordures"], ["--vu", "Couleur « Vu »"], ["--gold", "Étoiles et doré"]];
   function edOrder(list, saved){ var keys = list.map(function(x){ return x[0]; }), o = (saved || []).filter(function(k){ return keys.indexOf(k) >= 0; }); keys.forEach(function(k){ if (o.indexOf(k) < 0) o.push(k); }); return o; }
   function appApply(){
@@ -7537,7 +7614,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (ev.key === "Escape") { if (ev.defaultPrevented) return; var lt = LAY.stack[LAY.stack.length - 1]; if (!lt || lt === "xp") xpClose(); }
     else if (!XP.reward && !XP.ask && /^[1-4]$/.test(ev.key) && !/^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) xpAnswer({ "1":"pv", "2":"9", "3":"7", "4":"4" }[ev.key]);
   });
-  document.querySelector("#topStats .ts-row").insertAdjacentHTML("beforeend", '<button type="button" class="chip ccb" id="ccXp" data-tx="btn.express" aria-label="Mode express : vu ou pas vu, en un toucher">⚡ Express</button>');
+  $("dice").insertAdjacentHTML("beforebegin", '<button type="button" class="dice sqb" id="ccXp" aria-label="Mode express : vu ou pas vu, en un toucher"><span class="dico" aria-hidden="true">⚡</span><span class="dlb" data-tx="btn.express">Express</span></button>');
   $("ccXp").addEventListener("click", xpOpen);
 
   // ---- Invitation « Compare-toi à moi » : le lien emporte une partie de mes notes, sans compte ni identifiant ----
@@ -8537,6 +8614,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   }
   document.addEventListener("click", function(ev){
     var t = ev.target.closest && ev.target.closest("#ideeW [data-tile]"); if (!t) return;
+    if (PORTE !== "film") { PORTE = "film"; renderAll(); }
     TAB = "idees"; renderToc(); $("toc").scrollIntoView({ block:"start", behavior:"smooth" });
   });
   function ideeBtn(){
@@ -8942,7 +9020,11 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         .map(function(x){ return x.f; });
       res = frz("tout", res, globalFilms());
       GLOBAL = { id:"tout", search:true, titre:"Recherche : « " + raw + " »", films:res };
-      html = res.length ? sectionHtml(GLOBAL, 3, res) + addBoxHtml(raw) : '<p class="notice">Aucun film du carnet ne correspond à « ' + esc(raw) + ' ».</p>' + addBoxHtml(raw);
+      // 17 décembre (Licia) : la recherche comprend aussi une envie, une ambiance, un type d'histoire, même en longue phrase.
+      var top5 = res.slice(0, 5).map(function(f){ return f.id; });
+      QENV = { L:(raw.split(/\s+/).length >= 2 || !res.length) ? soirFind(raw).filter(function(x){ return top5.indexOf(x.id) < 0; }) : [], k:0 };
+      var envH = QENV.L.length ? '<section class="q-env" id="qEnv"><h3>🌙 Pour cette envie, des films que tu n\'as pas encore vus</h3><div id="qEnvL">' + qEnvList() + '</div></section>' : "";
+      html = res.length ? sectionHtml(GLOBAL, 3, res) + envH + addBoxHtml(raw) : envH + (envH ? "" : '<p class="notice">Aucun film du carnet ne correspond à « ' + esc(raw) + ' ».</p>') + addBoxHtml(raw);
       shown = 1;
     }
     // Pour toi : coller le message d'un·e ami·e et valider ses conseils, depuis le sommaire.
@@ -10098,7 +10180,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     fMenu(false); renderAll(); toList();
   });
   // Un seul bouton « Filtres » : les cinq filtres s'ouvrent dessous ; le bouton dit lequel est actif.
-  function fBtnLabel(){ var on = document.querySelector('#filters .chip[aria-pressed="true"]'), b = $("fBtn"); if (!b) return; var f = on ? on.dataset.f : "all"; b.textContent = f === "all" ? "Filtres ▾" : "Filtre : " + on.textContent.trim() + " ▾"; b.classList.toggle("on", f !== "all"); }
+  function fBtnLabel(){ var on = document.querySelector('#filters .chip[aria-pressed="true"]'), b = $("fBtn"); if (!b) return; var f = on ? on.dataset.f : "all"; b.innerHTML = '<span class="dico" aria-hidden="true">⚙️</span><span class="dlb">' + esc(f === "all" ? "Filtres" : on.textContent.trim()) + '</span>'; b.setAttribute("aria-label", f === "all" ? "Filtres" : "Filtre : " + on.textContent.trim()); b.classList.toggle("on", f !== "all"); }
   function fMenu(open){ $("filters").hidden = !open; $("fBtn").setAttribute("aria-expanded", open ? "true" : "false"); fBtnLabel(); }
   $("fBtn").addEventListener("click", function(ev){ ev.stopPropagation(); fMenu($("filters").hidden); });
   document.addEventListener("click", function(ev){ if (!$("filters").hidden && !(ev.target.closest && ev.target.closest(".fwrap"))) fMenu(false); });
@@ -10575,6 +10657,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var t = ev.target.closest && ev.target.closest("[data-shareapp],[data-contact]"); if (!t) return;
     if (t.dataset.shareapp) { shareApp(t); return; }
     // Écrire à l'équipe : la boîte à idées s'ouvre, prête pour un message.
+    if ($("msheet") && !$("msheet").hidden) { if (CC.comLeave) CC.comLeave(); $("msheet").hidden = true; }
+    if (PORTE !== "film") { PORTE = "film"; renderAll(); }
     IDRAFT.kind = "amelio"; IDRAFT.contact = true; TAB = "idees"; renderToc();
     var toc = $("toc"); if (toc) toc.scrollIntoView({ block:"start", behavior:"smooth" });
     setTimeout(function(){ var ta = document.querySelector('#toc form[data-idform] textarea'); if (ta) ta.focus({ preventScroll:true }); }, 350);
@@ -10582,30 +10666,26 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // ---------- Autres façons de choisir un film : derrière un seul bouton, chacune expliquée ----------
   var CCM_D = { ccXp:"Dire vite si l'on a vu chaque film, l'un après l'autre", ccQuiz:"Quelques questions pour connaître vos goûts",
     drToggle:"Partir d'un film aimé et voyager de film en film", skyToggle:"Tous les films en constellations, à explorer" };
-  function ccMore(){
-    var toc = $("toc"); if (!toc || $("ccMore")) return;
-    // 15 novembre : sous les catégories et la recherche, plus en haut de page.
-    toc.insertAdjacentHTML("afterend", '<div class="ccbar ccmore-w" id="ccMoreW">' + '<button type="button" class="chip ccb" id="ccMoreB" aria-expanded="false" aria-controls="ccMore">✨ Autres façons de choisir ▾</button>' +
-      '<div class="ccmore" id="ccMore" role="group" aria-label="Autres façons de choisir un film" hidden></div></div>');
-    var box = $("ccMore");
-    ["ccQuiz", "drToggle", "skyToggle"].forEach(function(id){
-      var b = $(id); if (!b) return;
-      var it = document.createElement("div"); it.className = "ccm-it"; it.dataset.for = id;
-      it.appendChild(b); it.insertAdjacentHTML("beforeend", '<span class="ccm-d">' + esc(CCM_D[id]) + '</span>');
-      box.appendChild(it);
-    });
-    box.insertAdjacentHTML("beforeend", '<div class="ccm-it" data-for="ccDevine"><button type="button" class="chip ccb" id="ccDevine">🎬 Devine le film</button><span class="ccm-d">Un résumé, quatre titres : retrouve les films que tu as vus</span></div>');
-    box.insertAdjacentHTML("beforeend", '<div class="ccm-it" data-for="ccCanon"><a class="chip ccb" id="ccCanon" href="canon.html" style="text-decoration:none">🏆 Canon des artistes</a><span class="ccm-d">Les classements des cinéastes, directeurs photo et monteurs</span></div>');
-    // La Boussole n'apparaît qu'une fois connecté : sa ligne suit, dès que le bouton change.
-    var sync = function(){ box.querySelectorAll(".ccm-it").forEach(function(it){ var b = $(it.dataset.for); it.hidden = !b || b.hidden; }); };
-    sync();
-    var mo = new MutationObserver(sync);
-    box.querySelectorAll(".ccm-it > button").forEach(function(b){ mo.observe(b, { attributes:true, attributeFilter:["hidden"] }); });
-    $("ccMoreB").addEventListener("click", function(){
-      var open = box.hidden; box.hidden = !open; this.setAttribute("aria-expanded", open); this.textContent = open ? "✨ Autres façons de choisir ▴" : "✨ Autres façons de choisir ▾";
-    });
+  // 17 décembre (Licia) : plus de menu « Autres façons de choisir ». Ciel, Boussole et Dérive ont chacun leur petit carré,
+  // à côté d'Express, du hasard et du podium ; « Devine le film » est retiré ; le Canon des artistes est rangé dans École.
+  function sqMake(b, ic, lbl){
+    if (!b || b.classList.contains("sqb")) return;
+    var tx = b.dataset.tx || ""; b.removeAttribute("data-tx"); b.removeAttribute("data-txd");
+    if (!b.getAttribute("aria-label")) b.setAttribute("aria-label", lbl);
+    if (CCM_D[b.id]) b.title = CCM_D[b.id];
+    b.className = "dice sqb";
+    b.innerHTML = '<span class="dico" aria-hidden="true">' + ic + '</span><span class="dlb"' + (tx ? ' data-tx="' + esc(tx) + '"' : "") + '>' + esc(lbl) + '</span>';
   }
-  (function waitMore(n){ if ($("skyToggle") && $("drToggle")) ccMore(); else if (n < 60) setTimeout(function(){ waitMore(n + 1); }, 100); })(0);
+  function sqArrange(){
+    var row = $("sqRow"), pod = $("podB"); if (!row || !pod) return;
+    sqMake($("skyToggle"), "✦", "Ciel"); sqMake($("ccQuiz"), "🧭", "Boussole"); sqMake($("drToggle"), "☾", "Dérive");
+    var last = pod;
+    ["skyToggle", "ccQuiz", "drToggle"].forEach(function(id){ var b = $(id); if (b) { last.after(b); last = b; } });
+    var fw = row.querySelector(".fwrap"); if (fw) row.appendChild(fw);
+    try { fBtnLabel(); } catch (e) {}
+    try { appApply(); } catch (e) {}
+  }
+  (function waitSq(n){ if ($("skyToggle") && $("drToggle")) sqArrange(); else if (n < 600) setTimeout(function(){ waitSq(n + 1); }, 100); })(0);
   // Un film au hasard dans tout le carnet : vus, notés, oubliés ou pas encore vus, quel que soit le filtre affiché.
   var RND = "", RND_LAST = [];
   function rndPool(){ return Object.keys(films).filter(function(id){ return films[id] && films[id].t; }); }
@@ -10918,6 +10998,18 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     out.sort(function(a, b){ return b.s - a.s || String(films[a.id].t).localeCompare(String(films[b.id].t), "fr"); });
     return out.slice(0, 30);
   }
+  var QENV = { L:[], k:0 };
+  function qEnvList(){
+    return '<div class="soir-l">' + QENV.L.slice(QENV.k, QENV.k + 5).map(function(x){ var f = films[x.id], e = estOf(f);
+      return '<button type="button" class="soir-r" data-soirf="' + esc(x.id) + '"><b>' + esc(f.t) + '</b><small>' + esc([f.y, f.d, dureeTexte(f)].filter(Boolean).join(" · ")) + '</small>' +
+        (x.why.length || e ? '<span class="soir-w">' + esc(x.why.join(" · ")) + (e ? (x.why.length ? " · " : "") + '<i class="soir-e">' + String(e).replace(".", ",") + '/10 pour toi</i>' : "") + '</span>' : "") + '</button>'; }).join("") + '</div>' +
+      (QENV.L.length > 5 ? '<button type="button" class="chip soir-more" data-qenvmore="1">🎲 D\'autres idées</button>' : "");
+  }
+  document.addEventListener("click", function(ev){
+    var t = ev.target.closest && ev.target.closest("#qEnv button"); if (!t) return;
+    if (t.dataset.qenvmore) { QENV.k = QENV.k + 5 >= QENV.L.length ? 0 : QENV.k + 5; $("qEnvL").innerHTML = qEnvList(); return; }
+    if (t.dataset.soirf) { pickRandom({ ids:[t.dataset.soirf], label:"Ce soir" }); $("rsK").textContent = "🌙 Pour ce soir"; $("rsAgain").hidden = true; }
+  });
   function soirPaint(){
     var box = $("soirRes"); if (!box) return;
     $("soirEx").hidden = !!SOIR.q;
@@ -12334,7 +12426,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     return "Tu es du côté des films. Dis ce que tu as envie de voir ce soir, ou choisis une catégorie plus bas.";
   }
   var SNK_ACT = [["soir", "🎬 Trouver un film pour ce soir"], ["cherche", "🔎 Chercher un titre"], ["carnet", "📖 Voir mon carnet"],
-    ["membres", "👥 Parler aux membres"], ["jeux", "🎲 Jouer à « Devine le film »"], ["xp", "⚡ Dire vite ce que j'ai vu"]];
+    ["membres", "👥 Parler aux membres"], ["jeux", "🧭 Remplir ma boussole"], ["xp", "⚡ Dire vite ce que j'ai vu"]];
   function snkPanel(){
     var muet = snkMuet();
     $("snkP").innerHTML = '<div class="snk-h"><b>Sssalut, je suis Sésame 🐍</b><button type="button" class="snk-x" data-snkx="1" aria-label="Fermer">✕</button></div>' +
@@ -12358,6 +12450,35 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     b.hidden = false; $("snk").classList.add("parle");
     clearTimeout(SNK.t); SNK.t = setTimeout(function(){ b.hidden = true; $("snk").classList.remove("parle"); }, 14000);
   }
+  // 17 décembre (Licia) : le grand carré « Qu'est-ce que tu veux voir ce soir ? » est devenu la question de Sésame.
+  // On répond avec ses mots (une envie, un titre, un acteur, une ambiance, une longue description) : tout part dans la recherche.
+  // Ou bien on explore les catégories.
+  function snkAsk(force){
+    if (!force && (snkMuet() || !$("snkP").hidden || SNK.said >= 3 || Date.now() - SNK.last < 180000)) return;
+    if (!force) { SNK.said++; SNK.last = Date.now(); }
+    snkCible("");
+    var b = $("snkBub");
+    b.innerHTML = '<i class="snk-sus">Oh ! Un serpent susurre à votre oreille…</i><span class="snk-nu"><b>Sssalut… Qu\'est-ce que tu veux regarder ce soir ?</b><br>' +
+      '<small>Une envie, un titre, un acteur, une ambiance, une histoire… dis-le comme tu veux.</small>' +
+      '<form class="snk-soir" id="snkSoir" role="search"><input id="snkSoirIn" type="search" enterkeyhint="search" autocomplete="off" maxlength="200" aria-label="Ce que tu veux regarder ce soir" placeholder="drôle et un peu triste…"><button type="submit" class="snk-bo">Chercher</button></form>' +
+      '<button type="button" class="snk-bo" data-snkcat="1">🗂 Explorer les catégories</button><button type="button" class="snk-bn" data-snkno="1">Non merci</button></span>';
+    b.hidden = false; $("snk").classList.add("parle");
+    clearTimeout(SNK.t); SNK.t = setTimeout(function(){ var a = document.activeElement; if (a && a.id === "snkSoirIn" || ($("snkSoirIn") && $("snkSoirIn").value)) return; b.hidden = true; $("snk").classList.remove("parle"); }, 30000);
+    if (force) setTimeout(function(){ var i = $("snkSoirIn"); if (i) i.focus(); }, 60);
+  }
+  function snkFilm(){ if (window.CC && CC.view) return; SHOW = null; TAB = ""; if (PORTE !== "film") PORTE = "film"; }
+  function snkCherche(txt){
+    $("snkBub").hidden = true; $("snk").classList.remove("parle");
+    snkFilm(); clearTimeout(qTimer);
+    $("q").value = txt; $("qx").hidden = !txt; query = norm(txt); document.documentElement.classList.toggle("qon", !!query);
+    renderAll(); window.scrollTo({ top:0 });
+  }
+  function snkCats(){
+    $("snkBub").hidden = true; $("snk").classList.remove("parle");
+    if (query) { clearTimeout(qTimer); query = ""; $("q").value = ""; $("qx").hidden = true; }
+    snkFilm(); renderAll();
+    setTimeout(function(){ var t = $("toc"); if (t) t.scrollIntoView({ block:"start", behavior:"smooth" }); snkCible("#toc .minis"); }, 60);
+  }
   function snkOpen(on){
     $("snkBub").hidden = true; $("snk").classList.remove("parle");
     if (on) snkPanel();
@@ -12370,11 +12491,11 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if ($("msheet") && !$("msheet").hidden && CC.comLeave) CC.comLeave();
     ["lsheet", "msheet"].forEach(function(k){ var s = $(k); if (s) s.hidden = true; });
     setTimeout(function(){
-      if (a === "soir") { if (query) { query = ""; $("q").value = ""; } SHOW = null; PORTE = "film"; renderAll(); window.scrollTo({ top:0 }); var si = $("soirIn"); if (si) si.focus(); }
+      if (a === "soir") snkAsk(true);
       else if (a === "cherche") { var q = $("q"); if (q) { q.scrollIntoView({ block:"center" }); q.focus(); } }
       else if (a === "carnet") { var c = $("ccCarnet"); if (c) c.click(); }
       else if (a === "membres") { var m = $("ccMbr"); if (m) m.click(); }
-      else if (a === "jeux") { if (PORTE !== "film") { PORTE = "film"; renderAll(); } var mb = $("ccMoreB"); if (mb && mb.getAttribute("aria-expanded") !== "true") mb.click(); setTimeout(function(){ var z = $("ccQuiz"); if (z) z.click(); }, 60); }
+      else if (a === "jeux") { if (PORTE !== "film") { PORTE = "film"; renderAll(); } setTimeout(function(){ var z = $("ccQuiz"); if (z) z.click(); }, 60); }
       else if (a === "xp") { var x = $("ccXp"); if (x) x.click(); }
     }, 80);
   }
@@ -12383,8 +12504,19 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     if (t.closest("#snkB")) { snkOpen($("snkP").hidden); return; }
     if (t.closest("[data-snkx]") || t.closest("[data-snkno]")) { snkOpen(false); return; }
     if (t.closest("[data-snkopen]")) { snkOpen(true); return; }
+    if (t.closest("[data-snkcat]")) { snkCats(); return; }
     var a = t.closest("[data-snka]"); if (a) { snkGo(a.dataset.snka); return; }
     if (t.closest("[data-snktour]")) { snkOpen(false); if (CC.startGuide) CC.startGuide(); return; }
+  });
+  // Toucher ailleurs referme la bulle (sauf si l'on a commencé à écrire dedans).
+  document.addEventListener("pointerdown", function(ev){
+    var b = $("snkBub"); if (b.hidden || ev.target.closest("#snk")) return;
+    var i = $("snkSoirIn"); if (i && i.value.trim()) return;
+    b.hidden = true; $("snk").classList.remove("parle");
+  }, true);
+  $("snk").addEventListener("submit", function(ev){
+    if (ev.target.id !== "snkSoir") return; ev.preventDefault();
+    var v = ($("snkSoirIn").value || "").trim(); if (v) snkCherche(v); else $("snkSoirIn").focus();
   });
   $("snk").addEventListener("change", function(ev){
     if (ev.target.dataset.snkmuet) try { localStorage.setItem(SNK_KEY, ev.target.checked ? "0" : "1"); } catch (e) {}
@@ -12399,7 +12531,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   setInterval(function(){
     if (document.hidden || !$("intro").hidden) return;
     var w = +window.__snkIdle || 45000;
-    if (Date.now() - SNK.idle > w && !SHOW && !query && !LAY.stack.some(layOpenNow)) { SNK.idle = Date.now(); if (document.documentElement.classList.contains("portes-on")) snkBubble("Tu hésites ? Touche « 🎬 Voir un film » pour trouver quoi regarder, ou « 👥 Voir la communauté » pour voir ce que les autres conseillent.", "#porteFilm"); else snkBubble("Tu hésites ? Écris dans la grande case du haut ce dont tu as envie, comme « drôle et un peu triste » : je te trouve des films que tu n'as pas vus.", "#soirIn"); }
+    if (Date.now() - SNK.idle > w && !SHOW && !query && !LAY.stack.some(layOpenNow)) { SNK.idle = Date.now(); snkAsk(); }
     var nr = query && document.querySelector("#main > .notice") ? query : "";
     if (nr && nr !== SNK.nores && Date.now() - SNK.idle > 2500) { SNK.nores = nr; snkBubble("Rien avec ce mot. Essaie un nom de cinéaste ou un thème ; et si tu ne connais pas le titre, le bouton « 🔎 avis de recherche » demande aux autres membres.", "[data-avopen]"); }
   }, 1000);

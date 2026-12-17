@@ -1,5 +1,6 @@
-"""Idée 99 : l'accueil n'a plus que la recherche, Mon compte, Mon carnet, Réglages et deux portes, « Voir un film » et
-« Voir la communauté ». Tout le reste est derrière une porte ; Retour ramène aux deux portes ; un pont mène à la communauté."""
+"""Idée 99 et demande de Licia (17 décembre) : en haut le titre et ses 8 ampoules ; dessous Mon carnet, Mon compte, Réglages ;
+la recherche sur toute une ligne ; deux grandes portes côte à côte, la communauté à gauche et les films à droite ; la boîte à idées.
+Tout le reste est derrière une porte ; Retour ramène aux deux portes ; un pont mène à la communauté."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import cineclub_fixture as cf
@@ -18,19 +19,23 @@ def run():
             ready(page)
             # Les deux portes, et seulement l'essentiel autour.
             assert page.locator("#porteFilm").is_visible() and page.locator("#porteCom").is_visible()
-            for sel in ["#q", "#ccMe", "#ccCarnet", "#aab"]:
+            for sel in ["#q", "#ccMe", "#ccCarnet", "#aab", "#ideeW .idb"]:
                 assert page.locator(sel).is_visible(), sel
-            for sel in ["#soir", "#toc", "#dice", "#podB", "#ccMbr", "#ccXp"]:
+            for sel in ["#soir", "#toc", "#dice", "#podB", "#ccMbr", "#ccXp", "#topStats", "#ccFoot"]:
                 assert page.locator(sel).is_hidden(), sel
+            assert page.locator(".nbulbs i").count() == 8
+            com, film = page.locator("#porteCom").bounding_box(), page.locator("#porteFilm").bounding_box()
+            assert abs(com["y"] - film["y"]) < 2 and com["x"] < film["x"], (com, film)
+            assert page.locator("#ideeW").bounding_box()["y"] > com["y"]
             # Voir un film : tout le côté films apparaît, avec un pont vers la communauté.
             page.locator("#porteFilm").click()
-            page.locator("#soir").wait_for()
+            page.locator("#sqRow #drToggle").wait_for()
             assert page.locator("#toc").is_visible() and page.locator("#portes").is_hidden()
             assert page.locator("#pontFilm").is_visible()
             # Retour : on revient aux deux portes.
             page.go_back()
             page.locator("#porteFilm").wait_for()
-            assert page.locator("#soir").is_hidden()
+            assert page.locator("#sqRow").is_hidden()
             # Une recherche depuis les portes montre les résultats.
             page.locator("#q").fill("Matrix")
             page.wait_for_selector('#main .film[data-id="matrix-1999"]')

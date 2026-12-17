@@ -37,9 +37,25 @@ def run():
         page.locator("#snkP [data-snkmuet]").uncheck()
         assert page.evaluate("localStorage.getItem('ccSesameMuetV1')") == "1"
         page.locator("#snkP [data-snkx]").click()
+        # 17 décembre : la question du soir est posée par Sésame. On répond avec ses mots : tout part dans la recherche,
+        # qui comprend aussi les envies ; ou bien on explore les catégories.
+        assert page.locator("#soir").is_hidden()
+        snk.click()
+        page.locator('#snkP [data-snka="soir"]').click()
+        page.locator("#snkSoirIn").wait_for()
+        assert "regarder ce soir" in page.locator("#snkBub").inner_text()
+        page.locator("#snkSoirIn").fill("drôle et un peu triste")
+        page.locator("#snkSoir button[type=submit]").click()
+        page.locator("#qEnv .soir-r").first.wait_for()
+        assert page.locator("#q").input_value() == "drôle et un peu triste"
+        snk.click()
+        page.locator('#snkP [data-snka="soir"]').click()
+        page.locator("#snkBub [data-snkcat]").click()
+        page.wait_for_function("!document.querySelector('#q').value")
+        page.locator("#toc .minis").wait_for()
         assert not errors, errors
         page.screenshot(path=str(cf.ROOT / "docs/captures/serpent-telephone.png"))
-        print("Serpent Sésame : coin, où es-tu, que faire, aide après une recherche vide, silence : OK", flush=True)
+        print("Serpent Sésame : coin, où es-tu, que faire, aide après une recherche vide, silence, question du soir : OK", flush=True)
         browser.close()
 
 
