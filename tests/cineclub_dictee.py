@@ -130,7 +130,9 @@ def run():
         assert "Je n'entends rien" in message(page) and "Paramètres › Système › Son › Entrée" in message(page), message(page)
         page.wait_for_function("n => __sr.length === n + 3", arg=n)
         page.evaluate("n => __sr[n + 2].emit([['ça marche', false]])", n)
-        assert "Je n'entends rien" not in message(page) and page.locator("#ntTxt").input_value() == "Ça marche"
+        # Le texte arrive juste après l'événement : on l'attend au lieu de lire tout de suite (échec au hasard sur GitHub, 17 décembre).
+        page.wait_for_function("document.querySelector('#ntTxt').value === 'Ça marche'")
+        assert "Je n'entends rien" not in message(page)
         page.locator("[data-ntmic]").click()
         page.wait_for_function("document.querySelector('[data-ntmic]').getAttribute('aria-pressed') === 'false'")
         page.locator("#ntTxt").fill("")
