@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beethoven, pièce par pièce</title>
+<meta name="description" content="16 œuvres pour piano de Beethoven dans l’ordre, avec sa vie, son époque et ce qu’il faut guetter en écoutant.">
+<meta name="theme-color" content="#16151a"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-title" content="Beethoven">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#f2a950;--ink:#2a1207;--hot:#8f1d12;--on:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip;transition:background .5s,color .5s;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.age{font-family:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#pic{position:relative;height:clamp(250px,42vh,460px);overflow:hidden}
+#pic svg{position:absolute;inset:0;width:100%;height:100%}
+#pic::after{content:"";position:absolute;inset:0 0 auto;height:190px;background:linear-gradient(#1a0d08b8,#1a0d0000)}#pic .age,#pic h1{z-index:1}
+#pic .age{position:absolute;left:max(5vw,18px);top:16px;color:#fff;font-size:clamp(84px,24vw,190px);line-height:.8;text-shadow:0 2px 26px #0007}
+#pic .age small{font-size:.26em;margin-left:.12em}
+#pic h1{position:absolute;right:max(5vw,18px);top:18px;color:#fff;font-size:17px;font-weight:500;text-align:right;text-shadow:0 1px 10px #000a;line-height:1.2}
+#keys{display:flex;height:44px;background:#111}
+#keys i{flex:1;background:#fffdf6;border-right:1px solid #222;position:relative;transition:background .6s}
+#keys i.off{background:#55504a}
+#keys i.n::after{content:"";position:absolute;left:62%;width:76%;height:60%;background:#111;z-index:1}
+#ear{margin:0;padding:9px max(5vw,18px);background:#111;color:#fffdf6;font-size:16px;line-height:1.3}
+main{max-width:1060px;margin:auto;padding:26px max(5vw,18px) 130px}
+#yr{font-size:17px;font-weight:600;color:var(--hot)}
+h2{font-size:clamp(34px,8.6vw,58px);margin:4px 0 12px}
+#lead{font-size:21px;line-height:1.4;margin:0 0 22px;max-width:34em}
+#play{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+#play a{display:flex;align-items:center;gap:9px;min-height:50px;padding:6px 18px 6px 14px;border-radius:25px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:17px;line-height:1.15}
+#play a::before{content:"";flex:none;border-left:12px solid currentColor;border-block:8px solid transparent}
+#play small{font-weight:400;font-size:15px;opacity:.85}
+#cols{display:grid;gap:26px 44px}
+h3{font-size:27px;margin:0 0 7px}
+#cols p{margin:0 0 10px;max-width:36em}
+#cols .mus{border-top:2px solid var(--ink);padding-top:20px}
+@media(min-width:760px){#cols{grid-template-columns:1fr 1fr}#cols .mus{grid-column:1/-1}}
+em.doute{font-style:normal;font-size:15px;border:1.5px solid currentColor;border-radius:9px;padding:0 7px;white-space:nowrap}
+#bar{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;padding:10px 12px 14px;background:linear-gradient(transparent,var(--bg) 42%)}
+#bar button{min-height:54px;border-radius:27px;background:var(--ink);color:var(--bg);font-weight:600;font-size:17px}
+#prev,#next{width:72px;flex:none;display:grid;place-items:center}#bar svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#bar button:disabled{opacity:.3}
+#all{flex:1;max-width:330px;padding:0 10px}
+dialog{border:0;padding:0;width:min(620px,100%);max-width:100%;max-height:88dvh;margin:auto auto 0;border-radius:24px 24px 0 0;background:#16151a;color:#f3ecdf}
+dialog::backdrop{background:#000b}
+dialog ol{list-style:none;margin:0;padding:12px 12px 24px}
+dialog li button{display:grid;grid-template-columns:64px 1fr;align-items:center;width:100%;min-height:58px;text-align:left;border-radius:14px;padding:6px 10px;font-size:18px;line-height:1.2}
+dialog li b{font:700 30px "Bodoni Moda",Didot,serif;color:var(--c)}
+dialog li small{display:block;font-size:15px;opacity:.75}
+dialog li [aria-current]{background:#ffffff1f}
+#pied{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;font-size:16px}#pied a{color:inherit;padding:10px 0}#pied button{border:0;border-radius:24px;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;min-height:48px;padding:6px 20px}#pied [hidden]{display:none}
+#src{font-size:15px;margin-top:34px}#src a{color:inherit}#src summary{cursor:pointer;min-height:44px;padding:10px 0}
+@media(min-width:700px){dialog{margin:auto;border-radius:24px}}
+</style>
+<div id="pic"></div>
+<div id="keys" aria-hidden="true"></div>
+<p id="ear"></p>
+<main>
+  <div id="yr"></div><h2 id="ti" tabindex="-1"></h2><p id="lead"></p>
+  <ul id="play"></ul>
+  <div id="cols"></div>
+  <details id="src"><summary>Sources et prudence</summary><p>Dates de composition et biographie : <a href="https://www.beethoven.de/en/g/zeittafel-beethoven-in-bonn">Beethoven-Haus de Bonn</a>, <a href="https://en.wikipedia.org/wiki/Ludwig_van_Beethoven">Wikipédia (anglais)</a> et ses pages sur chaque œuvre, <a href="https://www.henle.de/Polonaise-in-C-major-op.-89/HN-1307">éditions Henle</a>. Surdité : <a href="https://medicalxpress.com/news/2011-12-deafness-beethoven-music.pdf">étude du British Medical Journal</a>. Piano Broadwood : <a href="https://www.sjsu.edu/beethoven/collection/keyboards/broadwood-grand-fortepiano.php">San José State University</a>. Le clavier qui s’éteint est une image de sa surdité, pas une mesure. Était-il totalement sourd à la fin ? Les spécialistes ne sont pas d’accord : on l’a longtemps cru, mais le musicologue Theodore Albrecht pense, d’après ses carnets, qu’il entendait encore un peu de l’oreille gauche jusqu’en 1826 (<a href="https://uk.news.yahoo.com/deaf-genius-beethoven-able-hear-120513611.html">article du Guardian</a>). « Récit douteux » signale une anecdote rapportée par un témoin peu fiable.</p></details>
+  <p id="pied"><button type="button" id="inst" hidden>Installer l’appli</button> <a href="../">Toutes les applis</a></p>
+</main>
+<nav id="bar" aria-label="Changer d’œuvre"><button id="prev" type="button" aria-label="Œuvre précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="all" type="button"></button><button id="next" type="button" aria-label="Œuvre suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav>
+<dialog id="dlg" aria-label="Toutes les œuvres"><ol id="ol"></ol></dialog>
+<script>
+{
+const $=s=>document.querySelector(s);
+// Décors : sc[nom] = [fond, encre, accent, dessin]
+const ar=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+let g=11;const al=()=>(g=g*16807%2147483647)/2147483647;
+const grad=(id,a,b)=>`<linearGradient id="${id}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const piano=(x,y,s,c,l)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-190-60Q-60-230 190-210L196-60Z" fill="${c}"/><path d="M-174-64Q-50-208 178-194L184-64Z" fill="${l}" opacity=".35"/><path d="M-200-62H206V-18H-200Z" fill="${c}"/><path d="M-222-34H-196V-20H-222Z" fill="#fff6dc"/><path d="M-180-18l10 108h12l4-108ZM160-18l4 108h12l10-108ZM-20-18l6 108h10l6-108Z" fill="${c}"/></g>`;
+const homme=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${c}"><path d="M-30 90V10Q-34-40-2-44Q36-44 34 10L40 90Z"/><path d="M18-30Q54-8 78 6L74 18Q40 10 14-4Z"/><path d="M-24-62Q-30-100 4-102Q36-100 30-66Q26-44 6-44Q-16-44-24-62Z"/><path d="M-30-58Q-44-100-12-114Q26-124 38-92Q28-100 20-92Q4-84-4-70Q-12-48-30-58Z"/><path d="M-34 60h70v12h-70zM-28 72l-6 60h10l8-60zM22 72l8 60h10l-6-60z"/></g>`;
+const SC={
+bonn:['#f2a950','#2a1207','#8f1d12',()=>`<defs>${grad('a','#f9c46b','#f58f4d')}${grad('b','#7fb4c9','#3f7f9c')}</defs><rect width="900" height="460" fill="url(#a)"/><circle cx="640" cy="150" r="62" fill="#fff1c4"/><path d="M0 270Q130 190 260 232T520 214T760 240T900 216V330H0Z" fill="#c8693f"/><path d="M0 300Q200 250 420 280T900 268V350H0Z" fill="#8f4a35"/>${ar(13,i=>{const x=330+i*44,h=38+al()*40;return `<path d="M${x} 330V${330-h}l20-22 20 22V330Z" fill="${['#5a2a22','#733528','#4a211d'][i%3]}"/><path d="M${x+14} ${330-h+16}h10v13h-10z" fill="#ffd98a"/>`})}<path d="M610 330V196l14-62 14 62V330Z" fill="#3c1a18"/><path d="M570 330V230l10-40 10 40V330ZM658 330V230l10-40 10 40V330Z" fill="#4a211d"/><rect y="328" width="900" height="140" fill="url(#b)"/>${ar(26,i=>`<path d="M${al()*860} ${340+al()*110}h${30+al()*60}" stroke="#cfe6ea" stroke-width="3" stroke-linecap="round" opacity=".55"/>`)}<path d="M120 384Q190 404 262 382L248 408H136Z" fill="#2a1207"/><path d="M188 384V290L246 372H188Z" fill="#fff1d6"/>`],
+theatre:['#a51a2c','#fff0dc','#ffd27a',()=>`<defs><radialGradient id="r" cx=".5" cy=".8" r=".7"><stop stop-color="#ffdf8a"/><stop offset=".5" stop-color="#e07a35"/><stop offset="1" stop-color="#4a0d1c"/></radialGradient></defs><rect width="900" height="460" fill="url(#r)"/><path d="M300 380L450 200L560 290L620 250L760 380Z" fill="#7c2a2a"/><g fill="#2b0710"><path d="M428 380V292q-4-34 22-36 26 2 24 36l4 88h-14l-10-60-10 60Z"/><circle cx="450" cy="238" r="17"/><path d="M462 270q40-20 52-70l12 4q-8 60-56 86Z"/></g><path d="M520 204q-20-34 4-62 2 18 14 24 4-20-4-38 40 34 14 76Z" fill="#fff3b8"/><g fill="#57131f"><path d="M300 384v-50q0-26 18-26t18 26v50Z"/><circle cx="318" cy="294" r="13"/><path d="M596 384v-50q0-26 18-26t18 26v50Z"/><circle cx="614" cy="294" r="13"/></g><rect y="380" width="900" height="90" fill="#3a0a16"/>${ar(9,i=>`<path d="M${i*110+10} 460a32 38 0 0 1 64 0Z" fill="#1c040a"/>`)}${[0,1].map(k=>`<g transform="${k?'translate(900 0) scale(-1 1)':''}"><path d="M0 0H250Q236 190 120 290Q88 340 92 460H0Z" fill="#b5172f"/>${ar(5,i=>`<path d="M${30+i*46} 0Q${24+i*38} 200 ${14+i*16} ${430-i*40}" fill="none" stroke="#7c0d1f" stroke-width="9"/>`)}</g>`).join('')}<path d="M0 0H900V34Q850 78 800 34Q750 78 700 34Q650 78 600 34Q550 78 500 34Q450 78 400 34Q350 78 300 34Q250 78 200 34Q150 78 100 34Q50 78 0 34Z" fill="#8f1024"/>`],
+heil:['#143f43','#eaf3e4','#f3b06a',()=>`<defs>${grad('a','#20355a','#e58a5a')}</defs><rect width="900" height="460" fill="url(#a)"/><circle cx="690" cy="250" r="46" fill="#ffd9a0"/><path d="M0 290Q160 190 330 262T640 246T900 220V460H0Z" fill="#4a5a63"/><path d="M0 340Q220 250 470 318T900 290V460H0Z" fill="#24595a"/>${ar(6,r=>ar(17,i=>`<circle cx="${i*56+(r%2)*26}" cy="${352+r*20+Math.sin(i*.5)*8}" r="${6+r}" fill="${r%2?'#17474a':'#1c5152'}"/>`))}<path d="M120 330V262l24-60 24 60V330Z" fill="#e9dcc4"/><path d="M116 264l28-84 28 84Z" fill="#7c3a32"/><path d="M168 330V286h86v44Z" fill="#d8c9ac"/><path d="M160 288l18-28h66l20 28Z" fill="#6a302b"/><path d="M0 430Q300 372 900 428V460H0Z" fill="#0d2d31"/>${homme(520,330,.86,'#081d20')}`],
+soir:['#2b3f8f','#f1edff','#ffc86b',()=>`<defs>${grad('a','#141f57','#6a5aa8')}</defs><rect width="900" height="460" fill="url(#a)"/>${ar(40,()=>`<circle cx="${al()*900}" cy="${al()*200}" r="${.8+al()*1.5}" fill="#fff" opacity="${.4+al()*.6}"/>`)}<path d="M520 460V90H900V460Z" fill="#0f1740"/><path d="M590 400V190q0-60 80-60t80 60V400Z" fill="#ffc86b"/><path d="M670 130V400M590 250H750" stroke="#0f1740" stroke-width="9"/><g fill="#3a1d3f"><path d="M636 400V312q-2-26 22-30 22 4 22 30l26 88Z"/><circle cx="658" cy="262" r="15"/><circle cx="668" cy="248" r="8"/></g><path d="M0 460V250H90V210H170V262H260V230H330V280H430V460Z" fill="#1a2560"/>${ar(9,i=>`<rect x="${24+i*44}" y="${286+(i%3)*34}" width="13" height="19" fill="#ffc86b" opacity="${i%2?.9:.45}"/>`)}<path d="M0 410H900V460H0Z" fill="#0b1133"/>${homme(440,322,.82,'#070b24')}`],
+canon:['#dd4f1e','#210803','#210803',()=>`<defs>${grad('a','#3a0d12','#ff9a3c')}</defs><rect width="900" height="460" fill="url(#a)"/>${[[200,120],[430,70],[640,150],[780,80]].map(([x,y])=>`<path d="M${x-150} ${y+190}Q${x-70} ${y-10} ${x} ${y}" fill="none" stroke="#ffe2a0" stroke-width="3" opacity=".7"/><circle cx="${x}" cy="${y}" r="26" fill="#ffd36b" opacity=".5"/><circle cx="${x}" cy="${y}" r="11" fill="#fff6d8"/>`).join('')}<path d="M0 300Q90 210 170 262T330 230T500 270T690 226T900 268V340H0Z" fill="#7a1f17" opacity=".75"/><path d="M560 400V170l26-120 26 120V400Z" fill="#1d0708"/><path d="M440 400V270l70-60 70 60V400Z" fill="#2a0b0a"/>${ar(15,i=>{const h=50+al()*60;return `<path d="M${i*62-10} 400V${400-h}l30-26 30 26V400Z" fill="${i%2?'#260a09':'#350f0c'}"/>`})}<path d="M690 350q-14-40 10-66 4 20 16 24 0-26-8-42 48 34 22 84Z" fill="#ffcf5a"/><path d="M0 392H900V460H0Z" fill="#150404"/><path d="M330 460V416q0-26 46-26t46 26V460Z" fill="#ffb54a"/>${homme(376,430,.26,'#150404')}`],
+bal:['#ecb92b','#2c1a02','#8a1230',()=>`<defs>${grad('a','#fff0b4','#eda93a')}</defs><rect width="900" height="460" fill="url(#a)"/>${ar(6,i=>`<path d="M${i*160+26} 360V150q0-54 54-54t54 54V360Z" fill="#fff8dc"/><path d="M${i*160+80} 96V360M${i*160+26} 230h108" stroke="#d89a2c" stroke-width="5"/>`)}${[230,660].map(x=>`<path d="M${x} 0V60" stroke="#8a5a10" stroke-width="5"/><path d="M${x-80} 72Q${x} 130 ${x+80} 72" fill="none" stroke="#8a5a10" stroke-width="7"/>${ar(7,i=>`<path d="M${x-78+i*26} ${66+Math.sin(i/6*3.14)*24}v-24" stroke="#fff" stroke-width="7"/><circle cx="${x-78+i*26}" cy="${36+Math.sin(i/6*3.14)*24}" r="8" fill="#ff8a2c"/>`)}`).join('')}<path d="M0 356H900V460H0Z" fill="#a8641c"/>${ar(5,i=>{const x=110+i*170,c=['#8a1230','#1f3f7a','#2c5a3a','#6a2a6a','#b5471c'][i];return `<path d="M${x-52} 428Q${x-40} 330 ${x} 316Q${x+26} 330 ${x+40} 428Z" fill="${c}"/><circle cx="${x}" cy="296" r="15" fill="#3a1c0a"/><path d="M${x+30} 428V346q0-26 22-28 24 2 24 28V428h-16V372h-12V428Z" fill="#1a1420"/><circle cx="${x+53}" cy="298" r="14" fill="#2a1408"/><path d="M${x+4} 332L${x+44} 344" stroke="#f3d2b0" stroke-width="8" stroke-linecap="round"/>`})}`],
+chambre:['#1b1a22','#f0e8da','#f0b95a',()=>`<defs><radialGradient id="r" cx=".3" cy=".62" r=".62"><stop stop-color="#f0b95a" stop-opacity=".95"/><stop offset=".45" stop-color="#8a5526" stop-opacity=".55"/><stop offset="1" stop-color="#16151d" stop-opacity="0"/></radialGradient></defs><rect width="900" height="460" fill="#16151d"/><rect width="900" height="460" fill="url(#r)"/><path d="M640 60H800V250H640Z" fill="#2c3a5e"/><path d="M720 60V250M640 150H800" stroke="#100f16" stroke-width="9"/><circle cx="764" cy="104" r="16" fill="#dfe6f5"/><path d="M0 396H900V460H0Z" fill="#0e0d13"/>${ar(13,i=>`<path d="M${40+al()*820} ${410+al()*34}l26-6 8 12-27 6Z" fill="#e9dfc8" opacity="${.35+al()*.5}"/>`)}${piano(520,330,1,'#2a1a14','#8a5a34')}<path d="M300 268Q250 120 400 128Q470 136 470 268L440 262Q430 170 380 168Q326 172 334 264Z" fill="#b8863c"/><path d="M314 262Q280 148 396 148" fill="none" stroke="#f0cf8a" stroke-width="4"/><path d="M286 282v-34h10v34Z" fill="#fff6dc"/><path d="M291 248q-10-14 0-28 10 14 0 28Z" fill="#ffe08a"/>${homme(226,330,1.02,'#0b0a0f')}`]};
+const EAR=[[0,'Il entend parfaitement.'],[.12,'Premiers sifflements, vers 1798 : il n’en parle à personne.'],[.24,'Il perd les aigus. Il l’avoue à deux amis, en secret.'],[.5,'Il entend de plus en plus mal. Vers 1812, il faut lui crier à l’oreille.'],[.8,'On lui écrit dans des carnets. Il répond à voix haute.'],[.94,'Presque plus rien : quelques sons à l’oreille gauche, selon ses carnets.']];
+const D='Récit douteux';
+const O=[
+{id:'dressler',y:'1782, à Bonn',a:11,s:'bonn',e:0,t:'Variations Dressler',o:'WoO 63',l:'Sa toute première œuvre imprimée. Il a 11 ans.',p:[[2631464202,'Écouter','6 min']],
+ v:['Son père, chanteur à la cour, boit et le fait travailler durement. Il veut en faire un nouveau Mozart, et l’a déjà présenté en public un an plus jeune que son âge.','Sa chance s’appelle Neefe, l’organiste de la cour. Il lui enseigne le métier, fait publier ce morceau et écrit dans une revue qu’il deviendra sûrement « un second Mozart ».'],
+ w:['Bonn est une petite capitale, celle du prince-archevêque de Cologne. Un musicien y est un domestique en livrée.','À Vienne, Mozart vient de triompher avec L’Enlèvement au sérail. En Amérique, la guerre d’indépendance se termine.'],
+ m:['Une marche presque funèbre en ut mineur, la tonalité qu’il gardera toute sa vie pour ses colères. La dernière variation bascule d’un coup en majeur et file à toute vitesse.','Retiens cet air : sa dernière sonate, quarante ans plus tard, est dans la même tonalité.']},
+{id:'kurfurst',y:'1783, à Bonn',a:12,s:'bonn',e:0,t:'Sonate « au prince » n° 2',o:'WoO 47, en fa mineur',l:'Un enfant de 12 ans écrit déjà du théâtre.',p:[[2631344222,'1. Allegro','4 min'],[2631344232,'2. Andante','4 min'],[2631344242,'3. Presto','3 min']],
+ v:['Il remplace déjà Neefe à l’orgue, sans être payé. L’année suivante, la cour lui donne enfin un petit salaire, qui aide à faire vivre la famille.','Il dédie trois sonates à son patron, le prince-électeur Maximilian Friedrich. C’est à la fois un hommage et une demande d’emploi.'],
+ w:['Le traité de Paris reconnaît les États-Unis. La même année, à Paris, deux hommes s’envolent pour la première fois, dans un ballon des Montgolfier.'],
+ m:['Écoute l’introduction lente et sombre : elle revient au milieu du morceau rapide, comme un souvenir qui coupe la parole. Il refera exactement ce coup seize ans plus tard, dans la Pathétique.']},
+{id:'op129',y:'Vers 1795, à Vienne',a:24,s:'theatre',e:0,t:'La Colère pour un sou perdu',o:'Rondo a capriccio, op. 129',l:'Un fou rire au piano, jamais terminé.',p:[[2631464322,'Écouter','6 min']],
+ v:['Il vit à Vienne depuis fin 1792. Il a étudié avec Haydn, et les aristocrates s’arrachent ce pianiste provincial mal coiffé qui improvise mieux que tout le monde. En mars 1795, premier grand concert public.','Il laisse ce rondo inachevé dans ses papiers. Il sera complété et publié en 1828, après sa mort, sans dire qu’il manquait des morceaux.'],
+ w:['La Révolution a changé l’Europe. Les Français ont pris Bonn en octobre 1794 : la cour où il a grandi n’existe plus, il ne peut plus rentrer.'],
+ m:['Une petite rengaine à la hongroise qui tourne, trébuche, s’énerve et repart. Le titre n’est pas de lui : quelqu’un d’autre l’a écrit sur le manuscrit.','Schumann y entendait la colère la plus aimable et la plus inoffensive qui soit.']},
+{id:'promethee',y:'1801, à Vienne',a:30,s:'theatre',e:2,t:'Les Créatures de Prométhée',o:'Ballet, op. 43, version pour piano',l:'Le héros qui vole le feu pour les humains. Il s’y reconnaît.',p:[[117039732,'Ouverture','4 min'],[117039734,'La tempête','2 min'],[117039744,'N° 5','7 min'],[117039766,'Finale','6 min']],
+ v:['C’est sa première grande commande pour la scène. Le ballet de Salvatore Viganò est créé le 28 mars 1801 et joué 28 fois : un vrai succès.','Au même moment, il cache un drame. Cet été-là, il écrit à son ami Wegeler que ses oreilles bourdonnent jour et nuit. Il évite les gens, car il ne peut pas leur dire : je suis sourd.'],
+ w:['L’Autriche vient de perdre la guerre contre Bonaparte et signe la paix de Lunéville en février. Pour beaucoup d’Européens, Bonaparte ressemble alors lui-même à un Prométhée.'],
+ m:['Guette surtout le finale. Cette petite danse toute simple va l’obséder : il en fera des variations, puis le dernier mouvement de sa symphonie « Héroïque ».']},
+{id:'op35',y:'1802, près de Vienne',a:31,s:'heil',e:2,t:'Variations Eroica',o:'op. 35',l:'L’année où il pense mourir, il invente un nouveau style.',p:[[2631464192,'Écouter','22 min']],
+ v:['Son médecin l’envoie se reposer à Heiligenstadt, un village de vignes. Un berger joue de la flûte au loin : on l’entend, lui non.','Le 6 octobre, il écrit à ses frères une lettre qu’il n’enverra jamais, le Testament de Heiligenstadt. Il y avoue son désespoir, et dit que seul son art l’a retenu.'],
+ w:['Courte pause dans les guerres : la paix d’Amiens est signée en mars. En août, Bonaparte devient consul à vie.'],
+ m:['Il commence par le squelette : juste la ligne de basse, toute nue, presque comique. La mélodie de Prométhée n’arrive qu’ensuite.','Suit une cascade de variations, puis une fugue. Compare-la avec celle de la « Hammerklavier », seize ans plus tard.']},
+{id:'andante',y:'1803-1804, à Vienne',a:33,s:'soir',e:2,t:'Andante favori',o:'WoO 57',l:'Une déclaration d’amour, retirée d’une sonate.',p:[[2631464352,'Écouter','9 min']],
+ v:['Il aime Joséphine Brunsvik, son ancienne élève, veuve depuis peu avec de jeunes enfants. Ce morceau est pour elle.','Sa famille s’y oppose : une comtesse n’épouse pas un roturier. Leur histoire s’éteindra quelques années plus tard.'],
+ w:['En 1804, Napoléon se proclame empereur. Beethoven, qui voulait lui dédier sa nouvelle symphonie, raye son nom avec rage : elle deviendra l’« Héroïque ».'],
+ m:['C’était le mouvement lent de la sonate Waldstein. Un ami a trouvé l’ensemble trop long ; vexé d’abord, il lui a donné raison et l’a publié à part.','On le lui redemandait si souvent dans les salons qu’il l’a appelé « favori ».']},
+{id:'op54',y:'1804, à Vienne',a:33,s:'soir',e:2,t:'Sonate n° 22',o:'op. 54',l:'L’étrange petite sœur, coincée entre deux géantes.',p:[[2631343882,'1. Menuet','5 min'],[2631343892,'2. Allegretto','5 min']],
+ v:['Il travaille comme un possédé : symphonie « Héroïque », début de l’opéra Fidelio, premières esquisses de la Cinquième. Cette sonate naît entre la Waldstein et l’Appassionata, qui lui font de l’ombre.'],
+ w:['Napoléon est sacré à Notre-Dame le 2 décembre. Moins d’un an plus tard, ses soldats seront à Vienne, et la salle de Fidelio à moitié pleine d’officiers français.'],
+ m:['Un menuet poli se fait bousculer par des octaves furieuses, puis les deux finissent par s’apprivoiser. Le pianiste András Schiff y voit la Belle et la Bête.','Le second mouvement ne s’arrête jamais : un mouvement perpétuel.']},
+{id:'op77',y:'Octobre 1809, Vienne occupée',a:38,s:'canon',e:3,t:'Fantaisie',o:'op. 77',l:'Ce qui ressemble le plus à Beethoven en train d’improviser.',p:[[2631464362,'Écouter','10 min']],
+ v:['En mai, les canons français bombardent Vienne. Il se réfugie dans la cave de son frère ; on raconte qu’il se couvrait la tête de coussins pour protéger le peu d’ouïe qui lui restait.','Trois nobles viennent de lui promettre une rente à vie pour qu’il reste à Vienne. Mais la guerre fait fondre la monnaie, et l’archiduc Rodolphe, son élève, a fui.'],
+ w:['Napoléon occupe la ville jusqu’à l’automne. Haydn meurt le 31 mai, pendant l’occupation. La paix est signée en octobre, le mois où cette fantaisie est achevée.'],
+ m:['Une gamme dégringole, s’arrête, recommence ailleurs, change d’avis. Son élève Czerny disait que c’était un portrait fidèle de sa façon d’improviser.','Elle commence en sol mineur et n’y revient jamais. Elle finit très loin, en si majeur, apaisée.']},
+{id:'op89',y:'Décembre 1814, à Vienne',a:44,s:'bal',e:3,t:'Polonaise',o:'op. 89',l:'Le sommet de sa gloire, et son dernier bal.',p:[[2631464372,'Écouter','5 min']],
+ v:['Il n’a jamais été aussi célèbre : Fidelio triomphe enfin, et il dirige devant des rois. Un ami médecin lui souffle d’écrire une polonaise pour l’impératrice de Russie. Il improvise plusieurs thèmes, l’ami choisit.','Il la lui offre et reçoit 50 ducats. Cette même année, trop sourd, il cesse peu à peu de jouer en public.'],
+ w:['Napoléon est vaincu et exilé à l’île d’Elbe. Le congrès de Vienne redessine l’Europe le jour, et danse la nuit. La polonaise est la danse à la mode.'],
+ m:['Une pièce brillante et mondaine, rare chez lui. Chopin n’a que 4 ans : ses grandes polonaises viendront bien plus tard.']},
+{id:'op106',y:'1817-1818, à Vienne',a:47,s:'chambre',e:4,t:'Sonate « Hammerklavier »',o:'n° 29, op. 106',l:'Après des années presque vides, il revient avec un monstre.',p:[[2631344032,'1. Allegro','11 min'],[2631344042,'2. Scherzo','2 min'],[2631344052,'3. Adagio','16 min'],[2631344062,'4. Fugue','12 min']],
+ v:['Son frère est mort en 1815. Depuis, il se bat au tribunal contre sa belle-sœur pour la garde de son neveu Karl. Il compose peu, il est malade, il s’isole.','En 1818, les carnets de conversation commencent : on lui écrit, il répond. Le fabricant Broadwood lui envoie de Londres un piano plus puissant, qui arrive alors que la sonate est en cours.'],
+ w:['Depuis le congrès, Metternich surveille l’Autriche : police secrète, censure, espions dans les cafés. Beethoven râle à voix haute, on le laisse dire.'],
+ m:['L’Adagio, seize minutes, est une des musiques les plus seules qui existent. Puis la fugue arrive, presque violente. Il ne l’entend que dans sa tête.','Elle semblait injouable. C’est Liszt qui l’a imposée en public, à Paris, en 1836.']},
+{id:'op109',y:'1820, à Vienne',a:49,s:'chambre',e:4,t:'Sonate n° 30',o:'op. 109',l:'Après le monstre, la tendresse.',p:[[2631344112,'1. Vivace','3 min'],[2631344122,'2. Prestissimo','2 min'],[2631344132,'3. Variations','11 min']],
+ v:['Il gagne enfin la garde de Karl, après des années de procès qui ont abîmé tout le monde.','Il est plongé dans une messe immense, la Missa solemnis, et s’interrompt pour écrire trois sonates commandées par l’éditeur Schlesinger. Celle-ci est dédiée à Maximiliane Brentano, la fille d’amis très proches.'],
+ w:['Des révolutions éclatent en Espagne et à Naples. Les rois du congrès de Vienne s’inquiètent et serrent la vis.'],
+ m:['Le dernier mouvement est un chant très simple, suivi de six variations. La dernière se met à vibrer de partout, puis le chant revient, nu, comme au début. Tout a changé, rien n’a changé.']},
+{id:'op119',y:'Fin 1820, à Vienne',a:50,s:'chambre',e:4,t:'Cinq bagatelles',o:'op. 119, n° 7 à 11',l:'Des miettes de génie. L’une dure 12 secondes.',p:[[2631463972,'N° 7','53 s'],[2631463982,'N° 8','1 min'],[2631463992,'N° 9','37 s'],[2631464002,'N° 10','12 s'],[2631464012,'N° 11','1 min']],
+ v:['Un ami musicien, Starke, lui demande de petites pièces pour sa méthode de piano. Il les écrit pour des élèves, sans baisser le niveau.','Plus tard, il propose ses bagatelles à un éditeur de Leipzig, qui les refuse.'],
+ w:['Cette année-là, sur l’île grecque de Milo, un paysan déterre une statue sans bras : la Vénus.'],
+ m:['Des idées jetées comme des notes dans un carnet. Le n° 7 commence par un trille et finit dans une vibration qui s’emballe. Le n° 10 est déjà fini quand on commence à l’écouter.']},
+{id:'op110',y:'Décembre 1821, à Vienne',a:51,s:'chambre',e:4,t:'Sonate n° 31',o:'op. 110',l:'Quelqu’un s’effondre, puis réapprend à respirer.',p:[[2631344142,'1. Moderato','6 min'],[2631344152,'2. Scherzo','2 min'],[2631344162,'3. Plainte et fugue','10 min']],
+ v:['Il a été malade presque toute l’année : des rhumatismes, puis une jaunisse en été, sans doute un premier signe de la maladie du foie qui le tuera.','Il date le manuscrit du 25 décembre 1821. C’est la seule des trois dernières sonates imprimée sans dédicace.'],
+ w:['Napoléon est mort à Sainte-Hélène le 5 mai. Les Grecs se soulèvent contre l’Empire ottoman, et toute l’Europe romantique se passionne pour eux.'],
+ m:['Dans le troisième mouvement, il écrit « chant de plainte » sur la partition. Une fugue tente de se relever, la plainte revient, épuisée, hachée.','Puis un accord se répète, de plus en plus fort, et la fugue repart à l’envers. Il note : « en reprenant vie ».']},
+{id:'op111',y:'Janvier 1822, à Vienne',a:51,s:'chambre',e:4,t:'Sonate n° 32',o:'op. 111',l:'Sa dernière sonate. Quarante ans après l’enfant de Bonn.',p:[[2631344172,'1. Allegro','8 min'],[2631344182,'2. Arietta','15 min']],
+ v:['Il a 51 ans, vit en désordre et change sans cesse d’appartement. Il a encore la Neuvième et les derniers quatuors à écrire, mais il fait ici ses adieux à la sonate.','Pourquoi seulement deux mouvements ? Il aurait répondu qu’il n’avait pas eu le temps. <em class="doute">'+D+'</em>'],
+ w:['Vienne est folle de Rossini et de ses opéras légers. La musique de Beethoven passe pour géniale, mais bizarre et dépassée.'],
+ m:['Le premier mouvement rage en ut mineur, comme les variations Dressler. Réécoute-les juste avant.','L’Arietta, elle, est un air minuscule qu’il fait varier. Vers le milieu, ça se met à balancer comme du jazz, un siècle trop tôt. À la fin, il ne reste que des trilles très aigus : les notes qu’il a perdues en premier.']},
+{id:'op120',y:'1819-1823, à Vienne',a:52,s:'chambre',e:5,t:'Variations Diabelli',o:'op. 120',l:'On lui demande une variation. Il en rend 33.',p:[[2631464792,'La valse','56 s'],[2631464992,'Var. 20','2 min'],[2631465012,'Var. 22','39 s'],[2631465102,'Var. 31','4 min'],[2631465112,'Var. 32','3 min'],[2631465122,'Var. 33','4 min']],
+ v:['L’éditeur Diabelli envoie une petite valse à une cinquantaine de compositeurs : une variation chacun. Beethoven en écrit 23 d’un coup en 1819, s’arrête pour la messe et les sonates, et finit au printemps 1823.','Il aurait d’abord traité la valse de « rapiéçage de cordonnier ». <em class="doute">'+D+'</em>'],
+ w:['Le recueil devait aider les veuves et les orphelins des guerres napoléoniennes. Parmi les autres invités : Schubert, et un enfant de 11 ans, Franz Liszt.'],
+ m:['Pas besoin de tout écouter d’un trait. La valse d’abord, volontairement banale. La 20 : presque immobile. La 22 : une blague sur le Don Giovanni de Mozart. La 31 : un grand lamento.','La fin surprend : après une fugue énorme, un menuet délicat, sur la pointe des pieds.']},
+{id:'op126',y:'1824, à Vienne',a:53,s:'chambre',e:5,t:'Six bagatelles',o:'op. 126',l:'Son adieu au piano.',p:[[2631464072,'N° 1','2 min'],[2631464082,'N° 2','3 min'],[2631464092,'N° 3','2 min'],[2631464102,'N° 4','4 min'],[2631464112,'N° 5','2 min'],[2631464122,'N° 6','3 min']],
+ v:['Le 7 mai 1824, la Neuvième est créée. Il est sur scène, dos au public. On raconte qu’une chanteuse a dû le retourner pour qu’il voie les applaudissements.','Il dédie ces pièces à son frère Johann et écrit à l’éditeur que ce sont sans doute les meilleures du genre qu’il ait faites. Ensuite, il ne compose presque plus que des quatuors. Il meurt le 26 mars 1827.'],
+ w:['Lord Byron meurt en avril en Grèce, où il était venu se battre pour l’indépendance. L’Europe est romantique, et Beethoven en est devenu le modèle.'],
+ m:['Il a noté « cycle » dans la marge : écoute les six à la suite. La dernière éclate comme une porte qui claque, devient un chant très doux, puis claque à nouveau. C’est fini.']}];
+// Clavier : 52 touches blanches, les aiguës s'éteignent avec sa surdité
+$('#keys').innerHTML=ar(innerWidth<700?28:52,i=>`<i class="${[0,1,3,4,5].includes(i%7)?'n':''}"></i>`);
+let k=0;
+function show(n,foc){
+  k=n;const w=O[n],[bg,ink,hot,dr]=SC[w.s];g=11;
+  const st=document.documentElement.style;st.setProperty('--bg',bg);st.setProperty('--ink',ink);st.setProperty('--hot',hot);
+  $('#pic').innerHTML=`<svg viewBox="0 0 900 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${dr()}</svg><h1>Beethoven,<br>pièce par pièce</h1><div class="age">${w.a}<small>ans</small></div>`;
+  const ks=[...$('#keys').children],[p,tx]=EAR[w.e];ks.forEach((e,i)=>e.classList.toggle('off',i>=ks.length*(1-p)));$('#ear').textContent=tx;
+  $('#yr').textContent=w.y;$('#ti').textContent=w.t;$('#lead').textContent=w.l+' ('+w.o+')';
+  $('#play').innerHTML=w.p.map(([i,t,m])=>`<li><a href="https://www.deezer.com/track/${i}" target="_blank" rel="noopener">${t} <small>${m}</small></a></li>`).join('');
+  const b=(t,l,c)=>`<section class="${c||''}"><h3>${t}</h3>${l.map(x=>`<p>${x.replace(/ ([?!:;»])/g,'\u00a0$1').replace(/« /g,'«\u00a0')}</p>`).join('')}</section>`;
+  $('#cols').innerHTML=b('Sa vie',w.v)+b('Le monde autour',w.w)+b('À guetter en écoutant',w.m,'mus');
+  $('#prev').disabled=!n;$('#next').disabled=n===O.length-1;$('#all').textContent=`${n+1} sur ${O.length} · Tout voir`;
+  try{localStorage.setItem('beeth',w.id)}catch{}
+  if(foc){scrollTo(0,0);$('#ti').focus({preventScroll:true})}
+}
+const go=n=>{if(O[n])location.hash=O[n].id};
+const route=f=>{let id=location.hash.slice(1);if(!id)try{id=localStorage.getItem('beeth')||''}catch{}const n=O.findIndex(o=>o.id===id);show(n<0?0:n,f)};
+$('#prev').onclick=()=>go(k-1);$('#next').onclick=()=>go(k+1);
+$('#all').onclick=()=>{$('#ol').innerHTML=O.map((o,i)=>`<li style="--c:${o.s==='chambre'?'#f0b95a':o.s==='heil'?'#7fd0c4':o.s==='soir'?'#a9b6ff':o.s==='theatre'?'#ff8f93':SC[o.s][0]}"><button type="button" data-i="${i}"${i===k?' aria-current="true"':''}><b>${o.a}</b><span>${o.t}<small>${o.y}</small></span></button></li>`).join('');$('#dlg').showModal();$('[aria-current]').scrollIntoView({block:'center'})};
+$('#dlg').onclick=e=>{const b=e.target.closest('[data-i]');if(b){$('#dlg').close();go(+b.dataset.i)}else if(e.target===$('#dlg'))$('#dlg').close()};
+addEventListener('hashchange',()=>route(true));
+addEventListener('keydown',e=>{if($('#dlg').open)return;if(e.key==='ArrowRight')go(k+1);if(e.key==='ArrowLeft')go(k-1)});
+route(false);
+}
+</script>
+<script>{let p=null;const b=document.getElementById("inst");addEventListener("beforeinstallprompt",e=>{e.preventDefault();p=e;b.hidden=false});b.onclick=()=>{p?.prompt();p=null;b.hidden=true};if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}</script>
+</body>
+</html>

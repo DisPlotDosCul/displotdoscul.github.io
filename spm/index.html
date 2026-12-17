@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carnet SPM</title>
+<meta name="description" content="Suivre chaque jour les symptômes prémenstruels, avec une synthèse à montrer à sa gynécologue.">
+<meta name="theme-color" content="#5B3FA3"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-title" content="Carnet SPM">
+<script src="../commun/pont.js?v=1" data-app="spm"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout : colonne unique mobile (max 760px), en-tête collant avec onglets ; vue gynéco = synthèse puis frise heatmap défilante */
+:root{
+  --bg:#F5F4F8; --surface:#FFFFFF; --ink:#1D1A2E; --muted:#6B6780; --line:#E3E0EC;
+  --accent:#5B3FA3; --accent-ink:#FFFFFF; --accent-soft:#ECE7F8;
+  --period:#B4234A; --period-soft:#F9E5EB;
+  --ok:#2F7A55; --ok-soft:#E3F2EA; --warn:#9A4E00; --warn-soft:#FBEBD8;
+  --s0:#F5F4F8; --s1:#E9E6F2; --s2:#D3CBEB; --s3:#B0A0DC; --s4:#8669C6; --s5:#5C3CA4; --s6:#33196B;
+  --s1-ink:#3B3555; --s2-ink:#2A2346; --s3-ink:#1F1840; --s4-ink:#FFFFFF; --s5-ink:#FFFFFF; --s6-ink:#FFFFFF;
+  --f-display:'Gloock', 'Iowan Old Style', Georgia, serif;
+  --f-body:'Figtree', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --r:12px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#12111D; --surface:#1B1A2A; --ink:#ECEAF6; --muted:#A29EBA; --line:#2E2B45;
+  --accent:#A992F2; --accent-ink:#17122B; --accent-soft:#2A2448;
+  --period:#E8627F; --period-soft:#3B1C28;
+  --ok:#6CC79A; --ok-soft:#173327; --warn:#F0A65A; --warn-soft:#3A2814;
+  --s0:#12111D; --s1:#262338; --s2:#3A3262; --s3:#5A4994; --s4:#7F66C6; --s5:#A68DEB; --s6:#D8CAFF;
+  --s1-ink:#C9C4E0; --s2-ink:#E4DFFA; --s3-ink:#FFFFFF; --s4-ink:#FFFFFF; --s5-ink:#17122B; --s6-ink:#17122B;
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#12111D; --surface:#1B1A2A; --ink:#ECEAF6; --muted:#A29EBA; --line:#2E2B45;
+  --accent:#A992F2; --accent-ink:#17122B; --accent-soft:#2A2448;
+  --period:#E8627F; --period-soft:#3B1C28;
+  --ok:#6CC79A; --ok-soft:#173327; --warn:#F0A65A; --warn-soft:#3A2814;
+  --s0:#12111D; --s1:#262338; --s2:#3A3262; --s3:#5A4994; --s4:#7F66C6; --s5:#A68DEB; --s6:#D8CAFF;
+  --s1-ink:#C9C4E0; --s2-ink:#E4DFFA; --s3-ink:#FFFFFF; --s4-ink:#FFFFFF; --s5-ink:#17122B; --s6-ink:#17122B;
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--f-body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.brand{font-family:var(--f-display);font-size:22px;letter-spacing:.01em;white-space:nowrap}
+.brand em{font-style:normal;color:var(--period)}
+.tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.tab{border:0;background:transparent;padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+
+main{padding-block:14px 60px}
+.view{display:flex;flex-direction:column;gap:14px}
+
+/* Day navigation */
+.daynav{display:flex;align-items:center;gap:8px}
+.daynav .arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:18px;display:grid;place-items:center;flex:none}
+.daynav .arrow:disabled{opacity:.35;cursor:default}
+.dayinfo{flex:1;min-width:0;text-align:center}
+.dayinfo .d{font-family:var(--f-display);font-size:24px;line-height:1.15;text-wrap:balance}
+.dayinfo .meta{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.chip.period{background:var(--period-soft);color:var(--period)}
+.chip.link{border:0;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+
+/* Strip */
+.strip{overflow-x:auto;scrollbar-width:none;margin-inline:-4px}
+.strip::-webkit-scrollbar{display:none}
+.strip-in{display:flex;gap:4px;padding:2px 4px 4px;width:max-content}
+.sd{width:30px;flex:none;border:0;background:transparent;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+.sd .w{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.sd .c{width:28px;height:28px;border-radius:7px;background:var(--s0);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--muted)}
+.sd .p{width:6px;height:6px;border-radius:50%;background:transparent}
+.sd .p.on{background:var(--period)}
+.sd[aria-current="true"] .c{box-shadow:0 0 0 2px var(--ink)}
+.sd .c.has{box-shadow:none}
+
+/* Cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card h2{margin:0 0 10px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h2 .count{letter-spacing:0;text-transform:none;font-weight:600;font-variant-numeric:tabular-nums}
+
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.flow button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 2px 7px;font-size:12.5px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.flow .drops{display:flex;gap:2px;height:10px;align-items:center}
+.flow .drops i{width:6px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--period)}
+.flow button[aria-pressed="true"]{background:var(--period-soft);border-color:var(--period);color:var(--period)}
+.flow button[data-f="0"] .drops i{background:var(--line)}
+
+.item{display:flex;flex-direction:column;gap:7px;padding-block:11px;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0;padding-top:2px}
+.item .lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.item .lab span:first-child{min-width:0}
+.item .val{font-size:12.5px;font-weight:700;white-space:nowrap;color:var(--muted)}
+.item .val.set{color:var(--accent)}
+.seg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.seg button{height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-variant-numeric:tabular-nums;color:var(--muted);transition:background .12s, transform .08s}
+.seg button:active{transform:scale(.96)}
+.seg button[aria-pressed="true"]{border-color:transparent}
+.seg button.v1[aria-pressed="true"]{background:var(--s1);color:var(--s1-ink)}
+.seg button.v2[aria-pressed="true"]{background:var(--s2);color:var(--s2-ink)}
+.seg button.v3[aria-pressed="true"]{background:var(--s3);color:var(--s3-ink)}
+.seg button.v4[aria-pressed="true"]{background:var(--s4);color:var(--s4-ink)}
+.seg button.v5[aria-pressed="true"]{background:var(--s5);color:var(--s5-ink)}
+.seg button.v6[aria-pressed="true"]{background:var(--s6);color:var(--s6-ink)}
+
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;font-weight:600;font-size:14px}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--period)}
+.btn:disabled{opacity:.45;cursor:default}
+textarea{width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px;line-height:1.4}
+input[type=date],input[type=text]{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px;min-width:0;width:100%}
+.status{font-size:12.5px;color:var(--muted);text-align:center}
+.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px}
+
+/* Doctor view */
+.doc-head{display:flex;flex-direction:column;gap:4px}
+.doc-head h1{font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.1;margin:0;text-wrap:balance}
+.doc-head p{margin:0;color:var(--muted);font-size:14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+.banner{background:var(--warn-soft);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px;min-width:0}
+.kpi .n{font-family:var(--f-display);font-size:28px;line-height:1;font-variant-numeric:tabular-nums}
+.kpi .t{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.3}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;margin-top:6px}
+.pill.hi{background:var(--period-soft);color:var(--period)}
+.pill.lo{background:var(--ok-soft);color:var(--ok)}
+.pill.na{background:var(--accent-soft);color:var(--muted)}
+.fig{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.fig svg{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12px;color:var(--muted);align-items:center}
+.legend .sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-3px;margin-right:4px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+tr.flag td:first-child{font-weight:700}
+.bar{display:inline-block;height:8px;border-radius:4px;background:var(--period);vertical-align:middle;margin-left:6px}
+.notes-list{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.notes-list div{display:grid;grid-template-columns:96px 1fr;gap:10px}
+.notes-list b{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted)}
+.method{font-size:12.5px;color:var(--muted);line-height:1.5;max-width:65ch}
+.method p{margin:0 0 6px}
+@media (max-width:460px){
+  .brand{font-size:19px}
+  .tab{padding:7px 11px;font-size:13px}
+  .kpi .n{font-size:23px}
+  .notes-list div{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Séquence : toujours nocturne, la lumière vient des jours */
+@media (max-width:560px){header.top .wrap{flex-direction:column;align-items:stretch;gap:8px}.brand{display:none}.tabs .tab{flex:1;padding:9px 6px;white-space:nowrap}}
+.sq{position:relative;border-radius:18px;overflow:hidden;background:#0B0920;color:#F1EDFF;display:flex;flex-direction:column}
+.sq canvas{display:block;width:100%;height:min(58vh,560px);min-height:340px;touch-action:none;cursor:grab}
+.sq-top{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.sq-top>*{pointer-events:auto}
+.sq-seg{display:flex;background:#1D1840;border-radius:999px;padding:3px}
+.sq-seg button,.sq-b{border:0;border-radius:999px;min-height:40px;padding:0 14px;background:transparent;font-weight:600;font-size:14px;color:#C9C0F2}
+.sq-seg [aria-pressed=true]{background:#F1EDFF;color:#0B0920}.sq-b{background:#1D1840}
+.sq :focus-visible{outline-color:#FFD36E}
+.sq-low{padding:4px 16px 16px}
+.sq-day{min-height:104px}.sq-day b{font-family:var(--f-display);font-weight:400;font-size:22px;display:block}
+.sq-day span{display:block;color:#C9C0F2}.sq-day button{border:0;background:none;padding:8px 0;color:#FFD36E;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.sq input[type=range]{width:100%;height:44px;margin:0;accent-color:#FFD36E}
+.sq-key{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:13px;color:#C9C0F2}.sq-key i{width:14px;height:14px;border-radius:3px;display:inline-block}.sq-key .g{margin-right:10px}
+body{margin:0}[hidden]{display:none!important}
+</style></head><body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Carnet <em>SPM</em></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-saisie" aria-selected="true" data-tab="saisie">Ma journée</button>
+      <button class="tab" role="tab" id="tab-gyneco" aria-selected="false" data-tab="gyneco">Pour la gynéco</button>
+      <button class="tab" role="tab" id="tab-sequence" aria-selected="false" data-tab="sequence">Séquence</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-saisie">
+    <div class="daynav">
+      <button class="arrow" id="prev" aria-label="Jour précédent">‹</button>
+      <div class="dayinfo"><div class="d" id="dayLabel"></div><div class="meta" id="dayMeta"></div></div>
+      <button class="arrow" id="next" aria-label="Jour suivant">›</button>
+    </div>
+    <div class="strip" id="strip"><div class="strip-in" id="stripIn"></div></div>
+
+    <div class="card">
+      <h2>Règles</h2>
+      <div class="flow" id="flow"></div>
+    </div>
+    <div id="groups"></div>
+
+    <div class="card">
+      <h2>Notes du jour</h2>
+      <textarea id="note" placeholder="Événement, dispute, médicament pris, mauvaise nuit, sport…"></textarea>
+    </div>
+
+    <div class="row" id="dayActions">
+      <button class="btn" id="fillRest">Mettre « 1 » à tout ce qui reste</button>
+      <button class="btn ghost danger" id="clearDay">Effacer la journée</button>
+    </div>
+    <div class="confirm" id="clearConfirm" hidden>
+      <span>Effacer toutes les notes de ce jour ?</span>
+      <button class="btn danger" id="clearYes">Effacer</button>
+      <button class="btn ghost" id="clearNo">Annuler</button>
+    </div>
+    <div class="status" id="status">Enregistrement automatique</div>
+    <div class="row" style="justify-content:center"><button class="btn ghost" id="data"></button><a class="btn ghost" id="site" href="https://displotdoscul.github.io/spm/" target="_blank" rel="noopener" hidden>Ouvrir le site</a></div>
+  </section>
+
+  <section class="view" id="v-gyneco" hidden>
+    <div class="doc-head">
+      <h1>Relevé quotidien des symptômes prémenstruels</h1>
+      <p id="docSub"></p>
+    </div>
+    <div class="card">
+      <div class="fields">
+        <label>Patiente<input type="text" id="fName"></label>
+        <label>Traitement en cours<input type="text" id="fTreat" placeholder="facultatif"></label>
+        <label>Du<input type="date" id="fFrom"></label>
+        <label>Au<input type="date" id="fTo"></label>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="expPdf">Exporter en PDF</button>
+        <button class="btn" id="expCsv">Exporter le tableau (CSV)</button>
+      </div>
+      <div class="status" id="expStatus" style="text-align:left;margin-top:8px" hidden></div>
+    </div>
+    <div class="banner" id="demoBanner" hidden>Aperçu avec des données d'exemple. Ton relevé remplace l'exemple dès 10 jours renseignés.</div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card">
+      <h2>Frise jour par jour</h2>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="fig" id="fig"></div>
+
+    <div class="card">
+      <h2>Symptômes : J6–J10 du cycle vs 5 jours avant les règles</h2>
+      <div class="tbl" id="itemTable"></div>
+    </div>
+    <div class="card">
+      <h2>Cycles</h2>
+      <div class="tbl" id="cycleTable"></div>
+    </div>
+    <div class="card" id="notesCard">
+      <h2>Notes</h2>
+      <div class="notes-list" id="notesList"></div>
+    </div>
+    <div class="method" id="method"></div>
+  </section>
+
+  <section class="view" id="v-sequence" hidden>
+    <div class="sq">
+      <canvas id="sqC" role="img" aria-label="Hélice de tes jours"></canvas>
+      <div class="sq-top"><div class="sq-seg" role="group" aria-label="Vue"><button data-q="helice" aria-pressed="true">Hélice</button><button data-q="cycles" aria-pressed="false">Cycles alignés</button></div><button id="sqSpin" class="sq-b">Arrêter</button></div>
+      <div class="sq-low">
+        <div class="sq-day" id="sqDay" aria-live="polite"></div>
+        <input type="range" id="sqR" min="0" max="1" step="1" aria-label="Jour">
+        <div class="sq-key" id="sqKey"></div>
+      </div>
+    </div>
+    <p class="method" id="sqNote"></p>
+  </section>
+</main>
+
+<script>
+(function(){
+/* ---------- Référentiel DRSP (Daily Record of Severity of Problems, Endicott 2006) ---------- */
+const GROUPS=['Humeur','Anxiété, irritabilité','Énergie, concentration','Appétit, sommeil','Symptômes physiques','Retentissement'];
+const ITEMS=[
+ {id:'i1',g:0,s:'Humeur dépressive',l:'Déprimée, triste, « au fond du trou » ou sans valeur'},
+ {id:'i2',g:0,s:'Désespoir',l:'Sentiment de désespoir'},
+ {id:'i3',g:0,s:'Culpabilité',l:'Sentiment de culpabilité, de nullité'},
+ {id:'i5',g:0,s:"Sautes d'humeur",l:"Sautes d'humeur (tristesse soudaine, envie de pleurer)"},
+ {id:'i6',g:0,s:'Sensible au rejet',l:'Hypersensible au rejet, facilement blessée'},
+ {id:'i4',g:1,s:'Anxiété, tension',l:'Anxieuse, tendue, « sur les nerfs »'},
+ {id:'i7',g:1,s:'Colère, irritabilité',l:'En colère, irritable'},
+ {id:'i8',g:1,s:'Conflits',l:'Conflits ou problèmes avec les autres'},
+ {id:'i9',g:2,s:"Perte d'intérêt",l:"Moins d'intérêt pour mes activités habituelles"},
+ {id:'i10',g:2,s:'Concentration',l:'Difficulté à me concentrer'},
+ {id:'i11',g:2,s:'Fatigue',l:"Fatiguée, léthargique, manque d'énergie"},
+ {id:'i16',g:2,s:'Débordée',l:'Débordée, incapable de faire face'},
+ {id:'i17',g:2,s:'Perte de contrôle',l:'Sentiment de perdre le contrôle'},
+ {id:'i12',g:3,s:'Appétit augmenté',l:'Appétit augmenté, mangé plus que d’habitude'},
+ {id:'i13',g:3,s:'Envies alimentaires',l:'Envies de nourriture spécifiques'},
+ {id:'i14',g:3,s:'Hypersomnie',l:'Dormi plus, siestes, mal à me lever'},
+ {id:'i15',g:3,s:'Insomnie',l:"Du mal à m'endormir ou à rester endormie"},
+ {id:'i18',g:4,s:'Seins sensibles',l:'Seins sensibles ou douloureux'},
+ {id:'i19',g:4,s:'Gonflement',l:'Seins gonflés, ventre ballonné, prise de poids'},
+ {id:'i20',g:4,s:'Maux de tête',l:'Maux de tête'},
+ {id:'i21',g:4,s:'Douleurs musc./artic.',l:'Douleurs articulaires ou musculaires'},
+ {id:'f1',g:5,s:'Activité, travail',l:'A réduit mon efficacité au travail, en formation, à la maison'},
+ {id:'f2',g:5,s:'Loisirs, vie sociale',l:"M'a fait éviter ou réduire loisirs et sorties"},
+ {id:'f3',g:5,s:'Relations',l:'A gêné mes relations avec les autres'}
+];
+const SYM=ITEMS.filter(i=>i.g<5);
+const LEVELS=['','Absent','Minime','Léger','Modéré','Sévère','Extrême'];
+const FLOWS=['Aucune','Spotting','Légères','Moyennes','Abondantes'];
+const PRE=5; /* fenêtre prémenstruelle : 5 jours avant J1 */
+
+/* ---------- Dates ---------- */
+const pad=n=>String(n).padStart(2,'0');
+const isoLocal=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const toUTC=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const addDays=(s,n)=>new Date(toUTC(s)+n*864e5).toISOString().slice(0,10);
+const diff=(a,b)=>Math.round((toUTC(b)-toUTC(a))/864e5);
+const dObj=s=>new Date(toUTC(s)+12*36e5);
+const fmtLong=s=>{const t=dObj(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});return t.charAt(0).toUpperCase()+t.slice(1)};
+const fmtShort=s=>dObj(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'});
+const fmtNum=s=>s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4);
+const TODAY=isoLocal(new Date());
+
+/* ---------- État ---------- */
+let days={};           // date -> {s:{id:1..6}, flow:0..4, note:''}
+let settings={name:'',treat:''};
+let sel=TODAY, tab='saisie', col=null, settingsDoc=null, pend={}, firstSnap=true;
+const $=id=>document.getElementById(id);
+
+function lsGet(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+days=lsGet('spm.days',{}); settings=Object.assign(settings,lsGet('spm.settings',{}));
+
+function day(d){return days[d]||{s:{},flow:0,note:''}}
+function isEmpty(o){return !o||(!Object.keys(o.s||{}).length&&!o.flow&&!(o.note||'').trim())}
+function dayMean(map,d){const o=map[d];if(!o||!o.s)return null;let t=0,n=0;for(const it of SYM){const v=o.s[it.id];if(v){t+=v;n++}}return n?t/n:null}
+
+/* ---------- Sauvegarde ---------- */
+function setStatus(t){$('status').textContent=t}
+function save(d){
+  const o=days[d];
+  if(isEmpty(o)) delete days[d]; else o.updated=Date.now();
+  lsSet('spm.days',days);
+  clearTimeout(pend[d]);
+  if(!col){setStatus('Enregistré sur cet appareil');return}
+  setStatus('Enregistrement…');
+  pend[d]=setTimeout(async()=>{
+    try{
+      if(days[d]) await col.doc(d).set(clean(days[d])); else await col.doc(d).delete();
+      setStatus('Enregistré et synchronisé');
+    }catch(e){setStatus("Enregistré sur cet appareil (synchronisation impossible pour l'instant)")}
+    delete pend[d];
+  },500);
+}
+function clean(o){return {s:Object.assign({},o.s||{}),flow:o.flow||0,note:o.note||'',updated:o.updated||Date.now()}}
+/* mêmes données dans l'artefact et sur le site */
+const DONNEES={app:'spm',exporter:()=>({days,settings}),importer(o){
+  let n=0;const src=o.days&&typeof o.days==='object'?o.days:{};
+  for(const d of Object.keys(src)){if(!/^\d{4}-\d{2}-\d{2}$/.test(d))continue;const v=src[d]||{},s={};for(const it of ITEMS){const x=+(v.s||{})[it.id];if(x>=1&&x<=6)s[it.id]=Math.round(x)}
+    const c={s,flow:Math.max(0,Math.min(4,Math.round(+v.flow||0))),note:String(v.note||''),updated:+v.updated||1};if(isEmpty(c)||days[d]&&(days[d].updated||0)>=c.updated)continue;days[d]=c;n++;if(col)col.doc(d).set(clean(c)).catch(()=>{})}
+  if(o.settings){if(!settings.name)settings.name=String(o.settings.name||'');if(!settings.treat)settings.treat=String(o.settings.treat||'');saveSettings()}
+  lsSet('spm.days',days);renderAll();return n+(n>1?' jours ajoutés':' jour ajouté')}};
+function saveSettings(){lsSet('spm.settings',settings);if(settingsDoc){settingsDoc.set({name:settings.name,treat:settings.treat}).catch(()=>{})}}
+
+/* ---------- Cycles ---------- */
+function onsets(map){
+  const ds=Object.keys(map).filter(d=>(map[d].flow||0)>=2).sort();
+  const out=[];
+  for(const d of ds){ if(!out.length||diff(out[out.length-1],d)>7){
+      let prevBleed=false; for(let k=1;k<=7;k++){const p=map[addDays(d,-k)];if(p&&(p.flow||0)>=2){prevBleed=true;break}}
+      if(!prevBleed) out.push(d);
+  }}
+  return out;
+}
+function cycleDay(ons,d){let last=null;for(const o of ons){if(o<=d)last=o;else break}return last?diff(last,d)+1:null}
+function nextOnset(ons,d){for(const o of ons){if(o>d)return o}return null}
+
+function windowStats(map,dates,id){let t=0,n=0,hi=0;for(const d of dates){const o=map[d];const v=id?(o&&o.s?o.s[id]:null):dayMean(map,d);if(v!=null){t+=v;n++;if(v>=4)hi++}}return {m:n?t/n:null,n,hi}}
+function rangeDates(a,n){const r=[];for(let i=0;i<n;i++)r.push(addDays(a,i));return r}
+
+function analyze(map,from,to){
+  const ons=onsets(map), cycles=[];
+  for(let k=0;k<ons.length-1;k++){
+    const st=ons[k], nx=ons[k+1];
+    if(nx<from||st>to) continue;
+    const post=rangeDates(addDays(st,5),5), pre=rangeDates(addDays(nx,-PRE),PRE);
+    const a=windowStats(map,post), b=windowStats(map,pre);
+    const ok=a.n>=3&&b.n>=3;
+    cycles.push({start:st,next:nx,len:diff(st,nx),post,pre,postM:a.m,preM:b.m,ok,pct:ok&&b.m>0?(b.m-a.m)/b.m*100:null});
+  }
+  const valid=cycles.filter(c=>c.ok);
+  const items=ITEMS.map(it=>{
+    const postD=valid.flatMap(c=>c.post), preD=valid.flatMap(c=>c.pre);
+    const a=windowStats(map,postD,it.id), b=windowStats(map,preD,it.id);
+    const pct=a.m!=null&&b.m!=null&&b.m>0?(b.m-a.m)/b.m*100:null;
+    return {it,post:a.m,pre:b.m,pct,hi:b.hi,nPre:b.n,flag:b.m!=null&&b.m>=3&&pct!=null&&pct>=30};
+  });
+  const meanPct=valid.length?valid.reduce((s,c)=>s+c.pct,0)/valid.length:null;
+  return {ons,cycles,valid,items,meanPct};
+}
+
+/* ---------- Données d'exemple (aperçu) ---------- */
+function demoData(){
+  const m={}; let seed=7; const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+  const start=addDays(TODAY,-84), ons=[start,addDays(start,29),addDays(start,58)];
+  for(let i=0;i<=84;i++){
+    const d=addDays(start,i); let last=ons[0]; for(const o of ons) if(o<=d) last=o;
+    const cd=diff(last,d)+1, nx=ons.find(o=>o>d), toN=nx?diff(d,nx):99;
+    const lut=toN<=7?(8-toN)/7:0, s={};
+    for(const it of ITEMS){
+      const w=[0,1,3,4,5,6,7].includes(+it.id.slice(1))||it.id==='i5'||it.g===5?1:(it.g===4?.6:.75);
+      let v=1+(rnd()<.25?1:0)+Math.round(lut*w*(3.2+rnd()*1.4)); if(cd<=2&&it.g===4) v+=1;
+      s[it.id]=Math.max(1,Math.min(6,v));
+    }
+    m[d]={s,flow:cd<=5?[3,4,3,2,1][cd-1]:0,note:''};
+  }
+  m[addDays(ons[1],-3)].note='Grosse dispute, pleurs.';
+  m[addDays(ons[2],-2)].note='Annulé une soirée, épuisée.';
+  return m;
+}
+
+/* ---------- Saisie ---------- */
+function renderGroups(){
+  let h='';
+  GROUPS.forEach((g,gi)=>{
+    const its=ITEMS.filter(i=>i.g===gi);
+    h+=`<div class="card" data-group="${gi}"><h2>${g}<span class="count" data-gc="${gi}"></span></h2>`;
+    for(const it of its){
+      h+=`<div class="item"><div class="lab"><span>${it.l}</span><span class="val" data-val="${it.id}"></span></div><div class="seg" data-item="${it.id}">`;
+      for(let v=1;v<=6;v++) h+=`<button class="v${v}" data-v="${v}" aria-pressed="false" aria-label="${it.s} : ${v}, ${LEVELS[v]}">${v}</button>`;
+      h+='</div></div>';
+    }
+    h+='</div>';
+  });
+  $('groups').innerHTML=h;
+  $('flow').innerHTML=FLOWS.map((f,i)=>`<button data-f="${i}" aria-pressed="false"><span class="drops">${i===0?'<i></i>':'<i></i>'.repeat(i)}</span>${f}</button>`).join('');
+}
+function renderDay(){
+  const o=day(sel), ons=onsets(days), cd=cycleDay(ons,sel);
+  $('dayLabel').textContent=fmtLong(sel);
+  let meta='';
+  if(cd) meta+=`<span class="chip">J${cd} du cycle</span>`;
+  if(o.flow>=2&&ons.includes(sel)) meta+=`<span class="chip period">Début des règles</span>`;
+  if(sel!==TODAY) meta+=`<button class="chip link" id="goToday">Revenir à aujourd'hui</button>`;
+  $('dayMeta').innerHTML=meta;
+  const gt=$('goToday'); if(gt) gt.onclick=()=>{sel=TODAY;renderAll()};
+  $('next').disabled=sel>=TODAY;
+  document.querySelectorAll('#flow button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.f===(o.flow||0))));
+  document.querySelectorAll('.seg').forEach(seg=>{
+    const v=o.s[seg.dataset.item]||0;
+    seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===v)));
+    const lab=document.querySelector(`[data-val="${seg.dataset.item}"]`);
+    lab.textContent=v?LEVELS[v]:'—'; lab.classList.toggle('set',!!v);
+  });
+  GROUPS.forEach((g,gi)=>{const its=ITEMS.filter(i=>i.g===gi);const n=its.filter(i=>o.s[i.id]).length;document.querySelector(`[data-gc="${gi}"]`).textContent=n+'/'+its.length});
+  const ta=$('note'); if(document.activeElement!==ta) ta.value=o.note||'';
+  $('clearConfirm').hidden=true; $('dayActions').hidden=false;
+}
+function renderStrip(){
+  const end=TODAY>sel?TODAY:sel, n=42, st=addDays(end,-(n-1));
+  let h='';
+  for(let i=0;i<n;i++){
+    const d=addDays(st,i), m=dayMean(days,d), o=days[d], lvl=m?Math.round(m):0;
+    const style=lvl?`background:var(--s${lvl});color:var(--s${lvl}-ink)`:'';
+    const w=dObj(d).toLocaleDateString('fr-FR',{weekday:'narrow',timeZone:'UTC'});
+    h+=`<button class="sd" data-d="${d}" aria-current="${d===sel}" aria-label="${fmtLong(d)}"><span class="w">${w}</span><span class="c ${lvl?'has':''}" style="${style}">${+d.slice(8)}</span><span class="p ${o&&o.flow>=1?'on':''}"></span></button>`;
+  }
+  $('stripIn').innerHTML=h;
+  const cur=$('stripIn').querySelector('[aria-current="true"]');
+  if(cur){const s=$('strip');s.scrollLeft=cur.offsetLeft-s.clientWidth+cur.offsetWidth*3}
+}
+function edit(fn){const o=JSON.parse(JSON.stringify(day(sel)));fn(o);days[sel]=o;save(sel);renderDay();renderStrip()}
+
+/* ---------- Figure (SVG, réutilisée pour le PDF) ---------- */
+function palette(){
+  const cs=getComputedStyle(document.documentElement), g=k=>cs.getPropertyValue(k).trim();
+  return {bg:g('--surface'),ink:g('--ink'),muted:g('--muted'),line:g('--line'),period:g('--period'),accent:g('--accent'),s:[g('--s0'),g('--s1'),g('--s2'),g('--s3'),g('--s4'),g('--s5'),g('--s6')],font:"Figtree, -apple-system, 'Segoe UI', sans-serif"};
+}
+const PRINT_PAL={bg:'#FFFFFF',ink:'#1D1A2E',muted:'#5F5B74',line:'#DDD9E8',period:'#B4234A',accent:'#5B3FA3',s:['#FFFFFF','#E9E6F2','#D3CBEB','#B0A0DC','#8669C6','#5C3CA4','#33196B'],font:'Helvetica, Arial, sans-serif'};
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function buildFigure(map,dates,P,o){
+  const cw=o.cell, LW=o.labelW, n=dates.length, ons=onsets(map);
+  const W=LW+n*cw+12;
+  let y=0, out=[];
+  const T=(x,yy,t,a)=>`<text x="${x}" y="${yy}" font-family="${P.font}" font-size="${a.fs||10}" fill="${a.fill||P.muted}" ${a.anchor?`text-anchor="${a.anchor}"`:''} ${a.bold?'font-weight="700"':''}>${esc(t)}</text>`;
+  // mois + jours
+  y=14;
+  dates.forEach((d,i)=>{ if(i===0||d.slice(8)==='01') out.push(T(LW+i*cw+1,y,dObj(d).toLocaleDateString('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'}),{fs:10.5,fill:P.ink,bold:1})) });
+  y=28;
+  dates.forEach((d,i)=>{const dn=+d.slice(8); if(cw>=11||dn%5===0||dn===1) out.push(T(LW+i*cw+cw/2,y,dn,{fs:cw>=13?9:8,anchor:'middle'}))});
+  const top=34;
+  // bande règles
+  out.push(T(LW-8,top+cw-3,'Règles',{fs:10,anchor:'end',fill:P.ink,bold:1}));
+  dates.forEach((d,i)=>{const f=(map[d]&&map[d].flow)||0; out.push(`<rect x="${LW+i*cw+.5}" y="${top}" width="${cw-1}" height="${cw-1}" rx="2" fill="${f?P.period:P.s[0]}" fill-opacity="${f?[0,.25,.5,.78,1][f]:1}" stroke="${f?'none':P.line}" stroke-width=".6"/>`); if(ons.includes(d)) out.push(T(LW+i*cw+1,top+cw+10,'J1',{fs:9,fill:P.period,bold:1}))});
+  // courbe moyenne
+  const cTop=top+cw+18, cH=o.chartH, cBot=cTop+cH;
+  const yv=v=>cBot-(v-1)/5*cH;
+  [1,2,3,4,5,6].forEach(v=>{out.push(`<line x1="${LW}" x2="${LW+n*cw}" y1="${yv(v)}" y2="${yv(v)}" stroke="${P.line}" stroke-width="${v===1?1:.6}" ${v===1?'':'stroke-dasharray="2 3"'}/>`)});
+  out.push(T(LW-8,cTop+8,'Intensité',{fs:10,anchor:'end',fill:P.ink,bold:1}));
+  out.push(T(LW-8,cTop+20,'moyenne du jour',{fs:9,anchor:'end'}));
+  [[6,'6 extrême'],[4,'4 modéré'],[1,'1 absent']].forEach(([v,t])=>out.push(T(LW-8,yv(v)+3,t,{fs:8.5,anchor:'end'})));
+  // zone prémenstruelle (fond)
+  const heatTop=cBot+16, rowsH=ITEMS.length*cw+GROUPS.length*15;
+  const bg=[];
+  for(const on of ons){ for(let k=1;k<=PRE;k++){const i=dates.indexOf(addDays(on,-k)); if(i>=0) bg.push(`<rect x="${LW+i*cw}" y="${top-3}" width="${cw}" height="${heatTop+rowsH-top+3}" fill="${P.period}" fill-opacity=".07"/>`)}
+    const i0=dates.indexOf(on); if(i0>=0) bg.push(`<line x1="${LW+i0*cw}" x2="${LW+i0*cw}" y1="${top-3}" y2="${heatTop+rowsH}" stroke="${P.period}" stroke-width="1" stroke-dasharray="3 2" stroke-opacity=".7"/>`);
+  }
+  // tracé
+  let path='',area='',seg=[];
+  const flush=()=>{ if(!seg.length)return; path+='M'+seg.map(p=>p.join(',')).join('L');
+    area+=`M${seg[0][0]},${cBot}L`+seg.map(p=>p.join(',')).join('L')+`L${seg[seg.length-1][0]},${cBot}Z`; seg=[] };
+  dates.forEach((d,i)=>{const m=dayMean(map,d); if(m==null){flush();return} seg.push([+(LW+i*cw+cw/2).toFixed(1),+yv(m).toFixed(1)])}); flush();
+  out.push(`<path d="${area}" fill="${P.accent}" fill-opacity=".14"/>`);
+  out.push(`<path d="${path}" fill="none" stroke="${P.accent}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>`);
+  dates.forEach((d,i)=>{const m=dayMean(map,d); if(m!=null) out.push(`<circle cx="${LW+i*cw+cw/2}" cy="${yv(m)}" r="${cw>=12?2:1.5}" fill="${P.accent}"/>`)});
+  // heatmap
+  let yy=heatTop;
+  GROUPS.forEach((g,gi)=>{
+    out.push(T(4,yy+11,g.toUpperCase(),{fs:8.5,fill:P.muted,bold:1})); yy+=15;
+    ITEMS.filter(i=>i.g===gi).forEach(it=>{
+      out.push(T(LW-8,yy+cw-3.5,it.s,{fs:cw>=13?10:9,anchor:'end',fill:P.ink}));
+      dates.forEach((d,i)=>{const v=map[d]&&map[d].s?map[d].s[it.id]:0;
+        out.push(v?`<rect x="${LW+i*cw+.5}" y="${yy+.5}" width="${cw-1}" height="${cw-1}" rx="1.5" fill="${P.s[v]}"/>`
+                  :`<rect x="${LW+i*cw+.5}" y="${yy+.5}" width="${cw-1}" height="${cw-1}" rx="1.5" fill="none" stroke="${P.line}" stroke-width=".5"/>`)});
+      yy+=cw;
+    });
+  });
+  const H=yy+8;
+  return {svg:`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Frise des symptômes jour par jour"><rect width="${W}" height="${H}" fill="${P.bg}"/>${bg.join('')}${out.join('')}</svg>`,W,H};
+}
+
+/* ---------- Vue gynéco ---------- */
+let curMap=days, demo=false;
+function realCount(){return Object.keys(days).filter(d=>days[d].s&&Object.keys(days[d].s).length).length}
+function getRange(){
+  const ks=Object.keys(curMap).sort();
+  let from=$('fFrom').value, to=$('fTo').value;
+  if(demo||!from) from=ks[0]||addDays(TODAY,-60);
+  if(demo||!to) to=TODAY;
+  if(from>to)[from,to]=[to,from];
+  return {from,to};
+}
+const f1=v=>v==null?'—':v.toFixed(1).replace('.',',');
+const fp=v=>v==null?'—':(v>0?'+':'')+Math.round(v)+' %';
+
+function renderDoctor(){
+  demo=realCount()<10; curMap=demo?demoData():days;
+  $('demoBanner').hidden=!demo;
+  $('expPdf').disabled=demo; $('expCsv').disabled=demo;
+  $('fName').value=settings.name; $('fTreat').value=settings.treat;
+  const {from,to}=getRange();
+  if(!$('fFrom').value||demo){$('fFrom').value=from} if(!$('fTo').value||demo){$('fTo').value=to}
+  const dates=rangeDates(from,diff(from,to)+1);
+  const A=analyze(curMap,from,to);
+  const filled=dates.filter(d=>curMap[d]&&curMap[d].s&&Object.keys(curMap[d].s).length).length;
+  $('docSub').textContent=`${settings.name||'Patiente'} · ${fmtNum(from)} au ${fmtNum(to)} · ${filled} jours renseignés sur ${dates.length}`;
+  const mp=A.meanPct;
+  const pill=mp==null?`<span class="pill na">2 cycles complets nécessaires</span>`:mp>=30?`<span class="pill hi">≥ 30 % : profil cyclique</span>`:`<span class="pill lo">&lt; 30 % : peu cyclique</span>`;
+  $('kpis').innerHTML=`
+   <div class="kpi"><div class="n">${filled}</div><div class="t">jours renseignés</div></div>
+   <div class="kpi"><div class="n">${A.valid.length}</div><div class="t">cycles analysables (J6–J10 et prémenstruel remplis)</div></div>
+   <div class="kpi"><div class="n">${fp(mp)}</div><div class="t">hausse moyenne avant les règles</div>${pill}</div>`;
+  $('legend').innerHTML=[1,2,3,4,5,6].map(v=>`<span><span class="sw" style="background:var(--s${v})"></span>${v} ${LEVELS[v]}</span>`).join('')+
+    `<span><span class="sw" style="background:var(--period)"></span>Règles</span><span><span class="sw" style="background:var(--period);opacity:.18"></span>5 jours avant J1</span>`;
+  const narrow=window.innerWidth<520;
+  $('fig').innerHTML=buildFigure(curMap,dates,palette(),{cell:narrow?12:14,labelW:narrow?128:150,chartH:narrow?64:80}).svg;
+  const fig=$('fig'); fig.scrollLeft=fig.scrollWidth;
+  // tableau symptômes
+  const mx=Math.max(30,...A.items.map(r=>r.pct||0));
+  let t=`<table><thead><tr><th>Symptôme</th><th>J6–J10</th><th>Avant règles</th><th>Variation</th><th>Jours ≥ 4</th></tr></thead><tbody>`;
+  GROUPS.forEach((g,gi)=>{
+    A.items.filter(r=>r.it.g===gi).forEach(r=>{
+      const w=r.pct>0?Math.round(r.pct/mx*40):0;
+      t+=`<tr class="${r.flag?'flag':''}"><td>${r.it.s}</td><td>${f1(r.post)}</td><td>${f1(r.pre)}</td><td>${fp(r.pct)}${w?`<span class="bar" style="width:${w}px;opacity:${r.flag?1:.35}"></span>`:''}</td><td>${r.nPre?r.hi+'/'+r.nPre:'—'}</td></tr>`;
+    });
+  });
+  $('itemTable').innerHTML=t+'</tbody></table>';
+  // tableau cycles
+  if(!A.cycles.length){$('cycleTable').innerHTML='<p class="method" style="margin:0">Aucun cycle complet sur la période : il faut deux débuts de règles notés.</p>'}
+  else{
+    let c=`<table><thead><tr><th>Début des règles</th><th>Durée</th><th>J6–J10</th><th>Avant règles</th><th>Variation</th></tr></thead><tbody>`;
+    A.cycles.forEach(cy=>{c+=`<tr><td>${fmtNum(cy.start)}</td><td>${cy.len} j</td><td>${f1(cy.postM)}</td><td>${f1(cy.preM)}</td><td>${cy.ok?fp(cy.pct):'données incomplètes'}</td></tr>`});
+    $('cycleTable').innerHTML=c+'</tbody></table>';
+  }
+  const notes=dates.filter(d=>curMap[d]&&(curMap[d].note||'').trim());
+  $('notesCard').hidden=!notes.length;
+  $('notesList').innerHTML=notes.map(d=>{const cd=cycleDay(A.ons,d);return `<div><b>${fmtNum(d)}${cd?' · J'+cd:''}</b><span>${esc(curMap[d].note)}</span></div>`}).join('');
+  $('method').innerHTML=`<p><b>Méthode.</b> Items du DRSP (Daily Record of Severity of Problems, Endicott et al., 2006), cotés chaque soir de 1 (absent) à 6 (extrême). J1 = premier jour de règles d'au moins « légères ». Comparaison de la moyenne des jours 6 à 10 du cycle avec celle des 5 jours précédant les règles suivantes ; un cycle est analysable si chaque fenêtre compte au moins 3 jours remplis.</p><p><b>Variation</b> = (moyenne prémenstruelle − moyenne J6–J10) / moyenne prémenstruelle. Une hausse d'au moins 30 % sur au moins deux cycles est le seuil habituellement utilisé pour parler de symptômes liés au cycle. Ce relevé aide le diagnostic ; il ne le pose pas.</p>`;
+}
+
+/* ---------- Exports ---------- */
+let dl=null;
+function expMsg(t){const e=$('expStatus');e.hidden=!t;e.textContent=t||''}
+async function saveFile(filename,data){
+  if(!dl){expMsg("L'export n'est pas disponible ici.");return}
+  try{await dl.save({filename,data});expMsg('Fichier prêt : '+filename)}
+  catch(e){expMsg(e&&e.code==='declined'?'Export annulé.':"L'export n'a pas abouti. Réessaie dans un instant.")}
+}
+function csv(){
+  const {from,to}=getRange(), dates=rangeDates(from,diff(from,to)+1), ons=onsets(days);
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  const head=['Date','Jour du cycle','Règles',...ITEMS.map(i=>i.s),'Moyenne symptômes','Notes'];
+  const rows=[head.map(q).join(';')];
+  for(const d of dates){const o=days[d]; if(!o)continue; const m=dayMean(days,d);
+    rows.push([fmtNum(d),cycleDay(ons,d)||'',FLOWS[o.flow||0],...ITEMS.map(i=>o.s[i.id]||''),m?m.toFixed(2).replace('.',','):'',o.note||''].map(q).join(';'))}
+  saveFile(`releve-spm-${from}-au-${to}.csv`,'﻿'+rows.join('\r\n'));
+}
+function loadJsPDF(){return new Promise((res,rej)=>{if(window.jspdf)return res(window.jspdf.jsPDF);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>res(window.jspdf.jsPDF);s.onerror=rej;document.head.appendChild(s)})}
+function svgToPng(svg,w,h){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=2.4,c=document.createElement('canvas');c.width=w*k;c.height=h*k;const x=c.getContext('2d');x.scale(k,k);x.drawImage(img,0,0);res(c.toDataURL('image/png'))};img.onerror=rej;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+const pdfTxt=s=>String(s).replace(/[–—]/g,'-').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/[’]/g,"'").replace(/…/g,'...');
+
+async function pdf(){
+  expMsg('Préparation du PDF…');
+  let JS; try{JS=await loadJsPDF()}catch(e){expMsg("Impossible de charger l'outil PDF. Vérifie la connexion.");return}
+  const {from,to}=getRange(), dates=rangeDates(from,diff(from,to)+1), A=analyze(days,from,to);
+  const doc=new JS({orientation:'landscape',unit:'mm',format:'a4'});
+  const PW=297,M=12; let y=M+4;
+  const ink=[29,26,46], mut=[95,91,116], per=[180,35,74];
+  const txt=(t,x,yy,o={})=>{doc.setFont('helvetica',o.b?'bold':'normal');doc.setFontSize(o.s||9.5);doc.setTextColor(...(o.c||ink));doc.text(pdfTxt(t),x,yy,o.a?{align:o.a}:undefined)};
+  const filled=dates.filter(d=>days[d]&&days[d].s&&Object.keys(days[d].s).length).length;
+  txt('Relevé quotidien des symptômes prémenstruels (DRSP)',M,y,{s:16,b:1}); y+=7;
+  txt(`${settings.name||'Patiente'}   ·   Période du ${fmtNum(from)} au ${fmtNum(to)}   ·   ${filled} jours renseignés sur ${dates.length}   ·   Édité le ${fmtNum(TODAY)}`,M,y,{c:mut}); y+=5;
+  if(settings.treat){txt('Traitement en cours : '+settings.treat,M,y,{c:mut}); y+=5}
+  y+=3;
+  const mp=A.meanPct;
+  txt('Synthèse',M,y,{b:1,s:11}); y+=5.5;
+  txt(`Cycles analysables : ${A.valid.length}   ·   Hausse moyenne avant les règles : ${fp(mp)}${mp==null?'':mp>=30?'  (>= 30 % : profil cyclique)':'  (< 30 %)'}`,M,y); y+=8;
+  // tableau symptômes
+  const cols=[{t:'Symptôme',w:62},{t:'J6-J10',w:22,a:'right'},{t:'Avant règles',w:26,a:'right'},{t:'Variation',w:24,a:'right'},{t:'Jours >= 4',w:22,a:'right'}];
+  const drawRow=(cells,yy,o={})=>{let x=M;cells.forEach((c,i)=>{const cw=cols[i];txt(c,cw.a?x+cw.w-2:x,yy,{a:cw.a,b:o.b,c:o.c,s:o.s||8.8});x+=cw.w})};
+  txt('Symptômes : jours 6 à 10 du cycle comparés aux 5 jours précédant les règles',M,y,{b:1,s:11}); y+=5;
+  drawRow(cols.map(c=>c.t),y,{b:1,c:mut,s:8}); y+=1.5; doc.setDrawColor(221,217,232); doc.line(M,y,M+156,y); y+=4;
+  const col2X=M+166; let y2=y-10.5;
+  A.items.forEach(r=>{drawRow([r.it.s,f1(r.post),f1(r.pre),fp(r.pct),r.nPre?r.hi+'/'+r.nPre:'-'],y,{b:r.flag,c:r.flag?per:ink}); y+=4.3});
+  // cycles + méthode à droite
+  txt('Cycles',col2X,y2,{b:1,s:11}); y2+=5;
+  if(!A.cycles.length){txt('Aucun cycle complet sur la période.',col2X,y2,{c:mut}); y2+=5}
+  else{ txt('Début des règles',col2X,y2,{b:1,c:mut,s:8}); txt('Durée',col2X+40,y2,{b:1,c:mut,s:8}); txt('J6-J10',col2X+62,y2,{b:1,c:mut,s:8,a:'right'}); txt('Avant',col2X+80,y2,{b:1,c:mut,s:8,a:'right'}); txt('Variation',col2X+102,y2,{b:1,c:mut,s:8,a:'right'}); y2+=5;
+    A.cycles.forEach(c=>{txt(fmtNum(c.start),col2X,y2); txt(c.len+' j',col2X+40,y2); txt(f1(c.postM),col2X+62,y2,{a:'right'}); txt(f1(c.preM),col2X+80,y2,{a:'right'}); txt(c.ok?fp(c.pct):'incomplet',col2X+102,y2,{a:'right'}); y2+=4.5}); }
+  y2+=6; txt('Méthode',col2X,y2,{b:1,s:11}); y2+=5;
+  const meth=`Items du DRSP (Daily Record of Severity of Problems, Endicott et al., 2006), cotés chaque soir de 1 (absent) à 6 (extrême). J1 = premier jour de règles au moins légères. Variation = (moyenne prémenstruelle - moyenne J6-J10) / moyenne prémenstruelle ; un cycle est analysable si chaque fenêtre compte au moins 3 jours remplis. Une hausse d'au moins 30 % sur au moins deux cycles est le seuil habituel. En rouge : symptômes dont la moyenne prémenstruelle est >= 3 avec une hausse >= 30 %.`;
+  doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...mut);doc.text(doc.splitTextToSize(pdfTxt(meth),105),col2X,y2);
+  // frise
+  const CH=42;
+  for(let i=0;i<dates.length;i+=CH){
+    doc.addPage(); const part=dates.slice(i,i+CH);
+    txt(`Frise jour par jour : ${fmtNum(part[0])} au ${fmtNum(part[part.length-1])}`,M,M+4,{b:1,s:12});
+    const f=buildFigure(days,part,PRINT_PAL,{cell:14,labelW:150,chartH:80});
+    const png=await svgToPng(f.svg,f.W,f.H);
+    const maxW=PW-2*M, maxH=210-M-24; let w=maxW, h=f.H*w/f.W; if(h>maxH){h=maxH;w=f.W*h/f.H}
+    doc.addImage(png,'PNG',M,M+8,w,h);
+    // légende
+    let lx=M, ly=210-M-3; txt('Intensité :',lx,ly,{s:8,c:mut}); lx+=16;
+    for(let v=1;v<=6;v++){doc.setFillColor(PRINT_PAL.s[v]);doc.rect(lx,ly-3,3.5,3.5,'F');txt(v+' '+LEVELS[v],lx+5,ly,{s:8,c:mut});lx+=22}
+    doc.setFillColor(180,35,74);doc.rect(lx+4,ly-3,3.5,3.5,'F');txt('Règles',lx+9,ly,{s:8,c:mut});
+    doc.setFillColor(246,231,236);doc.rect(lx+28,ly-3,3.5,3.5,'F');txt('5 jours avant J1',lx+33,ly,{s:8,c:mut});
+  }
+  const notes=dates.filter(d=>days[d]&&(days[d].note||'').trim());
+  if(notes.length){doc.addPage(); let yy=M+4; txt('Notes de la patiente',M,yy,{b:1,s:12}); yy+=7;
+    for(const d of notes){const cd=cycleDay(A.ons,d); const lines=doc.splitTextToSize(pdfTxt(days[d].note),230);
+      if(yy+lines.length*4.2>200){doc.addPage();yy=M+4}
+      txt(fmtNum(d)+(cd?'  J'+cd:''),M,yy,{b:1,c:mut,s:9}); doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(...ink);doc.text(lines,M+32,yy); yy+=lines.length*4.2+2.5}}
+  const n=doc.getNumberOfPages(); for(let p=1;p<=n;p++){doc.setPage(p);txt(`${settings.name||''} · Relevé DRSP · page ${p}/${n}`,PW-M,210-4,{s:7.5,c:mut,a:'right'})}
+  await saveFile(`releve-spm-${from}-au-${to}.pdf`,doc.output('blob'));
+}
+
+/* ---------- Navigation ---------- */
+function setTab(t){tab=t;['saisie','gyneco','sequence'].forEach(k=>{$('v-'+k).hidden=k!==t;$('tab-'+k).setAttribute('aria-selected',String(k===t))});
+  if(t==='gyneco') renderDoctor(); if(t==='sequence') sqOpen(); try{history.replaceState(null,'','#'+t)}catch(e){} window.scrollTo(0,0)}
+function renderAll(){renderDay();renderStrip();if(tab==='gyneco')renderDoctor();if(tab==='sequence')sqOpen(true)}
+
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+$('prev').onclick=()=>{sel=addDays(sel,-1);renderDay();renderStrip()};
+$('next').onclick=()=>{if(sel<TODAY){sel=addDays(sel,1);renderDay();renderStrip()}};
+$('stripIn').onclick=e=>{const b=e.target.closest('.sd');if(!b)return;sel=b.dataset.d;renderDay();renderStrip()};
+$('groups').onclick=e=>{const b=e.target.closest('.seg button');if(!b)return;const id=b.parentElement.dataset.item,v=+b.dataset.v;
+  edit(o=>{if(o.s[id]===v)delete o.s[id];else o.s[id]=v})};
+$('flow').onclick=e=>{const b=e.target.closest('button');if(!b)return;edit(o=>{o.flow=+b.dataset.f})};
+let nt; $('note').oninput=e=>{clearTimeout(nt);const v=e.target.value,d=sel;nt=setTimeout(()=>{const o=JSON.parse(JSON.stringify(day(d)));o.note=v;days[d]=o;save(d)},400)};
+$('fillRest').onclick=()=>edit(o=>{ITEMS.forEach(i=>{if(!o.s[i.id])o.s[i.id]=1})});
+$('clearDay').onclick=()=>{$('clearConfirm').hidden=false;$('dayActions').hidden=true};
+$('clearNo').onclick=()=>{$('clearConfirm').hidden=true;$('dayActions').hidden=false};
+$('clearYes').onclick=()=>{days[sel]={s:{},flow:0,note:''};save(sel);renderAll()};
+$('fName').onchange=e=>{settings.name=e.target.value.trim();saveSettings();renderDoctor()};
+$('fTreat').onchange=e=>{settings.treat=e.target.value.trim();saveSettings()};
+$('fFrom').onchange=$('fTo').onchange=()=>renderDoctor();
+$('expPdf').onclick=()=>pdf().catch(()=>expMsg("Le PDF n'a pas pu être créé."));
+$('expCsv').onclick=csv;
+let rt; window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(tab==='gyneco')renderDoctor()},200)});
+if(window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{if(tab==='gyneco')renderDoctor()});
+
+/* ---------- Séquence : lecture seule, un tour d'hélice = un cycle ---------- */
+const HEAD=SYM.filter(i=>i.g<3), BODY=SYM.filter(i=>i.g>2);
+const SQ=['#2A2358','#3E37A0','#6F4BE8','#C24BE0','#FF5C8A','#FFD36E'];
+const sq={v:'helice',i:0,rot:0,y:0,ty:0,tr:0,spin:!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches),L:[],map:{},demo:false,raf:0,hit:[]};
+const sqMean=(o,its)=>{let t=0,n=0;if(o&&o.s)for(const it of its){const v=o.s[it.id];if(v){t+=v;n++}}return n?t/n:null};
+const sqRGB=SQ.map(h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)));
+function sqCol(v){const x=Math.max(0,Math.min(5,v-1)),a=Math.min(4,Math.floor(x)),f=x-a;return sqRGB[a].map((c,k)=>Math.round(c+(sqRGB[a+1][k]-c)*f))}
+const sqNum=v=>v==null?'—':v.toFixed(1).replace('.',',');
+function sqData(){
+  sq.demo=realCount()<10; const map=sq.map=sq.demo?demoData():days;
+  const ks=Object.keys(map).filter(d=>map[d].s&&Object.keys(map[d].s).length||map[d].flow).sort(); if(!ks.length){sq.L=[];return}
+  const ons=onsets(map), lens=ons.slice(1).map((o,k)=>diff(ons[k],o)).filter(n=>n>=15&&n<=60);
+  const avg=lens.length?Math.round(lens.reduce((a,b)=>a+b,0)/lens.length):28;
+  const from=ks[0], to=ks[ks.length-1], z=ons[0]||from;
+  // trop long entre deux règles notées (règles oubliées) : l'hélice continue à la durée moyenne
+  const st=[];for(let k=0;k<ons.length;k++){const n=ons[k+1]?diff(ons[k],ons[k+1]):0;st.push({d:ons[k],n:n&&n<=60?n:avg,real:n>0&&n<=60,u:k?st[k-1].u+(diff(ons[k-1],ons[k])/st[k-1].n):0})}
+  if(!st.length)st.push({d:z,n:avg,real:false,u:0});
+  else if(from<z){const n=Math.max(avg,diff(from,z));st.unshift({d:addDays(z,-n),n,real:true,pre:true,u:-1})}
+  sq.st=st;
+  sq.L=rangeDates(from,diff(from,to)+1).map(d=>{let c=st[0];for(const s of st)if(s.d<=d)c=s;const n=diff(c.d,d),o=map[d];
+    return {d,c:st.indexOf(c),n,before:c.n-n,u:c.u+n/c.n,h:sqMean(o,HEAD),b:sqMean(o,BODY),m:dayMean(map,d),flow:o?o.flow||0:0,cd:ons.length&&!c.pre&&n<c.n+1?n+1:null}});
+}
+function sqOpen(keepDay){
+  const was=sq.L[sq.i]&&sq.L[sq.i].d; sqData(); const n=sq.L.length;
+  $('sqR').max=Math.max(0,n-1); $('sqR').disabled=!n;
+  let i=n-1; if(keepDay&&was){const k=sq.L.findIndex(x=>x.d===was);if(k>=0)i=k}
+  $('sqKey').innerHTML=SQ.map((c,k)=>`<i style="background:${c}"></i>`).join('')+'<span class="g">absent → extrême</span><i style="background:#FF2E55;border-radius:50%"></i><span>règles</span>';
+  $('sqNote').textContent=(sq.demo?'Aperçu avec des données d’exemple : tes jours le remplacent dès 10 jours remplis. ':'')+'La lumière montre les symptômes que tu as notés, pas tes hormones.';
+  sqPick(Math.max(0,i),!keepDay); sqRun();
+}
+function sqPick(i,jump){
+  sq.i=i; const x=sq.L[i]; $('sqR').value=i; if(!x)return;
+  sq.ty=x.u; const a=1.15-x.u*2*Math.PI; sq.tr=a+Math.round((sq.rot-a)/(2*Math.PI))*2*Math.PI; if(jump){sq.y=sq.ty;sq.rot=sq.tr}
+  const o=sq.map[x.d]||{}, top=SYM.map(it=>({s:it.s,v:(o.s||{})[it.id]||0})).filter(t=>t.v>=3).sort((a,b)=>b.v-a.v).slice(0,3).map(t=>t.s.toLowerCase());
+  $('sqR').setAttribute('aria-valuetext',fmtLong(x.d));
+  $('sqDay').innerHTML=`<b>${fmtLong(x.d)}</b><span>${[x.cd?'J'+x.cd:'',x.flow>1?'règles':x.flow?'spotting':'',x.m==null?'pas rempli':`tête ${sqNum(x.h)} · corps ${sqNum(x.b)}`].filter(Boolean).join(' · ')}</span><span>${esc(top.join(', '))}</span>${sq.demo?'':'<button id="sqGo">Ouvrir cette journée</button>'}`;
+  if($('sqGo'))$('sqGo').onclick=()=>{sel=x.d;setTab('saisie');renderDay();renderStrip()};
+  sqRun();
+}
+function sqGlow(c,x,y,s,v,al){
+  const [r,g,b]=v==null?[90,84,140]:sqCol(v), k=`rgba(${r},${g},${b},`;
+  if(v!=null&&v>1.6){const R=s*(1+v*.42), gr=c.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,k+(.5*al)+')');gr.addColorStop(1,k+'0)');c.fillStyle=gr;c.globalCompositeOperation='lighter';c.fillRect(x-R,y-R,2*R,2*R);c.globalCompositeOperation='source-over'}
+  if(v==null){c.strokeStyle=k+(.5*al)+')';c.lineWidth=1;c.strokeRect(x-s*.3,y-s*.3,s*.6,s*.6);return}
+  if(al<1)c.fillStyle='#0B0920',c.fillRect(x-s/2,y-s/2,s,s);c.fillStyle=k+al+')';c.fillRect(x-s/2,y-s/2,s,s);
+}
+function sqDraw(){
+  const cv=$('sqC'),W=cv.clientWidth,H=cv.clientHeight,dp=Math.min(2,window.devicePixelRatio||1);if(!W)return;
+  if(cv.width!==Math.round(W*dp)||cv.height!==Math.round(H*dp)){cv.width=Math.round(W*dp);cv.height=Math.round(H*dp)}
+  const c=cv.getContext('2d');c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,W,H);sq.hit=[];
+  if(!sq.L.length)return;
+  if(sq.v==='cycles')return sqFlat(c,W,H);
+  const R=Math.min(W*.34,210),P=Math.max(230,H*.62),cy=H*.54,pts=[];
+  sq.L.forEach((x,i)=>{const y=cy+(x.u-sq.y)*P;if(y<-40||y>H+40)return;const a=x.u*2*Math.PI+sq.rot;
+    for(const [k,v] of [[0,x.h],[Math.PI,x.b]]){const z=Math.cos(a+k),q=.72+.28*z;pts.push({i,x:W/2+Math.sin(a+k)*R*q,y:y-z*16,z,v,fl:k?0:x.flow,yy:y})}});
+  const pair={};pts.forEach(p=>(pair[p.i]=pair[p.i]||[]).push(p));
+  c.globalCompositeOperation='source-over';
+  for(const k in pair){const [p,q]=pair[k],x=sq.L[k];const on=+k===sq.i;c.strokeStyle=on?'#FFF':x.flow>1?'rgba(255,46,85,.75)':'rgba(140,125,220,.2)';c.lineWidth=on?2:x.flow>1?2:1;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x,q.y);c.stroke()}
+  pts.sort((a,b)=>a.z-b.z).forEach(p=>{const s=(9+7*(p.z+1)/2)*(W>600?1.25:1),e=Math.min(1,Math.min(p.y,H-p.y)/50+.15);sqGlow(c,p.x,p.y,s,p.v,Math.max(0,(.35+.65*(p.z+1)/2)*e));if(p.z>-.35)sq.hit.push({x:p.x,y:p.y,i:p.i})});
+  const me=pair[sq.i];if(me){c.font='600 13px Figtree, sans-serif';c.textAlign='center';c.fillStyle='#F1EDFF';me.forEach((p,k)=>{const s=22;c.strokeStyle='#FFF';c.lineWidth=2;c.strokeRect(p.x-s/2,p.y-s/2,s,s);if(Math.abs(me[0].x-me[1].x)>W*.3){c.textAlign=p.x>W/2?'left':'right';c.fillText(k?'corps':'tête',p.x+(p.x>W/2?18:-18),p.y+5)}})}
+}
+function sqFlat(c,W,H){
+  const st=sq.st, M=Math.max(...sq.L.map(x=>x.before),1), N=Math.min(45,M+1), left=54, cw=(W-left-12)/N, nR=st.length, rh=Math.min(64,(H-110)/Math.max(1,Math.min(nR,6))), vis=Math.floor((H-100)/rh);
+  const cur=sq.L[sq.i].c, r0=Math.max(0,Math.min(nR-vis,cur-Math.floor(vis/2))), s=Math.min(cw-1,rh*.42);
+  c.font='600 12px Figtree, sans-serif';c.textAlign='left';
+  const X=b=>W-12-cw/2-(b-1)*cw;
+  c.fillStyle='rgba(255,92,138,.13)';c.fillRect(X(PRE)-cw/2,74,cw*PRE,Math.min(vis,nR)*rh+6);
+  const todo=[];sq.L.forEach((x,i)=>{const r=x.c-r0;if(r<0||r>=vis||x.before>N||x.before<1)return;const y=84+r*rh,px=X(x.before);
+    sqGlow(c,px,y+s*.55,s,x.h,1);sqGlow(c,px,y+s*1.75,s,x.b,1);todo.push([px,y+s*.55,x.h],[px,y+s*1.75,x.b]);
+    if(x.flow>1){c.fillStyle='#FF2E55';c.beginPath();c.arc(px,y+s*2.8,Math.max(1.6,s*.22),0,7);c.fill()}
+    if(i===sq.i){c.strokeStyle='#FFF';c.lineWidth=2;c.strokeRect(px-s/2-2,y-2,s+4,s*2.3+4)}
+    sq.hit.push({x:px,y:y+s,i})});
+  todo.forEach(([x,y,v])=>{if(v!=null){c.fillStyle=`rgb(${sqCol(v)})`;c.fillRect(x-s/2,y-s/2,s,s)}});
+  c.fillStyle='#C9C0F2';for(let r=0;r<Math.min(vis,nR);r++){const z=st[r0+r];c.fillText(z.pre?'avant':fmtShort(z.d),10,84+r*rh+s*1.2);if(!z.real){c.globalAlpha=.75;c.fillText('en cours',10,84+r*rh+s*1.2+14);c.globalAlpha=1}}
+  c.textAlign='right';c.fillText('5 jours avant les règles',W-12,68);
+}
+function sqRun(){if(!sq.raf)sq.raf=requestAnimationFrame(sqTick)}
+function sqTick(){
+  sq.raf=0;if(tab!=='sequence'||document.hidden)return;
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches, k=still?1:.14;
+  sq.y+=(sq.ty-sq.y)*k; if(sq.spin&&sq.v==='helice'&&!sq.drag)sq.tr+=.005; sq.rot+=(sq.tr-sq.rot)*(sq.drag?1:k);
+  sqDraw(); if(sq.drag||(sq.spin&&sq.v==='helice')||Math.abs(sq.ty-sq.y)>.0005||Math.abs(sq.tr-sq.rot)>.0005)sqRun();
+}
+function sqSpin(v){sq.spin=v;$('sqSpin').textContent=v?'Arrêter':'Tourner';sqRun()}
+(function(){
+  const cv=$('sqC');let s=null;
+  cv.onpointerdown=e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}s={x:e.clientX,y:e.clientY,r:sq.rot,t:sq.ty,mv:false}};
+  cv.onpointermove=e=>{if(!s)return;const dx=e.clientX-s.x,dy=e.clientY-s.y;if(!s.mv&&Math.hypot(dx,dy)<7)return;s.mv=true;if(sq.v!=='helice')return;sq.drag=true;sq.tr=s.r+dx*.011;
+    const a=sq.L[0],b=sq.L[sq.L.length-1];if(a)sq.ty=Math.max(a.u,Math.min(b.u,s.t-dy/Math.max(230,cv.clientHeight*.62)));sqRun()};
+  const up=e=>{if(!s)return;const was=s;s=null;sq.drag=false;if(was.mv||e.type==='pointercancel'){sqRun();return}
+    const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,d=26;sq.hit.forEach(h=>{const q=Math.hypot(h.x-x,h.y-y);if(q<=d){d=q;best=h}});if(best){sqSpin(false);sqPick(best.i)}};
+  cv.onpointerup=up;cv.onpointercancel=up;
+  $('sqR').oninput=e=>{if(sq.spin)sqSpin(false);sqPick(+e.target.value)};
+  $('sqSpin').onclick=()=>sqSpin(!sq.spin);
+  document.querySelectorAll('.sq-seg button').forEach(b=>b.onclick=()=>{sq.v=b.dataset.q;document.querySelectorAll('.sq-seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('sqSpin').hidden=sq.v!=='helice';sqRun()});
+  window.addEventListener('resize',()=>{if(tab==='sequence')sqRun()});document.addEventListener('visibilitychange',()=>{if(tab==='sequence')sqRun()});
+  sqSpin(sq.spin);
+})();
+
+if(window.PONT)PONT.brancher(DONNEES);
+$('data').textContent=window.PONT?'Mes données':'Copier mes données pour le site';
+$('data').onclick=()=>window.PONT?PONT.ouvrir():navigator.clipboard.writeText(JSON.stringify({app:'spm',...DONNEES.exporter()})).then(()=>{$('site').hidden=false;setStatus('Copié. Sur le site : Mes données, puis Coller.')},()=>setStatus('La copie n’a pas marché.'));
+
+renderGroups();
+const h=(location.hash||'').slice(1);
+setTab(h==='gyneco'||h==='sequence'?h:'saisie'); renderAll();
+setStatus(Object.keys(days).length?'Enregistré sur cet appareil':'Enregistrement automatique');
+
+/* ---------- Synchronisation (base privée) ---------- */
+(async()=>{
+  if(!window.claude||!claude.use) return;
+  try{ dl=await claude.use('downloads') }catch(e){}
+  let db=null,user=null;
+  try{[db,user]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){}
+  if(!db||!user||!user.id) return;
+  let uid; try{uid=await user.id()}catch(e){return}
+  if(!uid) return;
+  col=db.collection(`data/users/${uid}/spm/days`);
+  settingsDoc=db.doc(`data/users/${uid}/spm`);
+  settingsDoc.get().then(s=>{if(s.exists){Object.assign(settings,s.data());lsSet('spm.settings',settings);if(tab==='gyneco')renderDoctor()}else saveSettings()}).catch(()=>{});
+  col.onSnapshot(snap=>{
+    if(snap.metadata&&snap.metadata.fromCache&&snap.empty) return; // hors ligne : rien n'est encore connu, ne rien écraser
+    const remote={}; snap.docs.forEach(d=>{remote[d.id]=d.data()});
+    if(firstSnap){ firstSnap=false;
+      for(const d of Object.keys(days)) if(!remote[d]||(days[d].updated||0)>(remote[d].updated||0)){ if(!pend[d]) col.doc(d).set(clean(days[d])).catch(()=>{}) }
+    }
+    for(const id in remote){ if(pend[id]) continue; if(!days[id]||(remote[id].updated||0)>=(days[id].updated||0)) days[id]={s:remote[id].s||{},flow:remote[id].flow||0,note:remote[id].note||'',updated:remote[id].updated||0} }
+    snap.docChanges().forEach(c=>{if(c.type==='removed'&&!pend[c.doc.id]) delete days[c.doc.id]});
+    lsSet('spm.days',days); setStatus('Enregistré et synchronisé'); renderAll();
+  },()=>setStatus('Enregistré sur cet appareil'));
+})();
+})();
+</script>
+</body></html>
