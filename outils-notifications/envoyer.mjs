@@ -1,5 +1,6 @@
 // Robot du Ciné-club : toutes les 10 minutes (GitHub Actions), il regarde ce qui est arrivé pour chaque membre inscrit aux
-// notifications et l'envoie sur ses appareils. Conseils reçus, messages privés, demandes d'ami, réponses à un avis de recherche.
+// notifications et l'envoie sur ses appareils. Conseils reçus, messages privés, demandes d'ami, réponses à un avis de recherche,
+// et ses idées ou bugs signalés marqués « faits » (17 décembre).
 // Secrets GitHub : FIREBASE_SA (le fichier JSON de la clé de service Firebase) et VAPID_PRIVATE.
 import admin from "firebase-admin";
 import webpush from "web-push";
@@ -28,9 +29,10 @@ for (const doc of abos.docs) {
   if (!Object.keys(apps).length || (profils[uid] || {}).bulle) continue;
   // « vu » : la date du dernier élément déjà annoncé. À la première inscription, on ne rappelle pas le passé.
   const vu = a.vu || new Date(Math.max(premiere, Date.parse(a.inscrit || 0) || premiere)).toISOString();
-  const [msgs, prives] = await Promise.all([
+  const [msgs, prives, idees] = await Promise.all([
     db.collection("messages").where("to", "==", uid).get(),
     db.collection("prives").where("to", "==", uid).get(),
+    db.collection("idees").where("uid", "==", uid).get(),
   ]);
   const items = [];
   msgs.forEach((d) => {
@@ -44,6 +46,13 @@ for (const doc of abos.docs) {
     const x = d.data() || {};
     if (!x.ajout || x.ajout <= vu || x.lu || x.from === uid) return;
     items.push({ at: x.ajout, title: "✉️ " + nom(x.from), body: String(x.texte || "").slice(0, 140), url: SITE + "#dm=" + encodeURIComponent(x.from), tag: "dm-" + x.from });
+  });
+  // Une idée ou un bug signalé par ce membre, marqué « fait » par Licia.
+  idees.forEach((d) => {
+    const x = d.data() || {};
+    if (x.statut !== "faite" || !x.fait || x.fait <= vu) return;
+    const quoi = String(x.texte || x.nom || "").slice(0, 120);
+    items.push({ at: x.fait, title: x.kind === "bug" ? "🛠️ Le souci que tu as signalé est corrigé" : "🎉 Ton idée est en ligne !", body: quoi + " · Merci !", url: SITE, tag: "idee-" + d.id });
   });
   if (!items.length) continue;
   items.sort((p, q) => (p.at < q.at ? -1 : 1));

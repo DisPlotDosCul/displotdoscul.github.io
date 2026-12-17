@@ -6088,7 +6088,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // Texte des suggestions non traitées, numérotées, prêt à coller dans la conversation avec Claude.
   function idTodo(){
     // Toutes les suggestions, sauf les bugs déjà marqués corrigés ; « retenue » veut dire gardée, pas faite.
-    var L = Object.keys(IDEES).map(function(k){ return Object.assign({ id:k }, IDEES[k]); }).filter(function(x){ return !(x.kind === "bug" && x.statut === "retenue"); })
+    var L = Object.keys(IDEES).map(function(k){ return Object.assign({ id:k }, IDEES[k]); }).filter(function(x){ return x.statut !== "faite" && !(x.kind === "bug" && x.statut === "retenue"); })
       .sort(function(a, b){ return String(a.ajout).localeCompare(String(b.ajout)); });
     if (!L.length) return "";
     return "Suggestions des membres (" + L.length + ")\n" + L.map(function(x, i){
@@ -7975,14 +7975,16 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   }
   function ideeCard(x, wait){
     if (!wait && ID_EDIT === x.id && idCanEdit(x)) return '<div class="idc edit">' + ideeEditHtml(x) + '</div>';
-    var t = idType(x.type), ok = x.statut === "retenue", del = ID_DEL === x.id, k = x.kind === "amelio" || x.kind === "bug" ? idKind(x.kind) : null;
+    var t = idType(x.type), ok = x.statut === "retenue" || x.statut === "faite", fait = x.statut === "faite" || (x.kind === "bug" && x.statut === "retenue"), del = ID_DEL === x.id, k = x.kind === "amelio" || x.kind === "bug" ? idKind(x.kind) : null;
     return '<div class="idc' + (ok ? " ok" : "") + (wait ? " wait" : "") + (k ? " " + x.kind : "") + '"><div class="idc-t">' +
       (k ? '<span class="idk">' + esc(k.tag) + '</span><span class="idc-x">' + esc(x.texte || x.nom) + '</span>' : '<span class="idk" style="' + famStyle({ id:t.fam }) + '">' + esc(t.l) + '</span>' + esc(x.nom)) + '</div>' +
       (x.films ? '<div class="idc-f">Par exemple : ' + esc(x.films) + '</div>' : "") +
       '<div class="idc-m">' + (wait ? "Envoyée depuis ce téléphone · elle arrivera vers 2 h du matin" : (x.kind === "bug" ? "Signalé par " : x.kind === "amelio" ? "Proposée par " : "Proposée par ") + esc(x.prenom || "quelqu'un") + (fdate(x.ajout) ? " · le " + esc(fdate(x.ajout)) : "")) + '</div>' +
-      (ok ? '<div class="idc-s">' + (x.kind === "bug" ? "✓ Corrigé par Licia" : "✓ Retenue par Licia") + '</div>' : "") +
+      (ok ? '<div class="idc-s">' + (x.kind === "bug" ? "✓ Corrigé par Licia" : fait ? "🎉 Faite par Licia" + (fdate(x.fait) ? " le " + esc(fdate(x.fait)) : "") : "✓ Retenue par Licia") + '</div>' : "") +
       (idMe() && !wait && x.kind === "bug" && x.tech ? '<div class="idc-m">' + esc(x.tech) + '</div>' : "") +
-      (idMe() && !wait ? '<div class="idc-b"><button type="button" data-idedit="' + esc(x.id) + '">✎ Modifier</button><button type="button" data-idok="' + esc(x.id) + '" aria-pressed="' + ok + '">' + (x.kind === "bug" ? (ok ? "✓ Corrigé" : "✓ Marquer corrigé") : ok ? "✓ Retenue" : "✓ Retenir") + '</button>' +
+      (idMe() && !wait ? '<div class="idc-b"><button type="button" data-idedit="' + esc(x.id) + '">✎ Modifier</button>' + (x.kind === "bug" ? '<button type="button" data-idok="' + esc(x.id) + '" data-to="faite" aria-pressed="' + fait + '">' + (fait ? "✓ Corrigé" : "✓ Marquer corrigé") + '</button>'
+          : '<button type="button" data-idok="' + esc(x.id) + '" data-to="retenue" aria-pressed="' + (x.statut === "retenue") + '">' + (x.statut === "retenue" ? "✓ Retenue" : "✓ Retenir") + '</button>' +
+            '<button type="button" data-idok="' + esc(x.id) + '" data-to="faite" aria-pressed="' + fait + '">' + (fait ? "🎉 Faite" : "🎉 C'est fait") + '</button>') +
         '<button type="button" data-iddel="' + esc(x.id) + '"' + (del ? ' class="sur"' : "") + '>' + (del ? "Retirer pour de bon ?" : "✕ Retirer") + '</button></div>'
         : !wait && idCanEdit(x) ? '<div class="idc-b"><button type="button" data-idedit="' + esc(x.id) + '">✎ Modifier</button></div>' : "") + '</div>';
   }
@@ -8087,11 +8089,29 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       else { keepToc(renderToc); setStatus("Pas enregistré, réessayez dans un instant.", true); }
     });
   }
-  function setIdeeStatut(id){
+  // 17 décembre : « faite » (ou bug corrigé) prévient la personne qui l'a proposée : notification sur son téléphone
+  // (robot des notifications) et petit mot à sa prochaine visite.
+  var IFN_TRY = 0;
+  function ideeFaiteNotif(){
+    if (!(window.CC && CC.uid && CC.me)) { if (IFN_TRY++ < 20) setTimeout(ideeFaiteNotif, 1500); return; }
+    var key = "ccIdeeFaiteV1-" + CC.uid, vu = ""; try { vu = localStorage.getItem(key) || ""; } catch (e) {}
+    var mine = Object.keys(IDEES).map(function(k){ return IDEES[k]; }).filter(function(x){ return x.uid === CC.uid && x.statut === "faite" && x.fait; })
+      .sort(function(a, b){ return a.fait < b.fait ? -1 : 1; });
+    if (!mine.length) return;
+    var last = mine[mine.length - 1].fait;
+    // Première fois sur cet appareil : on ne ressort pas tout le passé, seulement ce qui date de moins d'une semaine.
+    var lim = vu || new Date(Date.now() - 7 * 864e5).toISOString(), news = mine.filter(function(x){ return x.fait > lim; });
+    try { localStorage.setItem(key, last); } catch (e) {}
+    if (!news.length || CC.admin) return;
+    var x = news[news.length - 1];
+    toast(news.length > 1 ? "🎉 " + news.length + " de tes idées sont en ligne. Merci !" : "🎉 Ton idée est en ligne : « " + String(x.texte || x.nom).slice(0, 70) + (String(x.texte || x.nom).length > 70 ? "…" : "") + " ». Merci !");
+  }
+  function setIdeeStatut(id, to){
     var x = IDEES[id]; if (!x || !idMe() || !ideeCol) return;
-    var was = x.statut, now = was === "retenue" ? "" : "retenue";
-    IDEES[id] = Object.assign({}, x, { statut:now }); idRefresh();
-    ideeCol.doc(id).set(IDEES[id]).then(function(){ setStatus(now ? "Idée retenue : « " + x.nom + " »." : "Idée remise en attente."); }, function(){
+    to = to === "faite" ? "faite" : "retenue";
+    var was = x.statut, cur = was === "retenue" && x.kind === "bug" ? "faite" : was, now = cur === to ? "" : to;
+    IDEES[id] = Object.assign({}, x, { statut:now, fait:now === "faite" ? new Date().toISOString() : "" }); idRefresh();
+    ideeCol.doc(id).set(IDEES[id]).then(function(){ setStatus(now === "faite" ? (x.prenom ? x.prenom + " sera prévenu·e : " : "") + "« " + x.nom + " » est faite." : now ? "Idée retenue : « " + x.nom + " »." : "Idée remise en attente."); }, function(){
       IDEES[id] = Object.assign({}, x, { statut:was }); idRefresh(); setStatus("Pas enregistré, réessayez dans un instant.", true);
     });
   }
@@ -8142,7 +8162,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var ed = ev.target.closest("button[data-idedit]");
     if (ed) { ID_EDIT = ed.dataset.idedit; idRefresh(); var f1 = document.querySelector('#toc form[data-idedit] textarea, #toc form[data-idedit] input'); if (f1) f1.focus({ preventScroll:true }); return; }
     if (ev.target.closest("[data-idcancel]")) { ID_EDIT = ""; idRefresh(); return; }
-    var okb = ev.target.closest("[data-idok]"); if (okb) { setIdeeStatut(okb.dataset.idok); return; }
+    var okb = ev.target.closest("[data-idok]"); if (okb) { setIdeeStatut(okb.dataset.idok, okb.dataset.to); return; }
     var del = ev.target.closest("[data-iddel]"); if (del) delIdee(del.dataset.iddel);
   });
   $("toc").addEventListener("input", function(ev){
@@ -11319,11 +11339,11 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         var x = d.data() || {}; if (!x.nom) return;
         next[d.id] = { kind:x.kind === "amelio" || x.kind === "bug" ? x.kind : "categorie", texte:String(x.texte || "").slice(0, 500), tech:String(x.tech || "").slice(0, 300),
           type:String(x.type || "autre"), nom:String(x.nom).slice(0, 80), films:String(x.films || "").slice(0, 200), prenom:String(x.prenom || "").slice(0, 30),
-          ajout:String(x.ajout || ""), statut:x.statut === "retenue" ? "retenue" : "", source:String(x.source || ""), uid:String(x.uid || "") };
+          ajout:String(x.ajout || ""), statut:x.statut === "retenue" || x.statut === "faite" ? x.statut : "", fait:String(x.fait || ""), source:String(x.source || ""), uid:String(x.uid || "") };
       });
-      var sig = function(m){ return Object.keys(m).sort().map(function(k){ var x = m[k]; return k + "|" + x.nom + "|" + x.statut + "|" + x.films + "|" + x.type + "|" + x.kind + "|" + x.texte; }).join(","); };
+      var sig = function(m){ return Object.keys(m).sort().map(function(k){ var x = m[k]; return k + "|" + x.nom + "|" + x.statut + "|" + x.fait + "|" + x.films + "|" + x.type + "|" + x.kind + "|" + x.texte; }).join(","); };
       if (sig(next) === sig(IDEES)) return;
-      IDEES = next; idRefresh();
+      IDEES = next; idRefresh(); ideeFaiteNotif();
     }, function(e){ if (window.CC && CC.uid) loadErr("les idées", e); });
     propCol = db.collection("propositions");
     ajCol = db.collection("ajouts");
