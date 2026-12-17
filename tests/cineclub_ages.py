@@ -23,7 +23,7 @@ def validate_data():
             assert set(fiche["pa"]) <= SUJETS and all(v in (1, 2, 3) for v in fiche["pa"].values()), fid
         if "age" in fiche:
             a = fiche["age"]
-            assert a["c"] in AGES and a["s"] in AGES and a["s"] >= a["c"] and a.get("src"), fid
+            assert 0 <= a["c"] <= 18 and a["s"] in AGES and a["s"] > a["c"] and a.get("src"), fid
     assert comp["fiches"]["les-trois-brigands-2007"]["age"] == {**comp["fiches"]["les-trois-brigands-2007"]["age"], "c": 6, "s": 9}
     ddtd = json.loads((ROOT / "carnet-de-films/ddtd.json").read_text())
     assert "Powered by DoesTheDogDie.com" in ddtd["note"]

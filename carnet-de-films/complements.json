@@ -19509,7 +19509,12 @@
     "emprise",
     "monde parallèle"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 9,
+    "s": 12,
+    "src": "Common Sense Media 9 ans (relecteurs formés au développement de l'enfant)"
+   }
   },
   "coupez-2022": {
    "duree": 112,
@@ -21354,7 +21359,12 @@
     "temps suspendu",
     "peurs"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 10,
+    "s": 12,
+    "src": "Common Sense Media 10 ans (relecteurs formés au développement de l'enfant)"
+   }
   },
   "jurassic-park-1993": {
    "duree": 127,
@@ -23143,7 +23153,12 @@
     "responsabilité",
     "filiation"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 6,
+    "s": 9,
+    "src": "Common Sense Media 6 ans (relecteurs formés au développement de l'enfant)"
+   }
   },
   "le-ruban-blanc-2009": {
    "duree": 144,
@@ -23270,6 +23285,11 @@
     "famine"
    ],
    "fiab": "à vérifier",
+   "age": {
+    "c": 15,
+    "s": 16,
+    "src": "Common Sense Media 15 ans (relecteurs formés au développement de l'enfant)"
+   },
    "p": "Japon, été 1945. Après les bombardements de Kobe, Seita, 14 ans, et sa petite sœur Setsuko, 4 ans, orphelins, tentent de survivre seuls, dans un abri en bord de lac, avec les lucioles pour seule lumière. Un film d'animation du studio Ghibli, devenu l'un des films de guerre les plus bouleversants."
   },
   "le-vertige-2026": {
@@ -27014,7 +27034,12 @@
     "liberté",
     "amitié"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 11,
+    "s": 12,
+    "src": "Common Sense Media 11 ans (relecteurs formés au développement de l'enfant)"
+   }
   },
   "the-pretty-one-2013": {
    "duree": 95,
@@ -34061,7 +34086,12 @@
     "enfance",
     "famille"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 10,
+    "s": 12,
+    "src": "Common Sense Media 10 ans (relecteurs formés au développement de l'enfant)"
+   }
   },
   "pierrot-le-fou-1965": {
    "p": "Ferdinand (Jean-Paul Belmondo), marié sans plaisir, quitte sa famille avec Marianne (Anna Karina), une ancienne amante poursuivie par des gangsters. Ils fuient vers le sud, volent des voitures, vivent au bord de la mer, lisent des poèmes. Un film de couleurs primaires, de citations et de regards face caméra, qui finit par une explosion.",
@@ -34198,7 +34228,12 @@
     "transformation",
     "peur"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 9,
+    "s": 12,
+    "src": "Common Sense Media 9 ans (relecteurs formés au développement de l'enfant)"
+   }
   },
   "bambi-1942": {
    "p": "Un faon naît dans la forêt, se lie d'amitié avec un lapin et une mouffette, apprend à marcher sur la glace, découvre l'amour et la saison des chasseurs. Il perd sa mère très tôt, apprend à vivre seul et devient prince de la forêt. Le dessin animé de Disney le plus beau, et le plus triste.",
@@ -34218,7 +34253,12 @@
     "nature",
     "grandir"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 5,
+    "s": 6,
+    "src": "Common Sense Media 5 ans (relecteurs formés au développement de l'enfant)"
+   }
   },
   "pinocchio-1940": {
    "p": "Une marionnette de bois, que la fée bleue a rendue vivante, doit prouver qu'elle est courageuse, sincère et généreuse pour devenir un vrai petit garçon. Avec Jiminy Cricket pour conscience, Pinocchio est vendu à un montreur de marionnettes, entraîné dans une île de plaisirs où les garçons se changent en ânes, et avalé par une baleine. Plus sombre que sa réputation.",
@@ -34240,7 +34280,12 @@
     "vérité",
     "enfance"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 6,
+    "s": 9,
+    "src": "Common Sense Media 6 ans (relecteurs formés au développement de l'enfant)"
+   }
   },
   "le-magicien-d-oz-1939": {
    "p": "Dorothy, emportée avec sa maison par une tornade du Kansas, se retrouve au pays d'Oz. Elle suit une route de briques jaunes avec un épouvantail, un bûcheron en fer-blanc et un lion peureux, pour demander à un magicien de la renvoyer chez elle, poursuivie par la Méchante Sorcière de l'Ouest et ses singes volants. Le Technicolor y rend le monde éblouissant.",
@@ -34260,7 +34305,12 @@
     "courage",
     "illusion"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 6,
+    "s": 9,
+    "src": "Common Sense Media 6 ans (relecteurs formés au développement de l'enfant)"
+   }
   },
   "willy-wonka-et-la-chocolaterie-1971": {
    "p": "Charlie, petit garçon pauvre, trouve l'un des cinq tickets d'or qui permettent de visiter la chocolaterie secrète de Willy Wonka (Gene Wilder). Avec quatre autres enfants gâtés et leurs parents, il traverse des pièces extravagantes où chaque défaut est puni. La barque dans le tunnel, éclairée de visions, a fait peur à des générations.",
@@ -34280,7 +34330,12 @@
     "punition",
     "excentricité"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 8,
+    "s": 9,
+    "src": "Common Sense Media 8 ans (relecteurs formés au développement de l'enfant)"
+   }
   },
   "l-histoire-sans-fin-1984": {
    "p": "Bastian, un garçon harcelé, se cache dans le grenier de son école pour lire un livre volé : le royaume de Fantasia est dévoré par le Néant, et le jeune guerrier Atreyu cherche un remède pour l'Impératrice enfantine. Bastian comprend peu à peu qu'il fait partie de l'histoire et que l'Impératrice l'appelle, lui, par son nom.",
@@ -34300,7 +34355,12 @@
     "deuil",
     "imagination"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 8,
+    "s": 9,
+    "src": "Common Sense Media 8 ans (relecteurs formés au développement de l'enfant)"
+   }
   },
   "watership-down-1978": {
    "p": "Fiver, un jeune lapin voyant, annonce la destruction de sa garenne. Avec Hazel et quelques autres, il fuit les champs, traverse routes et rivières, cherche une colline sûre et affronte un général tyrannique. Un film d'animation anglais tiré du roman de Richard Adams, classé tout public à sa sortie, qui n'épargne ni le sang ni la peur.",
@@ -34323,7 +34383,12 @@
     "chef",
     "mort"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 11,
+    "s": 12,
+    "src": "Common Sense Media 11 ans (relecteurs formés au développement de l'enfant)"
+   }
   },
   "gremlins-1984": {
    "p": "À la veille de Noël, un inventeur offre à son fils un petit mogwai qui obéit à trois règles : jamais de lumière vive, jamais d'eau, jamais de nourriture après minuit. Évidemment, les règles sont brisées, et la petite ville est envahie de créatures cruelles et farceuses, jusque dans la cuisine de la mère. Une comédie noire de Noël, pour enfants, disait-on.",
@@ -34346,7 +34411,12 @@
     "Noël",
     "chaos"
    ],
-   "fiab": "à vérifier"
+   "fiab": "à vérifier",
+   "age": {
+    "c": 11,
+    "s": 12,
+    "src": "Common Sense Media 11 ans (relecteurs formés au développement de l'enfant)"
+   }
   },
   "gerry-2002": {
    "p": "Deux amis qui s'appellent tous deux Gerry (Casey Affleck et Matt Damon) laissent leur voiture au bord d'une piste pour une courte balade dans le désert. Ils se perdent, marchent des jours entre dunes, plaines de sel et rochers, presque sans parler. À la fin, épuisé, l'un étrangle l'autre, puis aperçoit une route à quelques mètres.",
