@@ -89,7 +89,15 @@ def run():
             page.locator("[data-avsend]").click()
             page.wait_for_function("Object.values(__fixture.messages || {}).some(m => m.type === 'avis' && m.to === '*' && m.genre === 'une série')")
             assert "Votre avis de recherche" in page.locator("#msheetBody").inner_text()
-            assert page.locator("[data-avdel]").count() == 1
+            # 17 décembre (idée 107) : « Trouvé » range l'avis dans « Films retrouvés » ; la poubelle demande confirmation.
+            assert page.locator("[data-avok]").count() == 1 and page.locator("[data-avdelask]").count() == 1
+            page.locator("[data-avok]").click()
+            page.wait_for_selector(".av-found")
+            assert "Films retrouvés (1)" in page.locator(".av-found summary").inner_text()
+            page.locator(".av-found summary").click()
+            page.locator(".av-found [data-avdelask]").click()
+            page.locator(".av-found [data-avdel]").click()
+            page.wait_for_function("!Object.values(__fixture.messages || {}).some(m => (m.type === 'avis' && m.genre === 'une série') || m.type === 'avis-ok')")
 
             assert not errors and not unexpected, (errors, unexpected)
             print(f"{width} px : en-tête, retour, compteur, santé mentale dans les thèmes, sous-catégories, envies, carnet, autres façons, pied de page, avis de recherche et console : OK", flush=True)

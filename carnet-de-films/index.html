@@ -1843,6 +1843,11 @@ html.aff-grand .stars button.part::after,html.aff-calme .stars button.part::afte
 .cmt.ced textarea{width:100%;box-sizing:border-box;font:400 15px/1.35 var(--font);padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical;}
 .ced-b{display:flex;gap:6px;flex-wrap:wrap;}
 .cmt-mod{opacity:.7;font-size:11.5px;}
+/* 17 décembre : avis de recherche retrouvés, rangés en bas. */
+.av-found{margin-top:16px;}
+.av-found>summary{cursor:pointer;font-weight:700;padding:8px 0;}
+.av-arch{opacity:.85;}
+.av-okt{margin:4px 0;}
 /* Notes 37-38 : avis de recherche publié. */
 .av-ok{margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--k-s-D7EFD9);color:var(--k-s-1F5C2E);font:600 14.5px/1.35 var(--font);}
 /* Note 32 : ajouter des films depuis une playlist. */
@@ -3220,7 +3225,7 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
   }
   function unread(){ return Object.keys(MSG).filter(function(k){ var x = MSG[k]; return x.to === CC.uid && !x.lu && !CC.hidden("msg", x.id, x.from) && (!isAmiMsg(x) || x.type === "ami-dem"); }).length; }
   // Avis de recherche : un film dont on a oublié le titre, décrit à tout le monde ; les réponses arrivent comme des conseils.
-  function isAvis(x){ return x.type === "avis" || x.type === "avis-rep"; }
+  function isAvis(x){ return x.type === "avis" || x.type === "avis-rep" || x.type === "avis-ok"; }
   function unreadOf(av){ return Object.keys(MSG).filter(function(k){ var x = MSG[k]; return x.to === CC.uid && !x.lu && isAvis(x) === av && !CC.hidden("msg", x.id, x.from) && (!isAmiMsg(x) || x.type === "ami-dem"); }).length; }
   // Mise à jour en direct : pendant qu'on écrit dans un champ de la fenêtre, on ne la redessine pas (le champ perdrait le curseur et
   // le clavier se fermerait). Elle se met à jour dès qu'on a fini d'écrire ; ce qui était tapé ailleurs est gardé.
@@ -3451,6 +3456,21 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
       '<div class="plf-b"><button type="button" class="plf-ok" data-avsend="1">Publier l\'avis de recherche</button><button type="button" class="plf-no" data-avno="1">Annuler</button></div><p class="sh-note" id="avNote"></p></div>'
       : '<div class="plf-b"><button type="button" class="plf-ok" data-avnew="1">🔎 Lancer un avis de recherche</button></div>';
     if (!avis.length) return h + '<p class="sh-note">Aucun avis de recherche pour l\'instant.</p>';
+    // 17 décembre (idée 107) : un avis « trouvé » n'est plus effacé. Son auteur le marque trouvé (un petit message « avis-ok »,
+    // sans changer les règles de la base) et il descend dans « Films retrouvés », en bas. La poubelle demande confirmation.
+    var OK = {}; all.forEach(function(x){ if (x.type === "avis-ok" && x.ref && MSG[x.ref] && MSG[x.ref].from === x.from) OK[x.ref] = x; });
+    var found = avis.filter(function(a){ return OK[a.id]; }); avis = avis.filter(function(a){ return !OK[a.id]; });
+    var trash = function(a){ return a.from !== CC.uid ? "" : AV.del === a.id
+      ? '<button type="button" class="plf-ok ccsm av-del" data-avdel="' + esc(a.id) + '">🗑 Oui, supprimer</button><button type="button" class="plf-no ccsm" data-avdelno="1">Non</button>'
+      : '<button type="button" class="plf-no ccsm" data-avdelask="' + esc(a.id) + '" aria-label="Supprimer mon avis de recherche">🗑</button>'; };
+    var foundHtml = !found.length ? "" : '<details class="av-found"' + (AV.foundOpen ? " open" : "") + '><summary>📦 Films retrouvés (' + found.length + ')</summary>' + found.map(function(a){
+      var ok = OK[a.id], mine = a.from === CC.uid;
+      return '<div class="cthread avis av-arch"><div class="cth">' + esc(mine ? "Votre avis de recherche" : pseudoOf(a.from) + " cherchait " + (a.genre || "un film")) + '<small>' + esc(ago(a.ajout)) + '</small></div>' +
+        '<p class="av-t">« ' + esc(a.texte || a.mot || "") + ' »</p>' +
+        '<p class="av-okt">✓ Retrouvé' + (ok.titre ? " : <b>" + esc(ok.titre) + "</b>" + (ok.annee ? " (" + esc(ok.annee) + ")" : "") : "") + '</p>' +
+        '<div class="plf-b">' + (ok.titre ? filmBtn(ok.film, ok.titre) : "") + trash(a) + '</div></div>';
+    }).join("") + '</details>';
+    if (!avis.length) return h + '<p class="sh-note">Aucun avis de recherche en cours.</p>' + foundHtml;
     return h + avis.map(function(a){
       var mine = a.from === CC.uid, rs = reps.filter(function(r){ return r.ref === a.id; }), open = AV.rep === a.id;
       var head = mine ? "Votre avis de recherche" : pseudoOf(a.from) + " cherche " + (a.genre || "un film");
@@ -3459,16 +3479,17 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
         rs.map(function(r){
           var by = r.from === CC.uid ? "Vous proposez" : pseudoOf(r.from) + " propose";
           return '<div class="cmsg' + (r.from === CC.uid ? " moi" : "") + '"><b>' + esc(by) + '</b> ' + esc(r.titre || "?") + (r.annee ? " (" + esc(r.annee) + ")" : "") + (r.mot ? " : « " + esc(r.mot) + " »" : "") +
-            '<div class="plf-b">' + (r.film ? filmBtn(r.film, r.titre) : mine ? '<button type="button" class="plf-no ccsm" data-avadd="' + esc(r.id) + '">➕ Ajouter ce film au carnet</button>' : "") +
+            '<div class="plf-b">' + (mine ? '<button type="button" class="plf-ok ccsm" data-avok="' + esc(a.id) + '" data-avokr="' + esc(r.id) + '">✓ C\'est ce film !</button>' : "") +
+            (r.film ? filmBtn(r.film, r.titre) : mine ? '<button type="button" class="plf-no ccsm" data-avadd="' + esc(r.id) + '">➕ Ajouter ce film au carnet</button>' : "") +
             flagBtn("msg", r.id, r.from === CC.uid ? "" : r.from, r.titre + " " + (r.mot || "")) + '</div></div>';
         }).join("") +
         (open ? '<div class="crep avr"><label class="ccl"><span>Le titre, d\'après vous</span><input id="avRepT" class="ccin" maxlength="120" value="' + esc(AV.t) + '"></label>' +
           '<label class="ccl"><span>L\'année <i>(si vous la connaissez)</i></span><input id="avRepY" class="ccin" inputmode="numeric" maxlength="4" value="' + esc(AV.y) + '"></label>' +
           '<label class="ccl"><span>Un mot <i>(facultatif)</i></span><textarea id="avRepMot" class="ccin" maxlength="200" rows="2" placeholder="Pourquoi vous pensez à ce film">' + esc(AV.mot) + '</textarea></label>' +
           '<div class="plf-b"><button type="button" class="plf-ok ccsm" data-avrepsend="' + esc(a.id) + '">Envoyer ma réponse</button><button type="button" class="plf-no ccsm" data-avrepno="1">Annuler</button></div><p class="sh-note" id="avRepNote"></p></div>' : "") +
-        '<div class="plf-b">' + (mine ? '<button type="button" class="plf-no ccsm" data-avdel="' + esc(a.id) + '">✓ Trouvé : retirer mon avis</button>' : open ? "" : '<button type="button" class="plf-ok ccsm" data-avrep="' + esc(a.id) + '">💡 Je crois savoir</button>') +
+        '<div class="plf-b">' + (mine ? '<button type="button" class="plf-no ccsm" data-avok="' + esc(a.id) + '">✓ Trouvé</button>' + trash(a) : open ? "" : '<button type="button" class="plf-ok ccsm" data-avrep="' + esc(a.id) + '">💡 Je crois savoir</button>') +
         (mine ? "" : flagBtn("msg", a.id, a.from, a.texte || a.mot).replace('class="ccflag"', 'class="ccflag lab"').replace('>⚑<', '>⚑ Signaler<')) + '</div></div>';
-    }).join("");
+    }).join("") + foundHtml;
   }
   function avisNote(id, m){ var n = $(id); if (n) n.textContent = m; }
   document.addEventListener("input", function(ev){
@@ -3479,7 +3500,17 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
     else if (t.id === "avRepT") AV.t = t.value; else if (t.id === "avRepY") AV.y = t.value; else if (t.id === "avRepMot") AV.mot = t.value;
   });
   document.addEventListener("click", function(ev){
-    var t = ev.target.closest && ev.target.closest("[data-avopen],[data-avnew],[data-avno],[data-avk],[data-avsend],[data-avrep],[data-avrepno],[data-avrepsend],[data-avdel],[data-avadd]"); if (!t) return;
+    var t = ev.target.closest && ev.target.closest("[data-avopen],[data-avnew],[data-avno],[data-avk],[data-avsend],[data-avrep],[data-avrepno],[data-avrepsend],[data-avdel],[data-avadd],[data-avok],[data-avdelask],[data-avdelno],.av-found > summary"); if (!t) return;
+    if (t.tagName === "SUMMARY") { AV.foundOpen = !t.parentNode.open; return; }
+    if (t.dataset.avdelask) { AV.del = t.dataset.avdelask; renderCom(); return; }
+    if (t.dataset.avdelno) { AV.del = ""; renderCom(); return; }
+    if (t.dataset.avok) {
+      var r0 = t.dataset.avokr ? MSG[t.dataset.avokr] || {} : {};
+      t.disabled = true;
+      fs.collection("messages").add({ from:CC.uid, to:"*", type:"avis-ok", ref:t.dataset.avok, film:r0.film || "", titre:String(r0.titre || "").slice(0, 120), annee:r0.annee || "", mot:"", ajout:new Date().toISOString(), lu:true })
+        .then(renderCom, function(){ t.disabled = false; alert("Pas enregistré, réessayez dans un instant."); });
+      return;
+    }
     if (t.dataset.avopen) { CC.openAvis(); return; }
     if (t.dataset.avnew) { AV.form = true; renderCom(); var ta = $("avTxt"); if (ta) ta.focus(); return; }
     if (t.dataset.avno) { AV.form = false; renderCom(); return; }
@@ -3504,7 +3535,11 @@ html.aff-grand .bar .dice .dlb{font-size:12px;}
         .then(function(){ AV.rep = ""; renderCom(); }, function(e){ t.disabled = false; avisNote("avRepNote", "Pas envoyé : " + ((e && e.code) || "réessayez dans un instant") + "."); });
       return;
     }
-    if (t.dataset.avdel) { fs.collection("messages").doc(t.dataset.avdel).delete().then(renderCom, function(){ alert("Pas retiré, réessayez dans un instant."); }); return; }
+    if (t.dataset.avdel) {
+      var did = t.dataset.avdel; AV.del = "";
+      Object.keys(MSG).forEach(function(k){ var x = MSG[k]; if (x.type === "avis-ok" && x.ref === did && x.from === CC.uid) fs.collection("messages").doc(x.id).delete().catch(function(){}); });
+      fs.collection("messages").doc(did).delete().then(renderCom, function(){ alert("Pas supprimé, réessayez dans un instant."); }); return;
+    }
     if (t.dataset.avadd) {
       var r = MSG[t.dataset.avadd]; if (!r || !CC.addMissing) return;
       var av = MSG[r.ref] || {};
@@ -5569,19 +5604,26 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   };
   // Avis de recherche : les films du catalogue qui ressemblent à ce que la personne raconte.
   var CLUE_STOP = "dans avec pour film films serie series dont elle elles etait etaient avait avaient plus comme mais tout tous toute tres cette leur leurs quand alors apres avant entre sans sous souviens souvient rappelle rappelais personnage personnages histoire scene scenes jeune jeunes femme homme hommes femmes enfant enfants quelqu chose choses vers fois aussi encore deja bien vraiment peut etre pense crois sais savoir titre annee annees vieux ancien episode documentaire".split(" ");
+  var CLUE_STOP3 = "les des une qui que est pas son ses sur par mon ton lui elle ils eux nos vos aux ont fut etc oui non car ces cet tes mes leur sont dit fait peu".split(" ");
   if (window.CC) CC.findByClues = function(text){
-    var words = norm(String(text || "")).replace(/[^a-z0-9]+/g, " ").split(" ").filter(function(w){ return w.length >= 4 && CLUE_STOP.indexOf(w) < 0; });
+    // 17 décembre (idée 108) : les mots courts comptent aussi (« mer », « roi », « île »), comparés au mot entier ; les mots longs
+    // par leur début (« fantômes » trouve « fantôme », « hantée » trouve « hanté »). Un mot du titre départage.
+    var words = norm(String(text || "")).replace(/[^a-z0-9]+/g, " ").split(" ").filter(function(w){ return w.length >= 3 && CLUE_STOP.indexOf(w) < 0 && CLUE_STOP3.indexOf(w) < 0; });
     words = words.filter(function(w, i){ return words.indexOf(w) === i; });
-    if (words.length < 2) return [];
+    if (!words.length) return [];
+    var stems = words.map(function(w){ return w.length >= 6 ? w.slice(0, w.length >= 8 ? 6 : 5) : w.replace(/(s|x)$/, ""); });
     var out = [];
-    // Un mot compte s'il apparaît dans le résumé, les thèmes, le titre, le cinéaste ou le pays (sans tenir compte du pluriel) ;
-    // il faut au moins deux mots différents pour proposer un film.
-    var stems = words.map(function(w){ return w.replace(/(s|x)$/, ""); });
     Object.keys(films).forEach(function(id){
       var f = films[id]; if (!f || !f.t) return;
-      var hay = norm([f.t || "", f.d || "", f.p || "", (f.th || []).join(" "), (f.k || []).join(" "), f.c || ""].join(" "));
-      var n = 0; stems.forEach(function(w){ if (hay.indexOf(w) >= 0) n++; });
-      if (n >= 2) out.push({ id:id, t:f.t, y:f.y, d:f.d || "", sc:n + (f.e || 0) / 100 });
+      var tt = " " + norm(f.t || "").replace(/[^a-z0-9]+/g, " ") + " ";
+      var hay = " " + norm([f.t || "", f.d || "", f.p || DESC[id] || "", (f.th || []).join(" "), (f.k || []).map(function(k){ return LABEL_OF[k] || k; }).join(" "), f.c || ""].join(" ")).replace(/[^a-z0-9]+/g, " ") + " ";
+      var n = 0, inT = 0;
+      stems.forEach(function(w){
+        var hit = w.length >= 5 ? hay.indexOf(" " + w) >= 0 : new RegExp(" " + w + "s? ").test(hay);
+        if (hit) { n += w.length >= 5 ? 1 : .6; if (tt.indexOf(" " + w) >= 0) inT++; }
+      });
+      // Deux mots différents au moins, ou un seul s'il est dans le titre et que la personne a écrit peu de mots.
+      if (n >= 1.6 || (inT && words.length <= 2)) out.push({ id:id, t:f.t, y:f.y, d:f.d || "", sc:n + .2 * inT + (f.e || 0) / 100 });
     });
     return out.sort(function(a, b){ return b.sc - a.sc; }).slice(0, 5);
   };
