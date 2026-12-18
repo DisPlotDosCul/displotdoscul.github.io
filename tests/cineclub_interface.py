@@ -102,17 +102,26 @@ def run():
             # Idées 100 et 102 : les badges et le Choixpeau (assez de notes : il choisit une maison).
             assert re.search(r"\d+ badges? sur 12", page.locator("#main .bdg").locator("xpath=..").inner_text())
             assert page.locator("#main .bdg-i.on").count() >= 1
-            # 17 décembre (Licia) : un vrai chapeau animé, qui réfléchit tout haut avant d'annoncer la maison.
-            assert page.locator("#main .chx-w .chx-hat svg").count() == 1
-            if page.locator("#main [data-chx]").count():
-                page.evaluate("window.__snkFixe = 0")
-                page.locator("#main [data-chx]").click()
-                page.locator("#main .chx-stage .chx-hat").wait_for()
-                page.wait_for_function("/voyons/.test(document.querySelector('#main .chx-say').textContent)")
-                page.evaluate("window.__snkFixe = 1")
-            page.locator("#main .chx b").wait_for(timeout=20000)
-            assert "Maison" in page.locator("#main .chx b").inner_text()
-            assert page.locator("#main .st-b h3", has_text="Le Choixpeau").count() == 1
+            # 17 décembre (Licia) : le Choixpeau est dans « Ton profil de cinéphile », juste au-dessus du résultat ;
+            # rien ne s'affiche avant de le toucher ; ensuite il se pose à droite et on peut le relancer.
+            assert page.locator("#main .st-b h3", has_text="Le Choixpeau").count() == 0
+            prof = page.locator("#main .st-b", has_text="Ton profil de cinéphile")
+            assert prof.locator(".chx-nu .chx-hat svg").count() == 1 and prof.locator(".pf-type").count() == 0
+            page.evaluate("window.__snkFixe = 0")
+            prof.locator(".chx-nu").click()
+            prof.locator(".chx-stage .chx-hat").wait_for()
+            page.wait_for_function("/voyons/.test(document.querySelector('#main .chx-say').textContent)")
+            page.evaluate("window.__snkFixe = 1")
+            prof.locator(".chx-res .chx-maison b").wait_for(timeout=20000)
+            assert "Maison" in prof.locator(".chx-maison b").inner_text() and prof.locator(".pf-type").count() == 1
+            hat, res = prof.locator(".chx-res-h").bounding_box(), prof.locator(".chx-res-t").bounding_box()
+            assert hat["x"] > res["x"] + res["width"] - 2, "le chapeau est à droite du résultat"
+            page.evaluate("window.__snkFixe = 0")
+            prof.locator(".chx-re").click()
+            page.wait_for_function("/encore vous/.test(document.querySelector('#main .chx-say').textContent)")
+            page.wait_for_function("/fidèle|même maison|Rien n'a bougé|tiennent bon/i.test(document.querySelector('#main .chx-say').textContent)", timeout=15000)
+            page.evaluate("window.__snkFixe = 1")
+            prof.locator(".chx-res .chx-maison b").wait_for(timeout=20000)
             order = page.locator('.st-top [data-tstep="1"]').evaluate_all("bs => bs.map(b => b.dataset.tid)")
             # Le deuxième film dépasse le premier sans bouger sous le doigt,
             # même une fois les écritures différées et le rafraîchissement terminés.
