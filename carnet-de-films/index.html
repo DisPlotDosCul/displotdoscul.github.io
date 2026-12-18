@@ -561,6 +561,15 @@ details.vue-a li{margin:3px 0;}
 .chx-say{margin:0;min-height:2.6em;text-align:center;font:italic 600 16px/1.35 var(--font);color:var(--ink);}
 .chx-cri{font:800 22px/1.2 var(--font);font-style:normal;color:#C8963A;letter-spacing:.5px;animation:chxIn .9s cubic-bezier(.2,1.4,.4,1);}
 .chx-att{display:flex;align-items:center;gap:10px;}
+.chx-nu{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%;padding:8px 0;border:0;background:none;color:var(--muted);font:italic 600 15px/1.3 var(--font);cursor:pointer;}
+.chx-nu .chx-hat{width:130px;height:130px;}
+.chx-res{display:flex;gap:10px;align-items:flex-start;}
+.chx-res-t{flex:1;min-width:0;}
+.chx-res-h{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;}
+.chx-re{font-size:12px!important;padding:5px 8px!important;white-space:nowrap;}
+.chx-maison{margin:0 0 4px;font:15px/1.35 var(--font);}
+.chx-maison b{font:800 18px/1.2 var(--font);color:#C8963A;}
+.chx-maison small{display:block;color:var(--muted);font-size:13px;}
 .chx-att .st-note{flex:1;margin:0;}
 .chx-att-t{flex:1;min-width:0;}
 html.aff-calme .chx-hat,html.aff-calme .chx-hat *{animation:none!important;}
@@ -581,43 +590,54 @@ html.aff-calme .chx-hat,html.aff-calme .chx-hat *{animation:none!important;}
 .bdg-i small{font:12px/1.3 var(--font);color:var(--muted);}
 .snk{position:fixed;left:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:7;}
 body:has(#navb:not([hidden])) .snk{bottom:calc(64px + env(safe-area-inset-bottom,0px));}
-.snk-b{width:60px;height:60px;padding:2px;border-radius:50%;border:2px solid var(--line);background:var(--paper);cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18);}
+.snk-b{width:84px;height:84px;padding:0;border:0;border-radius:0;background:none;cursor:pointer;box-shadow:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));}
 .snk-b svg{width:100%;height:100%;display:block;}
 .snk-head,.snk-b svg{transform-origin:50% 90%;}
 .snk-b svg{animation:snkSway 5s ease-in-out infinite;}
-.snk-sp{transform-box:fill-box;transform-origin:center;}
-.snk.parle .snk-sp,.snk-b:hover .snk-sp{animation:snkSpin 1.6s linear infinite;}
+.snk-sp{transform-box:view-box;transform-origin:0 0;animation:snkSpin 2.4s linear infinite;}
+.snk.parle .snk-sp,.snk-b:hover .snk-sp{animation-duration:1s;}
 .snk.parle .snk-b svg{animation:snkWiggle .6s ease-in-out 3;}
 .snk-tg{opacity:0;}
+.snk-lid{transform-box:view-box;}
+.snk.parle .snk-lid{transform:translateY(-.8px);}
 .snk.parle .snk-tg{animation:snkTongue 1s steps(2) infinite;}
 @keyframes snkSway{0%,100%{transform:rotate(-3deg);}50%{transform:rotate(3deg);}}
 @keyframes snkWiggle{0%,100%{transform:rotate(0);}25%{transform:rotate(-9deg);}75%{transform:rotate(9deg);}}
-@keyframes snkSpin{to{transform:rotate(360deg);}}
+@keyframes snkSpin{to{transform:rotate(-360deg);}}
 @keyframes snkTongue{0%{opacity:0;}50%{opacity:1;}}
 @media (prefers-reduced-motion:reduce){.snk *{animation:none!important;}}
 .snk-bub{position:absolute;left:0;bottom:72px;width:min(290px,calc(100vw - 30px));box-sizing:border-box;color:var(--ink);font:14.5px/1.4 var(--font);animation:snkReve 1.2s ease-out;}
-.snk-sus{display:inline-block;margin:0 0 8px 4px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--paper) 88%,transparent);font:italic 13px/1.3 var(--font);color:var(--muted);}
-.snk-nu{display:block;position:relative;background:color-mix(in srgb,var(--paper) 92%,#B9E0A5);border-radius:28px;padding:14px 16px;box-shadow:0 0 0 2px color-mix(in srgb,#5E9441 45%,transparent),0 8px 26px rgba(0,0,0,.22);}
-.snk-nu::before,.snk-nu::after{content:"";position:absolute;border-radius:50%;background:inherit;box-shadow:0 0 0 2px color-mix(in srgb,#5E9441 45%,transparent);}
-.snk-nu::before{width:16px;height:16px;left:18px;bottom:-14px;}
-.snk-nu::after{width:9px;height:9px;left:10px;bottom:-26px;}
+.snk-sus{display:block;margin:0 0 6px;font:italic 12.5px/1.3 Georgia,serif;color:#BFB59C;letter-spacing:.3px;text-align:center;}
+.snk-nu .snk-sus{margin-top:-4px;}
+.snk-nu{display:block;position:relative;padding:16px 18px;text-align:center;font-size:16px;line-height:1.4;background:#26302A;color:#EFE6CF;border:2px solid #EFE6CF;outline:1px solid #EFE6CF;outline-offset:-6px;border-radius:6px;font-family:Georgia,'Times New Roman',serif;box-shadow:0 8px 26px rgba(0,0,0,.4);}
+.snk-nu::before{content:"❦";position:absolute;left:50%;top:-1px;transform:translate(-50%,-50%);padding:0 6px;background:#26302A;color:#EFE6CF;font-size:14px;line-height:1;}
+.snk-nu::after{content:"";position:absolute;left:22px;bottom:-11px;width:16px;height:16px;background:#26302A;border-right:2px solid #EFE6CF;border-bottom:2px solid #EFE6CF;transform:rotate(45deg);}
 @keyframes snkReve{0%{opacity:0;filter:blur(6px);transform:translateY(8px) scale(.96);}100%{opacity:1;filter:none;transform:none;}}
 .snk-cible{outline:3px solid #8BC34A!important;outline-offset:3px;border-radius:12px;animation:snkBrille 1.4s ease-in-out infinite;}
 @keyframes snkBrille{50%{outline-color:rgba(139,195,74,.25);}}
 .snk-tour{margin-top:8px;width:100%;justify-content:center;}
-.snk-bub button{margin:12px 6px 0 0;font:600 13.5px/1 var(--font);border-radius:99px;padding:8px 12px;cursor:pointer;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);}
-.snk-bub .snk-bo{background:#5E9441;border-color:#5E9441;color:#fff;}
-.snk-p{position:absolute;left:0;bottom:70px;width:min(340px,calc(100vw - 20px));max-height:70vh;overflow:auto;box-sizing:border-box;background:var(--paper);color:var(--ink);border:2px solid #5E9441;border-radius:18px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font:14.5px/1.45 var(--font);}
+.snk-bub button{margin:12px 4px 0;font:italic 600 14px/1 Georgia,serif;border-radius:4px;padding:8px 12px;cursor:pointer;border:1px solid rgba(239,230,207,.6);background:transparent;color:#EFE6CF;}
+.snk-bub .snk-bo{background:#EFE6CF;border-color:#EFE6CF;color:#26302A;}
+.snk-p{position:absolute;left:0;bottom:92px;width:min(300px,calc(100vw - 20px));max-height:70vh;overflow:auto;box-sizing:border-box;padding:14px 16px;font-size:15px;line-height:1.4;background:#26302A;color:#EFE6CF;border:2px solid #EFE6CF;outline:1px solid #EFE6CF;outline-offset:-6px;border-radius:6px;font-family:Georgia,'Times New Roman',serif;box-shadow:0 8px 26px rgba(0,0,0,.4);}
+.snk-p .chip{background:transparent!important;color:#EFE6CF!important;border:1px solid rgba(239,230,207,.55)!important;font-family:Georgia,serif;}
+.snk-p .debut{background:transparent;border-color:rgba(239,230,207,.45);color:#EFE6CF;}
+.snk-p .debut-s{color:#EFE6CF;border-color:rgba(239,230,207,.3);}
+.snk-p .debut-p{display:none;}
+.snk-p .debut,.snk-p .debut *{font-family:Georgia,'Times New Roman',serif;}
+.snk-p .debut-s{padding:6px 8px;min-height:0;font-size:14px;}
+.snk-p .debut-s i,.snk-p .debut-s .debut-c{transform:scale(.8);}
+.snk-p .snk-x{color:#EFE6CF;}
+.snk-h b{font:italic 700 18px/1.2 Georgia,serif;letter-spacing:.5px;}
 .snk-h{display:flex;justify-content:space-between;align-items:center;gap:8px;}
 .snk-x{border:0;background:none;font-size:18px;cursor:pointer;color:var(--ink);min-width:40px;min-height:40px;}
-.snk-ou,.snk-q{margin:8px 0;}
+.snk-ou,.snk-q{margin:6px 0 10px;text-align:center;font-style:italic;}
 .snk-a{display:flex;flex-wrap:wrap;gap:6px;}
-.snk-m{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px;color:var(--muted);}
+.snk-m{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-size:12.5px;color:#BFB59C;}
 html.aff-calme .snk{opacity:.85;}
 /* 17 décembre (Licia) : Sésame flotte tout doucement, comme en apesanteur, et se déplace au doigt comme une bulle de messagerie. */
 @keyframes snkFlot{0%{transform:translate(0,0) rotate(0deg);}25%{transform:translate(2px,-4px) rotate(2deg);}50%{transform:translate(-1px,-6px) rotate(-1deg);}75%{transform:translate(-3px,-2px) rotate(-2.5deg);}100%{transform:translate(0,0) rotate(0deg);}}
 .snk-b{animation:snkFlot 9s ease-in-out infinite;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
-.snk.tire .snk-b{animation:none;transform:scale(1.08);cursor:grabbing;box-shadow:0 8px 22px rgba(0,0,0,.32);}
+.snk.tire .snk-b{animation:none;transform:scale(1.08);cursor:grabbing;}
 .snk.pose{transition:left .25s ease-out,top .25s ease-out;}
 html.aff-calme .snk-b{animation:none;}
 .snk.fixe .snk-b{animation:none;}
@@ -6271,7 +6291,12 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   function profilHtml(){
     var R = [];
     Object.keys(films).forEach(function(id){ var n = +((answers[id] || {}).note10) || 0; if (n) R.push({ n:n, w:famW(films[id]) }); });
-    if (R.length < 5) return '<p class="st-note">Note au moins 5 films pour découvrir ton profil.</p>';
+    // 17 décembre (Licia) : le Choixpeau est ici, juste au-dessus du résultat. Rien ne s'affiche tant qu'on ne l'a pas touché ;
+    // ensuite il se pose à droite du résultat, et on peut le relancer.
+    var hx = choixHouse(), lu = chxLu();
+    if (!hx.k) return '<div class="chx-att">' + chxHat("chx-dort") + '<div class="chx-att-t"><p class="st-note">Le Choixpeau attend de mieux te connaître : encore <b>' + (CHX_MIN - hx.n) + '</b> film' + (CHX_MIN - hx.n > 1 ? "s" : "") + ' à noter.</p>' +
+      '<div class="chx-bar" role="img" aria-label="' + hx.n + ' sur ' + CHX_MIN + '"><i style="width:' + Math.round(hx.n / CHX_MIN * 100) + '%"></i></div></div></div>';
+    if (!lu && isMine()) return '<button type="button" class="chx-nu" data-chx="' + esc(hx.k) + '" aria-label="Mettre le Choixpeau pour découvrir ton profil">' + chxHat() + '<span>Touche le Choixpeau pour découvrir ton profil</span></button>';
     var mu = R.reduce(function(t, x){ return t + x.n; }, 0) / R.length;
     var rows = PF.map(function(p, k){
       var W = 0, S = 0, B = 0, X = 0;
@@ -6290,6 +6315,9 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var head = ok.length ? '<p class="pf-type">Ton profil : <b>' + esc(ok[0].p[2]) + '</b>' + (ok[1] && ok[0].d - ok[1].d < .25 ? ", avec une bonne part de <b>" + esc(ok[1].p[2]) + "</b>" : "") +
       '.<br><small>Tu notes au-dessus de ta moyenne (' + fr1(mu) + '/10) les films où dominent ' + esc(ok[0].p[3]) + '.</small></p>' : '<p class="st-note">Note un peu plus de films pour voir ton profil.</p>';
     if (best && best.m > mu) head += '<p class="pf-combo">Ta combinaison préférée : <b>' + esc(PF[best.a][1]) + ' + ' + esc(PF[best.b][1].toLowerCase()) + '</b> · ' + fr1(best.m) + '/10 sur ' + best.n + ' films</p>';
+    var ck = lu && CHX[lu.k] ? lu.k : hx.k, cc = CHX[ck];
+    head = '<div class="chx-res"><div class="chx-res-t"><p class="chx-maison"><span aria-hidden="true">' + cc[0] + '</span> <b>' + esc(cc[1]) + '</b><small>' + esc(cc[2]) + '</small></p>' + head + '</div>' +
+      '<div class="chx-res-h">' + chxHat("chx-petit") + (isMine() ? '<button type="button" class="chip chx-re" data-chx="' + esc(hx.k) + '">🔁 Relancer le Choixpeau</button>' : "") + '</div></div>';
     return head + '<div class="pf-rows">' + rows.map(function(r){
       var moy = r.W ? 100 - r.b - r.x : 0, n = Math.round(r.W);
       return '<div class="pf-row"><div class="pf-l"><b>' + esc(r.p[1]) + '</b><span>' + (r.W >= .5 ? fr1(r.m) + '/10 · ≈ ' + n + ' film' + (n > 1 ? "s" : "") + (r.W < 5 ? " · à confirmer" : "") : "pas encore de film") + '</span></div>' +
@@ -6298,7 +6326,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     }).join("") + '</div><details class="st-why"><summary>Comment c\'est calculé ?</summary><p class="st-note">Chaque film est réparti entre les familles (par exemple 60 % esthétique, 40 % sombre) et compte une seule fois au total : « ≈ 20 films » additionne ces parts. Bien notés : 7 et plus ; pas aimés : moins de 5. Familles de goûts d\'après Rentfrow, Goldberg et Zilca (2011).</p></details>';
   }
   // Idée 102 : le Choixpeau. Après assez de notes, il t'envoie dans une des cinq maisons, celle de la famille de films que tu notes le mieux.
-  var CHX_MIN = 20, CHX_KEY = "ccChoixpeauV1";
+  var CHX_MIN = 10, CHX_KEY = "ccChoixpeauV1";
   var CHX = {
     esthetique:["🦚", "Maison Lumière", "Pour toi, un film est d'abord une image qui reste longtemps."],
     sombre:["🦇", "Maison Minuit", "Tu n'as pas peur de regarder ce qui dérange, et tu en ressors grandi·e."],
@@ -6312,11 +6340,18 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   var CHX_PISTE = { esthetique:"un œil qui ne se lasse pas des belles images", sombre:"un goût certain pour les ombres", frisson:"un cœur qui aime battre très fort",
     reflexion:"une tête pleine de questions", relations:"un cœur qui s'attache aux personnages" };
   function chxHat(cls){ return '<span class="chx-hat' + (cls ? " " + cls : "") + '" aria-hidden="true">' + CHX_HAT + '</span>'; }
-  function chxCeremonie(box, k){
-    var c = CHX[k], h = choixHouse();
-    var L = ["Hmm… voyons voir…", "Tiens, tiens… " + h.n + " films notés…", "Difficile… très difficile…", "Je vois " + (CHX_PISTE[k] || "beaucoup de choses") + "…", "Je sais ! Ce sera…"];
+  // Ce que le Choixpeau a dit la dernière fois : { k:maison, n:films notés }.
+  function chxLu(){ try { var v = localStorage.getItem(CHX_KEY); if (!v) return null; if (v.charAt(0) !== "{") return { k:v, n:0 }; var o = JSON.parse(v); return o && o.k ? o : null; } catch (e) { return null; } }
+  function chxGarde(k, n){ try { localStorage.setItem(CHX_KEY, JSON.stringify({ k:k, n:n, t:Date.now() })); } catch (e) {} }
+  var CHX_FIDELE = ["Toujours fidèle à vous-même : vous n'avez pas changé !", "Ah, encore vous ! Même maison, même flamme.", "Rien n'a bougé… et c'est très bien comme ça.", "Vos goûts tiennent bon, comme un vieux classique."];
+  function chxCeremonie(box, k, done){
+    var c = CHX[k], h = choixHouse(), av = chxLu(), dn = av && av.n ? h.n - av.n : 0;
+    var L;
+    if (!av) L = ["Hmm… voyons voir…", "Tiens, tiens… " + h.n + " films notés…", "Difficile… très difficile…", "Je vois " + (CHX_PISTE[k] || "beaucoup de choses") + "…", "Je sais ! Ce sera…"];
+    else if (av.k === k) L = ["Hmm… encore vous…", "Voyons… " + h.n + " films notés" + (dn > 0 ? ", " + dn + " de plus depuis la dernière fois" : "") + "…", "Je vois toujours " + (CHX_PISTE[k] || "les mêmes envies") + "…", CHX_FIDELE[Math.floor(Math.random() * CHX_FIDELE.length)], "Ce sera donc encore…"];
+    else L = ["Hmm… quelque chose a changé…", "Voyons… " + h.n + " films notés" + (dn > 0 ? ", " + dn + " de plus depuis la dernière fois" : "") + "…", "Vous n'êtes plus tout à fait " + (CHX[av.k] ? "de la " + CHX[av.k][1] : "le même") + "…", "Je vois maintenant " + (CHX_PISTE[k] || "d'autres envies") + "…", "Vos goûts ont voyagé ! Ce sera…"];
     var calme = /aff-(calme|grand|plane)/.test(document.documentElement.className) || matchMedia("(prefers-reduced-motion: reduce)").matches || window.__snkFixe;
-    var fin = function(){ box.innerHTML = choixHtml(); var nw = box.querySelector(".chx"); if (nw) nw.classList.add("chx-new"); };
+    var fin = function(){ chxGarde(k, h.n); if (done) done(); };
     if (calme) { fin(); return; }
     box.innerHTML = '<div class="chx-stage">' + chxHat("chx-tombe") + '<p class="chx-say" aria-live="polite"></p></div>';
     var hat = box.querySelector(".chx-hat"), say = box.querySelector(".chx-say"), i = 0;
@@ -6340,16 +6375,6 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
       if (!best || d > best.d) best = { k:p[0], d:d, m:W ? S / W : 0 };
     });
     return { n:R.length, k:best.k, m:best.m };
-  }
-  function choixHtml(){
-    var h = choixHouse();
-    if (!h.k) return '<div class="chx-att">' + chxHat("chx-dort") + '<div class="chx-att-t"><p class="st-note">Le Choixpeau attend de mieux te connaître : encore <b>' + (CHX_MIN - h.n) + '</b> film' + (CHX_MIN - h.n > 1 ? "s" : "") + ' à noter.</p>' +
-      '<div class="chx-bar" role="img" aria-label="' + h.n + ' sur ' + CHX_MIN + '"><i style="width:' + Math.round(h.n / CHX_MIN * 100) + '%"></i></div></div></div>';
-    var c = CHX[h.k], seen = false; try { seen = localStorage.getItem(CHX_KEY) === h.k; } catch (e) {}
-    if (!seen && isMine()) return '<div class="chx-att">' + chxHat() + '<p class="st-note">Tu as noté assez de films : le Choixpeau est prêt à choisir ta maison.</p></div><button type="button" class="chip chx-go" data-chx="' + esc(h.k) + '">🎩 Mettre le Choixpeau</button>';
-    return '<div class="chx' + (seen ? "" : " chx-new") + '">' + chxHat("chx-petit") + '<div><span class="chx-i" aria-hidden="true">' + c[0] + '</span><b>' + esc(c[1]) + '</b><span>' + esc(c[2]) + '</span>' +
-      '<small>Ta famille préférée : ' + esc((PF.filter(function(p){ return p[0] === h.k; })[0] || [])[1] || "") + ', ' + fr1(h.m) + '/10 en moyenne. Le Choixpeau peut changer d\'avis si tes goûts changent.</small></div></div>' +
-      '<details class="st-why"><summary>Les cinq maisons</summary><ul class="chx-l">' + PF.map(function(p){ var x = CHX[p[0]]; return '<li>' + x[0] + ' <b>' + esc(x[1]) + '</b> : ' + esc(p[3]) + '</li>'; }).join("") + '</ul></details>';
   }
   // Idée 100 : des badges clins d'œil, gagnés en notant ; ceux qui restent à gagner disent comment les obtenir.
   function badgesHtml(){
@@ -6436,8 +6461,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
         '<div class="st-tile wide"><b>' + boussolePct(rated.length) + ' %</b><span>précision de ta boussole</span>' + (isMine() ? '<button type="button" class="chip" data-stxp="1">⚡ L\'affiner en mode express</button>' : "") + '</div>' +
       '</div>' +
       '<div class="st-b"><div class="st-hd"><h3>Ton top ' + Math.min(TOP_N, Math.max(20, topList.length)) + '</h3>' + (top ? '<button type="button" class="shb" data-sharetop="1" aria-label="Partager ton top 20">↗ Partager</button>' : "") + '</div>' + (top ? '<ol class="st-top">' + top + '</ol>' + topMore : '<p class="st-note">Note des films sur 10 pour voir ton top ici.</p>') + '</div>' +
-      '<div class="st-b"><h3>Ton profil de cinéphile</h3>' + profilHtml() + '</div>' +
-      '<div class="st-b"><h3>Le Choixpeau</h3><div class="chx-w">' + choixHtml() + '</div></div>' +
+      '<div class="st-b"><h3>Ton profil de cinéphile</h3><div class="chx-w">' + profilHtml() + '</div></div>' +
       '<div class="st-b"><h3>Tes badges</h3>' + badgesHtml() + '</div>' +
       '<div class="st-b"><h3>Tes notes par pays</h3>' + rows(byC, "pays", 2) + '</div>' +
       '<div class="st-b"><h3>Tes notes par mouvement</h3>' + rows(byM, "mv", 2) + '</div>' +
@@ -10718,7 +10742,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   $("main").addEventListener("click", function(ev){
     if (ev.target.closest && ev.target.closest("[data-stxp]")) { xpOpen(); return; }
     var chx = ev.target.closest && ev.target.closest("[data-chx]");
-    if (chx) { try { localStorage.setItem(CHX_KEY, chx.dataset.chx); } catch (e) {} chxCeremonie(chx.closest(".chx-w"), chx.dataset.chx); return; }
+    if (chx) { var box = chx.closest(".chx-w"); chxCeremonie(box, chx.dataset.chx, function(){ box.innerHTML = profilHtml(); var nw = box.querySelector(".chx-res"); if (nw) nw.classList.add("chx-new"); }); return; }
     var c = ev.target.closest && ev.target.closest("[data-stmv]"); if (c) chooseMv(c.dataset.stmv);
   });
 
@@ -12664,7 +12688,9 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // Quand on le touche : où l'on est, puis ce qu'on peut faire.
   var SNK = { said:0, last:0, backs:[], idle:Date.now(), nores:"" }, SNK_KEY = "ccSesameMuetV1";
   // Un python malicieux, enroulé, aux yeux en spirale qui hypnotisent (dessin original).
-  var SNK_SVG = '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="56" rx="26" ry="6.5" fill="#4A6B2A"/><ellipse cx="32" cy="54.5" rx="23" ry="4.6" fill="#7FA33F"/><path d="M12 54 q20 5 40 0" fill="none" stroke="#E8D98A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 2.5"/><ellipse cx="33" cy="47" rx="18" ry="5.6" fill="#4A6B2A"/><ellipse cx="33" cy="45.8" rx="15.5" ry="4" fill="#8DB24A"/><path d="M44 46 C54 40 52 32 42 30 C34 28.5 26 30 24 24" fill="none" stroke="#4A6B2A" stroke-width="10" stroke-linecap="round"/><path d="M44 46 C54 40 52 32 42 30 C34 28.5 26 30 24 24" fill="none" stroke="#8DB24A" stroke-width="7" stroke-linecap="round"/><path d="M42.5 45 C51 40 50 33.5 42 31.8 C35 30.5 28 31.5 25.5 26" fill="none" stroke="#EADB8E" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="2.2 1.6"/><path d="M47 36 l2 -1 M38 29.4 l1.5 -1.6 M30 28.5 l1 -2" stroke="#5C7F33" stroke-width="1.3" stroke-linecap="round"/><g class="snk-head"><path d="M10 17 C10 9 18 6 27 6.5 C37 7 43 10 44 15 C45 20 39 24 30 24.5 C20 25 10 23 10 17 Z" fill="#7FA33F" stroke="#4A6B2A" stroke-width="1.4"/><path d="M12 19.5 C18 23.5 30 24 41 18.5" fill="none" stroke="#EADB8E" stroke-width="2.4" stroke-linecap="round"/><path d="M13 19.8 C19 21.5 26 21.6 32 20.4" fill="none" stroke="#3B5521" stroke-width="1.2" stroke-linecap="round"/><path d="M31.8 20.4 q2 .3 3 -1.3" fill="none" stroke="#3B5521" stroke-width="1.2" stroke-linecap="round"/><circle cx="12.6" cy="14.2" r=".8" fill="#3B5521"/><g class="snk-eyes" fill="#FFF3C4" stroke-width="1.15"><circle cx="21" cy="12.6" r="5" stroke="#4A6B2A"/><circle cx="32.5" cy="12.6" r="5" stroke="#4A6B2A"/><g stroke="#2E5FB8"><path class="snk-sp" d="M21 12.6 a.8 .8 0 0 1 1.6 0 a1.6 1.6 0 0 1 -3.2 0 a2.4 2.4 0 0 1 4.8 0 a3.2 3.2 0 0 1 -6.4 0 a4 4 0 0 1 8 0" fill="none"/><path class="snk-sp" d="M32.5 12.6 a.8 .8 0 0 1 1.6 0 a1.6 1.6 0 0 1 -3.2 0 a2.4 2.4 0 0 1 4.8 0 a3.2 3.2 0 0 1 -6.4 0 a4 4 0 0 1 8 0" fill="none"/></g></g><path d="M15.6 11.2 Q21 6 26.4 11.2 Q21 9.4 15.6 11.2 Z" fill="#6E9236" stroke="#4A6B2A" stroke-width=".9"/><path d="M27.1 11.2 Q32.5 6 37.9 11.2 Q32.5 9.4 27.1 11.2 Z" fill="#6E9236" stroke="#4A6B2A" stroke-width=".9"/></g><path class="snk-tg" d="M11 20 l-5 1.5 l-2 -1.5 M6 21.5 l-2 1.6" fill="none" stroke="#D2455B" stroke-width="1.3" stroke-linecap="round"/></svg>';
+  // 17 décembre (Licia) : un python rétro, un peu pixelisé et kitsch comme les petits guides des logiciels d'il y a vingt ans ;
+  // tête plate, paupières lourdes (l'air sournois), grands yeux rose-rouge aux spirales qui tournent. Dessin original.
+  var SNK_SVG = '<svg viewBox="-.5 -.5 33 32" aria-hidden="true"><g class="snk-px" shape-rendering="crispEdges"><rect x="7" y="2" width="6" height="1" fill="#1E3814"/><rect x="19" y="2" width="6" height="1" fill="#1E3814"/><rect x="6" y="3" width="1" height="1" fill="#1E3814"/><rect x="7" y="3" width="6" height="1" fill="#5F9A2E"/><rect x="13" y="3" width="1" height="1" fill="#1E3814"/><rect x="18" y="3" width="1" height="1" fill="#1E3814"/><rect x="19" y="3" width="6" height="1" fill="#5F9A2E"/><rect x="25" y="3" width="1" height="1" fill="#1E3814"/><rect x="5" y="4" width="1" height="1" fill="#1E3814"/><rect x="6" y="4" width="8" height="1" fill="#5F9A2E"/><rect x="14" y="4" width="1" height="1" fill="#1E3814"/><rect x="17" y="4" width="1" height="1" fill="#1E3814"/><rect x="18" y="4" width="8" height="1" fill="#5F9A2E"/><rect x="26" y="4" width="1" height="1" fill="#1E3814"/><rect x="5" y="5" width="1" height="1" fill="#1E3814"/><rect x="6" y="5" width="9" height="1" fill="#5F9A2E"/><rect x="15" y="5" width="2" height="1" fill="#1E3814"/><rect x="17" y="5" width="9" height="1" fill="#5F9A2E"/><rect x="26" y="5" width="1" height="1" fill="#1E3814"/><rect x="5" y="6" width="1" height="1" fill="#1E3814"/><rect x="6" y="6" width="20" height="1" fill="#5F9A2E"/><rect x="26" y="6" width="1" height="1" fill="#1E3814"/><rect x="2" y="7" width="3" height="1" fill="#1E3814"/><rect x="5" y="7" width="22" height="1" fill="#5F9A2E"/><rect x="27" y="7" width="3" height="1" fill="#1E3814"/><rect x="1" y="8" width="1" height="1" fill="#1E3814"/><rect x="2" y="8" width="25" height="1" fill="#5F9A2E"/><rect x="27" y="8" width="1" height="1" fill="#3F7222"/><rect x="28" y="8" width="2" height="1" fill="#5F9A2E"/><rect x="30" y="8" width="1" height="1" fill="#1E3814"/><rect x="1" y="9" width="1" height="1" fill="#1E3814"/><rect x="2" y="9" width="2" height="1" fill="#5F9A2E"/><rect x="4" y="9" width="1" height="1" fill="#3F7222"/><rect x="5" y="9" width="21" height="1" fill="#5F9A2E"/><rect x="26" y="9" width="1" height="1" fill="#2A1208"/><rect x="27" y="9" width="3" height="1" fill="#5F9A2E"/><rect x="30" y="9" width="1" height="1" fill="#1E3814"/><rect x="1" y="10" width="1" height="1" fill="#1E3814"/><rect x="2" y="10" width="3" height="1" fill="#5F9A2E"/><rect x="5" y="10" width="4" height="1" fill="#9DCF52"/><rect x="9" y="10" width="5" height="1" fill="#5F9A2E"/><rect x="14" y="10" width="1" height="1" fill="#1E3814"/><rect x="15" y="10" width="2" height="1" fill="#5F9A2E"/><rect x="17" y="10" width="1" height="1" fill="#1E3814"/><rect x="18" y="10" width="7" height="1" fill="#5F9A2E"/><rect x="25" y="10" width="2" height="1" fill="#2A1208"/><rect x="27" y="10" width="2" height="1" fill="#5F9A2E"/><rect x="29" y="10" width="1" height="1" fill="#3F7222"/><rect x="30" y="10" width="1" height="1" fill="#1E3814"/><rect x="1" y="11" width="1" height="1" fill="#1E3814"/><rect x="2" y="11" width="4" height="1" fill="#5F9A2E"/><rect x="6" y="11" width="1" height="1" fill="#2A1208"/><rect x="7" y="11" width="17" height="1" fill="#5F9A2E"/><rect x="24" y="11" width="1" height="1" fill="#2A1208"/><rect x="25" y="11" width="5" height="1" fill="#5F9A2E"/><rect x="30" y="11" width="1" height="1" fill="#1E3814"/><rect x="2" y="12" width="3" height="1" fill="#1E3814"/><rect x="5" y="12" width="2" height="1" fill="#5F9A2E"/><rect x="7" y="12" width="17" height="1" fill="#2A1208"/><rect x="24" y="12" width="3" height="1" fill="#5F9A2E"/><rect x="27" y="12" width="3" height="1" fill="#1E3814"/><rect x="5" y="13" width="2" height="1" fill="#1E3814"/><rect x="7" y="13" width="18" height="1" fill="#E3D27C"/><rect x="25" y="13" width="2" height="1" fill="#1E3814"/><rect x="7" y="14" width="1" height="1" fill="#1E3814"/><rect x="8" y="14" width="16" height="1" fill="#E3D27C"/><rect x="24" y="14" width="1" height="1" fill="#1E3814"/><rect x="8" y="15" width="5" height="1" fill="#1E3814"/><rect x="13" y="15" width="9" height="1" fill="#E3D27C"/><rect x="22" y="15" width="2" height="1" fill="#1E3814"/><rect x="13" y="16" width="1" height="1" fill="#1E3814"/><rect x="14" y="16" width="2" height="1" fill="#5F9A2E"/><rect x="16" y="16" width="3" height="1" fill="#E3D27C"/><rect x="19" y="16" width="2" height="1" fill="#5F9A2E"/><rect x="21" y="16" width="1" height="1" fill="#1E3814"/><rect x="14" y="17" width="1" height="1" fill="#1E3814"/><rect x="15" y="17" width="1" height="1" fill="#5F9A2E"/><rect x="16" y="17" width="3" height="1" fill="#E3D27C"/><rect x="19" y="17" width="2" height="1" fill="#5F9A2E"/><rect x="21" y="17" width="1" height="1" fill="#1E3814"/><rect x="14" y="18" width="1" height="1" fill="#1E3814"/><rect x="15" y="18" width="1" height="1" fill="#5F9A2E"/><rect x="16" y="18" width="3" height="1" fill="#E3D27C"/><rect x="19" y="18" width="2" height="1" fill="#5F9A2E"/><rect x="21" y="18" width="1" height="1" fill="#1E3814"/><rect x="14" y="19" width="1" height="1" fill="#1E3814"/><rect x="15" y="19" width="1" height="1" fill="#5F9A2E"/><rect x="16" y="19" width="3" height="1" fill="#E3D27C"/><rect x="19" y="19" width="1" height="1" fill="#3F7222"/><rect x="20" y="19" width="1" height="1" fill="#5F9A2E"/><rect x="21" y="19" width="1" height="1" fill="#1E3814"/><rect x="10" y="20" width="4" height="1" fill="#1E3814"/><rect x="14" y="20" width="2" height="1" fill="#5F9A2E"/><rect x="16" y="20" width="3" height="1" fill="#E3D27C"/><rect x="19" y="20" width="2" height="1" fill="#5F9A2E"/><rect x="21" y="20" width="1" height="1" fill="#1E3814"/><rect x="7" y="21" width="3" height="1" fill="#1E3814"/><rect x="10" y="21" width="4" height="1" fill="#5F9A2E"/><rect x="14" y="21" width="3" height="1" fill="#E3D27C"/><rect x="17" y="21" width="5" height="1" fill="#5F9A2E"/><rect x="22" y="21" width="3" height="1" fill="#1E3814"/><rect x="7" y="22" width="1" height="1" fill="#1E3814"/><rect x="8" y="22" width="1" height="1" fill="#5F9A2E"/><rect x="9" y="22" width="1" height="1" fill="#9DCF52"/><rect x="10" y="22" width="2" height="1" fill="#5F9A2E"/><rect x="12" y="22" width="1" height="1" fill="#9DCF52"/><rect x="13" y="22" width="2" height="1" fill="#5F9A2E"/><rect x="15" y="22" width="1" height="1" fill="#9DCF52"/><rect x="16" y="22" width="2" height="1" fill="#5F9A2E"/><rect x="18" y="22" width="1" height="1" fill="#9DCF52"/><rect x="19" y="22" width="2" height="1" fill="#5F9A2E"/><rect x="21" y="22" width="1" height="1" fill="#9DCF52"/><rect x="22" y="22" width="2" height="1" fill="#5F9A2E"/><rect x="24" y="22" width="1" height="1" fill="#1E3814"/><rect x="6" y="23" width="1" height="1" fill="#1E3814"/><rect x="7" y="23" width="18" height="1" fill="#E3D27C"/><rect x="25" y="23" width="1" height="1" fill="#1E3814"/><rect x="4" y="24" width="24" height="1" fill="#1E3814"/><rect x="4" y="25" width="1" height="1" fill="#1E3814"/><rect x="5" y="25" width="22" height="1" fill="#5F9A2E"/><rect x="27" y="25" width="1" height="1" fill="#1E3814"/><rect x="4" y="26" width="1" height="1" fill="#1E3814"/><rect x="5" y="26" width="22" height="1" fill="#E3D27C"/><rect x="27" y="26" width="1" height="1" fill="#1E3814"/><rect x="2" y="27" width="28" height="1" fill="#1E3814"/><rect x="2" y="28" width="2" height="1" fill="#1E3814"/><rect x="4" y="28" width="1" height="1" fill="#5F9A2E"/><rect x="5" y="28" width="1" height="1" fill="#3F7222"/><rect x="6" y="28" width="20" height="1" fill="#5F9A2E"/><rect x="26" y="28" width="1" height="1" fill="#3F7222"/><rect x="27" y="28" width="1" height="1" fill="#5F9A2E"/><rect x="28" y="28" width="2" height="1" fill="#1E3814"/><rect x="4" y="29" width="5" height="1" fill="#1E3814"/><rect x="9" y="29" width="14" height="1" fill="#E3D27C"/><rect x="23" y="29" width="5" height="1" fill="#1E3814"/><rect x="9" y="30" width="14" height="1" fill="#1E3814"/></g><g class="snk-head"><g transform="translate(10 6.5)"><circle r="4.4" fill="#FFA8C0" stroke="#1E3814" stroke-width=".5"/><g class="snk-sp"><path d="M0.25 0.00 L0.29 0.03 L0.33 0.08 L0.35 0.13 L0.37 0.19 L0.38 0.26 L0.38 0.33 L0.37 0.41 L0.34 0.48 L0.31 0.56 L0.25 0.63 L0.19 0.70 L0.11 0.76 L0.02 0.81 L-0.08 0.85 L-0.19 0.87 L-0.30 0.88 L-0.42 0.88 L-0.55 0.86 L-0.67 0.82 L-0.80 0.77 L-0.91 0.69 L-1.03 0.60 L-1.13 0.49 L-1.22 0.37 L-1.30 0.23 L-1.36 0.08 L-1.40 -0.09 L-1.42 -0.26 L-1.42 -0.44 L-1.40 -0.62 L-1.35 -0.81 L-1.28 -0.99 L-1.19 -1.16 L-1.07 -1.33 L-0.93 -1.48 L-0.76 -1.62 L-0.58 -1.74 L-0.38 -1.84 L-0.16 -1.91 L0.07 -1.96 L0.31 -1.98 L0.55 -1.97 L0.80 -1.93 L1.04 -1.86 L1.28 -1.76 L1.51 -1.63 L1.72 -1.47 L1.92 -1.27 L2.09 -1.06 L2.24 -0.82 L2.37 -0.56 L2.46 -0.28 L2.52 0.02 L2.54 0.32 L2.53 0.63 L2.47 0.94 L2.38 1.25 L2.25 1.54 L2.09 1.83 L1.88 2.09 L1.65 2.34 L1.38 2.55 L1.08 2.74 L0.76 2.89 L0.42 3.00 L0.06 3.07 L-0.30 3.10 L-0.68 3.09 L-1.05 3.02 L-1.42 2.92 L-1.78 2.76 L-2.12 2.57 L-2.44 2.33 L-2.73 2.05 L-3.00 1.73 L-3.22 1.38 L-3.40 1.00 L-3.54 0.60 L-3.63 0.18 L-3.66 -0.26 L-3.65 -0.70 L-3.58 -1.14 L-3.46 -1.57 L-3.29 -1.99 L-3.06 -2.39 L-2.79 -2.77 L-2.47 -3.11 L-2.10 -3.42 L-1.70 -3.68 L-1.27 -3.90" fill="none" stroke="#B0103E" stroke-width=".72" stroke-linecap="round"/><path d="M-0.25 0.00 L-0.29 -0.03 L-0.33 -0.08 L-0.35 -0.13 L-0.37 -0.19 L-0.38 -0.26 L-0.38 -0.33 L-0.37 -0.41 L-0.34 -0.48 L-0.31 -0.56 L-0.25 -0.63 L-0.19 -0.70 L-0.11 -0.76 L-0.02 -0.81 L0.08 -0.85 L0.19 -0.87 L0.30 -0.88 L0.42 -0.88 L0.55 -0.86 L0.67 -0.82 L0.80 -0.77 L0.91 -0.69 L1.03 -0.60 L1.13 -0.49 L1.22 -0.37 L1.30 -0.23 L1.36 -0.08 L1.40 0.09 L1.42 0.26 L1.42 0.44 L1.40 0.62 L1.35 0.81 L1.28 0.99 L1.19 1.16 L1.07 1.33 L0.93 1.48 L0.76 1.62 L0.58 1.74 L0.38 1.84 L0.16 1.91 L-0.07 1.96 L-0.31 1.98 L-0.55 1.97 L-0.80 1.93 L-1.04 1.86 L-1.28 1.76 L-1.51 1.63 L-1.72 1.47 L-1.92 1.27 L-2.09 1.06 L-2.24 0.82 L-2.37 0.56 L-2.46 0.28 L-2.52 -0.02 L-2.54 -0.32 L-2.53 -0.63 L-2.47 -0.94 L-2.38 -1.25 L-2.25 -1.54 L-2.09 -1.83 L-1.88 -2.09 L-1.65 -2.34 L-1.38 -2.55 L-1.08 -2.74 L-0.76 -2.89 L-0.42 -3.00 L-0.06 -3.07 L0.30 -3.10 L0.68 -3.09 L1.05 -3.02 L1.42 -2.92 L1.78 -2.76 L2.12 -2.57 L2.44 -2.33 L2.73 -2.05 L3.00 -1.73 L3.22 -1.38 L3.40 -1.00 L3.54 -0.60 L3.63 -0.18 L3.66 0.26 L3.65 0.70 L3.58 1.14 L3.46 1.57 L3.29 1.99 L3.06 2.39 L2.79 2.77 L2.47 3.11 L2.10 3.42 L1.70 3.68 L1.27 3.90" fill="none" stroke="#B0103E" stroke-width=".72" stroke-linecap="round"/></g><circle r=".6" fill="#3A0716"/><circle cx="-1.5" cy="1.8" r=".5" fill="#fff" opacity=".85"/></g><g transform="translate(22 6.5)"><circle r="4.4" fill="#FFA8C0" stroke="#1E3814" stroke-width=".5"/><g class="snk-sp"><path d="M0.25 0.00 L0.29 0.03 L0.33 0.08 L0.35 0.13 L0.37 0.19 L0.38 0.26 L0.38 0.33 L0.37 0.41 L0.34 0.48 L0.31 0.56 L0.25 0.63 L0.19 0.70 L0.11 0.76 L0.02 0.81 L-0.08 0.85 L-0.19 0.87 L-0.30 0.88 L-0.42 0.88 L-0.55 0.86 L-0.67 0.82 L-0.80 0.77 L-0.91 0.69 L-1.03 0.60 L-1.13 0.49 L-1.22 0.37 L-1.30 0.23 L-1.36 0.08 L-1.40 -0.09 L-1.42 -0.26 L-1.42 -0.44 L-1.40 -0.62 L-1.35 -0.81 L-1.28 -0.99 L-1.19 -1.16 L-1.07 -1.33 L-0.93 -1.48 L-0.76 -1.62 L-0.58 -1.74 L-0.38 -1.84 L-0.16 -1.91 L0.07 -1.96 L0.31 -1.98 L0.55 -1.97 L0.80 -1.93 L1.04 -1.86 L1.28 -1.76 L1.51 -1.63 L1.72 -1.47 L1.92 -1.27 L2.09 -1.06 L2.24 -0.82 L2.37 -0.56 L2.46 -0.28 L2.52 0.02 L2.54 0.32 L2.53 0.63 L2.47 0.94 L2.38 1.25 L2.25 1.54 L2.09 1.83 L1.88 2.09 L1.65 2.34 L1.38 2.55 L1.08 2.74 L0.76 2.89 L0.42 3.00 L0.06 3.07 L-0.30 3.10 L-0.68 3.09 L-1.05 3.02 L-1.42 2.92 L-1.78 2.76 L-2.12 2.57 L-2.44 2.33 L-2.73 2.05 L-3.00 1.73 L-3.22 1.38 L-3.40 1.00 L-3.54 0.60 L-3.63 0.18 L-3.66 -0.26 L-3.65 -0.70 L-3.58 -1.14 L-3.46 -1.57 L-3.29 -1.99 L-3.06 -2.39 L-2.79 -2.77 L-2.47 -3.11 L-2.10 -3.42 L-1.70 -3.68 L-1.27 -3.90" fill="none" stroke="#B0103E" stroke-width=".72" stroke-linecap="round"/><path d="M-0.25 0.00 L-0.29 -0.03 L-0.33 -0.08 L-0.35 -0.13 L-0.37 -0.19 L-0.38 -0.26 L-0.38 -0.33 L-0.37 -0.41 L-0.34 -0.48 L-0.31 -0.56 L-0.25 -0.63 L-0.19 -0.70 L-0.11 -0.76 L-0.02 -0.81 L0.08 -0.85 L0.19 -0.87 L0.30 -0.88 L0.42 -0.88 L0.55 -0.86 L0.67 -0.82 L0.80 -0.77 L0.91 -0.69 L1.03 -0.60 L1.13 -0.49 L1.22 -0.37 L1.30 -0.23 L1.36 -0.08 L1.40 0.09 L1.42 0.26 L1.42 0.44 L1.40 0.62 L1.35 0.81 L1.28 0.99 L1.19 1.16 L1.07 1.33 L0.93 1.48 L0.76 1.62 L0.58 1.74 L0.38 1.84 L0.16 1.91 L-0.07 1.96 L-0.31 1.98 L-0.55 1.97 L-0.80 1.93 L-1.04 1.86 L-1.28 1.76 L-1.51 1.63 L-1.72 1.47 L-1.92 1.27 L-2.09 1.06 L-2.24 0.82 L-2.37 0.56 L-2.46 0.28 L-2.52 -0.02 L-2.54 -0.32 L-2.53 -0.63 L-2.47 -0.94 L-2.38 -1.25 L-2.25 -1.54 L-2.09 -1.83 L-1.88 -2.09 L-1.65 -2.34 L-1.38 -2.55 L-1.08 -2.74 L-0.76 -2.89 L-0.42 -3.00 L-0.06 -3.07 L0.30 -3.10 L0.68 -3.09 L1.05 -3.02 L1.42 -2.92 L1.78 -2.76 L2.12 -2.57 L2.44 -2.33 L2.73 -2.05 L3.00 -1.73 L3.22 -1.38 L3.40 -1.00 L3.54 -0.60 L3.63 -0.18 L3.66 0.26 L3.65 0.70 L3.58 1.14 L3.46 1.57 L3.29 1.99 L3.06 2.39 L2.79 2.77 L2.47 3.11 L2.10 3.42 L1.70 3.68 L1.27 3.90" fill="none" stroke="#B0103E" stroke-width=".72" stroke-linecap="round"/></g><circle r=".6" fill="#3A0716"/><circle cx="-1.5" cy="1.8" r=".5" fill="#fff" opacity=".85"/></g><path class="snk-lid" d="M6.08 4.40 A4.45 4.45 0 0 1 14.36 5.60 Z" fill="#5F9A2E" stroke="#1E3814" stroke-width=".5"/><path class="snk-lid" d="M25.92 4.40 A4.45 4.45 0 0 0 17.64 5.60 Z" fill="#5F9A2E" stroke="#1E3814" stroke-width=".5"/></g><g class="snk-tg" shape-rendering="crispEdges"><rect x="15" y="12" width="2" height="3" fill="#D2304A"/><rect x="14" y="15" width="1" height="1" fill="#D2304A"/><rect x="17" y="15" width="1" height="1" fill="#D2304A"/></g></svg>';
   document.body.insertAdjacentHTML("beforeend", '<div class="snk" id="snk"><div class="snk-bub" id="snkBub" role="status" hidden></div>' +
     '<button type="button" class="snk-b" id="snkB" aria-label="Sésame, le serpent : de l\'aide si tu es perdu" aria-expanded="false" aria-controls="snkP">' + SNK_SVG + '</button>' +
     '<div class="snk-p" id="snkP" role="dialog" aria-label="Sésame, le serpent qui aide" hidden></div></div>');
@@ -12675,24 +12701,24 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     chatPanel:"dans le chat public : tu parles avec tous les membres.", appPanel:"dans l'apparence : taille du texte, couleurs et confort de lecture.", ntPanel:"dans tes idées pour le site." };
   function snkOu(){
     var top = null; for (var i = LAY.stack.length - 1; i >= 0; i--) if (layOpenNow(LAY.stack[i])) { top = LAY.stack[i]; break; }
-    if (top && SNK_LAY[top]) return "Tu es " + SNK_LAY[top];
-    if ($("msheet") && !$("msheet").hidden) return "Tu es dans la Communauté : les membres, les messages privés et les conseils entre amis.";
-    if (query) return "Tu regardes les résultats de ta recherche « " + $("q").value.trim() + " ». Touche un film pour ouvrir sa fiche.";
-    if (SHOW) return "Tu regardes la liste « " + showLabel(SHOW) + " ». Touche un film pour ouvrir sa fiche, ou « ✕ Fermer » pour revenir.";
-    if (TAB && FAM_OF[TAB]) return "Tu es dans la catégorie « " + fLabel(FAM_OF[TAB]) + " ». Choisis une liste pour voir ses films.";
-    if (document.documentElement.classList.contains("portes-on")) return "Tu es à l'accueil du Ciné-club. Deux portes : « Voir un film » pour choisir un film, « Voir la communauté » pour parler avec les membres.";
-    return "Tu es du côté des films. Dis ce que tu as envie de voir ce soir, ou choisis une catégorie plus bas.";
+    if (top && SNK_LAY[top]) return "Tu es " + SNK_LAY[top].split(" : ")[0].replace(/\.$/, "") + ".";
+    if ($("msheet") && !$("msheet").hidden) return "Tu es dans la Communauté.";
+    if (query) return "Tu es dans ta recherche « " + $("q").value.trim() + " ».";
+    if (SHOW) return "Tu es dans la liste « " + showLabel(SHOW) + " ».";
+    if (TAB && FAM_OF[TAB]) return "Tu es dans « " + fLabel(FAM_OF[TAB]) + " ».";
+    if (document.documentElement.classList.contains("portes-on")) return "Tu es à l'accueil : deux portes, films ou communauté.";
+    return "Tu es du côté des films.";
   }
-  var SNK_ACT = [["soir", "🎬 Trouver un film pour ce soir"], ["cherche", "🔎 Chercher un titre"], ["carnet", "📖 Voir mon carnet"],
-    ["membres", "👥 Parler aux membres"], ["jeux", "🧭 Remplir ma boussole"], ["xp", "⚡ Dire vite ce que j'ai vu"]];
+  // 17 décembre (Licia) : le panneau sert à se repérer, il doit se lire d'un coup d'œil.
+  var SNK_ACT = [["soir", "🎬 Un film ce soir"], ["cherche", "🔎 Chercher"], ["carnet", "📖 Mon carnet"], ["membres", "👥 Communauté"]];
   function snkPanel(){
     var muet = snkMuet();
-    $("snkP").innerHTML = '<div class="snk-h"><b>Sssalut, je suis Sésame 🐍</b><button type="button" class="snk-x" data-snkx="1" aria-label="Fermer">✕</button></div>' +
-      '<p class="snk-ou"><b>Où es-tu ?</b> ' + esc(snkOu()) + '</p>' + debutHtml() + '<p class="snk-q"><b>Que veux-tu faire ?</b></p><div class="snk-a">' +
+    $("snkP").innerHTML = '<div class="snk-h"><b>Sssésame</b><button type="button" class="snk-x" data-snkx="1" aria-label="Fermer">✕</button></div>' +
+      '<p class="snk-ou">' + esc(snkOu()) + '</p>' + debutHtml() + '<div class="snk-a">' +
       SNK_ACT.filter(function(a){ return a[0] !== "membres" || ($("ccMbr") && !$("ccMbr").hidden); }).filter(function(a){ return a[0] !== "carnet" || $("ccCarnet"); })
         .map(function(a){ return '<button type="button" class="chip" data-snka="' + a[0] + '">' + esc(a[1]) + '</button>'; }).join("") + '</div>' +
-      '<button type="button" class="chip snk-tour" data-snktour="1">🧭 Explorer le site : la visite, du plus utile au plus loufoque</button>' +
-      '<label class="snk-m"><input type="checkbox" data-snkmuet="1"' + (muet ? "" : " checked") + '> Sésame peut parler tout seul quand tu sembles perdu·e</label>';
+      '<button type="button" class="chip snk-tour" data-snktour="1">🧭 La visite du site</button>' +
+      '<label class="snk-m"><input type="checkbox" data-snkmuet="1"' + (muet ? "" : " checked") + '> Me parler quand je suis perdu·e</label>';
   }
   // Comme une rêverie : « Oh ! Un serpent susurre à votre oreille… », puis un nuage qui dit quoi faire, où toucher et pourquoi ;
   // l'endroit à toucher brille doucement.
@@ -12765,7 +12791,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   function snkPlace(pos){
     var w = $("snk"); if (!w) return;
     if (!pos) { w.style.left = w.style.top = w.style.right = w.style.bottom = ""; w.classList.remove("droite", "haut"); return; }
-    var H = window.innerHeight, W = window.innerWidth, sz = 64, y = Math.max(10, Math.min(H - sz - 70, pos.y * H));
+    var H = window.innerHeight, W = window.innerWidth, sz = ($("snkB") && $("snkB").offsetWidth) || 84, y = Math.max(10, Math.min(H - sz - 70, pos.y * H));
     w.style.right = ""; w.style.bottom = "auto"; w.style.top = y + "px";
     w.style.left = (pos.c === "d" ? W - sz - 10 : 10) + "px";
     w.classList.toggle("droite", pos.c === "d"); w.classList.toggle("haut", y < H * 0.45);

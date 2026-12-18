@@ -21,8 +21,12 @@ def run():
         # Toucher : où l'on est (l'accueil), puis les envies.
         snk.click()
         txt = page.locator("#snkP").inner_text()
-        assert "Où es-tu ?" in txt and "films" in txt and "Que veux-tu faire ?" in txt, txt
-        assert page.locator("#snkP [data-snka]").count() >= 4
+        # 17 décembre (Licia) : panneau court, juste pour se repérer.
+        assert "Tu es" in txt and "films" in txt and "Où es-tu ?" not in txt, txt
+        assert page.locator("#snkP [data-snka]").count() == 4
+        # Pas de rond autour de lui : un python en pixels aux yeux-spirales qui tournent.
+        assert page.evaluate("getComputedStyle(document.getElementById('snkB')).borderRadius") in ("0px", "")
+        assert page.locator("#snkB .snk-sp").count() == 2
         assert page.locator("#snkP [data-snktour]").count() == 1
         page.locator('#snkP [data-snka="cherche"]').click()
         page.wait_for_function("document.activeElement && document.activeElement.id === 'q'")
@@ -74,12 +78,12 @@ def run():
         assert page.locator("#snkP").is_hidden(), "Glisser ne doit pas ouvrir Sésame"
         pos = json.loads(page.evaluate("localStorage.getItem('ccSesamePosV1')"))
         assert pos["c"] == "d" and 0.2 < pos["y"] < 0.6, pos
-        bb2 = snk.bounding_box(); assert bb2["x"] > 300 and bb2["y"] < bb["y"] - 200, bb2
+        bb2 = snk.bounding_box(); assert bb2["x"] > 280 and bb2["y"] < bb["y"] - 200, bb2
         snk.click(); assert page.locator("#snkP").is_visible()
         pb = page.locator("#snkP").bounding_box(); assert pb["x"] >= 0 and pb["x"] + pb["width"] <= 391 and pb["y"] + pb["height"] <= 861, pb
         page.locator("#snkP [data-snkx]").click()
         page.reload(); ready(page)
-        assert snk.bounding_box()["x"] > 300, "Sésame doit rester où on l'a posé"
+        assert snk.bounding_box()["x"] > 280, "Sésame doit rester où on l'a posé"
         assert not errors, errors
         page.screenshot(path=str(cf.ROOT / "docs/captures/serpent-telephone.png"))
         print("Serpent Sésame : coin, où es-tu, que faire, aide après une recherche vide, silence, question du soir, premiers pas, flotte et se déplace : OK", flush=True)
