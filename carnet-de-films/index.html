@@ -12813,7 +12813,7 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     var r = w.getBoundingClientRect(), W = window.innerWidth || 1, H = window.innerHeight || 1;
     var fx = (r.left + r.width / 2) / W, fy = (r.top + r.height / 2) / H;
     var d = { gauche:fx, droite:1 - fx, haut:fy, bas:1 - fy }, p = {};
-    Object.keys(d).forEach(function(k){ p[k] = Math.exp(-d[k] / .045); });
+    Object.keys(d).forEach(function(k){ var v = Math.max(0, Math.min(1, d[k])); p[k] = Math.exp(-(isFinite(v) ? v : .5) / .045); });
     p.milieu = Math.exp(-.22 / .045);
     snkVise(p);
   }
