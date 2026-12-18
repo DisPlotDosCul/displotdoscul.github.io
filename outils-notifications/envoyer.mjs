@@ -1,4 +1,4 @@
-// Robot du Ciné-club : toutes les 10 minutes (GitHub Actions), il regarde ce qui est arrivé pour chaque membre inscrit aux
+// Robot du Ciné-club : toutes les 2 minutes (cron-job.org lance le workflow GitHub Actions), il regarde ce qui est arrivé pour chaque membre inscrit aux
 // notifications et l'envoie sur ses appareils. Conseils reçus, messages privés, demandes d'ami, réponses à un avis de recherche,
 // et ses idées ou bugs signalés marqués « faits » (17 décembre).
 // Secrets GitHub : FIREBASE_SA (le fichier JSON de la clé de service Firebase) et VAPID_PRIVATE.
@@ -18,10 +18,33 @@ const db = admin.firestore();
 
 const abos = await db.collection("abonnements").get();
 if (abos.empty) { console.log("Aucun appareil inscrit."); process.exit(0); }
-const profils = {};
-(await db.collection("profils").get()).forEach((d) => { profils[d.id] = d.data() || {}; });
-const nom = (u) => (profils[u] && profils[u].pseudo) || "Un membre";
 const premiere = Date.now() - 15 * 60 * 1000;
+// 18 décembre : le quota gratuit de Firebase (50 000 lectures par jour) était dépassé, car chaque passage relisait
+// tous les profils et tous les messages de chaque abonné, toutes les 2 minutes. Maintenant on ne lit que les
+// nouveautés : une seule requête par collection, sur la date (index simple, rien à créer), depuis le plus ancien « vu »
+// des abonnés, sans remonter à plus de 24 h. Puis seulement les profils utiles (nom de l'expéditeur, « bulle »).
+const vuDe = (a) => a.vu || new Date(Math.max(premiere, Date.parse(a.inscrit || 0) || premiere)).toISOString();
+const plancher = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+let depuis = null;
+abos.docs.forEach((d) => { const v = vuDe(d.data() || {}); if (!depuis || v < depuis) depuis = v; });
+if (depuis < plancher) depuis = plancher;
+const [mAll, pAll, iAll] = await Promise.all([
+  db.collection("messages").where("ajout", ">", depuis).get(),
+  db.collection("prives").where("ajout", ">", depuis).get(),
+  db.collection("idees").where("fait", ">", depuis).get(),
+]);
+const parDest = (snap, champ) => { const m = {}; snap.forEach((d) => { const k = (d.data() || {})[champ]; if (k) (m[k] = m[k] || []).push(d); }); return m; };
+const mPar = parDest(mAll, "to"), pPar = parDest(pAll, "to"), iPar = parDest(iAll, "uid");
+console.log("Nouveautés lues : " + mAll.size + " message(s), " + pAll.size + " privé(s), " + iAll.size + " idée(s) faite(s).");
+// Profils utiles seulement : les abonnés qui ont quelque chose, et les expéditeurs.
+const besoin = new Set();
+abos.docs.forEach((d) => { if (mPar[d.id] || pPar[d.id] || iPar[d.id]) besoin.add(d.id); });
+[mAll, pAll].forEach((snap) => snap.forEach((d) => { const x = d.data() || {}; if (x.from && besoin.has(x.to)) besoin.add(x.from); }));
+const profils = {};
+if (besoin.size) (await db.getAll(...[...besoin].map((u) => db.collection("profils").doc(u)))).forEach((d) => { if (d.exists) profils[d.id] = d.data() || {}; });
+const nom = (u) => (profils[u] && profils[u].pseudo) || "Un membre";
+const vide = { forEach() {} };
+const snapDe = (arr) => (arr ? { forEach: (fn) => arr.forEach(fn) } : vide);
 
 let envoyees = 0, numero = 0;
 // Journal sans données personnelles (le dépôt est public) : un numéro par abonné, des nombres seulement.
@@ -45,12 +68,8 @@ for (const doc of abos.docs) {
   }
   if (!Object.keys(apps).length || (profils[uid] || {}).bulle) { console.log("Abonné " + numero + " : " + (Object.keys(apps).length ? "dans sa bulle" : "aucun appareil") + ", ignoré."); continue; }
   // « vu » : la date du dernier élément déjà annoncé. À la première inscription, on ne rappelle pas le passé.
-  const vu = a.vu || new Date(Math.max(premiere, Date.parse(a.inscrit || 0) || premiere)).toISOString();
-  const [msgs, prives, idees] = await Promise.all([
-    db.collection("messages").where("to", "==", uid).get(),
-    db.collection("prives").where("to", "==", uid).get(),
-    db.collection("idees").where("uid", "==", uid).get(),
-  ]);
+  const vu = vuDe(a);
+  const msgs = snapDe(mPar[uid]), prives = snapDe(pPar[uid]), idees = snapDe(iPar[uid]);
   const items = [];
   msgs.forEach((d) => {
     const x = d.data() || {};
@@ -71,10 +90,7 @@ for (const doc of abos.docs) {
     const quoi = String(x.texte || x.nom || "").slice(0, 120);
     items.push({ at: x.fait, title: x.kind === "bug" ? "🛠️ Le souci que tu as signalé est corrigé" : "🎉 Ton idée est en ligne !", body: quoi + " · Merci !", url: SITE, tag: "idee-" + d.id });
   });
-  const ignores = { lus: 0, anciens: 0 };
-  msgs.forEach((d) => { const x = d.data() || {}; if (x.lu) ignores.lus++; else if (x.ajout && x.ajout <= vu) ignores.anciens++; });
-  prives.forEach((d) => { const x = d.data() || {}; if (x.lu) ignores.lus++; else if (x.ajout && x.ajout <= vu) ignores.anciens++; });
-  console.log("Abonné " + numero + " : " + Object.keys(apps).length + " appareil(s), " + items.length + " nouveauté(s) à envoyer, " + ignores.lus + " déjà lue(s), " + ignores.anciens + " déjà annoncée(s) ou trop ancienne(s).");
+  console.log("Abonné " + numero + " : " + Object.keys(apps).length + " appareil(s), " + items.length + " nouveauté(s) à envoyer.");
   if (!items.length) continue;
   items.sort((p, q) => (p.at < q.at ? -1 : 1));
   const last = items[items.length - 1].at;
