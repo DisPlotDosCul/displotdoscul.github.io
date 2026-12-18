@@ -50,6 +50,9 @@ def new_page(browser, mobile, deny=None, refuse=None, guest=False):
     seen = []
     context.route("**/api.themoviedb.org/**", tmdb_for(seen))
     context.route("**/image.tmdb.org/**", tmdb_for(seen))
+    # Les affiches du carnet (chargées en fond, au hasard du rendu) passent aussi par la recherche TMDB : on les marque
+    # « déjà cherchées » pour les films connus de la liste, afin que le test ne voie que les recherches de l'ajout en masse.
+    context.add_init_script("localStorage.setItem('carnetAffichesV1', JSON.stringify({'fight-club-1999':'','parasite-2019':'','matrix-1999':''}));")
     if deny is not None:
         context.add_init_script("window.__fixtureDeny = %s;" % json.dumps(deny))
     if refuse:
