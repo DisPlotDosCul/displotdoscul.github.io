@@ -12,6 +12,12 @@ if (!process.env.FIREBASE_SA || !process.env.VAPID_PRIVATE) {
   console.log("Secrets FIREBASE_SA ou VAPID_PRIVATE absents : rien à faire. (Voir docs/NOTIFICATIONS.md.)");
   process.exit(0);
 }
+// 18 décembre : quota gratuit Firebase du jour dépassé (code 8) → pas un échec : on réessaie au prochain passage,
+// sans faire partir un mail d'erreur GitHub toutes les 2 minutes.
+process.on("uncaughtException", (e) => {
+  if (e && (e.code === 8 || /RESOURCE_EXHAUSTED/.test(String(e.message)))) { console.log("Quota Firebase du jour dépassé : rien envoyé, on réessaiera au prochain passage."); process.exit(0); }
+  console.error(e); process.exit(1);
+});
 admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SA)) });
 webpush.setVapidDetails("mailto:cineclub@displotdoscul.github.io", VAPID_PUBLIC, process.env.VAPID_PRIVATE);
 const db = admin.firestore();
