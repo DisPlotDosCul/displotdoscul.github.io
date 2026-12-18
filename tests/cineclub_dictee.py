@@ -131,7 +131,12 @@ def run():
         page.wait_for_function("n => __sr.length === n + 3", arg=n)
         page.evaluate("n => __sr[n + 2].emit([['ça marche', false]])", n)
         # Le texte arrive juste après l'événement : on l'attend au lieu de lire tout de suite (échec au hasard sur GitHub, 17 décembre).
-        page.wait_for_function("document.querySelector('#ntTxt').value === 'Ça marche'")
+        try:
+            page.wait_for_function("document.querySelector('#ntTxt').value === 'Ça marche'", timeout=10000)
+        except Exception:
+            # Échec rare sur GitHub seulement : on affiche l'état pour trouver la cause.
+            print("ÉTAT DICTÉE :", page.evaluate("n => ({ txt: document.querySelector('#ntTxt').value, msg: document.querySelector('#ntMsg').textContent, sr: __sr.length, n: n, started: __sr.map(r => r.started), mic: document.querySelector('[data-ntmic]').getAttribute('aria-pressed') })", n), flush=True)
+            raise
         assert "Je n'entends rien" not in message(page)
         page.locator("[data-ntmic]").click()
         page.wait_for_function("document.querySelector('[data-ntmic]').getAttribute('aria-pressed') === 'false'")
