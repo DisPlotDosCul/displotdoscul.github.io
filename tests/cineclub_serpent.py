@@ -79,6 +79,17 @@ def run():
         pos = json.loads(page.evaluate("localStorage.getItem('ccSesamePosV1')"))
         assert pos["c"] == "d" and 0.2 < pos["y"] < 0.6, pos
         bb2 = snk.bounding_box(); assert bb2["x"] > 280 and bb2["y"] < bb["y"] - 200, bb2
+        # 18 décembre (Licia) : sa queue part vers le bord le plus proche ; posé au milieu, il s'enroule.
+        assert page.evaluate("document.getElementById('snkB').dataset.queue") == "droite"
+        b3 = snk.bounding_box(); page.mouse.move(b3["x"] + 30, b3["y"] + 30); page.mouse.down()
+        for k in range(1, 11): page.mouse.move(b3["x"] + 30 - k * 17, b3["y"] + 30 + k * 6)
+        page.mouse.up(); page.wait_for_timeout(400)
+        assert page.evaluate("document.getElementById('snkB').dataset.queue") == "milieu"
+        assert json.loads(page.evaluate("localStorage.getItem('ccSesamePosV1')"))["c"] == "m"
+        b3 = snk.bounding_box(); page.mouse.move(b3["x"] + 30, b3["y"] + 30); page.mouse.down()
+        for k in range(1, 11): page.mouse.move(b3["x"] + 30 + k * 17, b3["y"] + 30 - k * 6)
+        page.mouse.up(); page.wait_for_timeout(400)
+        assert page.evaluate("document.getElementById('snkB').dataset.queue") == "droite"
         snk.click(); assert page.locator("#snkP").is_visible()
         pb = page.locator("#snkP").bounding_box(); assert pb["x"] >= 0 and pb["x"] + pb["width"] <= 391 and pb["y"] + pb["height"] <= 861, pb
         page.locator("#snkP [data-snkx]").click()
