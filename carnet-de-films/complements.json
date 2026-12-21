@@ -18085,7 +18085,17 @@
       "la-bataille-d-alger-1966",
       "orange-mecanique-1971",
       "massacre-a-la-tronconneuse-1974",
-      "salo-ou-les-120-journees-de-sodome-1975"
+      "salo-ou-les-120-journees-de-sodome-1975",
+      "le-cuirasse-potemkine-1925",
+      "zero-de-conduite-1933",
+      "la-regle-du-jeu-1939",
+      "le-corbeau-1943",
+      "nuit-et-brouillard-1956",
+      "les-petites-marguerites-1966",
+      "andrei-roublev-1966",
+      "camp-de-thiaroye-1988",
+      "vivre-1994",
+      "la-mort-de-staline-2017"
      ]
     },
     {
@@ -18096,7 +18106,10 @@
       "viridiana-1961",
       "la-vie-de-brian-1979",
       "je-vous-salue-marie-1985",
-      "la-derniere-tentation-du-christ-1988"
+      "la-derniere-tentation-du-christ-1988",
+      "la-dolce-vita-1960",
+      "les-diables-1971",
+      "la-passion-du-christ-2004"
      ]
     },
     {
@@ -18107,7 +18120,10 @@
       "le-dernier-tango-a-paris-1972",
       "cruising-1980",
       "crash-1996",
-      "les-idiots-1998"
+      "les-idiots-1998",
+      "l-empire-des-sens-1976",
+      "baise-moi-2000",
+      "la-vie-d-adele-2013"
      ]
     },
     {
@@ -18119,17 +18135,41 @@
       "psychose-1960",
       "l-exorciste-1973",
       "irreversible-2002",
-      "antichrist-2009"
+      "antichrist-2009",
+      "fando-et-lis-1968",
+      "taxi-driver-1976",
+      "possession-1981",
+      "tueurs-nes-1994",
+      "fight-club-1999",
+      "american-psycho-2000",
+      "grave-2016",
+      "joker-2019"
      ]
     },
     {
-     "titre": "Histoire et politique",
+     "titre": "Hués en festival",
+     "aide": "Sifflets et portes qui claquent, parfois le soir même où ils sont primés",
+     "ids": [
+      "l-avventura-1960",
+      "la-grande-bouffe-1973",
+      "sailor-et-lula-1990",
+      "the-house-that-jack-built-2018"
+     ]
+    },
+    {
+     "titre": "Histoire, politique et société",
      "aide": "Des films qui ont touché une plaie ouverte",
      "ids": [
       "naissance-d-une-nation-1915",
       "lacombe-lucien-1974",
       "do-the-right-thing-1989",
-      "la-haine-1995"
+      "la-haine-1995",
+      "citizen-kane-1941",
+      "jfk-1991",
+      "thelma-et-louise-1991",
+      "la-vie-est-belle-1997",
+      "girl-2018",
+      "no-other-land-2024"
      ]
     }
    ],
@@ -18315,6 +18355,244 @@
      "y": 2009,
      "d": "Lars von Trier",
      "r": "Un jury œcuménique invente pour lui un « anti-prix » à Cannes."
+    },
+    {
+     "id": "le-cuirasse-potemkine-1925",
+     "t": "Le Cuirassé Potemkine",
+     "y": 1925,
+     "d": "Sergueï Eisenstein",
+     "r": "Jugé trop révolutionnaire : interdit au Royaume-Uni jusqu'en 1954, et un temps en France."
+    },
+    {
+     "id": "zero-de-conduite-1933",
+     "t": "Zéro de conduite",
+     "y": 1933,
+     "d": "Jean Vigo",
+     "r": "Des élèves se révoltent contre leur collège : interdit en France juste après sa première, jusqu'en novembre 1945."
+    },
+    {
+     "id": "la-regle-du-jeu-1939",
+     "t": "La Règle du jeu",
+     "y": 1939,
+     "d": "Jean Renoir",
+     "r": "Hué à sa première, en juillet 1939, puis interdit en octobre, car jugé déprimant et immoral. Il est aujourd'hui cité parmi les plus grands films."
+    },
+    {
+     "id": "le-corbeau-1943",
+     "t": "Le Corbeau",
+     "y": 1943,
+     "d": "Henri-Georges Clouzot",
+     "r": "Attaqué par Vichy, puis par la Résistance : à la Libération, Clouzot est interdit de tournage à vie. La sanction est levée en 1947."
+    },
+    {
+     "id": "nuit-et-brouillard-1956",
+     "t": "Nuit et Brouillard",
+     "y": 1956,
+     "d": "Alain Resnais",
+     "r": "La censure française fait cacher le képi d'un gendarme sur une photo de camp, et l'ambassade d'Allemagne demande son retrait du Festival de Cannes."
+    },
+    {
+     "id": "les-petites-marguerites-1966",
+     "t": "Les Petites Marguerites",
+     "y": 1966,
+     "d": "Věra Chytilová",
+     "r": "Un député tchécoslovaque s'indigne du gaspillage de nourriture : le film est retiré des grandes salles en 1967."
+    },
+    {
+     "id": "andrei-roublev-1966",
+     "t": "Andreï Roublev",
+     "y": 1966,
+     "d": "Andreï Tarkovski",
+     "r": "Bloqué par les autorités soviétiques : montré à Cannes en 1969, une seule fois, à 4 heures du matin. Il sort dans son pays en 1971."
+    },
+    {
+     "id": "camp-de-thiaroye-1988",
+     "t": "Camp de Thiaroye",
+     "y": 1988,
+     "d": "Ousmane Sembène et Thierno Faty Sow",
+     "r": "Il montre le massacre de tirailleurs africains par l'armée française en 1944. Il faut attendre dix ans pour le voir dans quelques salles en France."
+    },
+    {
+     "id": "vivre-1994",
+     "t": "Vivre !",
+     "y": 1994,
+     "d": "Zhang Yimou",
+     "r": "Présenté à Cannes sans l'accord de Pékin : pas de sortie en Chine, et Zhang Yimou aurait été privé de coproductions pendant deux ans."
+    },
+    {
+     "id": "la-mort-de-staline-2017",
+     "t": "La Mort de Staline",
+     "y": 2017,
+     "d": "Armando Iannucci",
+     "r": "La Russie retire son autorisation deux jours avant la sortie, en janvier 2018 : cette farce sur Staline ne la fait pas rire."
+    },
+    {
+     "id": "la-dolce-vita-1960",
+     "t": "La Dolce Vita",
+     "y": 1960,
+     "d": "Federico Fellini",
+     "r": "Le journal du Vatican condamne le film, et l'Espagne de Franco l'interdit."
+    },
+    {
+     "id": "les-diables-1971",
+     "t": "Les Diables",
+     "y": 1971,
+     "d": "Ken Russell",
+     "r": "Condamné par le Vatican, coupé par son propre studio, interdit par 17 communes britanniques. La version complète est restée introuvable pendant des décennies."
+    },
+    {
+     "id": "la-passion-du-christ-2004",
+     "t": "La Passion du Christ",
+     "y": 2004,
+     "d": "Mel Gibson",
+     "r": "Accusé d'antisémitisme et de complaisance dans la violence, défendu par d'autres croyants : la dispute commence avant même la sortie."
+    },
+    {
+     "id": "l-empire-des-sens-1976",
+     "t": "L'Empire des sens",
+     "y": 1976,
+     "d": "Nagisa Ōshima",
+     "r": "Ses scènes de sexe ne sont pas simulées : flouté au Japon, bloqué dans plusieurs pays. Ōshima est jugé pour obscénité, et acquitté."
+    },
+    {
+     "id": "baise-moi-2000",
+     "t": "Baise-moi",
+     "y": 2000,
+     "d": "Virginie Despentes et Coralie Trinh Thi",
+     "r": "Quelques jours après sa sortie, son visa est annulé par le Conseil d'État, à la demande d'une association. Le film relance le débat sur la censure en France."
+    },
+    {
+     "id": "la-vie-d-adele-2013",
+     "t": "La Vie d'Adèle",
+     "y": 2013,
+     "d": "Abdellatif Kechiche",
+     "r": "Palme d'or, puis tempête : techniciens et actrices dénoncent un tournage éprouvant, et Jul Maroh, qui a créé la bande dessinée, critique les scènes de sexe."
+    },
+    {
+     "id": "fando-et-lis-1968",
+     "t": "Fando et Lis",
+     "y": 1968,
+     "d": "Alejandro Jodorowsky",
+     "r": "Une émeute éclate à sa première, au festival d'Acapulco. Le Mexique l'interdit ; il y sort en 1972."
+    },
+    {
+     "id": "taxi-driver-1976",
+     "t": "Taxi Driver",
+     "y": 1976,
+     "d": "Martin Scorsese",
+     "r": "Sifflé à Cannes, où il gagne pourtant la Palme d'or. On lui reproche sa violence, et le rôle confié à Jodie Foster, 12 ans."
+    },
+    {
+     "id": "possession-1981",
+     "t": "Possession",
+     "y": 1981,
+     "d": "Andrzej Żuławski",
+     "r": "Isabelle Adjani est primée à Cannes, mais le Royaume-Uni bannit la vidéo du film, et les États-Unis en coupent plus d'un tiers."
+    },
+    {
+     "id": "tueurs-nes-1994",
+     "t": "Tueurs nés",
+     "y": 1994,
+     "d": "Oliver Stone",
+     "r": "Accusé d'avoir inspiré de vrais meurtres : interdit en Irlande, retardé au Royaume-Uni."
+    },
+    {
+     "id": "fight-club-1999",
+     "t": "Fight Club",
+     "y": 1999,
+     "d": "David Fincher",
+     "r": "À Venise, la critique se déchire. Certains le jugent irresponsable et craignent qu'on imite ses combats."
+    },
+    {
+     "id": "american-psycho-2000",
+     "t": "American Psycho",
+     "y": 2000,
+     "d": "Mary Harron",
+     "r": "Des manifestations dès le tournage, à Toronto, et 18 secondes coupées pour éviter l'interdiction aux mineurs américains."
+    },
+    {
+     "id": "grave-2016",
+     "t": "Grave",
+     "y": 2016,
+     "d": "Julia Ducournau",
+     "r": "Au festival de Toronto, des secours interviennent pour des spectateurs pris de malaise."
+    },
+    {
+     "id": "joker-2019",
+     "t": "Joker",
+     "y": 2019,
+     "d": "Todd Phillips",
+     "r": "Aux États-Unis, on craint des violences à la sortie : police devant des cinémas, costumes interdits dans certaines salles. Rien ne se passe."
+    },
+    {
+     "id": "citizen-kane-1941",
+     "t": "Citizen Kane",
+     "y": 1941,
+     "d": "Orson Welles",
+     "r": "Le magnat de la presse William Randolph Hearst s'y reconnaît et bannit le film de ses journaux. On propose même au studio de racheter le négatif pour le brûler."
+    },
+    {
+     "id": "jfk-1991",
+     "t": "JFK",
+     "y": 1991,
+     "d": "Oliver Stone",
+     "r": "Attaqué par la presse avant même la fin du tournage, pour ses libertés avec l'histoire. Il contribue pourtant à faire ouvrir des archives, avec une loi de 1992."
+    },
+    {
+     "id": "thelma-et-louise-1991",
+     "t": "Thelma et Louise",
+     "y": 1991,
+     "d": "Ridley Scott",
+     "r": "Accusé d'être injuste envers les hommes. Sa scénariste répond qu'on n'en demande pas tant aux films de garçons."
+    },
+    {
+     "id": "la-vie-est-belle-1997",
+     "t": "La vie est belle",
+     "y": 1997,
+     "d": "Roberto Benigni",
+     "r": "Peut-on faire rire dans un film sur la Shoah ? La question divise la critique dès Cannes, en 1998."
+    },
+    {
+     "id": "girl-2018",
+     "t": "Girl",
+     "y": 2018,
+     "d": "Lukas Dhont",
+     "r": "Primé à Cannes, mais critiqué par des personnes trans pour son regard sur le corps de Lara. La danseuse qui a inspiré le film le défend."
+    },
+    {
+     "id": "no-other-land-2024",
+     "t": "No Other Land",
+     "y": 2024,
+     "d": "Basel Adra, Hamdan Ballal, Yuval Abraham et Rachel Szor",
+     "r": "Primé à Berlin, où les discours de ses auteurs déclenchent une polémique en Allemagne. Malgré un Oscar, aucun grand distributeur américain n'en veut."
+    },
+    {
+     "id": "l-avventura-1960",
+     "t": "L'Avventura",
+     "y": 1960,
+     "d": "Michelangelo Antonioni",
+     "r": "Rires et sifflets à Cannes : Antonioni et Monica Vitti quittent la salle. Le lendemain, des cinéastes signent une lettre de soutien, et le film gagne le Prix du jury."
+    },
+    {
+     "id": "la-grande-bouffe-1973",
+     "t": "La Grande Bouffe",
+     "y": 1973,
+     "d": "Marco Ferreri",
+     "r": "À Cannes, Marco Ferreri est hué quand il monte sur scène avec ses acteurs. Son film dégoûte autant qu'il fait parler."
+    },
+    {
+     "id": "sailor-et-lula-1990",
+     "t": "Sailor et Lula",
+     "y": 1990,
+     "d": "David Lynch",
+     "r": "Palme d'or 1990 : à l'annonce du prix, les sifflets couvrent presque les applaudissements."
+    },
+    {
+     "id": "the-house-that-jack-built-2018",
+     "t": "The House That Jack Built",
+     "y": 2018,
+     "d": "Lars von Trier",
+     "r": "Plus de 100 personnes quittent la salle à Cannes. Celles qui restent applaudissent longuement."
     }
    ]
   }
@@ -39477,6 +39755,7 @@
    "fiab": "à vérifier"
   },
   "salo-ou-les-120-journees-de-sodome-1975": {
+   "age": {"c": 18, "s": 21, "src": "British Board of Film Classification (organisme britannique) 18 ans : violence forte, violences sexuelles, scènes de torture et d'humiliation"},
    "p": "Italie, 1944, dans la République fasciste de Salò. Quatre notables enferment des adolescents dans une villa et leur font subir des humiliations et des tortures de plus en plus atroces. Pasolini transpose Sade pour montrer le fascisme et la société de consommation comme une machine à détruire les corps. Un film extrêmement dur, à ne voir qu'en le sachant.",
    "c": "Italie, France",
    "k": [
@@ -39638,6 +39917,203 @@
     "emprise"
    ],
    "fiab": "à vérifier"
+  },
+  "la-grande-bouffe-1973": {
+   "p": "Quatre amis (Mastroianni, Piccoli, Noiret, Tognazzi) s'enferment dans une villa pour manger jusqu'à en mourir. Une institutrice se joint au festin. Une farce noire et écœurante sur une société qui consomme sans faim.",
+   "c": "France, Italie",
+   "k": [
+    "humour-absurde",
+    "malaise",
+    "huis-clos",
+    "societe"
+   ],
+   "mv": "auteur-europeen",
+   "e": 7.5,
+   "duree": 131,
+   "av": [
+    "suicide",
+    "images choquantes"
+   ],
+   "th": [
+    "consommation",
+    "amitié",
+    "mort"
+   ],
+   "fiab": "à vérifier",
+   "rech": [
+    "suicide"
+   ]
+  },
+  "les-diables-1971": {
+   "p": "À Loudun, en 1634, une religieuse obsédée par le prêtre Urbain Grandier (Oliver Reed) l'accuse de sorcellerie. Richelieu y voit l'occasion de se débarrasser de lui. Une fresque baroque et hystérique, dans des décors blancs de Derek Jarman, tirée de faits réels.",
+   "c": "Royaume-Uni, États-Unis",
+   "k": [
+    "folie",
+    "histoire-vraie",
+    "histoire",
+    "violence"
+   ],
+   "mv": "auteur-europeen",
+   "e": 8,
+   "duree": 111,
+   "av": [
+    "violence explicite",
+    "violence sexuelle",
+    "images choquantes"
+   ],
+   "th": [
+    "fanatisme",
+    "pouvoir",
+    "désir"
+   ],
+   "fiab": "à vérifier",
+   "rech": [
+    "sexuel"
+   ]
+  },
+  "l-empire-des-sens-1976": {
+   "p": "Tokyo, 1936 : une servante, Sada Abe, et son patron s'enferment dans une passion qui remplace peu à peu tout le reste, jusqu'à la mort. Tiré d'un fait divers réel. Les scènes de sexe sont explicites : film pour adultes.",
+   "c": "Japon, France",
+   "k": [
+    "obsession",
+    "amour",
+    "histoire-vraie",
+    "huis-clos"
+   ],
+   "mv": "japon",
+   "e": 7,
+   "duree": 102,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "désir",
+    "obsession",
+    "mort"
+   ],
+   "fiab": "à vérifier",
+   "rech": [
+    "sexuel"
+   ],
+   "age": {
+    "c": 18,
+    "s": 21,
+    "src": "British Board of Film Classification (organisme britannique) 18 ans : sexe non simulé, mutilation sanglante"
+   }
+  },
+  "baise-moi-2000": {
+   "p": "Après un viol pour l'une, un meurtre pour l'autre, Manu et Nadine prennent la route et tuent sur leur passage. Virginie Despentes adapte son roman avec Coralie Trinh Thi : un film brut, tourné en vidéo, avec des scènes de sexe non simulées et une violence très dure. Pour adultes.",
+   "c": "France",
+   "k": [
+    "violence",
+    "heroines",
+    "malaise",
+    "marginaux"
+   ],
+   "mv": "auteur-francais",
+   "e": 5.5,
+   "duree": 77,
+   "av": [
+    "violence explicite",
+    "violence sexuelle",
+    "drogue",
+    "images choquantes"
+   ],
+   "th": [
+    "vengeance",
+    "colère",
+    "cavale"
+   ],
+   "fiab": "à vérifier",
+   "rech": [
+    "sexuel"
+   ],
+   "age": {
+    "c": 18,
+    "s": 21,
+    "src": "British Board of Film Classification (organisme britannique) 18 ans : violences sexuelles, sexe non simulé, langage très cru"
+   }
+  },
+  "la-passion-du-christ-2004": {
+   "p": "Les douze dernières heures de Jésus, de son arrestation à la croix, en araméen, en hébreu et en latin. Mel Gibson filme le supplice longuement et sans détour : très difficile à regarder.",
+   "c": "États-Unis",
+   "k": [
+    "violence",
+    "histoire",
+    "larmes"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 5.5,
+   "duree": 126,
+   "av": [
+    "violence explicite",
+    "maltraitance",
+    "images choquantes"
+   ],
+   "th": [
+    "foi",
+    "souffrance",
+    "sacrifice"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-vie-d-adele-2013": {
+   "p": "Adèle, lycéenne à Lille, tombe amoureuse d'Emma, une étudiante aux cheveux bleus. Le film suit leur histoire sur plusieurs années, du premier regard à la rupture, au plus près des visages. Tiré de la bande dessinée Le bleu est une couleur chaude.",
+   "c": "France, Belgique, Espagne",
+   "k": [
+    "amour",
+    "larmes",
+    "heroines"
+   ],
+   "mv": "auteur-francais",
+   "e": 7.5,
+   "duree": 180,
+   "av": [],
+   "th": [
+    "premier amour",
+    "classes sociales",
+    "rupture"
+   ],
+   "fiab": "à vérifier",
+   "age": {
+    "c": 18,
+    "s": 21,
+    "src": "Common Sense Media 18 ans : scènes de sexe explicites, nudité, jurons fréquents, tabac"
+   }
+  },
+  "tueurs-nes-1994": {
+   "p": "Mickey et Mallory, deux enfants maltraités devenus amants, tuent au hasard des routes, et la télévision en fait des stars. Oliver Stone mélange les formats, les couleurs et les styles pour attaquer les médias qui vivent de la violence.",
+   "c": "États-Unis",
+   "k": [
+    "violence",
+    "couleurs",
+    "societe",
+    "folie"
+   ],
+   "mv": "hollywood-contemporain",
+   "e": 7,
+   "duree": 119,
+   "av": [
+    "violence explicite",
+    "violence sexuelle",
+    "maltraitance",
+    "images choquantes"
+   ],
+   "th": [
+    "médias",
+    "célébrité",
+    "violence"
+   ],
+   "fiab": "à vérifier",
+   "rech": [
+    "sexuel"
+   ],
+   "age": {
+    "c": 18,
+    "s": 21,
+    "src": "British Board of Film Classification (organisme britannique) 18 ans : violence sanglante, violences sexuelles"
+   }
   }
  },
  "familles": {
@@ -40867,7 +41343,14 @@
   "la-vie-de-brian-1979": "10063",
   "la-derniere-tentation-du-christ-1988": "32041",
   "et-dieu-crea-la-femme-1956": "31015",
-  "le-dernier-tango-a-paris-1972": "33013"
+  "le-dernier-tango-a-paris-1972": "33013",
+  "la-grande-bouffe-1973": "33022",
+  "les-diables-1971": "54010",
+  "l-empire-des-sens-1976": "43003",
+  "baise-moi-2000": "16021",
+  "la-passion-du-christ-2004": "34120",
+  "la-vie-d-adele-2013": "31006",
+  "tueurs-nes-1994": "35200"
  },
  "familles_ordre": "esthetique,sombre,frisson,reflexion,relations (dixièmes, total 10)",
  "corrections": {
@@ -43911,7 +44394,19 @@
  "zabriskie-point-1970": ["Jerry Garcia", "David Gilmour", "Nick Mason"],
  "zardoz-1974": ["David Munrow"],
  "zero-de-conduite-1933": ["Maurice Jaubert"],
- "zodiac-2007": ["David Shire"]
+ "zodiac-2007": ["David Shire"],
+  "la-grande-bouffe-1973": [
+   "Philippe Sarde"
+  ],
+  "les-diables-1971": [
+   "Peter Maxwell Davies"
+  ],
+  "baise-moi-2000": [
+   "Varou Jan"
+  ],
+  "la-passion-du-christ-2004": [
+   "John Debney"
+  ]
  },
  "tmdb": {
   "gerry-2002": 1956,
@@ -43937,7 +44432,10 @@
   "unintentional-love-story-serie-2023": "tv/220951",
   "blade-runner-2099-serie-2026": "tv/171802",
   "la-quatrieme-dimension-serie-1959": "tv/6357",
-  "la-cinquieme-dimension-serie-1985": "tv/1918"
+  "la-cinquieme-dimension-serie-1985": "tv/1918",
+  "les-diables-1971": 31767,
+  "baise-moi-2000": 3134,
+  "l-empire-des-sens-1976": 5879
  },
  "mouvements_ajouts": {
   "asie": [
@@ -44417,6 +44915,26 @@
  "will-hunting-1997": ["Good Will Hunting", "Will Hunting", "en"],
  "woman-at-war-2018": ["Kona fer í stríð", "Woman at War", "is"],
  "y-a-t-il-un-pilote-dans-l-avion-1980": ["Airplane!", "Y a-t-il un pilote dans l'avion ?", "en"],
- "yi-yi-2000": ["一一", "Yi Yi", "zh"]
+ "yi-yi-2000": ["一一", "Yi Yi", "zh"],
+  "les-diables-1971": [
+   "The Devils",
+   "Les Diables",
+   "en"
+  ],
+  "l-empire-des-sens-1976": [
+   "Ai no korīda",
+   "L'Empire des sens",
+   "ja"
+  ],
+  "la-passion-du-christ-2004": [
+   "The Passion of the Christ",
+   "La Passion du Christ",
+   "en"
+  ],
+  "tueurs-nes-1994": [
+   "Natural Born Killers",
+   "Tueurs nés",
+   "en"
+  ]
  }
 }
