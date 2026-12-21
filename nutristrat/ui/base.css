@@ -1,0 +1,61 @@
+/* Mise en page : pensée pour le pouce et pour être lue de loin en cuisinant. */
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:var(--fond);color:var(--encre);font-family:var(--police);
+  font-size:19px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.saut{position:absolute;left:8px;top:-60px;background:var(--surface);padding:10px 14px;border-radius:10px;z-index:20}
+.saut:focus{top:8px}
+
+.entete{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:max(10px,env(safe-area-inset-top)) 16px 10px;background:var(--fond);border-bottom:1px solid var(--trait)}
+.marque{font-weight:700;font-size:20px;text-decoration:none;color:var(--encre);display:flex;align-items:center;gap:8px}
+.marque img{width:30px;height:30px;border-radius:8px}
+.actions{display:flex;gap:6px}
+.bouton-rond{min-width:48px;min-height:48px;border-radius:999px;border:1.5px solid var(--trait);background:var(--surface);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;cursor:pointer;text-decoration:none;color:var(--encre);font-size:16px}
+.bouton-rond svg{width:22px;height:22px}
+
+main{max-width:640px;margin:0 auto;padding:18px 18px calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:28px;line-height:1.2;margin:6px 0 12px}
+h1:focus{outline:none}
+h2{font-size:22px;margin:24px 0 8px}
+.chapeau{color:var(--discret);margin:0 0 18px}
+.carte{background:var(--surface);border:1px solid var(--trait);border-radius:16px;padding:16px;margin:0 0 14px;box-shadow:var(--ombre)}
+.carte h2{margin-top:0}
+.a-venir{list-style:none;padding:0;margin:0}
+.a-venir li{padding:8px 0;border-top:1px solid var(--trait)}
+.a-venir li:first-child{border-top:none}
+.etiquette{display:inline-block;font-size:15px;color:var(--discret);border:1px solid var(--trait);border-radius:999px;padding:2px 10px}
+
+/* Barre d'onglets : 4 onglets, grandes zones de pouce. */
+.onglets{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);
+  background:var(--surface);border-top:1px solid var(--trait);padding:4px 4px max(4px,env(safe-area-inset-bottom))}
+.onglets a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;
+  text-decoration:none;color:var(--discret);font-size:15px;border-radius:12px}
+.onglets svg{width:28px;height:28px}
+.onglets a[aria-current="page"]{color:var(--accent);font-weight:700}
+.onglets a[aria-current="page"] svg{stroke-width:2.4}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Formulaires */
+.champ{display:flex;flex-direction:column;gap:6px;margin:0 0 14px}
+.champ label{font-weight:700}
+.champ .aide{font-size:16px;color:var(--discret)}
+.champ input{min-height:52px;border-radius:12px;border:1.5px solid var(--trait);background:var(--fond);padding:0 14px;font-size:20px;width:100%}
+
+/* Badge de charge glycémique */
+.badge-cg{display:inline-flex;align-items:baseline;gap:10px;border-radius:14px;padding:10px 16px;border:2px solid currentColor;background:var(--surface)}
+.badge-cg .valeur{font-size:32px;font-weight:700}
+.badge-cg .libelle{font-size:18px}
+.badge-cg.basse{color:var(--cg-basse)}
+.badge-cg.moderee{color:var(--cg-moderee)}
+.badge-cg.elevee{color:var(--cg-elevee)}
+.resultat{min-height:64px;margin:6px 0 0}
+.note{font-size:16px;color:var(--discret)}
+
+@media (prefers-reduced-motion:no-preference){.onglets a{transition:color .15s}}

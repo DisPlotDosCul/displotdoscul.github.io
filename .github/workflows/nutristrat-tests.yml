@@ -1,0 +1,23 @@
+name: NutriStrat — tests
+
+# Vérifie les calculs (charge glycémique, arrondis) et que l'appli marche hors-ligne, à chaque modification de nutristrat/.
+on:
+  pull_request:
+    paths: ["nutristrat/**", ".github/workflows/nutristrat-tests.yml"]
+  push:
+    branches: [main]
+    paths: ["nutristrat/**"]
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: nutristrat
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test

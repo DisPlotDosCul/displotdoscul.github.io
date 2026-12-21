@@ -1,0 +1,64 @@
+// NutriStrat hors-ligne : tous les fichiers de l'appli sont gardés au premier passage, puis servis depuis le
+// téléphone (cache d'abord), même sans réseau.
+// À CHAQUE MODIFICATION D'UN FICHIER DE L'APPLI : augmenter VERSION. Le nouveau service worker recharge alors
+// tout depuis le site, et l'appli à jour s'affiche à la prochaine ouverture.
+// Le test tests/sw.test.js vérifie que la liste FICHIERS contient bien tous les fichiers de l'appli.
+var VERSION = "2026-12-21.1";
+var CACHE = "nutristrat-" + VERSION;
+var FICHIERS = [
+  "./",
+  "index.html",
+  "manifest.webmanifest",
+  "icones/icone.svg",
+  "icones/icone-192.png",
+  "icones/icone-512.png",
+  "icones/icone-masquable-512.png",
+  "polices/andika-400-latin.woff2",
+  "polices/andika-400-latin-ext.woff2",
+  "polices/andika-700-latin.woff2",
+  "polices/andika-700-latin-ext.woff2",
+  "ui/theme.css",
+  "ui/base.css",
+  "ui/app.js",
+  "ui/vues/cuisiner.js",
+  "ui/vues/comprendre.js",
+  "ui/vues/chercher.js",
+  "ui/vues/outils.js",
+  "ui/vues/a-propos.js",
+  "engine/nombres.js",
+  "engine/cg.js",
+  "storage/kv.js",
+  "storage/preferences.js",
+  "platform/web.js"
+];
+
+self.addEventListener("install", function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) {
+    return c.addAll(FICHIERS.map(function (f) { return new Request(f, { cache: "reload" }); }));
+  }).then(function () { return self.skipWaiting(); }));
+});
+
+self.addEventListener("activate", function (e) {
+  e.waitUntil(caches.keys().then(function (cles) {
+    return Promise.all(cles.filter(function (k) { return k.indexOf("nutristrat-") === 0 && k !== CACHE; })
+      .map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+
+self.addEventListener("fetch", function (e) {
+  var r = e.request;
+  if (r.method !== "GET") return;
+  var u = new URL(r.url);
+  if (u.origin !== self.location.origin || u.pathname.indexOf(new URL("./", self.location).pathname) !== 0) return;
+  // L'appli n'a qu'une page : toute navigation reçoit la coquille, la route est dans l'ancre (#/outils…).
+  var cle = r.mode === "navigate" ? "./" : r;
+  e.respondWith(caches.open(CACHE).then(function (c) {
+    return c.match(cle, { ignoreSearch: true }).then(function (trouve) {
+      if (trouve) return trouve;
+      return fetch(r).then(function (rep) {
+        if (rep && rep.ok && rep.type === "basic") c.put(r, rep.clone());
+        return rep;
+      });
+    });
+  }));
+});
