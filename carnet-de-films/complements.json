@@ -18069,6 +18069,254 @@
      "d": "Ari Aster"
     }
    ]
+  },
+  "s72-controverses": {
+   "famille": "themes",
+   "ordre": 1.3709,
+   "titre": "Films controversés à leur sortie",
+   "sous_titre": "Interdits, saccagés, hués ou condamnés quand ils sont sortis, et souvent devenus des classiques. Sous chaque film, ce qui a fait scandale.",
+   "parties": [
+    {
+     "titre": "Interdits ou censurés",
+     "aide": "Des films que des gouvernements ont empêché de voir",
+     "ids": [
+      "les-sentiers-de-la-gloire-1957",
+      "la-religieuse-1966",
+      "la-bataille-d-alger-1966",
+      "orange-mecanique-1971",
+      "massacre-a-la-tronconneuse-1974",
+      "salo-ou-les-120-journees-de-sodome-1975"
+     ]
+    },
+    {
+     "titre": "Accusés de blasphème",
+     "aide": "Quand la religion se sent visée",
+     "ids": [
+      "l-age-d-or-1930",
+      "viridiana-1961",
+      "la-vie-de-brian-1979",
+      "je-vous-salue-marie-1985",
+      "la-derniere-tentation-du-christ-1988"
+     ]
+    },
+    {
+     "titre": "Sexe et mœurs",
+     "aide": "Ce qu'on ne devait pas montrer",
+     "ids": [
+      "et-dieu-crea-la-femme-1956",
+      "le-dernier-tango-a-paris-1972",
+      "cruising-1980",
+      "crash-1996",
+      "les-idiots-1998"
+     ]
+    },
+    {
+     "titre": "Trop violents, trop choquants",
+     "aide": "Malaises, huées et spectateurs qui quittent la salle",
+     "ids": [
+      "freaks-la-monstrueuse-parade-1932",
+      "le-voyeur-1960",
+      "psychose-1960",
+      "l-exorciste-1973",
+      "irreversible-2002",
+      "antichrist-2009"
+     ]
+    },
+    {
+     "titre": "Histoire et politique",
+     "aide": "Des films qui ont touché une plaie ouverte",
+     "ids": [
+      "naissance-d-une-nation-1915",
+      "lacombe-lucien-1974",
+      "do-the-right-thing-1989",
+      "la-haine-1995"
+     ]
+    }
+   ],
+   "films": [
+    {
+     "id": "naissance-d-une-nation-1915",
+     "t": "Naissance d'une nation",
+     "y": 1915,
+     "d": "D. W. Griffith",
+     "r": "Un film fondateur qui glorifie le Ku Klux Klan : manifestations, émeutes, interdictions locales dès sa sortie."
+    },
+    {
+     "id": "l-age-d-or-1930",
+     "t": "L'Âge d'or",
+     "y": 1930,
+     "d": "Luis Buñuel",
+     "r": "Une salle saccagée par l'extrême droite, puis une interdiction qui dure près de cinquante ans."
+    },
+    {
+     "id": "freaks-la-monstrueuse-parade-1932",
+     "t": "Freaks, la monstrueuse parade",
+     "y": 1932,
+     "d": "Tod Browning",
+     "r": "Retiré des salles, interdit au Royaume-Uni pendant trente ans ; aujourd'hui un classique tendre envers ses acteurs."
+    },
+    {
+     "id": "et-dieu-crea-la-femme-1956",
+     "t": "Et Dieu… créa la femme",
+     "y": 1956,
+     "d": "Roger Vadim",
+     "r": "Brigitte Bardot libre et sensuelle : scandale en France, condamnations aux États-Unis, et naissance d'un mythe."
+    },
+    {
+     "id": "les-sentiers-de-la-gloire-1957",
+     "t": "Les Sentiers de la gloire",
+     "y": 1957,
+     "d": "Stanley Kubrick",
+     "r": "Des soldats fusillés pour l'exemple : le film n'est pas sorti en France avant 1975."
+    },
+    {
+     "id": "le-voyeur-1960",
+     "t": "Le Voyeur",
+     "y": 1960,
+     "d": "Michael Powell",
+     "r": "Un tueur qui filme ses victimes : la critique anglaise le démolit et brise la carrière de Powell."
+    },
+    {
+     "id": "psychose-1960",
+     "t": "Psychose",
+     "y": 1960,
+     "d": "Alfred Hitchcock",
+     "r": "Tuer la vedette au bout de quarante minutes, et une douche qui choque toute une génération."
+    },
+    {
+     "id": "viridiana-1961",
+     "t": "Viridiana",
+     "y": 1961,
+     "d": "Luis Buñuel",
+     "r": "Palme d'or, mais condamné par le Vatican et renié par l'Espagne de Franco, qui l'avait produit."
+    },
+    {
+     "id": "la-bataille-d-alger-1966",
+     "t": "La Bataille d'Alger",
+     "y": 1966,
+     "d": "Gillo Pontecorvo",
+     "r": "Lion d'or à Venise, mais interdit en France jusqu'en 1971, et menacé à sa sortie."
+    },
+    {
+     "id": "la-religieuse-1966",
+     "t": "La Religieuse",
+     "y": 1966,
+     "d": "Jacques Rivette",
+     "r": "Interdit par le gouvernement français sous la pression de l'Église ; l'affaire fait scandale et l'interdiction est levée en 1967."
+    },
+    {
+     "id": "orange-mecanique-1971",
+     "t": "Orange mécanique",
+     "y": 1971,
+     "d": "Stanley Kubrick",
+     "r": "Accusé d'inspirer des agressions au Royaume-Uni, Kubrick le retire lui-même des salles anglaises jusqu'à sa mort."
+    },
+    {
+     "id": "le-dernier-tango-a-paris-1972",
+     "t": "Le Dernier Tango à Paris",
+     "y": 1972,
+     "d": "Bernardo Bertolucci",
+     "r": "Procès et copies détruites en Italie ; on sait aujourd'hui que l'actrice Maria Schneider avait été piégée sur le tournage."
+    },
+    {
+     "id": "l-exorciste-1973",
+     "t": "L'Exorciste",
+     "y": 1973,
+     "d": "William Friedkin",
+     "r": "Malaises et évanouissements dans les salles, files d'attente immenses, sermons contre le film."
+    },
+    {
+     "id": "massacre-a-la-tronconneuse-1974",
+     "t": "Massacre à la tronçonneuse",
+     "y": 1974,
+     "d": "Tobe Hooper",
+     "r": "Longtemps interdit en France et au Royaume-Uni pour sa violence, alors qu'on n'y voit presque pas de sang."
+    },
+    {
+     "id": "lacombe-lucien-1974",
+     "t": "Lacombe Lucien",
+     "y": 1974,
+     "d": "Louis Malle",
+     "r": "Un collaborateur sans idéologie : accusé de tout excuser, le film pousse Louis Malle à partir aux États-Unis."
+    },
+    {
+     "id": "salo-ou-les-120-journees-de-sodome-1975",
+     "t": "Salò ou les 120 journées de Sodome",
+     "y": 1975,
+     "d": "Pier Paolo Pasolini",
+     "r": "Sorti juste après l'assassinat de Pasolini, saisi, interdit dans plusieurs pays, encore insoutenable aujourd'hui."
+    },
+    {
+     "id": "la-vie-de-brian-1979",
+     "t": "La Vie de Brian",
+     "y": 1979,
+     "d": "Terry Jones",
+     "r": "Les Monty Python accusés de blasphème : interdit en Irlande, en Norvège et dans des villes anglaises."
+    },
+    {
+     "id": "cruising-1980",
+     "t": "Cruising",
+     "y": 1980,
+     "d": "William Friedkin",
+     "r": "Tournage perturbé par des manifestations : on lui reprochait une image dangereuse des homosexuels."
+    },
+    {
+     "id": "je-vous-salue-marie-1985",
+     "t": "Je vous salue, Marie",
+     "y": 1985,
+     "d": "Jean-Luc Godard",
+     "r": "Une Vierge Marie d'aujourd'hui : manifestations devant les cinémas et désaveu du pape."
+    },
+    {
+     "id": "la-derniere-tentation-du-christ-1988",
+     "t": "La Dernière Tentation du Christ",
+     "y": 1988,
+     "d": "Martin Scorsese",
+     "r": "Un Jésus qui doute et rêve d'une vie d'homme : à Paris, un cinéma qui le projette est incendié."
+    },
+    {
+     "id": "do-the-right-thing-1989",
+     "t": "Do the Right Thing",
+     "y": 1989,
+     "d": "Spike Lee",
+     "r": "Des critiques craignaient qu'il provoque des émeutes ; il est aujourd'hui étudié dans les écoles."
+    },
+    {
+     "id": "la-haine-1995",
+     "t": "La Haine",
+     "y": 1995,
+     "d": "Mathieu Kassovitz",
+     "r": "Prix de la mise en scène, mais les policiers de Cannes tournent le dos à l'équipe sur les marches."
+    },
+    {
+     "id": "crash-1996",
+     "t": "Crash",
+     "y": 1996,
+     "d": "David Cronenberg",
+     "r": "Désir et accidents de voiture : prix « de l'audace » à Cannes, sortie retardée aux États-Unis, presse britannique en furie."
+    },
+    {
+     "id": "les-idiots-1998",
+     "t": "Les Idiots",
+     "y": 1998,
+     "d": "Lars von Trier",
+     "r": "Des jeunes qui jouent les handicapés pour choquer : huées à Cannes et débat sur les limites."
+    },
+    {
+     "id": "irreversible-2002",
+     "t": "Irréversible",
+     "y": 2002,
+     "d": "Gaspar Noé",
+     "r": "Des spectateurs quittent la salle à Cannes : une scène de viol de dix minutes, sans coupe."
+    },
+    {
+     "id": "antichrist-2009",
+     "t": "Antichrist",
+     "y": 2009,
+     "d": "Lars von Trier",
+     "r": "Un jury œcuménique invente pour lui un « anti-prix » à Cannes."
+    }
+   ]
   }
  },
  "fiches": {
@@ -39227,6 +39475,169 @@
     "culpabilité"
    ],
    "fiab": "à vérifier"
+  },
+  "salo-ou-les-120-journees-de-sodome-1975": {
+   "p": "Italie, 1944, dans la République fasciste de Salò. Quatre notables enferment des adolescents dans une villa et leur font subir des humiliations et des tortures de plus en plus atroces. Pasolini transpose Sade pour montrer le fascisme et la société de consommation comme une machine à détruire les corps. Un film extrêmement dur, à ne voir qu'en le sachant.",
+   "c": "Italie, France",
+   "k": [
+    "malaise",
+    "violence",
+    "societe"
+   ],
+   "mv": "modernite-europeenne",
+   "e": 6.5,
+   "duree": 117,
+   "av": [
+    "violence sexuelle",
+    "maltraitance",
+    "images choquantes",
+    "violence explicite"
+   ],
+   "th": [
+    "fascisme",
+    "pouvoir",
+    "déshumanisation"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-religieuse-1966": {
+   "p": "Au XVIIIe siècle, Suzanne Simonin est forcée par sa famille d'entrer au couvent. Elle refuse ses vœux, passe d'une mère supérieure à l'autre, entre cruauté et désir, et cherche par tous les moyens à retrouver sa liberté. D'après Diderot, avec Anna Karina.",
+   "c": "France",
+   "k": [
+    "injustice",
+    "heroines",
+    "huis-clos"
+   ],
+   "mv": "nouvelle-vague",
+   "e": 7,
+   "duree": 135,
+   "av": [
+    "maltraitance"
+   ],
+   "th": [
+    "liberté",
+    "enfermement",
+    "religion"
+   ],
+   "fiab": "à vérifier"
+  },
+  "massacre-a-la-tronconneuse-1974": {
+   "p": "Au Texas, cinq jeunes en camionnette s'arrêtent près d'une ferme isolée et tombent sur une famille de bouchers cannibales et sur Leatherface, armé de sa tronçonneuse. Tourné avec trois fois rien, sale, étouffant, presque documentaire : un des films d'horreur les plus marquants.",
+   "c": "États-Unis",
+   "k": [
+    "horreur",
+    "malaise",
+    "violence"
+   ],
+   "mv": "independant-americain",
+   "e": 7,
+   "duree": 83,
+   "av": [
+    "violence explicite",
+    "images choquantes"
+   ],
+   "th": [
+    "survie",
+    "folie",
+    "Amérique profonde"
+   ],
+   "fiab": "à vérifier"
+  },
+  "viridiana-1961": {
+   "p": "Juste avant ses vœux, la novice Viridiana rend visite à son oncle, qui tente de la retenir. Après sa mort, elle accueille des mendiants dans la propriété par charité chrétienne, qui finissent par tout saccager lors d'un banquet resté célèbre, parodie de la Cène. Buñuel en pleine forme, féroce envers la bonne conscience.",
+   "c": "Espagne, Mexique",
+   "k": [
+    "noir-et-blanc",
+    "societe",
+    "humour-absurde"
+   ],
+   "mv": "surrealisme",
+   "e": 7.5,
+   "duree": 90,
+   "av": [
+    "violence sexuelle"
+   ],
+   "th": [
+    "charité",
+    "religion",
+    "désir"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-vie-de-brian-1979": {
+   "p": "Brian naît le même jour que Jésus, dans l'étable d'à côté. Toute sa vie, on le prend pour le Messie, malgré lui. Les Monty Python se moquent moins de la religion que des fanatiques, des groupuscules politiques et de ceux qui suivent sans réfléchir.",
+   "c": "Royaume-Uni",
+   "k": [
+    "comedie",
+    "humour-absurde"
+   ],
+   "e": 7.5,
+   "duree": 94,
+   "av": [],
+   "th": [
+    "religion",
+    "fanatisme",
+    "satire"
+   ],
+   "fiab": "à vérifier"
+  },
+  "la-derniere-tentation-du-christ-1988": {
+   "p": "Jésus, charpentier qui fabrique des croix pour les Romains, entend la voix de Dieu et doute de sa mission. Sur la croix, une dernière tentation lui fait entrevoir la vie d'un homme ordinaire, avec une femme et des enfants. Scorsese, d'après Kazantzakis, avec Willem Dafoe.",
+   "c": "États-Unis, Canada",
+   "k": [
+    "histoire"
+   ],
+   "mv": "nouvel-hollywood",
+   "e": 7,
+   "duree": 164,
+   "av": [
+    "violence explicite"
+   ],
+   "th": [
+    "foi",
+    "doute",
+    "sacrifice"
+   ],
+   "fiab": "à vérifier"
+  },
+  "et-dieu-crea-la-femme-1956": {
+   "p": "À Saint-Tropez, Juliette, 18 ans, orpheline, libre et sensuelle, affole les hommes du port. Elle épouse le timide Michel mais aime son frère. Le premier film de Roger Vadim, celui qui fait de Brigitte Bardot une star mondiale.",
+   "c": "France",
+   "k": [
+    "couleurs",
+    "amour",
+    "heroines"
+   ],
+   "e": 6,
+   "duree": 95,
+   "av": [],
+   "th": [
+    "désir",
+    "liberté",
+    "jalousie"
+   ],
+   "fiab": "à vérifier"
+  },
+  "le-dernier-tango-a-paris-1972": {
+   "p": "À Paris, un Américain veuf (Marlon Brando) et une jeune femme (Maria Schneider) se retrouvent dans un appartement vide et vivent une liaison sans se dire leurs noms. Un film célèbre, mais dont le tournage est aujourd'hui dénoncé : une scène a été imposée à l'actrice sans son accord.",
+   "c": "Italie, France",
+   "k": [
+    "amour",
+    "malaise",
+    "huis-clos"
+   ],
+   "mv": "modernite-europeenne",
+   "e": 6.5,
+   "duree": 129,
+   "av": [
+    "violence sexuelle"
+   ],
+   "th": [
+    "deuil",
+    "désir",
+    "emprise"
+   ],
+   "fiab": "à vérifier"
   }
  },
  "familles": {
@@ -40448,7 +40859,15 @@
   "alice-1988": "53110",
   "reves-1990": "52120",
   "la-science-des-reves-2006": "40024",
-  "beau-is-afraid-2023": "23302"
+  "beau-is-afraid-2023": "23302",
+  "salo-ou-les-120-journees-de-sodome-1975": "14230",
+  "la-religieuse-1966": "22033",
+  "massacre-a-la-tronconneuse-1974": "13501",
+  "viridiana-1961": "23041",
+  "la-vie-de-brian-1979": "10063",
+  "la-derniere-tentation-du-christ-1988": "32041",
+  "et-dieu-crea-la-femme-1956": "31015",
+  "le-dernier-tango-a-paris-1972": "33013"
  },
  "familles_ordre": "esthetique,sombre,frisson,reflexion,relations (dixièmes, total 10)",
  "corrections": {
