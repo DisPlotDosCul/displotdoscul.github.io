@@ -1,0 +1,38 @@
+{
+  "schema": "nutristrat.achats/1",
+  "note": "Pour la liste de courses : un aliment choisi cuit (riz, pâtes, lentilles, haricots) s'achète sec. Quantité sèche = masse cuite ÷ rendement de cuisson (masse cuite ÷ masse sèche), mesuré par Bognár 2002 sur la partie comestible. La première règle qui correspond l'emporte.",
+  "regles": [
+    {
+      "motif": "^riz blanc étuvé, cuit",
+      "rendement": 2.9,
+      "achat": "riz étuvé sec",
+      "source": "bognar-2002"
+    },
+    {
+      "motif": "^riz (blanc|complet|semi-complet|thaï|basmati|rouge), cuit",
+      "rendement": 2.98,
+      "achat": "riz sec",
+      "detail": "rendement mesuré sur du riz long blanc",
+      "source": "bognar-2002"
+    },
+    {
+      "motif": "^pâtes sèches.*cuites",
+      "rendement": 2.6,
+      "achat": "pâtes sèches",
+      "detail": "rendement mesuré sur des nouilles aux œufs",
+      "source": "bognar-2002"
+    },
+    {
+      "motif": "^lentille(?!.*appertis).*(bouillie|cuite)",
+      "rendement": 2.73,
+      "achat": "lentilles sèches",
+      "source": "bognar-2002"
+    },
+    {
+      "motif": "^haricot (coco|blanc|rouge|flageolet)(?!.*appertis).*bouilli",
+      "rendement": 2.5,
+      "achat": "haricots secs",
+      "source": "bognar-2002"
+    }
+  ]
+}

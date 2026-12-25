@@ -9,6 +9,7 @@ import * as aPropos from "./vues/a-propos.js";
 import { choixTheme, enregistrerTheme, CHOIX_THEME } from "../storage/preferences.js";
 import { activerHorsLigne } from "../platform/web.js";
 import { brancherInstallation } from "./installer.js";
+import { sauverPosition } from "./html.js";
 
 /** @type {Record<string, { titre: string, afficher: (el: HTMLElement) => void }>} */
 const VUES = { cuisiner, comprendre, chercher, outils, "a-propos": aPropos };
@@ -69,7 +70,13 @@ document.getElementById("bouton-theme")?.addEventListener("click", () => {
 appliquerTheme();
 setInterval(appliquerTheme, 5 * 60 * 1000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) appliquerTheme(); });
-window.addEventListener("hashchange", afficherRoute);
+// En quittant un écran, on note où on en était, pour y revenir au même endroit avec « Retour ».
+let ancre = location.hash;
+window.addEventListener("hashchange", () => {
+  sauverPosition(ancre, window.scrollY);
+  ancre = location.hash;
+  afficherRoute();
+});
 afficherRoute();
 activerHorsLigne();
 brancherInstallation();

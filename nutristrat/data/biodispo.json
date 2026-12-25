@@ -1,0 +1,180 @@
+{
+  "schema": "nutristrat.biodispo/1",
+  "note": "Messages courts affichés à côté d'un nutriment, sans corriger les teneurs (rapport de recherche du 25/12/2026). « familles » limite la règle à ces familles ; « motif » à ces noms d'aliments (expression régulière, sans tenir compte des majuscules) ; les deux doivent correspondre s'ils sont présents, sauf « familles_ou » qui suffit seul.",
+  "regles": [
+    {
+      "id": "fer-vegetal",
+      "nutriments": [
+        "fer"
+      ],
+      "familles": [
+        "legumes",
+        "legumes-deshydrates",
+        "tubercules",
+        "legumineuses",
+        "legumineuses-seches",
+        "fruits",
+        "compotes",
+        "fruits-seches",
+        "oleagineux",
+        "cereales",
+        "cereales-crues",
+        "pains",
+        "biscottes",
+        "farines",
+        "vegetarien",
+        "boissons-vegetales",
+        "chocolat",
+        "epices",
+        "herbes-fraiches",
+        "herbes-sechees",
+        "algues",
+        "jus"
+      ],
+      "message": "Fer végétal : moins bien absorbé que celui de la viande ou du poisson. Un aliment riche en vitamine C au même repas aide.",
+      "solidite": "solide au repas",
+      "source": "fer-vitc"
+    },
+    {
+      "id": "calcium-oxalates",
+      "nutriments": [
+        "calcium"
+      ],
+      "motif": "^(épinard|blette|bette|rhubarbe)",
+      "message": "Calcium peu absorbé à cause des oxalates : environ 5 % pour les épinards, contre environ 28 % pour le lait.",
+      "solidite": "solide (épinards mesurés)",
+      "source": "calcium-oxalates"
+    },
+    {
+      "id": "calcium-kale",
+      "nutriments": [
+        "calcium"
+      ],
+      "motif": "kale",
+      "message": "Calcium bien absorbé, au moins autant que celui du lait.",
+      "solidite": "moyenne (11 personnes)",
+      "source": "calcium-oxalates"
+    },
+    {
+      "id": "ala",
+      "nutriments": [
+        "ag_ala"
+      ],
+      "message": "Oméga-3 végétal : très peu transformé en DHA, surtout chez l'homme. Il ne remplace pas l'EPA et le DHA des poissons gras.",
+      "solidite": "moyenne",
+      "source": "ala-conversion"
+    },
+    {
+      "id": "carotenes",
+      "nutriments": [
+        "vit_a",
+        "beta_carotene"
+      ],
+      "familles": [
+        "legumes",
+        "legumes-deshydrates",
+        "tubercules",
+        "legumineuses",
+        "legumineuses-seches",
+        "fruits",
+        "compotes",
+        "fruits-seches",
+        "oleagineux",
+        "cereales",
+        "cereales-crues",
+        "pains",
+        "biscottes",
+        "farines",
+        "vegetarien",
+        "boissons-vegetales",
+        "chocolat",
+        "epices",
+        "herbes-fraiches",
+        "herbes-sechees",
+        "algues",
+        "jus"
+      ],
+      "message": "Mieux absorbé cuit et avec un peu de matière grasse.",
+      "solidite": "moyenne",
+      "source": "carotenes-gras"
+    },
+    {
+      "id": "folates-cuisson",
+      "nutriments": [
+        "vit_b9"
+      ],
+      "familles": [
+        "legumes",
+        "legumineuses",
+        "tubercules"
+      ],
+      "message": "La cuisson à l'eau fait perdre environ la moitié des folates ; la vapeur les préserve.",
+      "solidite": "moyenne",
+      "source": "folates-cuisson"
+    },
+    {
+      "id": "vitc-cuisson",
+      "nutriments": [
+        "vit_c"
+      ],
+      "familles": [
+        "legumes",
+        "tubercules"
+      ],
+      "message": "La cuisson à l'eau fait perdre une partie de la vitamine C (environ un tiers pour le brocoli) ; la vapeur la préserve.",
+      "solidite": "moyenne (une étude)",
+      "source": "vitc-cuisson"
+    },
+    {
+      "id": "b12-non-fiable",
+      "nutriments": [
+        "vit_b12"
+      ],
+      "motif": "spiruline|chlorella|algue|nori|tempeh|champignon",
+      "familles_ou": [
+        "algues"
+      ],
+      "message": "B12 non fiable : forme souvent inactive ou teneur très variable. Ne pas compter dessus.",
+      "solidite": "faible, donc prudence",
+      "source": "b12-algues"
+    },
+    {
+      "id": "vitd-champignons",
+      "nutriments": [
+        "vit_d"
+      ],
+      "motif": "champignon",
+      "message": "Vitamine D2 : un peu moins efficace que la D3, et teneur très variable selon l'exposition aux UV.",
+      "solidite": "solide",
+      "source": "vitd-d2-d3"
+    },
+    {
+      "id": "phytates",
+      "nutriments": [
+        "zinc",
+        "fer"
+      ],
+      "familles": [
+        "legumineuses",
+        "legumineuses-seches",
+        "cereales",
+        "cereales-crues",
+        "pains",
+        "farines",
+        "oleagineux"
+      ],
+      "message": "Le trempage, la germination et le levain améliorent l'absorption du zinc et du fer.",
+      "solidite": "moyenne",
+      "source": "zinc-phytates"
+    }
+  ],
+  "preparation": [
+    {
+      "id": "haricots-rouges",
+      "motif": "^haricot rouge(?!.*appertisé)",
+      "message": "Haricots rouges secs : toujours tremper au moins 5 h, puis bouillir au moins 10 minutes. Jamais crus, ni en mijoteuse.",
+      "solidite": "consigne officielle",
+      "source": "haricots-rouges"
+    }
+  ]
+}

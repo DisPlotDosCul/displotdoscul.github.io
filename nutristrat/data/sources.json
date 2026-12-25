@@ -1,0 +1,97 @@
+{
+  "schema": "nutristrat.sources/1",
+  "sources": {
+    "ciqual-2025": {
+      "titre": "Anses. 2025. Table de composition nutritionnelle des aliments Ciqual",
+      "url": "https://ciqual.anses.fr/",
+      "note": "Valeurs pour 100 g de partie comestible, arrondies à 3 chiffres significatifs. Aliments cuits sans sel ni matière grasse ajoutés. Licence Ouverte."
+    },
+    "ciqual-2025-doc": {
+      "titre": "Anses. Documentation de la table Ciqual 2025 (19/11/2025)",
+      "url": "https://ciqual.anses.fr/assets/cms-files/c71d4d2b0ed6ca6d/Table_Ciqual_2025_doc_FR_2025_11_19.pdf"
+    },
+    "anses-2021-vm": {
+      "titre": "Anses. Références nutritionnelles en vitamines et minéraux (page mise à jour le 21/02/2025)",
+      "url": "https://www.anses.fr/fr/article/references-nutritionnelles-vitamines-mineraux"
+    },
+    "anses-2016-macro": {
+      "titre": "Anses. Actualisation des repères du PNNS : macronutriments (avis 2012-SA-0103, 2016), tableau 4",
+      "url": "https://www.anses.fr/system/files/NUT2012SA0103Ra-1EN.pdf"
+    },
+    "efsa-ul-2024": {
+      "titre": "EFSA. Overview on tolerable upper intake levels (version 11)",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2024-05/ul-summary-report.pdf"
+    },
+    "sante-fr-fl": {
+      "titre": "Sante.fr. Fruits et légumes : au moins 5 par jour (portion de 80 à 100 g)",
+      "url": "https://www.sante.fr/nutrition-fruits-et-legumes-au-moins-5-par-jours"
+    },
+    "spf-enns": {
+      "titre": "Santé publique France (InVS). Étude nationale nutrition santé : portions de produits laitiers",
+      "url": "https://www.santepubliquefrance.fr/content/download/55953/file/alimentation-adultes-aliments-6.pdf"
+    },
+    "spf-reperes": {
+      "titre": "Santé publique France. Recommandations relatives à l'alimentation (repères PNNS)",
+      "url": "https://santepubliquefrance.fr/content/download/197811/2365735"
+    },
+    "menuch": {
+      "titre": "OSAV (Suisse). menuCH : tailles des portions par occasion de consommation (2021)",
+      "url": "https://www.blv.admin.ch/dam/fr/sd-web/1qzTDVEF8KaC/menuch-portionsgroessen-fr.pdf"
+    },
+    "fda-racc": {
+      "titre": "FDA (États-Unis). 21 CFR 101.12, quantités de référence habituellement consommées",
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2022-title21-vol2/pdf/CFR-2022-title21-vol2-sec101-12.pdf"
+    },
+    "anses-2016-boissons": {
+      "titre": "Anses 2016 : verre médian de boisson sucrée (INCA2), 263 g chez l'homme, 216 g chez la femme",
+      "url": "https://www.anses.fr/fr/system/files/NUT2012SA0103Ra-1EN.pdf"
+    },
+    "calcium-oxalates": {
+      "titre": "Heaney et al. 1988 (épinards : calcium absorbé à environ 5 %, contre environ 28 % pour le lait) ; Heaney & Weaver 1990 (chou kale 41 % contre 32 % pour le lait)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3354496/",
+      "url2": "https://pubmed.ncbi.nlm.nih.gov/2321572/"
+    },
+    "ala-conversion": {
+      "titre": "Childs et al. 2014 : conversion de l'ALA en EPA (environ 21 % chez la femme, 8 % chez l'homme) et en DHA (environ 9 % et 0 %)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4274685"
+    },
+    "b12-algues": {
+      "titre": "Watanabe et al. 2014 : la B12 de la spiruline et des cyanobactéries est surtout une pseudo-vitamine inactive",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4042564"
+    },
+    "folates-cuisson": {
+      "titre": "McKillop et al. 2002 : l'ébullition fait perdre 51 à 56 % des folates (épinards, brocoli), la vapeur en garde 91 à 100 %",
+      "url": "https://cambridge.org/core/services/aop-cambridge-core/content/view/S000711450200243X"
+    },
+    "vitd-d2-d3": {
+      "titre": "Tripkovic et al. 2012 et méta-analyse 2024 : la vitamine D2 relève un peu moins le taux sanguin que la D3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3349454/",
+      "url2": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10831883"
+    },
+    "haricots-rouges": {
+      "titre": "Santé Canada : lectines des légumineuses sèches ; tremper au moins 5 h puis bouillir au moins 10 min, pas de mijoteuse",
+      "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/food-safety/chemical-contaminants/natural-toxins/lectins-legumes.html"
+    },
+    "fer-vitc": {
+      "titre": "EFSA 2015, valeurs de référence pour le fer (absorption moyenne 16 à 18 %) ; Heffernan et al. 2017 : la vitamine C au même repas augmente l'absorption du fer",
+      "url": "https://www.efsa.europa.eu/en/efsajournal/pub/4254",
+      "url2": "https://www.cambridge.org/core/journals/proceedings-of-the-nutrition-society/article/regulation-of-dietary-iron-bioavailability-by-vitamin-c-a-systematic-review-and-metaanalysis/013552A920BF94D2BEFA94133AA6AB29"
+    },
+    "carotenes-gras": {
+      "titre": "NIH ODS, fiche vitamine A : 12 µg de bêta-carotène alimentaire = 1 µg ; cuisson et matière grasse améliorent l'absorption",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/"
+    },
+    "zinc-phytates": {
+      "titre": "IZiNCG, note technique n° 11 (2020) : phytates et absorption du zinc ; trempage, fermentation et levain l'améliorent",
+      "url": "https://static1.squarespace.com/static/56424f6ce4b0552eb7fdc4e8/t/5f20d05b77171508bd4f2615/1595986011968/IZiNCG_Phytate+Brief+%2311_27JULY2020.pdf"
+    },
+    "vitc-cuisson": {
+      "titre": "Yuan et al. 2009 (brocoli) : l'ébullition fait perdre environ un tiers de la vitamine C, la vapeur presque rien",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2722699"
+    },
+    "bognar-2002": {
+      "titre": "Bognár A. 2002. Tables on weight yield of food and retention factors of food constituents for the calculation of nutrient composition of cooked foods (dishes). BFE-R-02-03, Karlsruhe",
+      "url": "https://publikationen.bibliothek.kit.edu/9642002/1928"
+    }
+  }
+}
