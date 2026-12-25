@@ -13,7 +13,7 @@ livre.addEventListener('click', e => {
 });
 $('#b-menu').onclick = menu; $('#b-lire').onclick = lireOuPause; $('#voile').onclick = fermer;
 $('#b-prec').onclick = () => aller(cur - pas()); $('#b-suiv').onclick = () => aller(cur + pas()); $('#b-debut').onclick = () => { arreter(); R.lu = null; aller(0); };
-$('#b-edit').onclick = () => editer(true); $('#b-fini').onclick = () => editer(false);
+$('#b-vitesse').textContent = enFois(ALLURE.v); $('#b-vitesse').onclick = () => changerVitesse(VITESSES[(VITESSES.indexOf(ALLURE.v) + 1) % VITESSES.length]); $('#b-edit').onclick = () => editer(true); $('#b-fini').onclick = () => editer(false);
 $('#b-doute').onclick = () => { const V = aVerifier(); V.length ? ouvrirPhrase((V.find(x => !!trou(x) === !!trou(V[0]) && ou[x.i] >= cur) || V[0]).i, true) : editer(false); };
 $('#langue').onclick = e => { const v = e.target.dataset.v; if (!v || v === R.langue) return; R.langue = v; etatLangue(); reglages.garder({ langue: v }); if (lect.on) lire(R.lu); };
 function etatLangue() { for (const b of $('#langue').children) b.setAttribute('aria-checked', String(b.dataset.v === R.langue)); }

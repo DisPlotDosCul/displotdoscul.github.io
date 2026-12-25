@@ -13,10 +13,11 @@ const Oreille = {
     return new Promise((r, j) => { this.att.set(++this.n, [r, j]); this.w.postMessage({ n: this.n, quoi, ...o }, dons); });
   },
   /** rend la mémoire : les modèles sont lourds */
-  tuer(raison = 'arrêt') { this.w?.terminate(); this.w = null; this.bobine = null; for (const [, j] of this.att.values()) j(Error(raison)); this.att.clear(); },
+  tuer(raison = 'arrêt') { if (raison === 'arrêt' && this.inst) this.arretInst(); this.w?.terminate(); this.w = null; this.bobine = null; for (const [, j] of this.att.values()) j(Error(raison)); this.att.clear(); },
   /** ce qui est déjà installé ; demandé d'ici, sans déranger l'atelier qui travaille */
   presents() { return import('../ateliers/reserve.js').then(m => m.presents()); },
-  async installer(groupes, sur) { this.sur.installe = m => sur(m.p); await this.demander('installer', { groupes }); },
+  /** Les téléchargements se font dans un atelier à part, le seul relié à internet, qui ne reçoit ni son ni texte. */
+  installer(groupes, sur) { return new Promise((r, j) => { const w = this.inst = new Worker('ateliers/installateur.js', { type: 'module' }), fin = (f, x) => { w.terminate(); if (this.inst === w) this.inst = null; f(x); }; w.onmessage = e => { const m = e.data; if (m.p != null) sur(m.p); else if (m.err) fin(j, Error(m.err)); else fin(r); }; w.onerror = e => fin(j, Error(e.message || 'atelier')); this.arretInst = () => fin(j, Error('arrêt')); w.postMessage({ groupes }); }); },
 };
 /* poids à annoncer avant un téléchargement, en Mo */
 const POIDS = { oreille: 667, dico: 131, troupe: 399, visages: 21 };
@@ -41,7 +42,7 @@ const Copiste = {
     Object.assign(Oreille.sur, { reveil: () => sur({ reveil: 1 }), allege: m => sur({ allege: m.p }), pret: m => { pas(m.part); sur({ part: m.part, pret: 1 }); }, avance: m => { pas(m.part); sur(m); },
       etape: async m => { this.lignes.push(...m.l); sur({ part: m.part, range: 1 }); await coffre.garder('e/' + id, { v: 2, langues, lignes: this.lignes, part: m.part, etat: m.etat }, cle).catch(console.error); } });
     try {
-      await this.accorder(sur); Oreille.bobine = new Bobine(id, son.n); const demande = e => Oreille.demander('ecrire', { duree: son.n, bruits: bruitsDe(son.niv), langues, reprise: e, phrases: this.lignes.map(l => ({ a: l.a, b: l.b })) }); let r;
+      await this.accorder(sur); await Carnet.ecouterPresents(f); const lexique = await Carnet.pour(f); Oreille.bobine = new Bobine(id, son.n); const demande = e => Oreille.demander('ecrire', { duree: son.n, bruits: bruitsDe(son.niv), langues, reprise: e, phrases: this.lignes, lexique }); let r;
       try { r = await demande(reprise?.etat); } catch (x) { // la carte graphique peut lâcher (mémoire, veille) : on reprend au dernier morceau rangé, sur le processeur
         const a = await import('../ateliers/reserve.js').then(m => m.json('accord.json')).catch(() => null); if (x.message === 'arrêt' || !a?.gpu) throw x; console.warn(x.message); Oreille.tuer('perdue'); await Oreille.demander('noter', { accord: { v: 3, gpu: false, raison: 'carte perdue' } }).catch(() => 0); Oreille.tuer('perdue'); Oreille.bobine = new Bobine(id, son.n); const e = await coffre.sortir('e/' + id, cle).catch(() => null); this.lignes = e?.lignes || []; this.temps = []; r = await demande(e?.etat); }
       return { lignes: this.lignes, ...r };
@@ -61,8 +62,9 @@ function composer(S, qui, nomDe, bruits) {
   const noms = {}, Q = {}, L = []; let k = 0, mus = null; S = S.filter(s => s.x || s.q.includes('trou')).sort((a, b) => a.a - b.a || a.b - b.b);
   for (const s of S) {
     const v = qui ? qui(s) : s.v; if (v == null || v < 0) continue; if (v === MUS) { mus = noms[v] = MUS; } else if (!(v in noms)) { noms[v] = LETTRES[k] || 'P' + (k + 1); Q[noms[v]] = { ...nouveau(k), ...(nomDe?.(v) || {}) }; k++; }
-    const l = { i: id(), k: 'r', p: noms[v], o: s.x, l: s.l || 'fr', a: +s.a.toFixed(2), b: +s.b.toFixed(2), ...(s.k >= 0 ? { n: s.k } : {}) }; if (s.q.length && v !== MUS) l.q = s.q; if (s.alt?.length) l.alt = s.alt.slice(0, 4); L.push(l);
+    const l = { i: id(), k: 'r', p: noms[v], o: s.x, l: s.l || 'fr', a: +s.a.toFixed(2), b: +s.b.toFixed(2), ...(s.k >= 0 ? { n: s.k } : {}) }; if (s.q.length && v !== MUS) l.q = s.q; if (s.alt?.length) l.alt = s.alt.slice(0, 4); if (s.w?.length) l.w = s.w.map(w => w[0]); L.push(l);
   }
+  const pris = new Set(Object.values(Q).filter(q => q.sien != null || q.n.length > 1).map(q => q.c)); for (const q of Object.values(Q)) if (q.n.length === 1 && pris.has(q.c)) { const c = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].find(c => !Object.values(Q).some(z => z.c === c)); if (c != null) q.c = c; } /* une couleur par personne */
   if (mus) Q[MUS] = { ...nouveau(9), n: 'La musique', hors: 1 }; return { qui: Q, l: mettreEnScene(L, bruits), noms };
 }
 /** paroles simultanées, silences, bruits et scènes */

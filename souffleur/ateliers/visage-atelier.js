@@ -1,4 +1,5 @@
 // Le dessinateur : reçoit une image, rend une liste de formes, oublie l'image.
+import './verrou.js';
 import * as ort from '../moteur/ort.wasm.min.mjs';
 import { portrait } from './visage.js';
 import * as reserve from './reserve.js';

@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' https://huggingface.co https://*.hf.co; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Le Souffleur</title>
@@ -67,6 +67,7 @@
     </svg></button>
   <span></span>
   <button id="b-edit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4.800L16.5 3.900a2.3 2.3 0 0 1 3.3 0l.3.300a2.3 2.3 0 0 1 0 3.300L8.8 18.8 4 20ZM14.5 6l3.5 3.5"/></svg>Retravailler</button>
+  <button id="b-vitesse" aria-label="Vitesse de lecture">×1</button>
   <button id="b-doute">À vérifier <b>0</b></button>
 </footer>
 </section>
@@ -109,6 +110,7 @@
 <div id="mes" aria-hidden="true"></div>
 <div id="papier" aria-hidden="true"></div>
 <p id="mot" role="status" hidden></p>
+<script defer src="ateliers/verrou.js"></script>
 <script defer src="app/mots.js"></script>
 <script defer src="app/outils.js"></script>
 <script defer src="app/coffre.js"></script>
@@ -119,10 +121,15 @@
 <script defer src="app/visages.js"></script>
 <script defer src="app/livre.js"></script>
 <script defer src="app/voix.js"></script>
+<script defer src="app/timbres.js"></script>
 <script defer src="app/textes.js"></script>
+<script defer src="app/carnet.js"></script>
 <script defer src="app/volets.js"></script>
 <script defer src="app/partage.js"></script>
+<script defer src="app/formats.js"></script>
+<script defer src="app/etanche.js"></script>
 <script defer src="app/accueil.js"></script>
+<script defer src="app/arrivages.js"></script>
 <script defer src="app/ecrire.js"></script>
 <script defer src="app/micro.js"></script>
 <script defer src="app/soiree.js"></script>

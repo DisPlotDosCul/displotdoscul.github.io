@@ -17,6 +17,7 @@ const ICONES = {
   haut: `<path d="M12 19V5M6.500 10.500L12 5l5.500 5.500" ${trait}/>`, bas: `<path d="M12 5v14M6.500 13.500L12 19l5.500-5.500" ${trait}/>`, suiv: `<path d="M9 5l7 7-7 7" ${trait}/>`, prec: `<path d="M15 5l-7 7 7 7" ${trait}/>`,
   micro: `<path d="M12 3.500a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3ZM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21" ${trait}/>`, table: `<ellipse cx="12" cy="13" rx="8.500" ry="4" ${trait}/><circle cx="6" cy="6" r="2" ${trait}/><circle cx="12" cy="4.500" r="2" ${trait}/><circle cx="18" cy="6" r="2" ${trait}/>`,
   cadenas: `<rect x="5" y="11" width="14" height="9.500" rx="2" ${trait}/><path d="M8 11V8a4 4 0 0 1 8 0v3" ${trait}/>`, reglages: `<path d="M4 7h9M17 7h3M4 17h3M11 17h9" ${trait}/><circle cx="15" cy="7" r="2" ${trait}/><circle cx="9" cy="17" r="2" ${trait}/>`,
+  note: `<path d="M9 18V5.500l10-2V16" ${trait}/><ellipse cx="6.500" cy="18" rx="2.600" ry="2.200" fill="currentColor"/><ellipse cx="16.500" cy="16" rx="2.600" ry="2.200" fill="currentColor"/>`,
   points: '<circle cx="5.500" cy="12" r="1.900" fill="currentColor"/><circle cx="12" cy="12" r="1.900" fill="currentColor"/><circle cx="18.500" cy="12" r="1.900" fill="currentColor"/>', cle: `<circle cx="8" cy="15" r="4" ${trait}/><path d="M11 12l8.500-8.500M16 7l3 3" ${trait}/>`,
   photo: `<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4Z" ${trait}/><circle cx="12" cy="13" r="3.200" ${trait}/>`, de: `<rect x="4.500" y="4.500" width="15" height="15" rx="3" ${trait}/><circle cx="9" cy="9" r="1.500" fill="currentColor"/><circle cx="15" cy="15" r="1.500" fill="currentColor"/><circle cx="12" cy="12" r="1.500" fill="currentColor"/>`,
   installer: `<path d="M7 3.500h10v17H7ZM12 7v7M9 11.500l3 3 3-3M10.500 17.500h3" ${trait}/>`,
@@ -45,7 +46,7 @@ function el(t, a, ...k) {
   return e;
 }
 let motT;
-function mot(s, ms = 3600) { const m = $('#mot'); m.textContent = s; m.hidden = false; clearTimeout(motT); motT = setTimeout(() => m.hidden = true, ms); }
+function mot(s, ms = 3600, geste) { const m = $('#mot'); m.replaceChildren(s, ...(geste ? [el('button', { onclick: () => { m.hidden = true; geste[1](); } }, geste[0])] : [])); m.classList.toggle('agir', !!geste); m.hidden = false; clearTimeout(motT); motT = setTimeout(() => m.hidden = true, ms); }
 
 /* un dessin vectoriel construit pièce par pièce */
 function svg(t, a, ...k) { const e = document.createElementNS('http://www.w3.org/2000/svg', t); for (const [c, v] of Object.entries(a || {})) if (v != null && v !== false) e.setAttribute(c, v); e.append(...k.flat(9).filter(Boolean)); return e; }

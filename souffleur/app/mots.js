@@ -27,5 +27,13 @@ globalThis.Mots = (() => {
     for (const x of a) { const c = new Uint16Array(b.length + 1); for (let j = 0; j < b.length; j++) c[j + 1] = x === b[j] ? l[j] + 1 : Math.max(l[j + 1], c[j]); l = c; } return 2 * l[b.length] / (a.length + b.length);
   }
   const INVENTEES = /sous-?titr|radio-canada|amara\.org|merci d.avoir regard|abonnez-vous|n.oubliez pas de (vous abonner|liker)|subt[ií]tulos (realizados|por)|suscr[ií]bete|gracias por ver|soustitreur|❤️ par|^\W*(♪|musique)\W*$/i;
-  return { net, langue, ressemble, INVENTEES, LANGUES: TOUTES };
+  /* une hésitation s'écrit comme on la dit dans la langue de la phrase */
+  const EUH = /(^|[^\p{L}\p{N}'’-])(u+h+m*|u+m+|e+r+m+|heu+|eu+h+)(?![\p{L}\p{N}'’-])/giu, HESITE = { fr: 'euh', es: 'eh', it: 'eh', pt: 'hã', de: 'äh', en: 'uh' };
+  const euh = (s, l) => s.replace(EUH, (t, a, m) => { const h = HESITE[l] || 'euh'; return l === 'en' && /^u/i.test(m) ? t : a + (m[0] !== m[0].toLowerCase() ? h[0].toUpperCase() + h.slice(1) : h); });
+  /* deux mots qui sonnent pareil s'écrivent pareil ici : « Saèbe » et « Saeb », « Samuel » et « Samu elle » */
+  const son = s => net(s).map(m => m.replace(/ph/g, 'f').replace(/[ckq]u(?=[eiaoy])|qu|ck/g, 'k').replace(/ch/g, 'C').replace(/c(?=[eiy])|sc(?=[eiy])/g, 's').replace(/c/g, 'k').replace(/g(?=[eiy])/g, 'j').replace(/gu(?=[eiy])/g, 'g').replace(/eau|au/g, 'o').replace(/ou/g, 'U').replace(/oi/g, 'wa').replace(/(ai|ei)(?![nm])/g, 'e').replace(/(ain|ein|in|im|un|yn)(?![aeiouynm])/g, 'I').replace(/(an|en|am|em)(?![aeiouynm])/g, 'A').replace(/(on|om)(?![aeiouynm])/g, 'O').replace(/h/g, '').replace(/y/g, 'i').replace(/w/g, 'v').replace(/z/g, 's').replace(/x/g, 'ks').replace(/(.)\1+/g, '$1').replace(/(?<=..)(es|ent|[estdxp])$/, '')).join('');
+  /** de 0 (même son) à 1 (rien à voir) */
+  function ecartSon(a, b) { a = son(a); b = son(b); if (a === b) return 0; let l = Array.from({ length: b.length + 1 }, (_, j) => j); for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c.push(Math.min(c[j - 1] + 1, l[j] + 1, l[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))); l = c; } return l[b.length] / Math.max(1, a.length, b.length); }
+  const connait = (m, l) => !!E[l]?.has(m);
+  return { net, connait, langue, parmi, euh, ressemble, son, ecartSon, INVENTEES, LANGUES: TOUTES };
 })();

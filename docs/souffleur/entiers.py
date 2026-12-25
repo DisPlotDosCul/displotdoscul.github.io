@@ -3,7 +3,8 @@ Les poids ne sont pas redistribués : l'appareil les convertit lui-même après 
 Chaque ligne (chaque instant de son) est ramenée à la même force avant le calcul, puis remise à la sienne : elle garde toute la finesse des 8 bits.
 Lancer : python3 docs/souffleur/entiers.py modele_q4.onnx sortie.onnx plan.json poids_q4.onnx_data poids8.bin [--points]
 --tous : le modèle qui écrit répond pour chaque mot, et pas seulement pour le dernier.
---points : les convolutions à un point (32 bits) passent aussi en 8 bits."""
+--points : les convolutions à un point (32 bits) passent aussi en 8 bits.
+--dedans : les poids sont rangés dans le modèle lui-même (les voix de comédiens) ; on retient à quel endroit du fichier."""
 import onnx,sys,json
 from onnx import helper,TensorProto,numpy_helper
 src,gr,plan,ext,new=sys.argv[1:6]; POINTS='--points' in sys.argv; m=onnx.load(src,load_external_data=False); g=m.graph
@@ -14,6 +15,12 @@ if '--tous' in sys.argv: # rendre une réponse pour chaque mot donné, et pas se
             if x==n.output[0]: k.input[i]=n.input[0]
     for o in g.output:
         if o.name=='logits' and o.type.tensor_type.HasField('shape') and len(o.type.tensor_type.shape.dim)>1: d=o.type.tensor_type.shape.dim[1]; d.ClearField('dim_value'); d.dim_param='mots'
+if '--dedans' in sys.argv:
+    F=open(src,'rb').read()
+    for i in g.initializer:
+        if len(i.raw_data)<4096: continue
+        o=F.find(i.raw_data); assert o>0 and F.find(i.raw_data,o+1)<0 or len(i.raw_data)<200000,i.name; l=len(i.raw_data); i.ClearField('raw_data'); i.data_location=TensorProto.EXTERNAL
+        for k,v in(('location',ext),('offset',str(o)),('length',str(l))): e=i.external_data.add(); e.key=k; e.value=v
 I={i.name:i for i in g.initializer}; P=[]; C32=[]; copies=[]; pos=0; rm=set(); add=[]
 def E(t): d={e.key:e.value for e in t.external_data}; return int(d.get('offset',0)),int(d['length'])
 def al(n): return (n+63)//64*64
