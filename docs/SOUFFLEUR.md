@@ -62,7 +62,7 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 - **Deux ateliers en même temps** : l'ouïe prend de l'avance pendant que l'autre lit.
 - **Des brouillons vérifiés.** Quand un passage a déjà été lu, on propose ce texte au modèle par paquets, et on ne garde que ce qu'il aurait écrit lui-même.
 
-Mesures dans Chrome, deux cœurs, sans carte graphique : dix minutes d'entretien écrites en 5 minutes au lieu de 12 ; scène d'exemple (68 s, 7 voix) en 40 s au lieu de 116 ; 185 mots retrouvés sur 204, contre 186. Mémoire au plus fort : 1,5 Go. `sw.js` ajoute les en-têtes qui permettent d'utiliser tous les cœurs.
+Mesures dans Chrome, deux cœurs, sans carte graphique : dix minutes d'entretien écrites en 5 minutes au lieu de 12 ; scène d'exemple (68 s, 7 voix) en 40 s au lieu de 116 ; 186 mots retrouvés sur 204, comme avant. Mémoire au plus fort : 1,5 Go. `sw.js` ajoute les en-têtes qui permettent d'utiliser tous les cœurs.
 
 **Arrière-plan.** Une page web s'arrête quand on la ferme vraiment. Tant que l'appli reste ouverte derrière les autres, ou écran éteint, une boucle inaudible (30 Hz, −50 dB) et une notification la tiennent éveillée. L'avancée est rangée toutes les 27 secondes d'enregistrement ; à la réouverture, l'écriture reprend seule.
 
