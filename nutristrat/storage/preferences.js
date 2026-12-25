@@ -49,3 +49,26 @@ export function reglagesExplorateur() {
 export function enregistrerReglagesExplorateur(r) {
   ecrire("explorateur", r);
 }
+
+// ---------- Réglages de la recette ----------
+/**
+ * @typedef {Object} ReglagesRecette
+ * @property {number | null} minutes temps disponible (null : pas de limite)
+ * @property {boolean} four la personne a un four
+ * @property {string[] | null} placard identifiants cochés ; null tant que la personne n'a rien changé (placard de base)
+ */
+
+/** @returns {ReglagesRecette} */
+export function reglagesRecette() {
+  const v = lire("recette") ?? {};
+  return {
+    minutes: v.minutes === null || [15, 30, 45, 60].includes(v.minutes) ? v.minutes ?? null : 30,
+    four: v.four !== false,
+    placard: Array.isArray(v.placard) ? v.placard.filter((/** @type {unknown} */ x) => typeof x === "string") : null,
+  };
+}
+
+/** @param {ReglagesRecette} r */
+export function enregistrerReglagesRecette(r) {
+  ecrire("recette", r);
+}

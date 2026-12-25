@@ -32,7 +32,7 @@ export function etapes(actuelle) {
   const e = [
     { nom: "Nutriments", lien: "#/cuisiner", plus: "" },
     { nom: "Mon plat", lien: "#/cuisiner/plat", plus: nb ? `<span class="etape-compte">${nb} aliment${nb > 1 ? "s" : ""}</span>` : "" },
-    { nom: "Recette", lien: "", plus: '<span class="etape-bientot">bientôt</span>' },
+    { nom: "Recette", lien: nb ? "#/cuisiner/recette" : "", plus: "" },
   ];
   return `<ol class="etapes" aria-label="Étapes">${e.map((x, i) => {
     const n = i + 1;

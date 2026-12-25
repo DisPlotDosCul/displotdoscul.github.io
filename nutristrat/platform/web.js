@@ -74,3 +74,39 @@ export async function copierTexte(texte) {
 
 /** @returns {boolean} vrai si le téléphone sait partager directement */
 export function peutPartager() { return typeof navigator.share === "function"; }
+
+// ---------- Écran allumé pendant la recette ----------
+/** @type {any} */
+let verrou = null;
+let veutEcranAllume = false;
+
+async function demanderVerrou() {
+  const wl = /** @type {any} */ (navigator).wakeLock;
+  if (!wl || !veutEcranAllume || verrou) return;
+  try {
+    verrou = await wl.request("screen");
+    verrou.addEventListener("release", () => { verrou = null; });
+  } catch { verrou = null; }
+}
+// Le téléphone relâche le verrou quand l'appli passe en arrière-plan : on le redemande au retour.
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") demanderVerrou(); });
+
+/** @returns {boolean} vrai si le navigateur sait garder l'écran allumé */
+export function peutGarderEcranAllume() { return "wakeLock" in navigator; }
+
+/**
+ * Garde l'écran allumé (ou le laisse s'éteindre à nouveau).
+ * @param {boolean} oui
+ * @returns {Promise<boolean>} vrai si l'écran restera allumé
+ */
+export async function garderEcranAllume(oui) {
+  veutEcranAllume = oui;
+  if (oui) { await demanderVerrou(); return verrou !== null; }
+  if (verrou) { try { await verrou.release(); } catch { /* déjà relâché */ } verrou = null; }
+  return false;
+}
+
+/** Fait vibrer le téléphone, s'il sait le faire (fin d'un minuteur). @param {number[]} motif */
+export function vibrer(motif) {
+  if (typeof navigator.vibrate === "function") navigator.vibrate(motif);
+}

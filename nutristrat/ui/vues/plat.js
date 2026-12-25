@@ -59,11 +59,12 @@ export function afficher(el, d) {
     <p class="chapeau">Ajustez les quantités et indiquez ce que vous avez déjà : l'appli additionne ce que le plat apporte.</p>
     <ul class="plat" id="plat">${plat.map((e) => ligneElement(d, e)).join("")}</ul>
     <section id="apports" aria-labelledby="titre-apports"></section>
-    <a class="bouton-principal" id="vers-courses" href="#/cuisiner/courses"></a>
+    <a class="bouton-principal" href="#/cuisiner/recette">Étape 3 : la recette</a>
+    <a class="bouton-large lien-courses" id="vers-courses" href="#/cuisiner/courses"></a>
     <div class="vider" id="vider">
       <button type="button" class="bouton-discret" data-vider="demander">Vider le plat</button>
     </div>
-    <p class="note">Les teneurs sont celles des aliments tels que vous les avez choisis (cuits ou crus). Les pertes dues à la cuisson seront calculées avec la recette, à l'étape 3.</p>`;
+    <p class="note">Les teneurs sont celles des aliments tels que vous les avez choisis (cuits ou crus). Les pertes dues à la cuisson sont calculées avec la recette, à l'étape 3.</p>`;
 
   const liste = /** @type {HTMLUListElement} */ (el.querySelector("#plat"));
   const apports = /** @type {HTMLElement} */ (el.querySelector("#apports"));
