@@ -8,6 +8,7 @@ import * as outils from "./vues/outils.js";
 import * as aPropos from "./vues/a-propos.js";
 import { choixTheme, enregistrerTheme, CHOIX_THEME } from "../storage/preferences.js";
 import { activerHorsLigne } from "../platform/web.js";
+import { brancherInstallation } from "./installer.js";
 
 /** @type {Record<string, { titre: string, afficher: (el: HTMLElement) => void }>} */
 const VUES = { cuisiner, comprendre, chercher, outils, "a-propos": aPropos };
@@ -71,3 +72,4 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden) appl
 window.addEventListener("hashchange", afficherRoute);
 afficherRoute();
 activerHorsLigne();
+brancherInstallation();

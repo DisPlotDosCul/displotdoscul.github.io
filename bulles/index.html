@@ -7,7 +7,8 @@
 <meta name="description" content="Dire ses idées à voix haute : chacune devient une bulle à relire plus tard.">
 <meta name="theme-color" content="#34061a"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-title" content="Bulles d'idées">
-<script src="../commun/pont.js?v=1" data-app="bulles"></script>
+<script src="../commun/installer.js?v=1" data-nom="Bulles d'idées"></script>
+<script src="../commun/pont.js?v=2" data-app="bulles"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#34061a;--low:#6e1422;--ink:#ffe6d9;--soft:#f0b3a6;--dark:#2a0512;--hot:#ff6b2c;--hi:#ff9a55}
@@ -147,7 +148,7 @@ dialog .acts .ok{grid-column:1/-1;background:var(--dark);color:var(--ink);font-w
     </header>
     <div id="rows"></div>
     <p id="sync"></p>
-    <p id="dm"><button id="data" type="button"></button> <a id="site" href="https://displotdoscul.github.io/bulles/" target="_blank" rel="noopener" hidden>Ouvrir le site</a></p>
+    <p id="dm"><button class="pill low" type="button" data-installer hidden>Installer l’appli</button><br><button id="data" type="button"></button> <a id="site" href="https://displotdoscul.github.io/bulles/" target="_blank" rel="noopener" hidden>Ouvrir le site</a></p>
   </div>
   <button id="back" class="pill" type="button"></button>
 </section>

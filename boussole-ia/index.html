@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Comparateur des modèles d’IA : top 10 par usage, consommation, rapidité, qualité-prix et formules (octobre 2026).">
 <title>Boussole des IA</title>
+<meta name="theme-color" content="#1B2433"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg"><link rel="apple-touch-icon" href="icone-ios-180.png"><meta name="apple-mobile-web-app-title" content="Boussole des IA">
+<script src="../commun/installer.js?v=1" data-nom="Boussole des IA" data-sw></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
@@ -47,6 +50,7 @@ h3{font-size:17px;font-weight:700}
 .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 
 header.top{padding-block:16px 2px;display:flex;flex-direction:column;gap:4px}
+.inst{align-self:flex-start;margin-top:8px;min-height:44px;padding:0 18px;border:1.5px solid var(--accent);border-radius:22px;background:none;color:var(--accent);font:600 15px var(--f-body);cursor:pointer}.inst[hidden]{display:none}
 header.top p{margin:0;color:var(--muted);max-width:70ch}
 nav.anchors{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in oklab,var(--bg) 92%,transparent);
   backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin-top:8px}
@@ -529,6 +533,7 @@ nav.anchors a.hl{color:var(--accent);font-weight:600}
 <header class="top">
   <span class="eyebrow">Relevé au 16 octobre 2026 · modèles accessibles au public</span>
   <h1>Boussole des IA</h1>
+  <button type="button" class="inst" data-installer hidden>Installer l’appli</button>
 </header>
 
 <nav class="anchors" aria-label="Sections">

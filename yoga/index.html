@@ -8,7 +8,8 @@
 <meta name="theme-color" content="#6F8676">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-title" content="Yoga">
+<script src="../commun/installer.js?v=1" data-nom="Cartes de yoga"></script>
 <style>
 /* Polices libres (SIL Open Font License), servies par le site : aucune requête vers Google. */
 @font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(polices/andika-400-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -220,11 +221,12 @@ svg.i{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.2;stro
   <symbol id="i-again" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/><path d="M10.5 19v-5h3v5"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+  <symbol id="i-inst" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.500-4.500"/><path d="M5 19.500h14"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 15.5A8 8 0 0 1 8.5 5a8 8 0 1 0 10.5 10.5z"/></symbol>
 </svg>
 
 <section id="age" class="screen" aria-label="Âge">
-  <div class="top"><div class="langs" role="group" aria-label="Langue"></div></div>
+  <div class="top"><div class="langs" role="group" aria-label="Langue"></div><button type="button" class="lang" data-installer data-t="install" hidden>Installer</button></div>
   <div class="age-center">
     <div class="q"><h1 data-t="age">Quel âge as-tu ?</h1>
       <button class="say" id="sayAge" aria-label="Écouter"><svg class="i"><use href="#i-speak"/></svg></button></div>
@@ -258,6 +260,7 @@ svg.i{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.2;stro
     <div class="lvls" id="lvlChips" role="group"></div>
     <button class="theme-btn" id="themeBtn"></button>
     <button class="list-btn" id="toList"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-t="list">Choisir dans la liste</span></button>
+    <button type="button" class="list-btn" data-installer hidden><svg class="i" aria-hidden="true"><use href="#i-inst"/></svg><span data-t="installApp">Installer l’appli</span></button>
     <div class="count" id="count"></div>
   </div>
 </section>
@@ -345,7 +348,7 @@ const ICONS={"all":"<svg viewBox=\"0 0 200 200\" xmlns=\"http://www.w3.org/2000/
 const PROMPTS={"fr":{"age":[0.1,2.79],"home":[3.24,7.91],"pause":[8.36,15.36],"bye":[15.81,18.25],"relax":[18.7,20.79],"in":[21.24,22.26],"out":[22.71,23.72],"hold":[24.17,25.25],"rest":[25.7,26.46],"fam_all":[26.91,28.14],"fam_debout":[28.59,29.34],"fam_equilibre":[29.79,30.9],"fam_assis":[31.35,32.14],"fam_sol":[32.59,33.57],"fam_souplesse":[34.02,35.07],"fam_inversion":[35.52,36.42],"fam_meditation":[36.87,38.04],"fam_respiration":[38.49,39.73],"fam_reconfort":[40.18,41.38]},"de":{"age":[41.83,44.5],"home":[44.95,51.41],"pause":[51.86,58.87],"bye":[59.32,61.73],"relax":[62.18,64.24],"in":[64.69,65.4],"out":[65.85,66.79],"hold":[67.24,68.6],"rest":[69.05,69.83],"fam_all":[70.28,71.29],"fam_debout":[71.74,72.26],"fam_equilibre":[72.71,73.63],"fam_assis":[74.08,74.73],"fam_sol":[75.18,76.18],"fam_souplesse":[76.63,78.21],"fam_inversion":[78.66,79.49],"fam_meditation":[79.94,81.08],"fam_respiration":[81.53,82.06],"fam_reconfort":[82.51,83.3]},"en":{"age":[83.75,86.78],"home":[87.23,92.0],"pause":[92.45,99.29],"bye":[99.74,102.53],"relax":[102.98,105.16],"in":[105.61,106.74],"out":[107.19,108.3],"hold":[108.75,109.49],"rest":[109.94,110.76],"fam_all":[111.21,112.72],"fam_debout":[113.17,114.21],"fam_equilibre":[114.66,115.56],"fam_assis":[116.01,116.9],"fam_sol":[117.35,118.53],"fam_souplesse":[118.98,120.2],"fam_inversion":[120.65,121.98],"fam_meditation":[122.43,123.6],"fam_respiration":[124.05,125.1],"fam_reconfort":[125.55,126.5]}};
 const FAMS=["debout","equilibre","assis","sol","souplesse","inversion","meditation","respiration","reconfort"];
 const T={
-fr:{draw:"Tirer une carte",how:"Comment faire ?",howListen:"Écouter les étapes",care:"Va doucement. Arrête si ça fait mal.",list:"Choisir dans la liste",listTitle:"Toutes les cartes",search:"Chercher une posture",backList:"Liste",nores:"Aucune carte trouvée.",listInfo:(n,f)=>n+" carte"+(n>1?"s":"")+(f?" · "+f:""),listen:"Écouter",doit:"Je la fais",another:"Autre carte",home:"Accueil",holdmsg:"Regarde ton corps, pas l'écran.",stop:"J'ai fini",
+fr:{draw:"Tirer une carte",install:"Installer",installApp:"Installer l’appli",how:"Comment faire ?",howListen:"Écouter les étapes",care:"Va doucement. Arrête si ça fait mal.",list:"Choisir dans la liste",listTitle:"Toutes les cartes",search:"Chercher une posture",backList:"Liste",nores:"Aucune carte trouvée.",listInfo:(n,f)=>n+" carte"+(n>1?"s":"")+(f?" · "+f:""),listen:"Écouter",doit:"Je la fais",another:"Autre carte",home:"Accueil",holdmsg:"Regarde ton corps, pas l'écran.",stop:"J'ai fini",
  age:"Quel âge as-tu ?",ageSub:"réel ou fictif",ages:{"7-12":"7 à 12 ans","13-17":"13 à 17 ans","18-64":"18 à 64 ans","65+":"65 ans et plus"},yrs:k=>k+" ans",
  hint:"Une posture au hasard apparaît : essaie de la faire.",empty:"Pas de carte pour ce choix.",
  pauseTitle:"Petite pause",pauseText:"Pose le téléphone. Ferme les yeux et respire trois fois.",cont:"Continuer",stopHere:"J'arrête là",
@@ -364,7 +367,7 @@ fr:{draw:"Tirer une carte",how:"Comment faire ?",howListen:"Écouter les étapes
  note:`<ul><li>L'appli s'adapte à l'âge choisi, réel ou fictif. De 3 à 6 ans, tout se fait avec des images et une voix, sans avoir besoin de lire. À partir de 65 ans, le texte est plus grand.</li><li>Entre 3 et 6 ans, les écrans sont conseillés de façon occasionnelle et accompagnée : l'appli est faite pour être utilisée ensemble, puis posée.</li><li>Pas de points, pas de récompenses, pas d'enchaînement automatique. Après quelques cartes, l'appli propose une pause : on peut continuer ou s'arrêter.</li><li>Le soir, l'appli passe toute seule en ambre une heure avant le coucher du soleil, puis en rouge sombre après. Garde la luminosité du téléphone basse : l'appli reste lisible. Pour teinter aussi la barre du haut, active le filtre rouge du téléphone.</li><li>Souplesse et tête en bas : bien s'échauffer, ne jamais forcer ni appuyer sur le corps d'un enfant, s'arrêter dès que ça tire ou fait mal. Les postures avancées se travaillent avec un professeur.</li></ul>`,
  voices:"Voix enregistrées avec Piper (logiciel libre) : français « siwis », d'après le corpus SIWIS (CC BY 4.0) ; allemand « kerstin » (CC0) ; anglais « cori », d'après LibriVox (domaine public) ; noms sanskrits lus par la voix népalaise « chitwan » (CC0).",
  changes:"photos redimensionnées ; teinte modifiée à l'affichage selon le mode"},
-de:{draw:"Karte ziehen",how:"Wie geht das?",howListen:"Schritte anhören",care:"Geh sanft vor. Hör auf, wenn es wehtut.",list:"Aus der Liste wählen",listTitle:"Alle Karten",search:"Haltung suchen",backList:"Liste",nores:"Keine Karte gefunden.",listInfo:(n,f)=>n+" Karte"+(n>1?"n":"")+(f?" · "+f:""),listen:"Anhören",doit:"Ich mache sie",another:"Neue Karte",home:"Start",holdmsg:"Schau auf deinen Körper, nicht auf den Bildschirm.",stop:"Fertig",
+de:{draw:"Karte ziehen",install:"Installieren",installApp:"App installieren",how:"Wie geht das?",howListen:"Schritte anhören",care:"Geh sanft vor. Hör auf, wenn es wehtut.",list:"Aus der Liste wählen",listTitle:"Alle Karten",search:"Haltung suchen",backList:"Liste",nores:"Keine Karte gefunden.",listInfo:(n,f)=>n+" Karte"+(n>1?"n":"")+(f?" · "+f:""),listen:"Anhören",doit:"Ich mache sie",another:"Neue Karte",home:"Start",holdmsg:"Schau auf deinen Körper, nicht auf den Bildschirm.",stop:"Fertig",
  age:"Wie alt bist du?",ageSub:"echt oder ausgedacht",ages:{"7-12":"7 bis 12 Jahre","13-17":"13 bis 17 Jahre","18-64":"18 bis 64 Jahre","65+":"65 Jahre und älter"},yrs:k=>k+" Jahre",
  hint:"Eine zufällige Haltung erscheint: Probier sie aus.",empty:"Keine Karte für diese Auswahl.",
  pauseTitle:"Kleine Pause",pauseText:"Leg das Telefon weg. Schließ die Augen und atme dreimal.",cont:"Weitermachen",stopHere:"Ich höre auf",
@@ -383,7 +386,7 @@ de:{draw:"Karte ziehen",how:"Wie geht das?",howListen:"Schritte anhören",care:"
  note:`<ul><li>Die App passt sich dem gewählten Alter an, echt oder ausgedacht. Von 3 bis 6 Jahren geht alles mit Bildern und einer Stimme, ohne Lesen. Ab 65 Jahren ist die Schrift größer.</li><li>Zwischen 3 und 6 Jahren werden Bildschirme nur gelegentlich und begleitet empfohlen: Die App ist zum gemeinsamen Benutzen gedacht, danach wird sie weggelegt.</li><li>Keine Punkte, keine Belohnungen, kein automatisches Weiterspielen. Nach einigen Karten schlägt die App eine Pause vor: Man kann weitermachen oder aufhören.</li><li>Abends wechselt die App eine Stunde vor Sonnenuntergang zu Bernstein, danach zu dunklem Rot. Lass die Helligkeit des Telefons niedrig: Die App bleibt lesbar. Um auch die obere Leiste zu tönen, schalte den Rotfilter des Telefons ein.</li><li>Biegsamkeit und Kopfüber: gut aufwärmen, nie zwingen oder auf den Körper eines Kindes drücken, aufhören, sobald es zieht oder wehtut. Fortgeschrittene Haltungen mit einer Lehrkraft üben.</li></ul>`,
  voices:"Stimmen aufgenommen mit Piper (freie Software): Französisch „siwis“, nach dem SIWIS-Korpus (CC BY 4.0); Deutsch „kerstin“ (CC0); Englisch „cori“, nach LibriVox (gemeinfrei); Sanskrit-Namen gelesen von der nepalesischen Stimme „chitwan“ (CC0).",
  changes:"Fotos verkleinert; Farbton je nach Modus bei der Anzeige verändert"},
-en:{draw:"Draw a card",how:"How to do it",howListen:"Listen to the steps",care:"Go gently. Stop if it hurts.",list:"Choose from the list",listTitle:"All cards",search:"Search for a pose",backList:"List",nores:"No card found.",listInfo:(n,f)=>n+" card"+(n>1?"s":"")+(f?" · "+f:""),listen:"Listen",doit:"I'll do it",another:"Another card",home:"Home",holdmsg:"Look at your body, not the screen.",stop:"I'm done",
+en:{draw:"Draw a card",install:"Install",installApp:"Install the app",how:"How to do it",howListen:"Listen to the steps",care:"Go gently. Stop if it hurts.",list:"Choose from the list",listTitle:"All cards",search:"Search for a pose",backList:"List",nores:"No card found.",listInfo:(n,f)=>n+" card"+(n>1?"s":"")+(f?" · "+f:""),listen:"Listen",doit:"I'll do it",another:"Another card",home:"Home",holdmsg:"Look at your body, not the screen.",stop:"I'm done",
  age:"How old are you?",ageSub:"real or pretend",ages:{"7-12":"7 to 12","13-17":"13 to 17","18-64":"18 to 64","65+":"65 and over"},yrs:k=>k,
  hint:"A random pose appears: try to do it.",empty:"No card for this choice.",
  pauseTitle:"Little break",pauseText:"Put the phone down. Close your eyes and take three breaths.",cont:"Keep going",stopHere:"I'll stop here",

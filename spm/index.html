@@ -4,7 +4,8 @@
 <meta name="description" content="Suivre chaque jour les symptômes prémenstruels, avec une synthèse à montrer à sa gynécologue.">
 <meta name="theme-color" content="#5B3FA3"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-title" content="Carnet SPM">
-<script src="../commun/pont.js?v=1" data-app="spm"></script>
+<script src="../commun/installer.js?v=1" data-nom="Carnet SPM"></script>
+<script src="../commun/pont.js?v=2" data-app="spm"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -216,7 +217,7 @@ body{margin:0}[hidden]{display:none!important}
       <button class="btn ghost" id="clearNo">Annuler</button>
     </div>
     <div class="status" id="status">Enregistrement automatique</div>
-    <div class="row" style="justify-content:center"><button class="btn ghost" id="data"></button><a class="btn ghost" id="site" href="https://displotdoscul.github.io/spm/" target="_blank" rel="noopener" hidden>Ouvrir le site</a></div>
+    <div class="row" style="justify-content:center"><button class="btn" type="button" data-installer hidden>Installer l’appli</button><button class="btn ghost" id="data"></button><a class="btn ghost" id="site" href="https://displotdoscul.github.io/spm/" target="_blank" rel="noopener" hidden>Ouvrir le site</a></div>
   </section>
 
   <section class="view" id="v-gyneco" hidden>

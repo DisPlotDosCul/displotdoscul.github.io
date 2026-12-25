@@ -1,5 +1,7 @@
 // @ts-check
 // À propos, sources et cagnotte.
+import { montrerInstallation } from "../installer.js";
+
 export const titre = "À propos";
 
 /** @param {HTMLElement} el */
@@ -23,6 +25,11 @@ export function afficher(el) {
         <li>Index glycémiques : tables internationales de l'IG et de la CG, Atkinson et coll., <i>American Journal of Clinical Nutrition</i>, 2021.</li>
       </ul>
     </section>
+    <section class="carte" data-installation hidden>
+      <h2>Sur le téléphone</h2>
+      <p>NutriStrat s'installe comme une vraie appli, avec son icône, et marche sans réseau.</p>
+      <button class="installer-oui" type="button" data-installer>Installer l'appli</button>
+    </section>
     <section class="carte">
       <h2>Vie privée</h2>
       <p>Gratuit, sans compte, sans publicité, sans traceur. Vos favoris et réglages restent sur votre téléphone.</p>
@@ -31,4 +38,5 @@ export function afficher(el) {
       <h2>Cagnotte solidaire</h2>
       <p>Une cagnotte facultative aidera à payer les frais éventuels et, plus tard, une version en application. Le lien arrivera ici.</p>
     </section>`;
+  montrerInstallation();
 }

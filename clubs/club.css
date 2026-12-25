@@ -68,3 +68,5 @@ footer{text-align:center;font-size:14px;opacity:.8;padding:0 16px 30px}footer a{
 @media(min-width:700px){#feuille{margin:auto;border-radius:26px}}
 @media(max-width:380px){#nav button{font-size:15px}.filtres button{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#scene .haut [data-installer]{border:0;background:#0009;color:#fff;border-radius:var(--coin);min-height:44px;padding:0 16px;font-size:15px;font-weight:600;white-space:nowrap}
+@media(max-width:380px){#scene .haut [data-installer]{padding:0 9px;font-size:14px}}

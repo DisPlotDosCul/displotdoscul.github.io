@@ -7,6 +7,10 @@ import { lire, ecrire } from "./kv.js";
 /** @type {ChoixTheme[]} */
 export const CHOIX_THEME = ["auto", "jour", "crepuscule"];
 
+/** @returns {boolean} vrai si la personne a masqué le bandeau « Installer l'appli » */
+export function installationMasquee() { return lire("installationMasquee") === true; }
+export function masquerInstallation() { ecrire("installationMasquee", true); }
+
 /** @returns {ChoixTheme} */
 export function choixTheme() {
   const v = lire("theme");

@@ -1,7 +1,7 @@
 // Beethoven, pièce par pièce, appli installable : la page reste disponible sans réseau.
 // Toujours la version en ligne d'abord ; la copie gardée sert seulement hors connexion.
-var CACHE = "beethoven-v1";
-var CORE = ["./", "manifest.webmanifest", "icone-192.png", "icone-512.png"];
+var CACHE = "beethoven-v2";
+var CORE = ["./", "manifest.webmanifest", "icone-192.png", "icone-512.png", "../commun/installer.js?v=1"];
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(CORE); }).catch(function(){}).then(function(){ return self.skipWaiting(); }));
 });
