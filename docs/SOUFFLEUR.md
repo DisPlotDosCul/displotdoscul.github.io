@@ -46,7 +46,7 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 
 - Fausse conversation de 7 voix de synthèse (bruit, voix lointaines, étouffées, saturées, simultanées, français et espagnol) : 186 mots retrouvés sur 204, 7 voix sur 7.
 - Nombre de personnes, sur 14 extraits publics dont on connaît la réponse (VoxConverse, AMI, Simsamu ; 2 à 8 personnes, la moitié avec de la musique aussi forte que les voix) : juste 12 fois, une personne oubliée 2 fois. Prises de parole données à la mauvaise personne : 2 % du temps au plus. Le modèle a pu croiser certains de ces extraits pendant son entraînement : le chiffre est sans doute flatteur.
-- Deux vrais enregistrements privés (36 et 52 minutes), utilisés seulement pour les réglages et jamais mis dans le dépôt. Dans celui où la musique couvre tout, près de la moitié des phrases restent à vérifier.
+- Deux vrais enregistrements privés (36 et 52 minutes), utilisés seulement pour les réglages et jamais mis dans le dépôt. Phrases à vérifier : un tiers dans une conversation, près de la moitié quand la musique couvre tout. Les 52 minutes ont été écrites en 76 minutes dans Chrome, sur un petit processeur à deux cœurs sans carte graphique, avec 1,4 Go de mémoire au plus fort.
 
 **Vitesse.** Une fois par appareil, l'atelier essaie la carte graphique sur l'enregistrement d'exemple : elle n'est utilisée que si elle donne le bon texte, et assez vite. Sinon le processeur fait tout ; les poids 4 bits du décodeur y sont relus en 8 bits (`oreille/plume-d8.json`), six fois plus rapide. `sw.js` ajoute les en-têtes qui permettent d'utiliser tous les cœurs.
 
