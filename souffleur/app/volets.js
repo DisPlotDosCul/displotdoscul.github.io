@@ -1,0 +1,189 @@
+/* ── volets ─────────────────────────────────────────────── */
+let choisi = null, aLaFermeture = null;
+function volet(titre, corps, { cote = false, gauche = false, annul = false, sur = null, retour = null } = {}) {
+  aLaFermeture?.(); aLaFermeture = sur; const v = $('#volet'); v.className = cote ? 'cote' + (gauche ? ' a-gauche' : '') : ''; v.setAttribute('aria-label', titre);
+  v.replaceChildren(el('header', {}, retour ? el('button', { class: 'rond', 'aria-label': 'Retour', onclick: retour }, ic('prec')) : null, el('h2', {}, titre), annul ? el('button', { class: 'rond', 'aria-label': 'Annuler la dernière modification', onclick: annuler }, ic('annuler')) : null, el('button', { class: 'rond', 'aria-label': 'Fermer', onclick: fermer }, ic('fermer'))), ...corps.flat().filter(Boolean));
+  v.hidden = false; $('#voile').hidden = cote; $('#mot').hidden = true; document.body.classList.toggle('au-travail', cote); v.scrollTop = 0; v.focus({ preventScroll: true });
+}
+function fermer() {
+  const v = $('#volet'); if (v.hidden) return; const f = aLaFermeture; aLaFermeture = null; f?.(); v.hidden = true; document.body.classList.remove('au-travail'); $('#voile').hidden = true; v.replaceChildren(); livre.style.translate = '';
+  if (choisi) { const i = choisi; choisi = null; taire(); misenpage(i); sauver(); }
+}
+const puces = (nom, choix, val, sur, cl = 'puce petite') => {
+  const g = el('div', { class: 'puces', role: 'radiogroup', 'aria-label': nom }, choix.map(([v, t]) => el('button', { class: cl, role: 'radio', 'aria-checked': String(v === val), onclick: e => { for (const b of g.children) b.setAttribute('aria-checked', String(b === e.currentTarget)); sur(v); } }, t))); return g;
+};
+const lien = (icone, t, sous, f) => el('button', { class: 'lien', onclick: f }, ic(icone), el('span', {}, t, sous ? el('small', {}, sous) : null));
+
+/** une question simple, deux réponses */
+function demander(titre, texte, oui, faire, { non = 'Non', grave = false } = {}) { volet(titre, [texte ? el('p', { class: 'dit' }, texte) : null, el('div', { class: 'pied' }, el('button', { class: 'puce', onclick: fermer }, non), el('button', { class: 'principal' + (grave ? ' grave' : ''), onclick: () => { fermer(); faire(); } }, oui))]); }
+function telecharger(blob, nom) { const u = URL.createObjectURL(blob), a = el('a', { href: u, download: nom }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); mot('Fichier rangé dans tes téléchargements.'); }
+const nomFichier = (t = P.titre) => (t || 'piece').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w -]+/g, ' ').replace(/\s+/g, ' ').trim() || 'piece';
+
+function menu() {
+  arreter(); const reste = P.l.filter(l => l.k === 'r' && !fr(l) && l.o && !l.f && !cache(l)).length, plein = !!P.l.length, prives = Object.entries(P.qui).filter(([k]) => P.livrets?.[k]);
+  volet('Menu', [
+    plein ? lien('table', 'Qui est qui', 'Les noms, les têtes, les voix', distribution) : null,
+    prives.length ? lien('cle', 'Mon livret', 'Relire ce que tu as gardé pour toi', monLivret) : null,
+    reste ? lien('traduire', 'Traduire en français', reste + (reste > 1 ? ' répliques sans traduction' : ' réplique sans traduction'), () => { fermer(); traduireTout(); }) : null,
+    plein ? lien('chercher', 'Chercher un mot', null, chercher) : null,
+    plein ? lien('partager', 'Garder une copie, partager', 'Fichier protégé, texte ou impression', partage) : null,
+    NAT.ok || P.demo && !NAT.la ? null : lien('voix', 'Des voix plus naturelles', 'Dix voix de comédiens, 400 Mo une seule fois', voixNaturelles),
+    plein ? el('p', { class: 'etq' }, 'Texte affiché') : null, plein ? el('div', { class: 'puces egales' }, puces('Texte affiché', [['piece', 'La pièce'], ['fidele', 'Mot à mot']], R.vue, v => { R.vue = v; misenpage(); })) : null,
+    REC.la && plein ? el('p', { class: 'etq' }, 'Version originale, dite par') : null, REC.la && plein ? el('div', { class: 'puces egales' }, puces('Version originale, dite par', [['voix', 'Les personnages'], ['reel', 'L’enregistrement']], R.ecoute, v => { R.ecoute = v; })) : null,
+    el('div', { class: 'rang' }, el('span', { class: 'etq', style: 'padding:0;flex:1' }, 'Taille du texte'), [['A−', -1], ['A+', 1]].map(([t, d]) => el('button', { class: 'puce', 'aria-label': d < 0 ? 'Texte plus petit' : 'Texte plus grand', onclick: () => { R.t = clamp(R.t + d, -3, 8); reglages.garder({ t: R.t }); misenpage(ou && Object.keys(ou).find(i => ou[i] === cur)); } }, t))),
+    P.demo ? null : lien('gomme', 'Effacer cette pièce', 'Le texte, le son et les portraits', () => Bibli.effacer(P.id)),
+  ]);
+}
+function partage() {
+  const son = REC.la && !P.demo; volet('Garder une copie, partager', [
+    P.demo ? null : lien('cadenas', 'Fichier protégé', 'Pour l’ouvrir dans l’appli sur un autre appareil, avec un code', copieProtegee),
+    lien('livre', 'Le texte seul', 'Lisible par tous ceux qui ont le fichier', () => { fermer(); telecharger(new Blob([enTexte()], { type: 'text/plain;charset=utf-8' }), nomFichier() + '.txt'); }),
+    lien('imprimer', 'Imprimer le livre', 'Ou en faire un PDF, un document à partager', imprimer),
+    son && !P.sansSon ? lien('son', 'Le son éclairci', 'Voix lointaines remontées. Ce fichier n’est plus protégé.', async () => { fermer(); mot('J’éclaircis tout l’enregistrement…', 600000); telecharger(await toutEclaircir(p => mot(`J’éclaircis l’enregistrement : ${Math.round(p * 100)} %`, 600000)), nomFichier() + ' eclairci.wav'); }) : null,
+  ], { retour: menu });
+}
+/** la pièce en texte simple, comme un manuscrit */
+function enTexte() { let q = null; const L = [P.titre || 'Sans titre', P.note, '', 'Personnages : ' + Object.values(P.qui).map(q => q.n).join(', '), '']; for (const l of visibles()) { if (l.k === 's') { L.push('', (l.x || '').toUpperCase(), ''); q = null; } else if (l.k === 'd') { L.push('(' + l.x + ')'); q = null; } else { const t = tx(l); if (l.p !== q) L.push('', P.qui[l.p].n.toUpperCase() + (l.j ? ', ' + l.j : '')); L.push(l.sec && !t.o ? '(garde ses mots)' : typo(t.o, t.l)); if (t.f) L.push('    ' + typo(t.f, 'fr')); q = l.p; } } return L.filter(x => x != null).join('\r\n'); }
+function voixNaturelles() {
+  const dit = el('p', { class: 'dit' }, 'Chaque personnage aura une vraie voix de comédien, bien à lui. Elles s’installent sur cet appareil et marchent ensuite sans internet.'), av = el('div', { class: 'avance', hidden: true }, el('i')), b = el('button', { class: 'principal', onclick: async () => {
+    b.disabled = true; av.hidden = false; try { if (!await NAT.presente()) await Oreille.installer(['troupe'], p => { av.firstChild.style.width = p * 100 + '%'; b.textContent = Math.round(p * 100) + ' %'; }); b.textContent = 'Je les réveille…'; await NAT.demarrer(); fermer(); misenpage(); mot('Les voix sont prêtes.'); } catch (x) { dit.textContent = ERREURS[x.message] || 'Elles n’ont pas pu démarrer : cet appareil manque de mémoire.'; b.textContent = 'Réessayer'; b.disabled = false; } } }, 'Installer les voix, 400 Mo');
+  volet('Des voix plus naturelles', [dit, av, el('div', { class: 'pied' }, b)], { retour: menu }); NAT.presente().then(o => { if (o) b.textContent = 'Réveiller les voix'; });
+}
+function chercher() {
+  const r = el('div', {}), c = el('input', { class: 'champ', id: 'mot-cherche', type: 'search', placeholder: 'Un mot, un bout de phrase', 'aria-label': 'Mot à chercher', oninput: () => {
+    const m = net(c.value).join(' '), T = m.length < 2 ? [] : parlees().filter(l => net(tx(l).o + ' ' + tx(l).f).join(' ').includes(m));
+    r.replaceChildren(...(m.length < 2 ? [] : T.length ? T.slice(0, 40).map(l => el('button', { class: 'autre', c: P.qui[l.p].c, style: `color:var(--c${P.qui[l.p].c})`, onclick: async () => { fermer(); await montrer(l.i); marquer(l.i); R.lu = l.i; } }, el('b', {}, P.qui[l.p].n + '. '), typo(tx(l).o, l.l))) : [el('p', { style: 'padding:12px 2px' }, 'Personne ne dit ça.')]));
+  } }); volet('Chercher un mot', [c, r]); c.focus();
+}
+
+/* ── qui est qui ────────────────────────────────────────── */
+/** une phrase typique de quelqu'un : assez longue, sûre, dite seule */
+const typiques = k => P.l.filter(l => l.k === 'r' && l.p === k && l.b && l.o && !cache(l)).map(l => [(l.q?.length ? -2 : 0) + (l.e ? -1.5 : 0) + Math.min(4, l.b - l.a), l]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]);
+async function entendre(k) { const L = typiques(k); if (!REC.la || !L.length) return essai(k); for (const l of L) { let fini = false; const p = ecouterReel(l.a - .1, l.b + .15, { ecl: true }).then(() => fini = true); await p; if ($('#volet').hidden) return; } }
+function distribution() {
+  arreter(); const K = Object.keys(P.qui); volet('Qui est qui', [
+    el('p', { class: 'compte' }, el('b', {}, String(K.length)), K.length > 1 ? ' personnes entendues' : ' personne entendue'),
+    ...(P.proches || []).filter(([a, b]) => P.qui[a] && P.qui[b]).map(([a, b]) => el('div', { class: 'proche' }, el('p', {}, `${P.qui[a].n} et ${P.qui[b].n} se ressemblent. La même personne ?`), el('div', { class: 'rang' }, el('button', { class: 'puce petite', onclick: () => { P.proches = P.proches.filter(x => x[0] !== a || x[1] !== b); sauver(); distribution(); } }, 'Non'), el('button', { class: 'puce petite', onclick: () => { reunir(b, a); distribution(); } }, 'Oui, réunir')))),
+    el('ul', { class: 'troupe' }, K.map(k => { const q = P.qui[k], n = P.l.filter(l => l.k === 'r' && l.p === k && !l.z).length; return el('li', { c: q.c },
+      el('button', { class: 'tetier', 'aria-label': 'Changer la tête de ' + q.n, onclick: () => choisirTete(q, t => { avant(); q.tete = t; misenpage(); sauver(); distribution(); }, { titre: 'La tête de ' + q.n, retour: distribution }) }, medaillon(q, 58)),
+      el('span', { class: 'fiche' }, el('input', { class: 'champ', value: q.n === k ? '' : q.n, placeholder: 'Qui parle ?', maxlength: 24, autocapitalize: 'words', autocomplete: 'off', 'aria-label': 'Nom de la voix ' + k, oninput: e => { q.n = e.target.value.trim() || k; }, onchange: () => { misenpage(); sauver(); } }), el('small', {}, n + (n > 1 ? ' répliques' : ' réplique'))),
+      el('button', { class: 'rond', 'aria-label': 'Entendre ' + q.n, onclick: () => { taire(); entendre(k); } }, ic('son')), el('button', { class: 'rond', 'aria-label': 'Régler ' + q.n, onclick: () => ouvrirPerso(k, true) }, ic('points'))); })),
+    el('div', { class: 'pied' }, el('button', { class: 'principal', onclick: () => { fermer(); if (cur === 0 && pages.length > 2) aller(dbl ? 2 : pages[1]?.[0]?.t === 'pers' ? 2 : 1); } }, 'Ouvrir la pièce'))], { sur: () => taire() });
+}
+/** deux voix qui n'en font qu'une */
+function reunir(de, vers) { avant(); for (const l of P.l) if (l.p === de) l.p = vers; if (!P.qui[vers].tete && P.qui[de].tete) P.qui[vers].tete = P.qui[de].tete; delete P.qui[de]; P.proches = (P.proches || []).filter(x => !x.includes(de)); misenpage(); sauver(); }
+
+/* un personnage : nom, tête, couleur, voix */
+function ouvrirPerso(k, depuisTroupe) {
+  arreter(); const q = P.qui[k]; avant(); const nat = clipOK() || NAT.ok, maj = () => { misenpage(); sauver(); }, retour = depuisTroupe ? distribution : null;
+  const corps = () => volet(q.n.length > 1 ? q.n : 'Personnage ' + q.n, [
+    el('div', { class: 'entete-perso' }, el('button', { class: 'tetier', 'aria-label': 'Changer sa tête', onclick: () => choisirTete(q, t => { q.tete = t; maj(); corps(); }, { titre: 'Sa tête', retour: corps }) }, medaillon(q, 84), el('span', { class: 'crayon' }, ic('photo', 18))), el('div', {}, el('label', { class: 'etq', for: 'nom-perso' }, 'Nom'), el('input', { class: 'champ', id: 'nom-perso', maxlength: 24, value: q.n, oninput: e => { q.n = e.target.value.trim() || k; }, onchange: maj }))),
+    el('div', { class: 'rang' }, el('div', { class: 'taches', role: 'radiogroup', 'aria-label': 'Couleur' }, Array.from({ length: 10 }, (_, c) => el('button', { c, role: 'radio', 'aria-checked': String(q.c === c), 'aria-label': 'Couleur ' + (c + 1), onclick: () => { q.c = c; maj(); corps(); } }, el('i'))))),
+    nat ? el('div', {}, [['F', 'Voix de femme'], ['M', 'Voix d’homme']].map(([g, t]) => [el('p', { class: 'etq' }, t), el('div', { class: 'puces egales', role: 'group', 'aria-label': t }, Object.entries(NATURELLES).filter(([v]) => v[0] === g).map(([v, x]) => el('button', { class: 'puce petite', c: q.c, 'aria-pressed': String(q.v === v), onclick: () => { q.v = v; maj(); corps(); if (NAT.ok) essai(k); } }, x)))]))
+      : VS.some(v => v.lang.toLowerCase().startsWith('fr')) ? el('div', {}, el('label', { class: 'etq', for: 'voix-sys' }, 'Voix de cet appareil'), el('select', { class: 'champ', id: 'voix-sys', onchange: e => { q.s = e.target.value; maj(); essai(k); } }, VS.filter(v => v.lang.toLowerCase().startsWith('fr')).map(v => el('option', { value: v.name, selected: v.name === voixSys(k, 'fr').v.name }, v.name)))) : null,
+    ...[['h', 'Grave', 'Aiguë', .7, 1.4], ['d', 'Lente', 'Vive', .7, 1.4]].map(([c, a, b, mn, mx]) => el('label', { class: 'reglage' }, a, el('input', { type: 'range', min: mn, max: mx, step: .02, value: q[c], c: q.c, 'aria-label': a + ' ou ' + b.toLowerCase(), onchange: e => { q[c] = +e.target.value; sauver(); } }), b)),
+    el('label', { class: 'rang', style: 'min-height:44px' }, el('input', { type: 'checkbox', id: 'role-muet', style: 'width:22px;height:22px;accent-color:var(--c0)', checked: !!q.m, onchange: e => { q.m = e.target.checked; maj(); } }), el('span', {}, 'C’est moi qui joue : silence sur ce rôle')),
+    Object.keys(P.qui).length > 1 && !P.livrets ? el('div', {}, el('p', { class: 'etq' }, 'C’est la même personne que'), el('div', { class: 'puces lettres' }, Object.entries(P.qui).filter(([x]) => x !== k).map(([x, z]) => el('button', { class: 'tetier', 'aria-label': 'La même personne que ' + z.n, onclick: () => demander(`Réunir ${q.n} et ${z.n} ?`, `Toutes les répliques de ${q.n} passent à ${z.n}.`, 'Réunir', () => { reunir(k, x); distribution(); }) }, medaillon(z, 44))))) : null,
+    el('div', { class: 'pied' }, el('button', { class: 'principal', onclick: () => essai(k) }, 'Écouter cette voix')),
+  ], { retour }); corps();
+}
+function ajouterPerso() { let k = 0; while (P.qui[LETTRES[k]]) k++; const c = LETTRES[k] || id(); P.qui[c] = nouveau(k); return c; }
+
+/* ── retravailler ───────────────────────────────────────── */
+const ECO = { vit: .75, ecl: true };
+const RAISONS = {
+  seul: 'Un seul passage du logiciel a entendu cette phrase.', diff: 'Le logiciel n’a pas entendu deux fois la même chose.', langue: 'Dite en espagnol, ou en français ? Réécoute.',
+  inv: 'Sans doute inventée par le logiciel. Quelqu’un la dit-il vraiment ?', trou: 'On entend quelque chose ici, mais rien n’est écrit.', perdu: 'Des mots manquent. Réécoute pour les retrouver.', doute: 'Passage marqué à vérifier.',
+};
+function dessinerOnde(c, z, l, t) {
+  const d = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight; if (!w || !REC.niv) return; c.width = w * d; c.height = h * d; const g = c.getContext('2d'); g.scale(d, d); const s = getComputedStyle(c), n = Math.floor(w / 4);
+  for (let k = 0; k < n; k++) { const a = z.t0 + (z.t1 - z.t0) * k / n, i0 = Math.floor(a / REC.pas), i1 = Math.max(i0 + 1, Math.floor((z.t0 + (z.t1 - z.t0) * (k + 1) / n) / REC.pas)); let m = -120; for (let i = Math.max(0, i0); i < Math.min(REC.niv.length, i1); i++) m = Math.max(m, REC.niv[i]); const v = clamp((m - REC.bruit(a) + 2) / 38, .04, 1) * (h - 10); g.fillStyle = s.color; g.globalAlpha = a >= z.a && a <= z.b ? 1 : .28; g.fillRect(k * 4, (h - v) / 2, 2.6, v); }
+  if (t != null) { g.globalAlpha = 1; g.fillStyle = s.getPropertyValue('--curseur') || '#000'; g.fillRect((t - z.t0) / (z.t1 - z.t0) * w - 1, 0, 2, h); }
+}
+function visible(i) {
+  livre.style.translate = ''; livre.querySelectorAll('.choisi').forEach(x => x.classList.remove('choisi')); const n = livre.querySelector(`.phr[data-i="${i}"]`); if (!n) return; n.classList.add('choisi'); if (innerWidth >= 900) return;
+  const r = n.getBoundingClientRect(), v = $('#volet').getBoundingClientRect(); const d = r.bottom - (v.top - 8); if (d > 0) livre.style.translate = `0 ${-Math.min(d, r.top - 6)}px`;
+}
+async function ouvrirPhrase(i, joue) {
+  arreter(); const l = ligne(i); if (!l) return; if (l.sec && !l.o) return mot(P.qui[l.p].n + ' garde ces mots. Seul son code les ouvre.'); choisi = i; if (ou[i] == null) misenpage(); await montrer(i); if (choisi !== i) return;
+  let note = false; const noter = () => { if (!note) { avant(); note = true; } }, voir = () => { const n = livre.querySelector(`.page>.corps>.phr[data-i="${i}"]`); if (n) { const x = phrBloc(l); x.classList.add('choisi'); if (n.classList.contains('ens')) x.classList.add(...[...n.classList].filter(c => /^e/.test(c))); n.replaceWith(x); } sauver(); };
+  const refaire = () => { misenpage(i); ouvrirPhrase(i); };
+  const son2 = REC.la && l.b != null && !l.muet, z = son2 ? { a: l.a - .12, b: l.b + .15, t0: Math.max(0, l.a - 1.6), t1: l.b + 1.6 } : null; let onde, bE, joueOn = false;
+  const cesser = () => { joueOn = false; if (bE) { bE.replaceChildren(ic('lire', 28)); bE.setAttribute('aria-label', 'Réécouter l’enregistrement'); } if (onde) dessinerOnde(onde, z, l); };
+  const reecouter = () => { if (joueOn) return taire(); joueOn = true; bE.replaceChildren(ic('pause', 28)); bE.setAttribute('aria-label', 'Arrêter'); ecouterReel(z.a, z.b, { vit: ECO.vit, ecl: ECO.ecl, boucle: true, sur: t => t == null ? cesser() : dessinerOnde(onde, z, l, t) }); };
+  const relancer = () => { if (joueOn) { taire(); reecouter(); } };
+  if (son2) {
+    bE = el('button', { class: 'reecoute', c: P.qui[l.p].c, 'aria-label': 'Réécouter l’enregistrement', onclick: reecouter }, ic('lire', 28));
+    onde = el('canvas', { id: 'onde', c: P.qui[l.p].c, style: 'color:var(--c);--curseur:#e0a100', role: 'img', 'aria-label': 'Le son autour de la phrase. Glisse dessus pour choisir le morceau à réécouter.' });
+    const ici = e => { const r = onde.getBoundingClientRect(); return z.t0 + clamp((e.clientX - r.left) / r.width, 0, 1) * (z.t1 - z.t0); }; let d0 = null;
+    onde.onpointerdown = e => { d0 = ici(e); onde.setPointerCapture(e.pointerId); }; onde.onpointermove = e => { if (d0 == null) return; const t = ici(e); if (Math.abs(t - d0) < .08) return; z.a = Math.min(d0, t); z.b = Math.max(d0, t); dessinerOnde(onde, z, l); };
+    onde.onpointerup = () => { if (d0 == null) return; if (z.b - z.a < .1) z.b = z.a + .4; d0 = null; joueOn ? relancer() : reecouter(); };
+  }
+  const cDit = el('textarea', { class: 'champ', id: 'champ-dit', lang: l.l, rows: 1, value: l.o || '', placeholder: cache(l) ? 'Écris ce que tu entends' : 'Rien : cette réplique n’existe que dans la pièce', oninput: e => { noter(); l.o = e.target.value; if (l.q) l.q = l.q.filter(q => q !== 'trou' && q !== 'inv'); voir(); } });
+  const curseur = () => { const p = cDit.selectionStart; return p > 0 && p < cDit.value.length ? p : -1; };
+  const L = P.l, n = () => L.indexOf(l), voisine = d => { const V = visibles().filter(x => x.k === 'r'); return V[V.indexOf(l) + d]; };
+  const raison = l.q && l.q.length ? RAISONS[l.q[0]] : null, j = R.vue === 'piece' && l.t && l.t.o;
+  const autre = x => el('button', { class: 'autre', onclick: () => { noter(); const z2 = l.o; l.o = x; l.alt = [z2, ...l.alt.filter(y => y !== x)].filter(Boolean); const g = langue(x); if (g.sur) l.l = g.l; refaire(); } }, morceaux(x, langue(x).l));
+  const traduc = !fr(l) ? [el('div', { class: 'etq' }, el('label', { for: 'champ-trad' }, 'En français'), el('button', { class: 'lien', style: 'width:auto;min-height:32px;margin:0;color:var(--c0)', onclick: async () => { noter(); mot('Je traduis…', 60000); try { const [x] = await TRAD.tout([{ l: l.l, x: aLire(j || l.o) }], (k, p) => p != null && mot(`J’installe le dictionnaire : ${Math.round(p * 100)} %`, 60000)); $('#mot').hidden = true; if (!x) return mot('Cette langue demande Chrome ou Edge à jour.'); if (j) l.t.f = x; else l.f = x; refaire(); } catch (e) { mot(ERREURS[e.message] || 'La traduction n’a pas pu se faire ici.'); } } }, 'Traduire')), el('textarea', { class: 'champ it', id: 'champ-trad', lang: 'fr', rows: 1, value: (j && l.t.f != null ? l.t.f : l.f) || '', oninput: e => { noter(); if (l.t && l.t.o) l.t.f = e.target.value; else l.f = e.target.value; voir(); } })] : [];
+  volet(P.qui[l.p].n + (l.a != null ? ', à ' + mmss(l.a) : ''), [
+    el('div', { class: 'rang' }, el('div', { class: 'puces lettres', role: 'radiogroup', 'aria-label': 'Qui parle' }, Object.entries(P.qui).map(([k, q]) => el('button', { class: 'tetier', role: 'radio', c: q.c, 'aria-checked': String(k === l.p), 'aria-label': q.n, onclick: () => { noter(); l.p = k; refaire(); } }, medaillon(q, 40))), el('button', { class: 'tetier plus', 'aria-label': 'Nouveau personnage', onclick: () => { noter(); l.p = ajouterPerso(); refaire(); } }, '+'))),
+    son2 ? el('div', { class: 'vocal' }, bE, onde) : null, son2 ? el('div', { class: 'rang serre' }, puces('Vitesse', [[.5, 'lent'], [.75, 'posé'], [1, 'normal']], ECO.vit, v => { ECO.vit = v; relancer(); }), true ? puces('Version du son', [[false, 'Original'], [true, 'Éclairci']], ECO.ecl, v => { ECO.ecl = v; relancer(); }) : null) : null,
+    raison ? el('p', { class: 'raison' }, raison) : null, (l.alt || []).map(autre),
+    el('div', { class: 'etq' }, el('label', { for: 'champ-dit' }, 'Ce qui a été dit'), pucesLangue(l, noter, refaire)), cDit, ...traduc,
+    el('div', { class: 'etq' }, el('label', { for: 'champ-piece' }, 'Dans la pièce')), el('textarea', { class: 'champ', id: 'champ-piece', rows: 1, value: l.t?.o || '', placeholder: 'Identique. Réécris ici sans toucher à la transcription.', oninput: e => { noter(); const v = e.target.value; if (v.trim()) l.t = { ...l.t, o: v }; else delete l.t; voir(); } }),
+    el('div', { class: 'etq' }, el('label', { for: 'champ-jeu' }, 'Indication de jeu')), el('input', { class: 'champ it', id: 'champ-jeu', value: l.j || '', placeholder: 'tout bas, en riant, vers la porte…', oninput: e => { noter(); l.j = e.target.value; sauver(); } }),
+    el('div', { class: 'rang', style: 'padding-top:12px' }, [
+      ['Mots perdus', () => { noter(); const a = cDit.selectionStart, b = cDit.selectionEnd; l.o = (cDit.value.slice(0, a).trimEnd() + ' [inaudible] ' + cDit.value.slice(b).trimStart()).trim(); refaire(); }],
+      ['Couper ici', () => { const p = curseur(); if (p < 0) return mot('Place d’abord le curseur dans la phrase.'); noter(); const r = p / l.o.length, m = l.b != null ? +(l.a + (l.b - l.a) * r).toFixed(2) : null, x = { ...structuredClone(l), i: id(), o: l.o.slice(p).trim(), a: m, j: '' }; delete x.t; delete x.alt; l.o = l.o.slice(0, p).trim(); if (m != null) l.b = m; delete l.t; L.splice(n() + 1, 0, x); refaire(); }],
+      ['Coller à la suite', () => { const s = voisine(1); if (!s) return; noter(); l.o = [l.o, s.o].filter(Boolean).join(' '); if (s.f) l.f = [l.f, s.f].filter(Boolean).join(' '); if (s.b != null) l.b = s.b; delete l.t; L.splice(L.indexOf(s), 1); refaire(); }],
+      [l.e && L.some(x => x !== l && x.e === l.e) ? 'Plus en même temps' : 'En même temps que la précédente', () => { noter(); if (l.e && L.some(x => x !== l && x.e === l.e)) delete l.e; else { const p = voisine(-1); if (!p) return; p.e ||= 1 + Math.max(0, ...L.map(x => x.e || 0)); l.e = p.e; } refaire(); }],
+      ['Monter', () => { const p = voisine(-1); if (!p) return; noter(); L.splice(n(), 1); L.splice(L.indexOf(p), 0, l); refaire(); }], ['Descendre', () => { const s = voisine(1); if (!s) return; noter(); L.splice(n(), 1); L.splice(L.indexOf(s) + 1, 0, l); refaire(); }],
+      ['+ Réplique', () => { noter(); const x = { i: id(), k: 'r', p: l.p, o: '', l: 'fr', ...(l.b != null ? { a: l.b, b: +(l.b + 1.5).toFixed(2) } : {}) }; L.splice(n() + 1, 0, x); misenpage(x.i); ouvrirPhrase(x.i); }],
+      ['+ Didascalie', () => { noter(); const x = { i: id(), k: 'd', x: '' }; L.splice(n() + 1, 0, x); choisi = null; misenpage(x.i); ouvrirTexte(x.i); }], ['+ Scène', () => { noter(); const x = { i: id(), k: 's', x: 'Scène ' + (1 + L.slice(0, n()).filter(y => y.k === 's').length) }; let q = n(); while (q > 0 && L[q - 1].k === 'd') q--; L.splice(q, 0, x); choisi = null; misenpage(x.i); ouvrirTexte(x.i); }],
+      [l.z ? 'Remettre dans la pièce' : 'Ôter de la pièce', () => { noter(); if (l.z) delete l.z; else l.z = 1; refaire(); }],
+      ['Personne n’a dit ça', () => { noter(); const s = suivante(l); L.splice(n(), 1); choisi = null; misenpage(); s ? ouvrirPhrase(s.i, true) : fermer(); }],
+    ].map(([t, f]) => el('button', { class: 'puce petite', onclick: f }, t))),
+    el('div', { class: 'pied' }, el('button', { class: 'puce', 'aria-label': 'Phrase précédente', onclick: () => { const p = voisine(-1); if (p) ouvrirPhrase(p.i); } }, ic('prec', 20)),
+      el('button', { class: 'principal', id: 'b-bon', onclick: () => { const s = suivante(l); if (l.q) { noter(); delete l.q; if (!l.o && !l.t) L.splice(n(), 1); } const f = aVerifier().length; if (raison && !f) { mot('Tout est vérifié.'); return fermer(); } misenpage(); s ? ouvrirPhrase(s.i, true) : fermer(); } }, raison ? 'C’est bon, au suivant' : 'Phrase suivante'),
+      el('button', { class: 'puce', 'aria-label': 'Phrase suivante', onclick: () => { const s = voisine(1); if (s) ouvrirPhrase(s.i); } }, ic('suiv', 20))),
+  ], { cote: true, gauche: dbl && ou[i] % 2 === 1, annul: true });
+  visible(i); if (onde) { dessinerOnde(onde, z, l); }
+  if (joue && son2) reecouter();
+}
+function pucesLangue(l, noter, refaire) { return el('div', { class: 'puces', style: 'flex:none', role: 'radiogroup', 'aria-label': 'Langue de cette phrase' }, [...new Set(['fr', ...(P.langues || ['es']), l.l || 'fr'])].map(v => [v, LANGUES[v] || v]).map(([v, t]) => el('button', { class: 'puce', style: 'height:32px;font-size:14px', role: 'radio', 'aria-checked': String((l.l || 'fr') === v), onclick: () => { noter(); l.l = v; refaire(); } }, t))); }
+function suivante(l) { const V = aVerifier().filter(x => x !== l); if (l.q && V.length) return V.find(x => !!trou(x) === !!trou(l) && (x.a ?? 0) >= (l.a ?? 0)) || V[0]; const T = visibles().filter(x => x.k === 'r'); return T[T.indexOf(l) + 1]; }
+function ouvrirTexte(i) {
+  arreter(); const l = ligne(i), sc = l.k === 's'; avant(); const c = el('textarea', { class: 'champ it', id: 'champ-texte', rows: 2, value: l.x || '', placeholder: 'Un temps. La lumière baisse.', oninput: e => { l.x = e.target.value; sauver(); }, onchange: () => misenpage(i) });
+  volet(sc ? 'Titre de la scène' : 'Didascalie', [c, el('div', { class: 'pied' }, el('button', { class: 'puce', onclick: () => { P.l.splice(P.l.indexOf(l), 1); fermer(); misenpage(); sauver(); } }, 'Supprimer'), el('button', { class: 'principal', onclick: () => { if (!l.x?.trim()) P.l.splice(P.l.indexOf(l), 1); fermer(); misenpage(i); sauver(); } }, 'C’est bon'))]); if (!l.x) c.focus();
+}
+function ouvrirTitre() {
+  avant(); volet('Titre de la pièce', [el('textarea', { class: 'champ', id: 'champ-titre', rows: 1, 'aria-label': 'Titre', value: P.titre || '', oninput: e => { P.titre = e.target.value.replace(/\n/g, ' '); } }), el('div', { class: 'etq' }, el('label', { for: 'champ-note' }, 'Sous le titre')), el('input', { class: 'champ it', id: 'champ-note', value: P.note || '', oninput: e => { P.note = e.target.value; } }), el('div', { class: 'pied' }, el('button', { class: 'principal', onclick: () => { fermer(); misenpage(); sauver(); } }, 'C’est bon'))]);
+}
+function editer(oui) { arreter(); R.edition = oui; const i = [...livre.querySelectorAll('.page>.corps>.phr')][0]?.dataset.i; if (!oui) fermer(); misenpage(i); if (oui) mot(aVerifier().length ? 'Touche une phrase pour la corriger ou la réécrire.' : 'Touche une phrase pour la réécrire.', 2600); }
+
+/* ── traduire, sur l'appareil ───────────────────────────── */
+const TRAD = {
+  T: {}, la: null,
+  /** le navigateur sait-il traduire tout seul, hors ligne ? Sinon un petit modèle libre s'en charge (espagnol). */
+  navigateur(l, sur) {
+    if (!('Translator' in self)) return Promise.resolve(null);
+    return this.T[l] ||= (async () => {
+      try {
+        const o = { sourceLanguage: l, targetLanguage: 'fr' }; if (await Translator.availability(o) === 'unavailable') return null; let vu = Date.now(), h; const t = Translator.create({ ...o, monitor: m => m.addEventListener('downloadprogress', e => { vu = Date.now(); sur?.(e.loaded); }) });
+        return await Promise.race([t, new Promise(r => { h = setInterval(() => { if (Date.now() - vu > 25000) r(null); }, 1000); })]).finally(() => clearInterval(h));   // un téléchargement qui n'avance pas ne bloque personne
+      } catch { return null; }
+    })();
+  },
+  async tout(L, sur) { // L : [{ l, x }] → textes français
+    const R2 = [], reste = []; for (const [k, { l, x }] of L.entries()) { const t = await this.navigateur(l, p => sur(null, p)); if (t) { R2[k] = (await t.translate(x)).trim(); sur(k + 1); } else reste.push(k); }
+    const es = reste.filter(k => L[k].l === 'es'); if (es.length) { if (!(await Oreille.presents()).dico) await Oreille.installer(['dico'], p => sur(null, p)); Oreille.sur.traduit = m => sur(L.length - es.length + m.k); const T2 = await Oreille.demander('traduire', { textes: es.map(k => L[k].x) }); es.forEach((k, i) => R2[k] = T2[i]); } return R2;
+  },
+};
+/** traduit tout ce qui ne l'est pas ; silencieux si rien à faire */
+async function traduireTout() {
+  const p = P, L = p.l.filter(l => l.k === 'r' && !fr(l) && l.o && !l.f && !cache(l)); if (!L.length) return; mot('Je traduis…', 600000);
+  try { const T = await TRAD.tout(L.map(l => ({ l: l.l, x: aLire(l.o) })), (k, q) => mot(k ? `Traduction ${k} sur ${L.length}` : `J’installe le dictionnaire : ${Math.round((q || 0) * 100)} %`, 600000)); let n = 0; L.forEach((l, i) => { if (T[i]) { l.f = T[i]; n++; } }); mot(n < L.length ? `${L.length - n} répliques restent à traduire : cette langue demande Chrome ou Edge à jour.` : 'C’est traduit.'); } catch (x) { console.error(x); mot(ERREURS[x.message] || 'La traduction n’a pas pu se faire ici.'); }
+  if (P === p) { misenpage(R.lu || null); sauver(); } else await coffre.garder('p/' + p.id, p).catch(() => 0);
+}
+function imprimer() { fermer(); const e = R.edition; R.edition = false; $('#papier').replaceChildren(titreBloc(), persBloc(), ...construire().map(b => b.n)); R.edition = e; print(); setTimeout(() => $('#papier').replaceChildren(), 1000); }
+
