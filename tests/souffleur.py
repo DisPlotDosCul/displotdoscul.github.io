@@ -55,6 +55,7 @@ with sync_playwright() as p:
     g.evaluate("allerVue('accueil')"); g.click("#b-cle"); g.wait_for_timeout(700); v("fermé : plus rien en mémoire", g.evaluate("!coffre.ouvert&&!P.l.length&&!REC.la&&!Bibli.L.length")); C.set_offline(True); g.reload(); g.wait_for_timeout(1500); v("s'ouvre sans réseau", g.locator("#sous-cle").is_visible()); g.click("#sous-cle"); coder(); v("les pièces sont toujours là", g.evaluate("Bibli.L.length") >= 3); cap("bibliotheque"); C.set_offline(False)
     for w, h in ((360, 640), (820, 1180), (1366, 768)):
         g.set_viewport_size({"width": w, "height": h}); g.evaluate("ouvrirDemo()"); g.wait_for_timeout(900); v(f"rien ne dépasse en {w} × {h}", g.evaluate("document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.page>.corps')].every(c=>c.scrollHeight<=c.clientHeight+2)")); cap(f"livre-{w}")
+    ici = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../souffleur"); sw = open(ici + "/sw.js").read(); oubli = [f for d in ("app", "ateliers") for f in os.listdir(f"{ici}/{d}") if f"'{f[:-3]}'" not in sw]; v("tout le code est gardé pour marcher sans réseau", not oubli, oubli)
     m = g.evaluate("fetch('manifest.webmanifest').then(r=>r.json())"); v("installable", m["display"] == "standalone" and len(m["icons"]) == 2); v("aucun appel vers l'extérieur", not ext, ext[:3]); v("aucune erreur", not er, er[:3])
     # ---- vraie écoute, sur la scène inventée
     if ECOUTE:
