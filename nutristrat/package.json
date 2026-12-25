@@ -1,0 +1,9 @@
+{
+  "name": "nutristrat",
+  "private": true,
+  "type": "module",
+  "description": "NutriStrat : appli de nutrition pratique, sans dépendance. Ce fichier sert seulement aux tests (node --test).",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\""
+  }
+}
