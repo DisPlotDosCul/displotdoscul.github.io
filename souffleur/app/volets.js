@@ -23,24 +23,16 @@ function menu() {
   arreter(); const reste = P.l.filter(l => l.k === 'r' && !fr(l) && l.o && !l.f && !cache(l)).length, plein = !!P.l.length, prives = Object.entries(P.qui).filter(([k]) => P.livrets?.[k]);
   volet('Menu', [
     plein ? lien('table', 'Qui est qui', 'Les noms, les têtes, les voix', distribution) : null,
-    prives.length ? lien('cle', 'Mon livret', 'Relire ce que tu as gardé pour toi', monLivret) : null,
+    prives.length ? lien('cadenas', 'Mes tirades', 'Ce que tu as gardé pour toi', mesTirades) : null,
     reste ? lien('traduire', 'Traduire en français', reste + (reste > 1 ? ' répliques sans traduction' : ' réplique sans traduction'), () => { fermer(); traduireTout(); }) : null,
     plein ? lien('chercher', 'Chercher un mot', null, chercher) : null,
-    plein ? lien('partager', 'Garder une copie, partager', 'Fichier protégé, texte ou impression', partage) : null,
+    plein ? lien('partager', 'Partager', 'Envoyer la pièce, l’imprimer', partage) : null,
     NAT.ok || P.demo && !NAT.la ? null : lien('voix', 'Des voix plus naturelles', 'Dix voix de comédiens, 400 Mo une seule fois', voixNaturelles),
     plein ? el('p', { class: 'etq' }, 'Texte affiché') : null, plein ? el('div', { class: 'puces egales' }, puces('Texte affiché', [['piece', 'La pièce'], ['fidele', 'Mot à mot']], R.vue, v => { R.vue = v; misenpage(); })) : null,
     REC.la && plein ? el('p', { class: 'etq' }, 'Version originale, dite par') : null, REC.la && plein ? el('div', { class: 'puces egales' }, puces('Version originale, dite par', [['voix', 'Les personnages'], ['reel', 'L’enregistrement']], R.ecoute, v => { R.ecoute = v; })) : null,
     el('div', { class: 'rang' }, el('span', { class: 'etq', style: 'padding:0;flex:1' }, 'Taille du texte'), [['A−', -1], ['A+', 1]].map(([t, d]) => el('button', { class: 'puce', 'aria-label': d < 0 ? 'Texte plus petit' : 'Texte plus grand', onclick: () => { R.t = clamp(R.t + d, -3, 8); reglages.garder({ t: R.t }); misenpage(ou && Object.keys(ou).find(i => ou[i] === cur)); } }, t))),
     P.demo ? null : lien('gomme', 'Effacer cette pièce', 'Le texte, le son et les portraits', () => Bibli.effacer(P.id)),
   ]);
-}
-function partage() {
-  const son = REC.la && !P.demo; volet('Garder une copie, partager', [
-    P.demo ? null : lien('cadenas', 'Fichier protégé', 'Pour l’ouvrir dans l’appli sur un autre appareil, avec un code', copieProtegee),
-    lien('livre', 'Le texte seul', 'Lisible par tous ceux qui ont le fichier', () => { fermer(); telecharger(new Blob([enTexte()], { type: 'text/plain;charset=utf-8' }), nomFichier() + '.txt'); }),
-    lien('imprimer', 'Imprimer le livre', 'Ou en faire un PDF, un document à partager', imprimer),
-    son && !P.sansSon ? lien('son', 'Le son éclairci', 'Voix lointaines remontées. Ce fichier n’est plus protégé.', async () => { fermer(); mot('J’éclaircis tout l’enregistrement…', 600000); telecharger(await toutEclaircir(p => mot(`J’éclaircis l’enregistrement : ${Math.round(p * 100)} %`, 600000)), nomFichier() + ' eclairci.wav'); }) : null,
-  ], { retour: menu });
 }
 /** la pièce en texte simple, comme un manuscrit */
 function enTexte() { let q = null; const L = [P.titre || 'Sans titre', P.note, '', 'Personnages : ' + gens().map(([, q]) => q.n).join(', '), '']; for (const l of visibles()) { if (l.k === 's') { L.push('', (l.x || '').toUpperCase(), ''); q = null; } else if (l.k === 'd') { L.push('(' + l.x + ')'); q = null; } else { const t = tx(l); if (l.p !== q) L.push('', P.qui[l.p].n.toUpperCase() + (l.j ? ', ' + l.j : '')); L.push(l.sec && !t.o ? '(garde ses mots)' : typo(t.o, t.l)); if (t.f) L.push('    ' + typo(t.f, 'fr')); q = l.p; } } return L.filter(x => x != null).join('\r\n'); }
@@ -191,8 +183,8 @@ const TRAD = {
   },
 };
 /** traduit tout ce qui ne l'est pas ; silencieux si rien à faire */
-const traduireTout = () => Garde.tenir(traduireLaPiece);
-async function traduireLaPiece() {
+
+async function traduireTout() {
   const p = P, L = p.l.filter(l => l.k === 'r' && !fr(l) && l.o && !l.f && !cache(l)); if (!L.length) return; mot('Je traduis…', 600000);
   try { const T = await TRAD.tout(L.map(l => ({ l: l.l, x: aLire(l.o) })), (k, q) => mot(k ? `Traduction ${k} sur ${L.length}` : `J’installe le dictionnaire : ${Math.round((q || 0) * 100)} %`, 600000)); let n = 0; L.forEach((l, i) => { if (T[i]) { l.f = T[i]; n++; } }); mot(n < L.length ? `${L.length - n} répliques restent à traduire : cette langue demande Chrome ou Edge à jour.` : 'C’est traduit.'); } catch (x) { console.error(x); mot(ERREURS[x.message] || 'La traduction n’a pas pu se faire ici.'); }
   if (P === p) { misenpage(R.lu || null); sauver(); } else await coffre.garder('p/' + p.id, p).catch(() => 0);

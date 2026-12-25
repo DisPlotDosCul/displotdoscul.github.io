@@ -59,7 +59,6 @@ function teteDe(k, taille = 40) {
   if (!t) { const s = medaillon(q, 132); s.setAttribute('xmlns', 'http://www.w3.org/2000/svg');  t = { url: URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)], { type: 'image/svg+xml' })) }; TETES.set(cle, t); }
   return el('img', { class: 'tete', src: t.url, width: taille, height: taille, alt: '', draggable: 'false' });
 }
-coffre.ferme.add(() => { for (const t of TETES.values()) URL.revokeObjectURL(t.url); TETES.clear(); });
 
 /* ── faire le portrait de quelqu'un ─────────────────────────
    L'image vient de la caméra ouverte dans l'appli : elle ne passe pas par la galerie du téléphone, n'est jamais enregistrée,

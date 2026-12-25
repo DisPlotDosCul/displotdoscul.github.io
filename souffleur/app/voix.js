@@ -48,7 +48,6 @@ const NAT = {
     this.memoire.set(cle, s); if (this.memoire.size > 40) this.memoire.delete(this.memoire.keys().next().value); return s;
   },
 };
-coffre.ferme.add(() => NAT.memoire.clear());
 
 /* ── la lecture ─────────────────────────────────────────── */
 const lect = { on: false, jeton: 0 };

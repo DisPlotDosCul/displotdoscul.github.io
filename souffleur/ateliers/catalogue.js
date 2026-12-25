@@ -42,3 +42,5 @@ export const CATALOGUE = {
     {"n": "tts-M5.json", "u": "Supertone/supertonic-3/resolve/3cadd1ee6394adea1bd021217a0e650ede09a323/voice_styles/M5.json", "t": 291469, "h": ["3SK5J0AxQyH4rhHF6H+N1g0GDxXdOmMrWt939HH3evI"]},
   ],
 };
+// Sans carte graphique, l’appareil relit ces poids en 8 bits (voir entiers.js), puis oublie les originaux : { fichier d’origine: [nom du plan, taille du résultat] }.
+export const CONVERTIS = {"encoder_model_q4.onnx_data": ["plume-e8", 380306752], "decoder_model_merged_q4.onnx_data": ["plume-d8", 151343104], "model_q4.onnx_data": ["voix8", 105794560]};

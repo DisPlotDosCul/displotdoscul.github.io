@@ -104,23 +104,34 @@ export const pareil = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) 
 export function moyenne(L) { const m = new Float32Array(512); for (const [e, w] of L) for (let i = 0; i < 512; i++) m[i] += e[i] * w; const k = 1 / (Math.hypot(...m) || 1); return m.map(v => v * k); }
 
 /* ---------- ce qui est dit ---------- */
+/** la mémoire du modèle, ramenée aux seuls jetons gardés */
+function couper(ort, t, L) { const [, H, n, d] = t.dims; if (n === L) return t; const r = new Float32Array(H * L * d); for (let h = 0; h < H; h++) r.set(t.data.subarray(h * n * d, (h * n + L) * d), h * L * d); return new ort.Tensor('float32', r, [1, H, L, d]); }
+/** où reprendre le brouillon après ce qui vient d'être écrit : juste après le même mot, sinon un cran plus loin */
+function reprendre(D, i, R) { const a = R.at(-1), b = R.at(-2); let best = -1, m = 0; for (let k = Math.max(0, i - 4); k < Math.min(D.length, i + 9); k++) if (D[k] === a) { const n = 3 + (D[k - 1] === b ? 6 : 0) - Math.abs(k - i) * .5; if (n > m) { m = n; best = k; } } return best >= 0 ? best + 1 : i + 1; }
 export class Plume {
   constructor(ort, enc, dec, vocab, vocabT, fusions = []) {
     this.idT = vocabT; this.fus = new Map(fusions.map((m, i) => [Array.isArray(m) ? m.join(' ') : m, i])); this.ort = ort; this.enc = enc; this.dec = dec; this.mots = []; for (const [k, i] of Object.entries(vocab)) this.mots[i] = k; this.id = vocab; this.vide = vocabT['▁'];
     this.debut = l => ['▁', '<|startofcontext|>', '<|startoftranscript|>', '<|pnc|>', '<|verbatim|>', `<|${l || 'unklang'}|>`].map(t => vocab[t]);
   }
   texte(ids) { const o = []; const te = new TextEncoder(); for (const i of ids) { const k = this.mots[i]; if (!k || k.startsWith('<|')) continue; const m = k.match(/^<0x([0-9A-F]{2})>$/); if (m) o.push(parseInt(m[1], 16)); else o.push(...te.encode(k.replaceAll('▁', ' '))); } return new TextDecoder().decode(Uint8Array.from(o)).trim(); }
+  /** les jetons de chaque mot, dans l'ordre */
+  parMot(ids) { const M = []; for (const i of ids) { const k = this.mots[i]; if (!k || k.startsWith('<|')) continue; if (k[0] === '▁' || !M.length) M.push([]); M.at(-1).push(i); } return M; }
   async entendre(x) { // une seule écoute par morceau, réutilisée pour chaque langue essayée
     const y = Float32Array.from(x, (v, i) => v + 1e-5 * Math.sin(i * 12.9898) * Math.cos(i * 78.233)), M = mel(y, { normer: true }); if (M.n < 9) return null;
     const o = await this.enc.run({ input_features: new this.ort.Tensor('float32', M.d, [1, M.n, MEL]) }); o.word_boundary_logits?.dispose?.(); return { h: o.last_hidden_state, t: o.word_timestamp_logits, n: M.n, fin() { this.h.dispose?.(); this.t.dispose?.(); } };
   }
-  async ecrire(E, langue, max = 220) {
-    const ort = this.ort, F = (d) => new ort.Tensor('float32', new Float32Array(0), d); let c = {}; for (let k = 0; k < 4; k++) for (const q of ['key', 'value']) { c[`past_key_values.${k}.decoder.${q}`] = F([1, 4, 0, 128]); c[`past_key_values.${k}.encoder.${q}`] = F([1, 8, 0, 128]); }
-    let ids = this.debut(langue), s = 0; const R = [], pr = [], suite = ['logits', ...[0, 1, 2, 3].flatMap(k => [`present.${k}.decoder.key`, `present.${k}.decoder.value`])]; max = Math.min(max, 12 + Math.ceil(E.n / 100 * 9));
-    for (;;) {
-      const o = await this.dec.run({ input_ids: new ort.Tensor('int64', BigInt64Array.from(ids, BigInt), [1, ids.length]), encoder_hidden_states: E.h, ...c }, ...(pr.length ? [suite] : [])), l = o.logits.data, V = 16384, d = l.length - V;
-      let m = -1e9, k = 0; for (let i = 0; i < V; i++) if (l[d + i] > m) { m = l[d + i]; k = i; } let z = 0; for (let i = 0; i < V; i++) z += Math.exp(l[d + i] - m); const p = -Math.log(z); s += p; pr.push(p);
-      if (k === 3 || R.length >= max) break; R.push(k); const c2 = {}; for (let q = 0; q < 4; q++) for (const w of ['key', 'value']) { c2[`past_key_values.${q}.decoder.${w}`] = o[`present.${q}.decoder.${w}`]; const e = o[`present.${q}.encoder.${w}`]; c2[`past_key_values.${q}.encoder.${w}`] = e?.dims[2] ? e : c[`past_key_values.${q}.encoder.${w}`]; } c = c2; ids = [k];
+  /** Écrit ce qui est entendu. brouillon : les jetons d'une écoute précédente du même passage. On en propose plusieurs d'un coup et on ne garde que ceux
+      que le modèle aurait écrits lui-même : le texte est le même, deux à trois fois plus vite.
+      plancher : une autre lecture est déjà meilleure que ça ; dès qu'il est clair que celle-ci ne la rattrapera pas, on s'arrête (perdu). */
+  async ecrire(E, langue, max = 220, brouillon = [], plancher = -1e9) {
+    const ort = this.ort, vide = d => new ort.Tensor('float32', new Float32Array(0), d), V = 16384, D = brouillon, R = [], pr = [], suite = ['logits', ...[0, 1, 2, 3].flatMap(k => [`present.${k}.decoder.key`, `present.${k}.decoder.value`])]; let c = {}, ids = this.debut(langue), s = 0, ici = 0, elan = 12, fini = false; max = Math.min(max, 12 + Math.ceil(E.n / 100 * 9));
+    for (let k = 0; k < 4; k++) for (const q of ['key', 'value']) { c[`past_key_values.${k}.decoder.${q}`] = vide([1, 4, 0, 128]); c[`past_key_values.${k}.encoder.${q}`] = vide([1, 8, 0, 128]); }
+    while (!fini) {
+      const g = D.slice(ici, ici + elan), F = [...ids, ...g], n = F.length, o = await this.dec.run({ input_ids: new ort.Tensor('int64', BigInt64Array.from(F, BigInt), [1, n]), encoder_hidden_states: E.h, ...c }, ...(pr.length ? [suite] : [])), l = o.logits.data; let bon = 0, k = 0;
+      for (let j = 0; j <= g.length; j++) { // la réponse à chaque jeton : tant que le brouillon dit pareil, on avance
+        const d = (n - g.length - 1 + j) * V; let m = -1e9; k = 0; for (let i = 0; i < V; i++) if (l[d + i] > m) { m = l[d + i]; k = i; } let z = 0; for (let i = 0; i < V; i++) z += Math.exp(l[d + i] - m); const p = -Math.log(z); s += p; pr.push(p); if (k === 3 || R.length >= max) { fini = true; break; } R.push(k); if (k !== g[j]) break; bon++;
+      }
+      if (fini) break; if (s / Math.min(max, 1.5 * D.length + 8) < plancher) return { perdu: true }; elan = bon === g.length ? Math.min(32, elan * 2) : Math.max(8, bon + 4); const L = n - g.length + bon, passe = c['past_key_values.0.decoder.key'].dims[2] + L, c2 = {}; for (let q = 0; q < 4; q++) for (const w of ['key', 'value']) { c2[`past_key_values.${q}.decoder.${w}`] = couper(ort, o[`present.${q}.decoder.${w}`], passe); const e = o[`present.${q}.encoder.${w}`]; c2[`past_key_values.${q}.encoder.${w}`] = e?.dims[2] ? e : c[`past_key_values.${q}.encoder.${w}`]; } c = c2; ids = [k]; ici = reprendre(D, ici + bon, R);
     }
     return { x: this.texte(R), p: s / pr.length, n: R.length, ids: R, pr };
   }

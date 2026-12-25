@@ -24,3 +24,12 @@ export function wav(morceaux) {
   const n = morceaux.reduce((s, m) => s + m.length, 0) * 2, v = new DataView(new ArrayBuffer(44)), t = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
   t(0, 'RIFF'); v.setUint32(4, 36 + n, true); t(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, SR, true); v.setUint32(28, SR * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); t(36, 'data'); v.setUint32(40, n, true); return new Blob([v, ...morceaux], { type: 'audio/wav' });
 }
+/** l'enregistrement entier, lu par petits morceaux ; clair : voix lointaines remontées d'après le bruit de fond du moment */
+export class Source {
+  /** son(a, b) rend des échantillons ; bruits : le fond toutes les 10 s ; n : longueur en échantillons */
+  constructor(son, bruits, n) { this.son = son; this.bruits = bruits; this.n = n; }
+  bruit(t) { return this.bruits[Math.max(0, Math.min(this.bruits.length - 1, Math.floor(t / 10)))]; }
+  async morceau(i, j, clair) { if (!clair) return this.son(i, j); const m = 9600, x = await this.son(i - m, j + m); return eclaircir(x, this.bruit((i + j) / 2 / SR)).subarray(m, m + j - i); }
+  /** de a à b, en secondes */
+  extrait(a, b, clair) { return this.morceau(Math.max(0, Math.round(a * SR)), Math.min(this.n, Math.round(b * SR)), clair); }
+}

@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Le Souffleur</title>
-<meta name="description" content="Pose le téléphone sur la table : la conversation devient une pièce de théâtre. Tout reste sur l’appareil, fermé à clé.">
+<meta name="description" content="Pose le téléphone sur la table : la conversation devient une pièce de théâtre. Tout reste sur l’appareil.">
 <meta name="theme-color" content="#2c5a6b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
@@ -18,9 +18,9 @@
 <svg class="collines" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMax slice"><path class="o" d="M0 150C180 60 330 92 470 158 640 70 820 20 1010 120c160-60 330-90 590 6v294H0Z" transform="translate(0 -7)"/><path class="c1" d="M0 150C180 60 330 92 470 158 640 70 820 20 1010 120c160-60 330-90 590 6v294H0Z"/><path class="o" d="M0 262c150-86 340-104 520-20 150-70 330-92 520 4 190-74 380-66 560-10v184H0Z" transform="translate(0 -7)"/><path class="c2" d="M0 262c150-86 340-104 520-20 150-70 330-92 520 4 190-74 380-66 560-10v184H0Z"/><path class="arbre" d="M584 236v-54M584 118l-34 66h68ZM584 150l-40 66h80ZM676 224v-40M676 134l-26 52h52ZM676 158l-32 52h64ZM1086 236v-46M1086 128l-30 60h60ZM1086 156l-36 58h72Z"/><path class="o" d="M0 352c260-66 520-62 790-14 280-52 560-44 810 10v72H0Z" transform="translate(0 -7)"/><path class="c3" d="M0 352c260-66 520-62 790-14 280-52 560-44 810 10v72H0Z"/></svg></div>
 
 <section id="accueil" class="vue" aria-label="Mes pièces">
-  <header class="barre"><h1><img src="icone-192.png" alt="" width="40" height="40">Le Souffleur</h1><button id="b-cle" class="rond" aria-label="Fermer à clé" hidden></button><button id="b-reglages" class="rond" aria-label="Réglages"></button></header>
-  <main class="defile"><button id="sous-cle" hidden><span class="serrure"></span><span>Tes pièces sont fermées à clé</span></button><button id="b-installer" hidden></button><ul id="etagere"></ul></main>
-  <footer class="scene"><button id="b-importer"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18V6h6l2 2.500h9V18ZM12 16v-5M9.5 13L12 10.500l2.5 2.5"/></svg>Importer</button><button id="b-micro" class="dome" aria-label="Enregistrer"><svg viewBox="0 0 124 76" aria-hidden="true">
+  <header class="barre"><h1><img src="icone-192.png" alt="" width="40" height="40">Le Souffleur</h1><button id="b-reglages" class="rond" aria-label="Réglages"></button></header>
+  <main class="defile"><button id="sous-cle" hidden><span class="serrure"></span><span>Tes pièces d’avant attendent ton code, une dernière fois</span></button><button id="b-installer" hidden></button><ul id="etagere"></ul></main>
+  <footer class="scene deux"><button id="b-impro" class="dome" data-t="Impro"><svg viewBox="0 0 124 76" aria-hidden="true">
       <defs><radialGradient id="lu2" cx=".5" cy=".95" r="1"><stop offset="0" stop-color="#fff6dc"/><stop offset=".55" stop-color="#ffd98c"/><stop offset="1" stop-color="#d98a35"/></radialGradient>
       <radialGradient id="ha2" cx=".5" cy="1" r=".62"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient></defs>
       <path class="halo" d="M-70 76V-30H194V76Z" fill="url(#ha2)"/>
@@ -28,7 +28,15 @@
       <path d="M62 4v20M40 9l8 19M84 9l-8 19M21 25l15 14M103 25L88 39M8 48l19 7M116 48l-19 7" class="nervures" stroke-width="2.6" stroke-linecap="round"/>
       <path d="M2 76C2 32 26 4 62 4s60 28 60 72" fill="none" class="bord" stroke-width="2.6"/>
       <path class="lueur" d="M24 76c0-28 15-46 38-46s38 18 38 46Z" fill="url(#lu2)"/>
-      <g transform="translate(46.5 34) scale(1.3)" fill="none" stroke="#2a0d08" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3Z" fill="#2a0d08"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.500V21"/></g></svg></button><button id="b-soiree"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="14.5" rx="8.5" ry="4"/><circle cx="6" cy="7" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="18" cy="7" r="2"/></svg>Soirée</button></footer>
+      <g transform="translate(45 37) scale(1.42)" fill="none" stroke="#2a0d08" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 4.500c5 1.600 10 1.600 15 0v7.500c0 5-3.500 8.500-7.500 8.500S4.500 17 4.500 12Z"/><path d="M8 10.500c.8-.9 1.900-.9 2.700 0M13.300 10.500c.8-.9 1.900-.9 2.700 0M8.500 14.200c1.900 2.300 5.100 2.300 7 0"/></g></svg>Impro</button><button id="b-importer"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18V6h6l2 2.500h9V18ZM12 16v-5M9.5 13L12 10.500l2.5 2.5"/></svg>Importer</button><button id="b-soiree" class="dome" data-t="Soirée"><svg viewBox="0 0 124 76" aria-hidden="true">
+      <defs><radialGradient id="lu4" cx=".5" cy=".95" r="1"><stop offset="0" stop-color="#fff6dc"/><stop offset=".55" stop-color="#ffd98c"/><stop offset="1" stop-color="#d98a35"/></radialGradient>
+      <radialGradient id="ha4" cx=".5" cy="1" r=".62"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient></defs>
+      <path class="halo" d="M-70 76V-30H194V76Z" fill="url(#ha4)"/>
+      <path d="M2 76C2 32 26 4 62 4s60 28 60 72Z" class="coque"/>
+      <path d="M62 4v20M40 9l8 19M84 9l-8 19M21 25l15 14M103 25L88 39M8 48l19 7M116 48l-19 7" class="nervures" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M2 76C2 32 26 4 62 4s60 28 60 72" fill="none" class="bord" stroke-width="2.6"/>
+      <path class="lueur" d="M24 76c0-28 15-46 38-46s38 18 38 46Z" fill="url(#lu4)"/>
+      <g transform="translate(45 37) scale(1.42)" fill="none" stroke="#2a0d08" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.500l5.200 1.400-1.500 5.300a2.700 2.700 0 0 1-5.200-1.400ZM5.600 12.400L4.200 17.600M2.400 17.100l3.600 1M19 4.500l-5.200 1.400 1.500 5.300a2.700 2.700 0 0 0 5.200-1.400ZM18.400 12.400l1.400 5.200M21.600 17.100l-3.600 1"/></g></svg>Soirée</button></footer>
 </section>
 
 <section id="vue-livre" class="vue" aria-label="La pièce">
@@ -64,22 +72,23 @@
 </section>
 
 <section id="micro" class="vue" aria-label="Enregistrer" data-etat="essai">
+  <header class="barre"><button class="rond" id="b-quitter-micro" aria-label="Retour à mes pièces"></button><h2></h2></header>
   <div class="centre"><div class="convives-micro"></div><div class="lampe"><span class="onde1"></span><span class="onde2"></span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3ZM5.5 11a6.5 6.5 0 0 0 13 0M12 17.500V21"/></svg></div><p class="temps" role="timer"></p><p class="avis" role="status"></p>
   <ul class="conseils"><li>Au milieu de la table, sur une serviette</li><li>Loin de la musique et des verres</li><li>Branché, en mode avion</li><li>Tout le monde est d’accord</li></ul></div>
   <div class="actions"></div>
 </section>
 
 <section id="ecriture" class="vue" aria-label="Écriture de la pièce">
-  <header class="barre"><h2></h2></header>
+  <header class="barre"><button class="rond" id="b-quitter-ecriture" aria-label="Retour à mes pièces"></button><h2></h2></header>
   <div class="feuillet"><div class="fil" aria-live="off"></div></div>
-  <div class="suivi"><p class="etat" role="status"></p><p class="reste"></p><div class="avance"><i></i></div></div>
-  <div class="actions"><button class="puce claire" id="b-fond">Laisser écrire</button><button class="puce claire" id="b-suspendre">Mettre en pause</button></div>
+  <div class="suivi"><p class="etat" role="status"></p><canvas id="ruban" aria-hidden="true"></canvas><p class="chiffres"><b class="combien-fait"></b><span class="reste"></span></p></div>
+  <div class="actions"><button class="puce claire" id="b-suspendre">Mettre en pause</button><button class="puce claire" id="b-fond">Faire autre chose</button></div>
 </section>
 
 <section id="table" class="vue" aria-label="La table">
   <header class="barre"><button class="rond" id="b-quitter-table" aria-label="Retour"></button><h2></h2></header>
   <div class="tour"><div class="nappe"><button class="arriver"></button></div><div class="convives"></div></div>
-  <p class="combien" role="status"></p>
+  <p class="combien" role="status"></p><button id="b-sans" class="discret" hidden>Jouer sans s’inscrire</button>
   <footer class="scene"><span></span><button id="b-rideau" class="dome" aria-label="Commencer"><svg viewBox="0 0 124 76" aria-hidden="true">
       <defs><radialGradient id="lu3" cx=".5" cy=".95" r="1"><stop offset="0" stop-color="#fff6dc"/><stop offset=".55" stop-color="#ffd98c"/><stop offset="1" stop-color="#d98a35"/></radialGradient>
       <radialGradient id="ha3" cx=".5" cy="1" r=".62"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient></defs>
@@ -91,6 +100,8 @@
       <path d="M62 39v22M52.5 48.5l9.5-9.5 9.5 9.5" fill="none" stroke="#2a0d08" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span></span></footer>
 </section>
 
+<button id="temoin" hidden><i></i><span></span><time></time></button>
+<div id="filet" hidden><i></i></div>
 <button id="nuit" aria-label="Rallumer l’écran"><span class="veille"></span><time></time></button>
 <div id="voile" hidden></div>
 <section id="volet" role="dialog" aria-modal="false" tabindex="-1" hidden></section>
@@ -110,7 +121,9 @@
 <script defer src="app/voix.js"></script>
 <script defer src="app/textes.js"></script>
 <script defer src="app/volets.js"></script>
+<script defer src="app/partage.js"></script>
 <script defer src="app/accueil.js"></script>
+<script defer src="app/ecrire.js"></script>
 <script defer src="app/micro.js"></script>
 <script defer src="app/soiree.js"></script>
 <script defer src="app/depart.js"></script>
