@@ -1,0 +1,48 @@
+/* ── le son d'une pièce ─────────────────────────────────────
+   Rangé par morceaux de 10 secondes, chacun chiffré. On n'ouvre que le morceau qu'on écoute. */
+const SR = 16000, MORCEAU = 10 * SR;
+let Signal; const signalPret = import('../ateliers/signal.js').then(m => Signal = m);
+class Bobine {
+  constructor(id, n, entier) { this.cle = coffre.cle; this.id = id; this.n = n; this.entier = entier; this.garde = new Map(); }
+  async morceau(k) {
+    if (this.entier) return this.entier.subarray(k * MORCEAU, (k + 1) * MORCEAU); let m = this.garde.get(k); if (m) return m;
+    m = coffre.sortir(`s/${this.id}/${k}`, this.cle).catch(() => null); this.garde.set(k, m); if (this.garde.size > 8) this.garde.delete(this.garde.keys().next().value); return m;
+  }
+  /** échantillons de a à b ; du silence là où il n'y a rien */
+  async lire(a, b) { const r = new Float32Array(Math.max(0, b - a)); for (let k = Math.max(0, Math.floor(a / MORCEAU)); k * MORCEAU < Math.min(b, this.n); k++) { const m = await this.morceau(k); if (!m) continue; const d = k * MORCEAU, i0 = Math.max(a, d), i1 = Math.min(b, d + m.length); for (let i = i0; i < i1; i++) r[i - a] = m[i - d] / 32768; } return r; }
+}
+/** reçoit le son au fil de l'eau, le chiffre et mesure ses niveaux */
+class Rangeur {
+  constructor(id) { this.id = id; this.k = 0; this.t = new Int16Array(MORCEAU); this.p = 0; this.n = 0; this.niv = []; this.e = {}; this.file = Promise.resolve(); this.cle = coffre.cle; }
+  ajouter(x) { for (let i = 0; i < x.length;) { const j = Math.min(x.length - i, MORCEAU - this.p); for (let q = 0; q < j; q++) { const v = x[i + q]; this.t[this.p + q] = (v > 1 ? 1 : v < -1 ? -1 : v) * 32767; } this.p += j; i += j; this.n += j; if (this.p === MORCEAU) this.poser(); } }
+  poser() { if (!this.p) return; const m = this.t.slice(0, this.p), k = this.k++; this.p = 0; const y = Signal.enReels(m); Signal.passeHaut(y, this.e); this.niv.push(Signal.niveaux(y)); this.file = this.file.then(() => coffre.garder(`s/${this.id}/${k}`, m, this.cle)); }
+  async finir() { this.poser(); await this.file; const niv = new Float32Array(this.niv.reduce((s, m) => s + m.length, 0)); let o = 0; for (const m of this.niv) { niv.set(m, o); o += m.length; } await coffre.garder('n/' + this.id, { n: this.n, niv }, this.cle); return { n: this.n, duree: this.n / SR }; }
+}
+/** le bruit de fond change au cours d'une soirée : on le mesure autour de chaque moment, toutes les 10 s */
+function bruitsDe(niv) { const R2 = []; for (let i = 0; i * 500 < niv.length || !i; i++) R2.push(Signal.fond(niv.subarray(Math.max(0, i * 500 - 3000), i * 500 + 3500))); return R2; }
+
+const REC = { bobine: null, niv: null, bruits: [], fond: -80, duree: 0, pas: .02, get la() { return !!this.bobine; }, bruit(t) { return this.bruits[clamp(Math.floor(t / 10), 0, this.bruits.length - 1)] ?? -60; } };
+function oublierSon() { Object.assign(REC, { bobine: null, niv: null, bruits: [], duree: 0 }); }
+async function chargerSon(p) {
+  oublierSon(); await signalPret; let d; if (p.demo) { DEMO.son ||= await decoder(await (await fetch('demo/enregistrement.mp3')).arrayBuffer()); const e = Signal.enEntiers(DEMO.son); d = { n: e.length, niv: Signal.niveaux(Signal.passeHaut(Float32Array.from(DEMO.son))), e }; } else if (p.muet) return; else d = await coffre.sortir('n/' + p.id).catch(() => null);
+  if (!d || P !== p) return; Object.assign(REC, { bobine: new Bobine(p.id, d.n, d.e), niv: d.niv, bruits: bruitsDe(d.niv), fond: Signal.fond(d.niv), duree: d.n / SR });
+}
+async function decoder(octets) { const b = await new OfflineAudioContext(1, 1, SR).decodeAudioData(octets), x = b.getChannelData(0); for (let c = 1; c < b.numberOfChannels; c++) { const y = b.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] += y[i]; } if (b.numberOfChannels > 1) for (let i = 0; i < x.length; i++) x[i] /= b.numberOfChannels; return x; }
+/** un extrait, tel quel ou éclairci (voix lointaines remontées, voix trop fortes calmées) */
+async function extrait(a, b, clair) { const i = Math.round(a * SR), j = Math.round(b * SR); if (!clair) return REC.bobine.lire(i, j); const m = 9600, x = await REC.bobine.lire(i - m, j + m); return Signal.eclaircir(x, REC.bruit((a + b) / 2)).subarray(m, m + j - i); }
+
+let taire = () => {};
+const lecteur = new Audio(); lecteur.preload = 'auto'; let urlLue = null;
+function ecouterReel(a, b, { vit = 1, ecl = false, boucle = false, sur } = {}) {
+  taire(); a = Math.max(0, a); if (!REC.la) return Promise.resolve();
+  return new Promise(async r => {
+    let mort = false, h = 0, p; taire = () => { if (mort) return; mort = true; lecteur.pause(); cancelAnimationFrame(h); clearTimeout(p); sur?.(null); r(); };
+    const w = Signal.wav([Signal.enEntiers(await extrait(a, b, ecl))]); if (mort) return; if (urlLue) URL.revokeObjectURL(urlLue); lecteur.src = urlLue = URL.createObjectURL(w); lecteur.playbackRate = vit; lecteur.preservesPitch = true;
+    try { await lecteur.play(); } catch { return taire(); } if (mort) return lecteur.pause(); lecteur.playbackRate = vit;
+    const voir = () => { if (mort) return; sur?.(a + lecteur.currentTime); if (lecteur.ended) { if (!boucle) return taire(); p = setTimeout(() => { if (mort) return; lecteur.currentTime = 0; lecteur.play().catch(() => {}); h = requestAnimationFrame(voir); }, 420); return; } h = requestAnimationFrame(voir); }; h = requestAnimationFrame(voir);
+  });
+}
+/** tout l'enregistrement éclairci, en fichier WAV */
+async function toutEclaircir(sur) { const M = [], n = REC.bobine.n / SR; for (let t = 0; t < n; t += 30) { M.push(Signal.enEntiers(await extrait(t, Math.min(n, t + 30), true))); sur?.(t / n); } return Signal.wav(M); }
+/* les sons ouverts en clair ne survivent pas à la fermeture du coffre */
+coffre.ferme.add(() => { taire(); if (urlLue) { URL.revokeObjectURL(urlLue); urlLue = null; } lecteur.removeAttribute('src'); oublierSon(); });

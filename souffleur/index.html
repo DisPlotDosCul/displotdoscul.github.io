@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' https://huggingface.co https://*.hf.co; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Le Souffleur</title>
+<meta name="description" content="Pose le téléphone sur la table : la conversation devient une pièce de théâtre. Tout reste sur l’appareil, fermé à clé.">
+<meta name="theme-color" content="#6d0d1b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-vue="accueil">
+
+<section id="accueil" class="vue" aria-label="Mes pièces">
+  <header class="barre"><h1><img src="icone-192.png" alt="" width="40" height="40">Le Souffleur</h1><button id="b-cle" class="rond" aria-label="Fermer à clé" hidden></button><button id="b-reglages" class="rond" aria-label="Réglages"></button></header>
+  <main class="defile"><button id="sous-cle" hidden><span class="serrure"></span><span>Tes pièces sont fermées à clé</span></button><ul id="etagere"></ul></main>
+  <footer class="scene"><button id="b-importer"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18V6h6l2 2.500h9V18ZM12 16v-5M9.5 13L12 10.500l2.5 2.5"/></svg>Importer</button><button id="b-micro" class="dome" aria-label="Enregistrer"><svg viewBox="0 0 124 76" aria-hidden="true">
+      <defs><radialGradient id="lu2" cx=".5" cy=".95" r="1"><stop offset="0" stop-color="#fff6dc"/><stop offset=".55" stop-color="#ffd98c"/><stop offset="1" stop-color="#d98a35"/></radialGradient>
+      <radialGradient id="ha2" cx=".5" cy="1" r=".62"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient></defs>
+      <path class="halo" d="M-70 76V-30H194V76Z" fill="url(#ha2)"/>
+      <path d="M2 76C2 32 26 4 62 4s60 28 60 72Z" fill="#160906"/>
+      <path d="M62 4v20M40 9l8 19M84 9l-8 19M21 25l15 14M103 25L88 39M8 48l19 7M116 48l-19 7" stroke="#5e3426" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M2 76C2 32 26 4 62 4s60 28 60 72" fill="none" stroke="#7a4836" stroke-width="2.6"/>
+      <path class="lueur" d="M24 76c0-28 15-46 38-46s38 18 38 46Z" fill="url(#lu2)"/>
+      <g transform="translate(46.5 34) scale(1.3)" fill="none" stroke="#2a0d08" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3Z" fill="#2a0d08"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.500V21"/></g></svg></button><button id="b-soiree"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="14.5" rx="8.5" ry="4"/><circle cx="6" cy="7" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="18" cy="7" r="2"/></svg>Soirée</button></footer>
+</section>
+
+<section id="vue-livre" class="vue" aria-label="La pièce">
+<header id="haut">
+  <button id="b-retour" aria-label="Toutes les pièces"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="b-menu" aria-haspopup="dialog"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h18M4 13h18M4 19h11"/></svg>Menu</button><button id="b-fini">Terminé</button>
+  <p id="titre-haut"></p>
+  <div id="langue" class="choix" role="radiogroup" aria-label="Langue de la lecture à voix haute"><button role="radio" data-v="vo" aria-checked="true">Originale</button><button role="radio" data-v="vf" aria-checked="false">En français</button></div>
+</header>
+<main id="plateau"><div id="livre"></div></main>
+<footer id="bas">
+  <div id="nav">
+    <button id="b-debut" aria-label="Première page"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5l-8 7 8 7M6 5v14"/></svg></button>
+    <button id="b-prec" aria-label="Page précédente"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <output id="folio"></output>
+    <button id="b-suiv" aria-label="Page suivante"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <button id="b-lire" aria-label="Écouter">
+    <svg viewBox="0 0 124 76" aria-hidden="true">
+      <defs><radialGradient id="lu" cx=".5" cy=".95" r="1"><stop offset="0" stop-color="#fff6dc"/><stop offset=".55" stop-color="#ffd98c"/><stop offset="1" stop-color="#d98a35"/></radialGradient>
+      <radialGradient id="ha" cx=".5" cy="1" r=".62"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient></defs>
+      <path class="halo" d="M-70 76V-30H194V76Z" fill="url(#ha)"/>
+      <path d="M2 76C2 32 26 4 62 4s60 28 60 72Z" fill="#160906"/>
+      <path d="M62 4v20M40 9l8 19M84 9l-8 19M21 25l15 14M103 25L88 39M8 48l19 7M116 48l-19 7" stroke="#5e3426" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M2 76C2 32 26 4 62 4s60 28 60 72" fill="none" stroke="#7a4836" stroke-width="2.6"/>
+      <path class="lueur" d="M24 76c0-28 15-46 38-46s38 18 38 46Z" fill="url(#lu)"/>
+      <path class="i-lire" d="M53 41.500v24a2 2 0 0 0 3 1.700l19.5-12a2 2 0 0 0 0-3.400L56 39.800a2 2 0 0 0-3 1.700Z" fill="#2a0d08"/>
+      <path class="i-pause" d="M52 41h7v26h-7zM65 41h7v26h-7z" fill="#2a0d08"/>
+    </svg></button>
+  <span></span>
+  <button id="b-edit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-4.800L16.5 3.900a2.3 2.3 0 0 1 3.3 0l.3.300a2.3 2.3 0 0 1 0 3.300L8.8 18.8 4 20ZM14.5 6l3.5 3.5"/></svg>Retravailler</button>
+  <button id="b-doute">À vérifier <b>0</b></button>
+</footer>
+</section>
+
+<section id="micro" class="vue" aria-label="Enregistrer" data-etat="essai">
+  <div class="centre"><div class="convives-micro"></div><div class="lampe"><span class="onde1"></span><span class="onde2"></span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3ZM5.5 11a6.5 6.5 0 0 0 13 0M12 17.500V21"/></svg></div><p class="temps" role="timer"></p><p class="avis" role="status"></p>
+  <ul class="conseils"><li>Au milieu de la table, sur une serviette</li><li>Loin de la musique et des verres</li><li>Branché, en mode avion</li><li>Tout le monde est d’accord</li></ul></div>
+  <div class="actions"></div>
+</section>
+
+<section id="ecriture" class="vue" aria-label="Écriture de la pièce">
+  <header class="barre"><h2></h2></header>
+  <div class="feuillet"><div class="fil" aria-live="off"></div></div>
+  <div class="suivi"><p class="etat" role="status"></p><p class="reste"></p><div class="avance"><i></i></div></div>
+  <div class="actions"><button class="puce claire" id="b-fond">Laisser écrire</button><button class="puce claire" id="b-suspendre">Mettre en pause</button></div>
+</section>
+
+<section id="table" class="vue" aria-label="La table">
+  <header class="barre"><button class="rond" id="b-quitter-table" aria-label="Retour"></button><h2></h2></header>
+  <div class="tour"><div class="nappe"><button class="arriver"></button></div><div class="convives"></div></div>
+  <p class="combien" role="status"></p>
+  <footer class="scene"><span></span><button id="b-rideau" class="dome" aria-label="Lever le rideau"><svg viewBox="0 0 124 76" aria-hidden="true">
+      <defs><radialGradient id="lu3" cx=".5" cy=".95" r="1"><stop offset="0" stop-color="#fff6dc"/><stop offset=".55" stop-color="#ffd98c"/><stop offset="1" stop-color="#d98a35"/></radialGradient>
+      <radialGradient id="ha3" cx=".5" cy="1" r=".62"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient></defs>
+      <path class="halo" d="M-70 76V-30H194V76Z" fill="url(#ha3)"/>
+      <path d="M2 76C2 32 26 4 62 4s60 28 60 72Z" fill="#160906"/>
+      <path d="M62 4v20M40 9l8 19M84 9l-8 19M21 25l15 14M103 25L88 39M8 48l19 7M116 48l-19 7" stroke="#5e3426" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M2 76C2 32 26 4 62 4s60 28 60 72" fill="none" stroke="#7a4836" stroke-width="2.6"/>
+      <path class="lueur" d="M24 76c0-28 15-46 38-46s38 18 38 46Z" fill="url(#lu3)"/>
+      <path d="M62 39v22M52.5 48.5l9.5-9.5 9.5 9.5" fill="none" stroke="#2a0d08" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span></span></footer>
+</section>
+
+<button id="nuit" aria-label="Rallumer l’écran"><span class="veille"></span><time></time></button>
+<div id="voile" hidden></div>
+<section id="volet" role="dialog" aria-modal="false" tabindex="-1" hidden></section>
+<input type="file" id="fichiers" multiple hidden accept="audio/*,video/*,.souffleur,.m4a,.mp3,.wav,.ogg,.opus,.aac,.flac,.amr,.mp4,.webm,.html,.htm,.vtt,.srt,.txt,.json">
+<div id="mes" aria-hidden="true"></div>
+<div id="papier" aria-hidden="true"></div>
+<p id="mot" role="status" hidden></p>
+<script defer src="app/mots.js"></script>
+<script defer src="app/outils.js"></script>
+<script defer src="app/coffre.js"></script>
+<script defer src="app/piece.js"></script>
+<script defer src="app/son.js"></script>
+<script defer src="app/oreille.js"></script>
+<script defer src="app/visages.js"></script>
+<script defer src="app/livre.js"></script>
+<script defer src="app/voix.js"></script>
+<script defer src="app/textes.js"></script>
+<script defer src="app/volets.js"></script>
+<script defer src="app/accueil.js"></script>
+<script defer src="app/micro.js"></script>
+<script defer src="app/soiree.js"></script>
+<script defer src="app/depart.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "/souffleur/",
+  "name": "Le Souffleur",
+  "short_name": "Le Souffleur",
+  "description": "Pose le téléphone sur la table : la conversation devient une pièce de théâtre. Tout reste sur l’appareil, fermé à clé.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#4c0d18",
+  "theme_color": "#6d0d1b",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
