@@ -52,7 +52,7 @@ function composer(S, qui, nomDe) {
   const noms = {}, Q = {}, L = []; let k = 0; S = S.filter(s => s.x || s.q.includes('trou')).sort((a, b) => a.a - b.a || a.b - b.b);
   for (const s of S) {
     const v = qui ? qui(s) : s.v; if (v == null || v < 0) continue; if (!(v in noms)) { noms[v] = LETTRES[k] || 'P' + (k + 1); Q[noms[v]] = { ...nouveau(k), ...(nomDe?.(v) || {}) }; k++; }
-    const l = { i: id(), k: 'r', p: noms[v], o: s.x, l: s.l || 'fr', a: +s.a.toFixed(2), b: +s.b.toFixed(2) }; if (s.q.length) l.q = s.q; if (s.alt?.length) l.alt = s.alt.slice(0, 4); L.push(l);
+    const l = { i: id(), k: 'r', p: noms[v], o: s.x, l: s.l || 'fr', a: +s.a.toFixed(2), b: +s.b.toFixed(2), ...(s.k >= 0 ? { n: s.k } : {}) }; if (s.q.length) l.q = s.q; if (s.alt?.length) l.alt = s.alt.slice(0, 4); L.push(l);
   }
   return { qui: Q, l: mettreEnScene(L), noms };
 }

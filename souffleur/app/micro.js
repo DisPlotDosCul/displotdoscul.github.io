@@ -25,7 +25,7 @@ const Micro = {
   },
   boutons() {
     const b = $('#micro .actions'), e = this.etat; $('#micro').dataset.etat = e; $('#micro .conseils').hidden = e !== 'essai';
-    b.replaceChildren(...(e === 'essai' ? [el('button', { class: 'principal', onclick: () => this.commencer() }, 'Lever le rideau')] : [this.fiche?.soiree ? el('button', { class: 'puce claire', onclick: () => Soiree.retardataire() }, ic('plus', 22), 'Quelqu’un arrive') : null, el('button', { class: 'puce claire', onclick: () => this.pause() }, ic(e === 'pause' ? 'lire' : 'pause', 22), e === 'pause' ? 'Reprendre' : 'Pause'), el('button', { class: 'puce claire', onclick: () => demander('Baisser le rideau ?', 'L’enregistrement s’arrête et se range, fermé à clé.', 'Terminer', () => this.terminer(), { non: 'Continuer' }) }, ic('stop', 22), 'Terminer')].filter(Boolean)));
+    b.replaceChildren(...(e === 'essai' ? [el('button', { class: 'principal', onclick: () => this.commencer() }, 'Commencer')] : [this.fiche?.soiree ? el('button', { class: 'puce claire', onclick: () => Soiree.retardataire() }, ic('plus', 22), 'Quelqu’un arrive') : null, el('button', { class: 'puce claire', onclick: () => this.pause() }, ic(e === 'pause' ? 'lire' : 'pause', 22), e === 'pause' ? 'Reprendre' : 'Pause'), el('button', { class: 'puce claire', onclick: () => demander('C’est fini ?', 'L’enregistrement s’arrête et se range, fermé à clé.', 'Terminer', () => this.terminer(), { non: 'Continuer' }) }, ic('stop', 22), 'Terminer')].filter(Boolean)));
     $('#micro .convives-micro').replaceChildren(...(this.fiche?.soiree ? Soiree.gens.map(g => medaillon({ n: g.nom, c: g.c, tete: g.tete }, 40)) : []));
   },
   async commencer() {

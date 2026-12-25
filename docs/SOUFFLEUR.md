@@ -1,0 +1,54 @@
+# Le Souffleur
+
+Une conversation devient une pièce de théâtre. Appli installable, dans `souffleur/` (décembre 2026).
+
+## Ce qu'elle fait
+
+- **Enregistrer** (téléphone sur la table) ou **ouvrir** un son. Les textes de noScribe, `.vtt`, `.srt` et `.txt` s'ouvrent aussi.
+- **Écrire** : qui parle, quoi, dans quelle langue. Les passages incertains sont signalés pour être réécoutés.
+- **Lire** : livre de théâtre dont les pages tournent, une couleur, une tête et une voix par personnage, traduction en italique, lecture à voix haute depuis n'importe quelle phrase.
+- **Retravailler** : corriger à l'oreille (lent, éclairci, en boucle), réécrire pour la scène sans toucher à la transcription, couper, déplacer, ajouter des didascalies.
+- **Soirée** : chacun s'inscrit (prénom, portrait, voix) et choisit qui lira ses mots.
+
+## Règles à garder
+
+1. **Rien ne sort de l'appareil.** Pas de serveur, pas de compte, pas de statistiques. La politique de sécurité de la page (`Content-Security-Policy` dans `index.html`) n'autorise que le site lui-même et Hugging Face, pour télécharger les modèles.
+2. **Rien n'est rangé en clair.** Tout ce qui vient des gens passe par `coffre.garder()` (`app/coffre.js`). Ne jamais écrire un titre, un nom ou un texte dans `localStorage`.
+3. **Aucun code tiers chargé à distance.** Les moteurs sont dans `moteur/`. Chaque modèle est figé à une version et vérifié par empreinte (`ateliers/catalogue.js`).
+4. **Les mots gardés par une personne** (`sec: 1`) ne doivent apparaître ni dans une sauvegarde, ni dans l'annulation, ni à l'écran pendant l'écriture d'une soirée.
+5. **Seulement des voix et des visages inventés** dans l'exemple et dans les tests.
+
+## Les fichiers
+
+| Où | Quoi |
+| --- | --- |
+| `app/coffre.js` | Chiffrement, code, clés personnelles |
+| `app/piece.js` | Format d'une pièce, annulation, typographie |
+| `app/livre.js` | Mise en pages, pages qui tournent |
+| `app/son.js`, `app/micro.js` | Son rangé par morceaux de 10 s, micro réglé pour les voix lointaines |
+| `app/oreille.js` | Dialogue avec l'atelier d'écoute, passage du texte à la pièce |
+| `app/voix.js` | Lecture à voix haute |
+| `app/volets.js` | Menus, « Qui est qui », corrections, traduction |
+| `app/visages.js` | Portraits : dessin, hasard, caméra |
+| `app/accueil.js`, `app/soiree.js` | Bibliothèque, code, copies protégées, soirée |
+| `ateliers/` | Calculs à part de la page : écoute, voix, portraits, traduction |
+
+## Comment elle écoute
+
+1. Première écoute de tout l'enregistrement pour **faire connaissance avec les voix** (Nemotron 3 Diarization, mémoire des voix par ordre d'arrivée).
+2. Seconde écoute, sur le son éclairci, en connaissant déjà tout le monde. C'est elle qui sépare les voix proches.
+3. Chaque prise de parole est écrite seule (Cohere Transcribe 2 Nano) et comparée à une longue écoute qui donne le contexte. Si elles diffèrent, troisième écoute sur le son éclairci ; si le doute reste, la phrase est signalée.
+4. Une empreinte (CAM++) vérifie à qui est chaque prise de parole. Elle sert aussi à corriger le nombre de personnes et à reconnaître les inscrits d'une soirée.
+
+Sur une fausse conversation de 7 voix (bruit, voix lointaines, étouffées, saturées, simultanées, français et espagnol) : 186 mots retrouvés sur 204, 7 voix sur 7. Ce sont des voix de synthèse : une vraie soirée est plus difficile.
+
+**Vitesse.** Une fois par appareil, l'atelier essaie la carte graphique sur l'enregistrement d'exemple : elle n'est utilisée que si elle donne le bon texte, et assez vite. Sinon le processeur fait tout ; les poids 4 bits du décodeur y sont relus en 8 bits (`oreille/plume-d8.json`), six fois plus rapide. `sw.js` ajoute les en-têtes qui permettent d'utiliser tous les cœurs.
+
+## Changer un modèle
+
+`docs/souffleur/catalogue.py` télécharge les modèles, calcule tailles et empreintes, et fabrique `ateliers/catalogue.js`. `docs/souffleur/entiers.py` prépare le décodeur 8 bits. Après tout changement, relancer les tests avec `--ecoute`.
+
+## Tests
+
+`python3 -m http.server 8123` à la racine, puis `python3 tests/souffleur.py`. Avec `--ecoute`, les modèles sont téléchargés (660 Mo) et l'exemple est vraiment transcrit.
+Après une modification, augmenter le numéro de `CACHE` dans `souffleur/sw.js`.
