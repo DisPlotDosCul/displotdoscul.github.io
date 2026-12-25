@@ -16,7 +16,7 @@ function phrBloc(l) {
 const titreBloc = () => el('div', { class: 'titre' }, el('h1', { 'data-titre': 1 }, typo(P.titre || 'Sans titre')), P.note ? el('p', {}, P.note) : null);
 function persBloc() {
   if (!P.l.length) return el('div', { class: 'vide' }, el('p', {}, 'Cette pièce n’a pas encore de texte.'));
-  return el('div', { class: 'pers' }, el('h2', {}, 'Personnages'), el('ul', {}, Object.entries(P.qui).map(([k, q]) => el('li', { c: q.c },
+  return el('div', { class: 'pers' }, el('h2', {}, 'Personnages'), el('ul', {}, gens().map(([k, q]) => el('li', { c: q.c },
     el('button', { class: 'qui' + (q.n.length > 3 ? ' long' : ''), 'data-qui': k, 'aria-label': `${q.n} : changer le nom, la tête, la voix` }, teteDe(k, 44), el('span', {}, el('b', {}, q.n), el('small', {}, P.livrets?.[k] && !OUVERTS[k] ? 'garde ses mots' : q.m ? 'c’est toi, en silence' : etiquetteVoix(k)))),
     el('button', { class: 'son', 'data-essai': k, 'aria-label': 'Écouter la voix de ' + q.n }, ic('son'))))));
 }
@@ -54,7 +54,7 @@ function misenpage(garder) {
   const B = construire(), tete = [{ t: 'titre', n: titreBloc() }, { t: 'pers', n: persBloc() }];
   const suite = P.l.length && Object.keys(P.qui).length ? nomBloc({ p: Object.keys(P.qui)[0] }, true) : el('h3', { class: 'nom' }, 'x');
   mes.style.width = W - 24 + 'px'; mes.replaceChildren(...[...tete, ...B].map(b => b.n), suite);
-  const pl = Object.keys(P.qui).length, place = H - 70 - tete[0].n.getBoundingClientRect().height - 62, rangs = P.l.length && place / pl >= 52 ? 1 : 2;
+  const pl = Math.max(1, gens().length), place = H - 70 - tete[0].n.getBoundingClientRect().height - 62, rangs = P.l.length && place / pl >= 52 ? 1 : 2;
   tete[1].n.style.setProperty('--rang', clamp(place / Math.ceil(pl / rangs), 52, dbl ? 64 : 62) + 'px'); tete[1].n.classList.toggle('large', rangs === 1);
   for (const b of [...tete, ...B]) { b.h = b.n.getBoundingClientRect().height; b.mt = b.t === 'r' ? 0 : Math.max(0, parseFloat(getComputedStyle(b.n).paddingTop) - 2); }
   const hs = suite.getBoundingClientRect().height - 10, haut = H - 70; mes.replaceChildren();

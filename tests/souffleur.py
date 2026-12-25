@@ -1,6 +1,6 @@
 """Le Souffleur : livre, code, chiffrement, copies protégées, soirée, nombre de personnes, hors connexion.
 Lancer : python3 -m http.server 8123 (à la racine), puis python3 tests/souffleur.py [dossier de captures] [--ecoute]
-Avec --ecoute, les modèles sont vraiment téléchargés (660 Mo) et la scène d'exemple est transcrite. Voix et textes inventés."""
+Avec --ecoute, les modèles sont vraiment téléchargés (667 Mo) et la scène d'exemple est transcrite. Voix et textes inventés."""
 import json, math, struct, sys, tempfile, os, time, wave
 from playwright.sync_api import sync_playwright
 A = [a for a in sys.argv[1:] if not a.startswith("--")]; DOS = A[0] if A else None; ECOUTE = "--ecoute" in sys.argv; U = "http://localhost:8123/souffleur/"
@@ -35,6 +35,11 @@ with sync_playwright() as p:
     # ---- le nombre de personnes, avec des empreintes inventées
     g.evaluate("""async()=>{ const e=k=>{const a=new Float32Array(512); a[k]=1; a[k+100]=.2; return a.map(v=>v/Math.hypot(1,.2))}; const L=P.l.filter(l=>l.k==='r'); L.forEach((l,i)=>l.n=i); P.voix=L.map(l=>l.p); await coffre.garder('v/'+P.id,[0,1,0,2].map((k,i)=>({a:L[i].a,b:L[i].b,d:1,e:e(k)}))); distribution(); }"""); g.wait_for_timeout(200)
     g.click(".pas .rond >> nth=0"); g.wait_for_timeout(500); v("une personne de moins : deux voix réunies", g.inner_text(".compte b") == "2"); g.click(".pas .rond >> nth=1"); g.wait_for_timeout(500); v("une personne de plus : elles se séparent", g.inner_text(".compte b") == "3" and g.evaluate("new Set(P.l.filter(l=>l.k==='r').map(l=>l.p)).size") == 3); g.evaluate("fermer()")
+    # ---- les chansons ne sont pas des gens ; un long fichier s'ouvre par tranches
+    r = g.evaluate("""async()=>{ const {verifier}=await import('./ateliers/attribution.js'), u=k=>{const a=new Float32Array(512); a[k]=1; return a}, pr=[[0,0],[1,1],[0,0],[2,2,2],[2,2,2]].map(([v,k,m],i)=>({v,a:i*5,b:i*5+3,d:3,e:u(k),...(m?{m}:{})})), V=verifier(pr);
+      const L=pr.map((p,k)=>({v:p.v,k,a:p.a,b:p.b,x:'phrase '+k,l:'fr',q:[],alt:[],...(p.m?{m:1}:{})})), av=P; P=assembler({titre:'x'},{lignes:L,murmures:[],prises:pr,...V,bruits:[{a:4,x:'Rires.'},{a:14,x:'Musique.'}]}); const o=[gens().length, visibles().filter(l=>l.k==='r').length, P.l.filter(l=>l.k==='d').map(l=>l.x).join()]; delete P.qui[MUS].hors; o.push(gens().length, visibles().filter(l=>l.k==='r').length); P=av; return o; }""")
+    v("une chanson n'est pas une personne", r == [2, 3, "Rires.,Musique.", 3, 5], r)
+    r = g.evaluate("""async()=>{ const b=await (await fetch('demo/enregistrement.mp3')).blob(); let n=0,k=0; for await(const {x} of Tranches.lire(new File([b,b],'long.mp3'))) { n+=x.length; k++; } return [k,n/16000]; }"""); v("un long fichier s'ouvre par tranches", r[0] == 2 and abs(r[1] - 137) < 1, r)
     # ---- les mots gardés pour soi
     g.evaluate("""async()=>{ const l=P.l.find(l=>(l.o||'').includes('secret')), c=await secret.creer('le code de zoé'); P.livrets={[l.p]:{cles:c,boite:await secret.fermer(c,{[l.i]:{o:l.o,l:'fr'}})}}; l.o=''; l.sec=1; delete l.t; misenpage(); sauver(); }"""); g.wait_for_timeout(900); v("personne ne lit ce que Zoé garde", "secret" not in g.evaluate("JSON.stringify(P)")); g.click("#b-menu"); g.click("text=Mon livret"); coder(CODE); v("le code de l'hôte n'ouvre pas son livret", "pas ce code" in g.inner_text("#volet")); coder("le code de zoé"); v("le sien l'ouvre", g.evaluate("P.l.some(l=>l.sec&&l.o.includes('secret'))")); g.evaluate("sauver()"); g.wait_for_timeout(900); v("ouvert ne veut pas dire sauvegardé", g.evaluate("coffre.sortir('p/'+P.id).then(p=>!JSON.stringify(p.l).includes('secret'))"))
     # ---- copie protégée

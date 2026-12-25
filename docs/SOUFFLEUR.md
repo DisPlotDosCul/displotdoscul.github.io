@@ -26,6 +26,7 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 | `app/piece.js` | Format d'une pièce, annulation, typographie |
 | `app/livre.js` | Mise en pages, pages qui tournent |
 | `app/son.js`, `app/micro.js` | Son rangé par morceaux de 10 s, micro réglé pour les voix lointaines |
+| `app/decoupe.js` | Longs fichiers MP3, M4A et WAV ouverts par tranches de 90 s, pour ne pas saturer un téléphone |
 | `app/oreille.js` | Dialogue avec l'atelier d'écoute, passage du texte à la pièce |
 | `app/voix.js` | Lecture à voix haute |
 | `app/volets.js` | Menus, « Qui est qui », corrections, traduction |
@@ -38,7 +39,8 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 1. Première écoute de tout l'enregistrement pour **faire connaissance avec les voix** (Nemotron 3 Diarization, mémoire des voix par ordre d'arrivée).
 2. Seconde écoute, sur le son éclairci, en connaissant déjà tout le monde. C'est elle qui sépare les voix proches.
 3. Chaque prise de parole est écrite seule (Cohere Transcribe 2 Nano) et comparée à une longue écoute qui donne le contexte. Si elles diffèrent, troisième écoute sur le son éclairci ; si le doute reste, la phrase est signalée.
-4. Une empreinte (CAM++) vérifie à qui est chaque prise de parole. Elle sert aussi à corriger le nombre de personnes et à reconnaître les inscrits d'une soirée.
+4. Un modèle de bruits (CED-tiny) note chaque seconde : on parle, on chante, il y a de la musique. Une voix couverte par la musique ne compte pas comme une personne : ses mots vont dans « La musique », mise de côté mais jamais effacée. Les rires et les débuts de musique deviennent des didascalies.
+5. Une empreinte (CAM++) vérifie à qui est chaque prise de parole. Elle réunit une personne entendue comme deux voix, et sépare deux personnes confondues. Elle sert aussi à corriger le nombre de personnes et à reconnaître les inscrits d'une soirée.
 
 Sur une fausse conversation de 7 voix (bruit, voix lointaines, étouffées, saturées, simultanées, français et espagnol) : 186 mots retrouvés sur 204, 7 voix sur 7. Ce sont des voix de synthèse : une vraie soirée est plus difficile.
 
@@ -50,5 +52,5 @@ Sur une fausse conversation de 7 voix (bruit, voix lointaines, étouffées, satu
 
 ## Tests
 
-`python3 -m http.server 8123` à la racine, puis `python3 tests/souffleur.py`. Avec `--ecoute`, les modèles sont téléchargés (660 Mo) et l'exemple est vraiment transcrit.
+`python3 -m http.server 8123` à la racine, puis `python3 tests/souffleur.py`. Avec `--ecoute`, les modèles sont téléchargés (667 Mo) et l'exemple est vraiment transcrit.
 Après une modification, augmenter le numéro de `CACHE` dans `souffleur/sw.js`.

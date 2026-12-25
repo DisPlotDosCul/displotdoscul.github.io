@@ -24,7 +24,7 @@ async function accorder(x) {
   } catch (e) { console.warn('processeur seul :', e.message); accord = { gpu: false, voix: false, raison: String(e.message).slice(0, 80) }; await FAIRE.liberer().catch(() => 0); for (const k in pret) delete pret[k]; ort = await moteur(false); }
   await noter(accord);
 }
-const marque = () => pret.marque ||= session('empreinte.onnx'), voix = () => pret.voix ||= session('voix.onnx', 'model_q4.onnx_data', accord.voix);
+const marque = () => pret.marque ||= session('empreinte.onnx'), sons = () => pret.sons ||= session('bruits.onnx'), voix = () => pret.voix ||= session('voix.onnx', 'model_q4.onnx_data', accord.voix);
 /* sans carte graphique, des poids en 8 bits se calculent six fois plus vite : on les convertit une fois, puis on les garde */
 const decodeur = async () => {
   const ici = f => fetch(new URL('../oreille/' + f, import.meta.url)), plan = await (await ici('plume-d8.json')).json(), q = await reserve.octets(plan.source); let w = await reserve.octets(plan.nom).catch(() => null);
@@ -46,9 +46,9 @@ const FAIRE = {
   arreter() { arret = true; },
   /** écrit toute la soirée ; rend les phrases et l'empreinte de chaque prise de parole */
   async ecrire({ duree, bruits, langues, reprise, phrases, temoin }) {
-    arret = false; postMessage({ evt: 'reveil' }); await accorder(temoin); const o = { ort, marque: await marque(), voix: await voix(), plume: await plume(), son, duree, langues, bruit: t => bruits[Math.max(0, Math.min(bruits.length - 1, Math.floor(t / 10)))] }, E = new Ecriture(o, reprise);
+    arret = false; postMessage({ evt: 'reveil' }); await accorder(temoin); const o = { plume: await plume(), voix: await voix(), marque: await marque(), sons: await sons(), ort, son, /* le plus lourd d'abord : la mémoire monte moins haut */ duree, langues, bruit: t => bruits[Math.max(0, Math.min(bruits.length - 1, Math.floor(t / 10)))] }, E = new Ecriture(o, reprise);
     const S = [...(phrases || [])]; for (;;) { if (arret) return { arret: true }; const L = await E.avancer((l, p) => postMessage({ evt: 'phrases', l })); if (!L) break; S.push(...L); postMessage({ evt: 'etape', part: E.part, phase: E.phase, fait: E.w, l: L, etat: E.etat() }); }
-    const murmures = E.murmures(S), { qui, proches } = verifier(E.prises); return { prises: E.prises, murmures, qui, proches };
+    const murmures = E.murmures(S), { qui, proches, voix: V } = verifier(E.prises); return { prises: E.prises, murmures, qui, voix: V, proches, bruits: E.didascalies() };
   },
   reconnaitre: ({ prises, inscrits }) => reconnaitre(prises, inscrits),
   /** relire un court extrait, dans une langue imposée ou non : sert quand on corrige à l'oreille */

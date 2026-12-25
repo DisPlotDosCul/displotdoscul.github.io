@@ -11,16 +11,21 @@ globalThis.Mots = (() => {
   };
   const E = Object.fromEntries(Object.entries(LISTES).map(([k, v]) => [k, new Set(v.split(' '))]));
   /* langue la plus probable parmi celles qui sont permises, et si l'on en est sûr */
+  const TOUTES = Object.keys(E);
   function langue(s, permises = ['fr', 'es']) {
+    // une chanson, la radio, un voisin : quelques mots suffisent pour reconnaître une langue qu'on n'attendait pas
+    if (permises.length < TOUTES.length) { const n = net(s).length; if (n >= 3) { const h = parmi(s, TOUTES); if (h.sur && !permises.includes(h.l) && h.n >= 2 && h.ecart > (h.l === 'en' ? .26 : .4)) return h; } } return parmi(s, permises);
+  }
+  function parmi(s, permises) {
     const m = net(s), n = Math.max(1, m.length), p = {}; for (const l of permises) p[l] = 0; const plus = (l, r, k = 1.6) => { if (l in p) p[l] += (s.match(r) || []).length * k; };
     plus('es', /[ñ¿¡áíóú]/gi); plus('fr', /[èêçœàùûîôë]/gi); plus('fr', /(^|[^\p{L}])[ldjqcnmst]['’]/giu, 1); plus('pt', /[ãõç]/gi); plus('de', /[äöüß]/gi); plus('it', /[ìòàù]/gi, 1);
     for (const x of m) for (const l of permises) if (E[l]?.has(x)) p[l]++;
-    const T = permises.map(l => [p[l], l]).sort((a, b) => b[0] - a[0]); return { l: T[0][0] > 0 ? T[0][1] : permises[0], sur: T.length < 2 ? T[0][0] > 0 : (T[0][0] - T[1][0]) / n > .2 };
+    const T = permises.map(l => [p[l], l]).sort((a, b) => b[0] - a[0]); const ecart = T.length < 2 ? T[0][0] : (T[0][0] - T[1][0]) / n; return { l: T[0][0] > 0 ? T[0][1] : permises[0], sur: ecart > (T.length < 2 ? 0 : .2), ecart, n: T[0][0] };
   }
   function ressemble(a, b) { // part des mots communs, dans l'ordre
     a = net(a); b = net(b); if (!a.length || !b.length) return a.length === b.length ? 1 : 0; let l = new Uint16Array(b.length + 1);
     for (const x of a) { const c = new Uint16Array(b.length + 1); for (let j = 0; j < b.length; j++) c[j + 1] = x === b[j] ? l[j] + 1 : Math.max(l[j + 1], c[j]); l = c; } return 2 * l[b.length] / (a.length + b.length);
   }
   const INVENTEES = /sous-?titr|radio-canada|amara\.org|merci d.avoir regard|abonnez-vous|n.oubliez pas de (vous abonner|liker)|subt[ií]tulos (realizados|por)|suscr[ií]bete|gracias por ver|soustitreur|❤️ par|^\W*(♪|musique)\W*$/i;
-  return { net, langue, ressemble, INVENTEES, LANGUES: Object.keys(E) };
+  return { net, langue, ressemble, INVENTEES, LANGUES: TOUTES };
 })();

@@ -18,7 +18,7 @@ const Oreille = {
   async installer(groupes, sur) { this.sur.installe = m => sur(m.p); await this.demander('installer', { groupes }); },
 };
 /* poids à annoncer avant un téléchargement, en Mo */
-const POIDS = { oreille: 660, dico: 131, troupe: 399, visages: 21 };
+const POIDS = { oreille: 667, dico: 131, troupe: 399, visages: 21 };
 const ERREURS = { reseau: 'La connexion a coupé. Ce qui est déjà téléchargé est gardé.', place: 'Pas assez de place sur cet appareil.', abime: 'Le fichier reçu ne correspond pas à celui attendu. Réessaie plus tard.' };
 
 /* ── le copiste : de l'enregistrement à la pièce ────────────── */
@@ -47,19 +47,26 @@ let temoinP; const temoinSonore = () => temoinP ||= fetch('demo/enregistrement.m
 /** l'écran reste allumé pendant qu'on écoute ou qu'on écrit */
 function garderEveille() { let v = null, fin = false; const prendre = async () => { if (fin || document.hidden) return; try { v = await navigator.wakeLock?.request('screen'); } catch { /* refusé : batterie faible */ } }; prendre(); document.addEventListener('visibilitychange', prendre); return () => { fin = true; document.removeEventListener('visibilitychange', prendre); v?.release().catch(() => 0); }; }
 
-/** les phrases trouvées deviennent une pièce ; les voix sont nommées par ordre d'entrée en scène */
-function composer(S, qui, nomDe) {
-  const noms = {}, Q = {}, L = []; let k = 0; S = S.filter(s => s.x || s.q.includes('trou')).sort((a, b) => a.a - b.a || a.b - b.b);
+/** les phrases trouvées deviennent une pièce ; les voix sont nommées par ordre d'entrée en scène, les chansons rangées à part */
+const MUS = 'Mus';
+function composer(S, qui, nomDe, bruits) {
+  const noms = {}, Q = {}, L = []; let k = 0, mus = null; S = S.filter(s => s.x || s.q.includes('trou')).sort((a, b) => a.a - b.a || a.b - b.b);
   for (const s of S) {
-    const v = qui ? qui(s) : s.v; if (v == null || v < 0) continue; if (!(v in noms)) { noms[v] = LETTRES[k] || 'P' + (k + 1); Q[noms[v]] = { ...nouveau(k), ...(nomDe?.(v) || {}) }; k++; }
-    const l = { i: id(), k: 'r', p: noms[v], o: s.x, l: s.l || 'fr', a: +s.a.toFixed(2), b: +s.b.toFixed(2), ...(s.k >= 0 ? { n: s.k } : {}) }; if (s.q.length) l.q = s.q; if (s.alt?.length) l.alt = s.alt.slice(0, 4); L.push(l);
+    const v = qui ? qui(s) : s.v; if (v == null || v < 0) continue; if (v === MUS) { mus = noms[v] = MUS; } else if (!(v in noms)) { noms[v] = LETTRES[k] || 'P' + (k + 1); Q[noms[v]] = { ...nouveau(k), ...(nomDe?.(v) || {}) }; k++; }
+    const l = { i: id(), k: 'r', p: noms[v], o: s.x, l: s.l || 'fr', a: +s.a.toFixed(2), b: +s.b.toFixed(2), ...(s.k >= 0 ? { n: s.k } : {}) }; if (s.q.length && v !== MUS) l.q = s.q; if (s.alt?.length) l.alt = s.alt.slice(0, 4); L.push(l);
   }
-  return { qui: Q, l: mettreEnScene(L), noms };
+  if (mus) Q[MUS] = { ...nouveau(9), n: 'La musique', hors: 1 }; return { qui: Q, l: mettreEnScene(L, bruits), noms };
 }
-/** paroles simultanées, silences et scènes */
-function mettreEnScene(lignes) {
-  let e = 0; for (let i = 1; i < lignes.length; i++) { const a = lignes[i - 1], b = lignes[i]; if (a.p !== b.p && a.b != null && a.b - b.a > .3) { a.e ||= ++e; b.e = a.e; } }
-  const L = [{ i: id(), k: 's', x: 'Scène 1' }]; let sc = 1, av = null;
-  for (const l of lignes) { if (av && l.a != null) { const t = l.a - av; if (t > 40) L.push({ i: id(), k: 's', x: 'Scène ' + ++sc }); else if (t > 4) L.push({ i: id(), k: 'd', x: t > 14 ? 'Un long silence.' : 'Un temps.' }); } L.push(l); if (l.b != null) av = Math.max(av || 0, l.b); }
+/** paroles simultanées, silences, bruits et scènes */
+function mettreEnScene(lignes, bruits = []) {
+  const dites = lignes.filter(l => l.p !== MUS); let e = 0; for (let i = 1; i < dites.length; i++) { const a = dites[i - 1], b = dites[i]; if (a.p !== b.p && a.b != null && a.b - b.a > .3) { a.e ||= ++e; b.e = a.e; } }
+  const L = [{ i: id(), k: 's', x: 'Scène 1' }], did = x => L.push({ i: id(), k: 'd', x }), T = [...lignes.map(l => ({ a: l.a, l })), ...bruits.map(b => ({ a: b.a, x: b.x }))].map((t, i) => ({ ...t, i })).sort((p, q) => (p.a ?? 0) - (q.a ?? 0) || p.i - q.i); let sc = 1, av = null, son = false, vide = true, seule = false, pause = 9;
+  for (const { l, x, a } of bruits.length ? T : lignes.map(l => ({ l, a: l.a }))) {
+    if (!l) { // un bruit : la musique reste, le reste passe. S'il tombe pendant une phrase, il attend la suivante
+      if (/^La musique/.test(x)) son = false; else if (/^Musique/.test(x)) { son = true; seule = false; } if (av != null && a - av > 40) { L.push({ i: id(), k: 's', x: 'Scène ' + ++sc }); av = a; } did(x); vide = false; continue; }
+    if (l.p === MUS) { L.push(l); continue; }
+    if (av != null && a != null) { const t = a - av; if (t > 40) { L.push({ i: id(), k: 's', x: 'Scène ' + ++sc }); seule = false; } else if (t > 14 && son && !seule) { did('On n’entend plus que la musique.'); seule = true; } else if (vide && (t > 14 || t > 4 && pause > 5)) { did(t > 14 && !son ? 'Un long silence.' : 'Un temps.'); pause = 0; } }
+    L.push(l); pause++; vide = true; if (l.b != null) av = Math.max(av || 0, l.b);
+  }
   return L;
 }

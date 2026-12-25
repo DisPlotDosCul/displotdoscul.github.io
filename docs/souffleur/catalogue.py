@@ -4,7 +4,8 @@ import json,urllib.request,hashlib,base64,os,sys,ssl
 M=8*1024*1024; C=(sys.argv[1] if len(sys.argv)>1 else 'modeles')+'/'; os.makedirs(C,exist_ok=True)  # dossier de travail, à ne pas mettre dans le dépôt
 G={'oreille':[('onnx-community/cohere-transcribe-2.0-nano-ONNX',[('onnx/encoder_model_q4.onnx','plume-e.onnx'),('onnx/encoder_model_q4.onnx_data','encoder_model_q4.onnx_data'),('onnx/decoder_model_merged_q4.onnx_data','decoder_model_merged_q4.onnx_data'),('tokenizer.json','plume-mots.json'),('alignment_tokenizer/tokenizer.json','plume-reperes.json')]),
  ('onnx-community/Nemotron-3-Diarization-ONNX',[('onnx/model_q4.onnx','voix.onnx'),('onnx/model_q4.onnx_data','model_q4.onnx_data')]),
- ('csukuangfj/speaker-embedding-models',[('3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx','empreinte.onnx')])],
+ ('csukuangfj/speaker-embedding-models',[('3dspeaker_speech_campplus_sv_en_voxceleb_16k.onnx','empreinte.onnx')]),
+ ('mispeech/ced-tiny',[('model.onnx','bruits.onnx')])],
  'visages':[('senty-au/selfie_multiclass_256x256-ONNX',[('onnx/model.onnx','visage-zones.onnx')]),('t9749/mediapipe-face-landmarker-onnx',[('face_landmarks_detector.onnx','visage-reperes.onnx')])],
  'dico':[('Xenova/opus-mt-es-fr',[('onnx/encoder_model_quantized.onnx','dico-e.onnx'),('onnx/decoder_model_merged_quantized.onnx','dico-d.onnx'),('tokenizer.json','dico-mots.json')])],
  'troupe':[('Supertone/supertonic-3',[('onnx/duration_predictor.onnx','tts-duree.onnx'),('onnx/text_encoder.onnx','tts-texte.onnx'),('onnx/vector_estimator.onnx','tts-son.onnx'),('onnx/vocoder.onnx','tts-voix.onnx'),('onnx/tts.json','tts.json'),('onnx/unicode_indexer.json','tts-lettres.json')]+[(f'voice_styles/{v}.json',f'tts-{v}.json') for v in 'F1 F2 F3 F4 F5 M1 M2 M3 M4 M5'.split()])]}
@@ -12,6 +13,7 @@ G={'oreille':[('onnx-community/cohere-transcribe-2.0-nano-ONNX',[('onnx/encoder_
 SHA={'onnx-community/cohere-transcribe-2.0-nano-ONNX': '772ddbc4c50b683b944afd58dc48e1bbc9040797',
  'onnx-community/Nemotron-3-Diarization-ONNX': '353b6f8ad2cac3580e982d7fbdf0a010786b0406',
  'csukuangfj/speaker-embedding-models': '7829dca2f727a909e19d85983779c16db91a8f98',
+ 'mispeech/ced-tiny': 'ace276d29dd0bb3f3517b0fa8cf300738c409019',
  'Xenova/opus-mt-es-fr': '3bef5f612825d503f6fb85e0527a1fe30f2578c2',
  'Supertone/supertonic-3': '3cadd1ee6394adea1bd021217a0e650ede09a323',
  'senty-au/selfie_multiclass_256x256-ONNX': '6db8421a7150ac20558f2c24675078eb3a1a04d0',

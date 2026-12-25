@@ -218,7 +218,7 @@ body.tourne #vue-livre{z-index:2}.phr.secret{opacity:.72}.phr.secret .vo{font-st
 
 /* l'écriture : la page se remplit toute seule */
 .feuillet{position:relative;justify-self:center;width:min(92vw,560px);background:linear-gradient(90deg,rgb(30 30 30/.2),transparent 7%),var(--papier);color:var(--encre);border-radius:1px 8px 8px 1px;overflow:hidden;box-shadow:0 14px 30px rgb(0 0 0/.5)}.fil{position:absolute;inset:auto 18px 18px;font-size:18px;line-height:1.35}.fil p{color:var(--c);padding:5px 0;animation:entree .5s}.fil b{font:700 21px/1 Stardos,Georgia,serif;padding-right:9px}/* pendant une soirée, on voit que ça s'écrit, jamais ce qui a été dit : quelqu'un garde peut-être ses mots */
-.fil .muette{display:flex;flex-wrap:wrap;gap:7px}.fil .muette i{height:9px;border-radius:9px;background:var(--c);opacity:.55}
+.note{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--creux);font-size:19px;flex:none}.fil .chanson{font-style:italic;color:var(--gris)}.fil .muette{display:flex;flex-wrap:wrap;gap:7px}.fil .muette i{height:9px;border-radius:9px;background:var(--c);opacity:.55}
 @keyframes entree{from{opacity:0;translate:0 10px}}
 #ecriture{grid-template-rows:auto minmax(0,1fr) auto auto}.suivi{padding:20px 24px 0;text-align:center}.etat{font-size:20px;font-weight:700}.reste{min-height:1.5em;opacity:.85}.suivi .avance{background:rgb(255 255 255/.18);max-width:480px;margin:8px auto 0}.suivi .avance i{background:var(--lampe);transition:width .6s}
 
