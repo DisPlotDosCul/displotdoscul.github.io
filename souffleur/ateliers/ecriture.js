@@ -95,7 +95,7 @@ export class Ecriture {
     const lim = fin ? 1e9 : this.w - 6, G = [], S = [], reste = []; let g = null; const pose = () => { if (g) G.push(g); g = null; };
     for (const m of this.mots) { if (m.b > lim) { reste.push(m); continue; } if (m.pris) { pose(); continue; } if (g && m.a - g.b > .8) pose(); g ||= { a: m.a, b: m.b, m: [] }; g.m.push(m); g.b = m.b; } pose();
     for (const { a, b, m } of G) {
-      const x = m.map(w => w.x).join(' '), dit = net(x), n = dit.length; if (n < 2 && dit.join('').length < 5 || INVENTEES.test(x) || b - a > 2.5 * n + .5) continue;
+      const x = m.map(w => w.x).join(' '), dit = net(x), n = m.length; if (n < 2 && dit.join('').length < 5 || INVENTEES.test(x) || b - a > 2.5 * n + .5) continue;
       if (this.recent.some(r => r.b > a - 1.2 && r.a < b + 1.2 && (R => dit.every(w => R.includes(w)))(net(r.x))) || n < 3 && this.recent.some(r => r.x && r.b > a - .6 && r.a < b + .6)) continue;
       let v = 0, d = 1e9; for (const r of this.recent) { const e = Math.max(0, r.a - b, a - r.b); if (e < d) { d = e; v = r.v; } }
       if (n > 2 && b - a > .7) { for (const w of m) { w.v = v; w.pris = 0; } const L = await this.tour({ v, a: Math.max(0, a - .1), b: Math.min(this.T * .01, b + .15) }); if (L.some(l => l.x)) { S.push(...L); continue; } }

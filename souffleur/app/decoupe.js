@@ -5,13 +5,14 @@ const Tranches = {
   async tete(f, a, n) { return new DataView(await f.slice(a, a + n).arrayBuffer()); },
   /** rend, une par une, les tranches de son à 16 kHz et la part du fichier déjà lue */
   async *lire(f) {
+    this.voie = new Voie();
     const t = new Uint8Array(await f.slice(0, 16).arrayBuffer()), s = String.fromCharCode(...t); let v = null;
     if (s.startsWith('ID3') || t[0] === 0xff && (t[1] & 0xe6) === 0xe2) v = this.mp3(f); else if (s.slice(4, 8) === 'ftyp') v = this.mp4(f); else if (s.startsWith('RIFF') && s.slice(8, 12) === 'WAVE') v = this.wav(f);
     if (v) { let n = 0; try { for await (const x of v) { n++; yield x; } if (n) return; } catch (e) { if (n) throw e; console.warn('lecture d’un bloc :', e.message); } }
-    yield { x: await decoder(await f.arrayBuffer()), p: 1 };
+    this.voie = new Voie(); yield { x: await decoder(await f.arrayBuffer(), this.voie), p: 1 };
   },
   /** décode une suite d'images audio complètes ; les premières servent d'élan et sont ôtées */
-  async rendre(octets, attendu, elan) { const x = await decoder(octets), manque = attendu - x.length; return x.subarray(Math.max(0, Math.round(elan - (Math.abs(manque) < 3000 ? manque : 0)))); },
+  async rendre(octets, attendu, elan) { const x = await decoder(octets, this.voie), manque = attendu - x.length; return x.subarray(Math.max(0, Math.round(elan - (Math.abs(manque) < 3000 ? manque : 0)))); },
   async *mp3(f) {
     const D1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320], D2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160], F1 = [44100, 48000, 32000], ELAN = 12; let o = 0; const id = new Uint8Array(await f.slice(0, 10).arrayBuffer()); if (id[0] === 0x49) o = 10 + ((id[6] & 127) << 21 | (id[7] & 127) << 14 | (id[8] & 127) << 7 | id[9] & 127);
     let G = [], sr = 0, spf = 1152, perdu = 0, B = new Uint8Array(0), b0 = o; const vider = async () => { const a = G[0][0], z = G[G.length - 1], e = G.elan || 0; const x = await this.rendre(await f.slice(a, z[0] + z[1]).arrayBuffer(), G.length * spf * SR / sr, e * spf * SR / sr); const N = G.slice(-ELAN); N.elan = N.length; G = N; return { x, p: Math.min(1, z[0] / f.size) }; };
@@ -34,6 +35,6 @@ const Tranches = {
     } throw Error('pas de piste aac');
   },
   async *wav(f) {
-    let o = 12, F2 = null; while (o + 8 < f.size) { const d = await this.tete(f, o, 32), t = String.fromCharCode(d.getUint8(0), d.getUint8(1), d.getUint8(2), d.getUint8(3)), n = d.getUint32(4, true); if (t === 'fmt ') F2 = { f: d.getUint16(8, true), c: d.getUint16(10, true), sr: d.getUint32(12, true), b: d.getUint16(20, true), bits: d.getUint16(22, true) }; else if (t === 'data') { if (!F2 || ![1, 3, 65534].includes(F2.f)) throw Error('wav rare'); const a = o + 8, z = Math.min(f.size, a + (n && n !== 0xffffffff ? n : f.size)), pas = Math.round(90 * F2.sr) * F2.b, h = new Uint8Array(await f.slice(0, a).arrayBuffer()); for (let p = a; p < z; p += pas) { const c = f.slice(p, Math.min(z, p + pas)), H3 = h.slice(); new DataView(H3.buffer).setUint32(4, h.length - 8 + c.size, true); new DataView(H3.buffer).setUint32(o + 4, c.size, true); yield { x: await decoder(await new Blob([H3, c]).arrayBuffer()), p: Math.min(1, (p + pas - a) / (z - a)) }; } return; } o += 8 + n + (n & 1); } throw Error('wav sans son');
+    let o = 12, F2 = null; while (o + 8 < f.size) { const d = await this.tete(f, o, 32), t = String.fromCharCode(d.getUint8(0), d.getUint8(1), d.getUint8(2), d.getUint8(3)), n = d.getUint32(4, true); if (t === 'fmt ') F2 = { f: d.getUint16(8, true), c: d.getUint16(10, true), sr: d.getUint32(12, true), b: d.getUint16(20, true), bits: d.getUint16(22, true) }; else if (t === 'data') { if (!F2 || ![1, 3, 65534].includes(F2.f)) throw Error('wav rare'); const a = o + 8, z = Math.min(f.size, a + (n && n !== 0xffffffff ? n : f.size)), pas = Math.round(90 * F2.sr) * F2.b, h = new Uint8Array(await f.slice(0, a).arrayBuffer()); for (let p = a; p < z; p += pas) { const c = f.slice(p, Math.min(z, p + pas)), H3 = h.slice(); new DataView(H3.buffer).setUint32(4, h.length - 8 + c.size, true); new DataView(H3.buffer).setUint32(o + 4, c.size, true); yield { x: await decoder(await new Blob([H3, c]).arrayBuffer(), this.voie), p: Math.min(1, (p + pas - a) / (z - a)) }; } return; } o += 8 + n + (n & 1); } throw Error('wav sans son');
   },
 };

@@ -42,7 +42,11 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 4. Un modèle de bruits (CED-tiny) note chaque seconde : on parle, on chante, il y a de la musique. Une voix couverte par la musique ne compte pas comme une personne : ses mots vont dans « La musique », mise de côté mais jamais effacée. Les rires et les débuts de musique deviennent des didascalies.
 5. Une empreinte (CAM++) vérifie à qui est chaque prise de parole. Elle réunit une personne entendue comme deux voix, et sépare deux personnes confondues. Elle sert aussi à corriger le nombre de personnes et à reconnaître les inscrits d'une soirée.
 
-Sur une fausse conversation de 7 voix (bruit, voix lointaines, étouffées, saturées, simultanées, français et espagnol) : 186 mots retrouvés sur 204, 7 voix sur 7. Ce sont des voix de synthèse : une vraie soirée est plus difficile.
+**Mesures (25 décembre 2026).**
+
+- Fausse conversation de 7 voix de synthèse (bruit, voix lointaines, étouffées, saturées, simultanées, français et espagnol) : 186 mots retrouvés sur 204, 7 voix sur 7.
+- Nombre de personnes, sur 14 extraits publics dont on connaît la réponse (VoxConverse, AMI, Simsamu ; 2 à 8 personnes, la moitié avec de la musique aussi forte que les voix) : juste 12 fois, une personne oubliée 2 fois. Prises de parole données à la mauvaise personne : 2 % du temps au plus. Le modèle a pu croiser certains de ces extraits pendant son entraînement : le chiffre est sans doute flatteur.
+- Deux vrais enregistrements privés (36 et 52 minutes), utilisés seulement pour les réglages et jamais mis dans le dépôt. Dans celui où la musique couvre tout, près de la moitié des phrases restent à vérifier.
 
 **Vitesse.** Une fois par appareil, l'atelier essaie la carte graphique sur l'enregistrement d'exemple : elle n'est utilisée que si elle donne le bon texte, et assez vite. Sinon le processeur fait tout ; les poids 4 bits du décodeur y sont relus en 8 bits (`oreille/plume-d8.json`), six fois plus rapide. `sw.js` ajoute les en-têtes qui permettent d'utiliser tous les cœurs.
 
