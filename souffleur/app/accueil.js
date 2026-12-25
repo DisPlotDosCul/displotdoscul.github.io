@@ -81,15 +81,32 @@ async function ouvrirPiece(i, puis) { if (!await coffreOuvert()) return; const p
 /** la pièce vient d'être écrite : on lui donne des voix, on montre qui est qui, on traduit */
 async function premiereFois() { delete P.neuve; if (gens().length && !P.soiree) await distribuer(); misenpage(); sauver(); distribution(); if (P.l.some(l => l.k === 'r' && !fr(l) && l.o && !l.f)) traduireTout(); }
 
+/* ── installer ──────────────────────────────────────────── */
+let invite = null;
+const installee = () => { try { if (/[?&]appli/.test(location.search)) sessionStorage.setItem('appli', '1'); return !!sessionStorage.getItem('appli') || navigator.standalone === true; } catch { return false; } };
+const montrerInstaller = () => { $('#b-installer').hidden = installee(); };
+async function installer() {
+  if (invite) { const i = invite; invite = null; i.prompt(); if ((await i.userChoice).outcome === 'accepted') { fermer(); mot('J’arrive parmi tes applis…', 8000); } return; }
+  const a = navigator.userAgent, D = /iPhone|iPad/.test(a) ? ['Touche le bouton Partager de Safari.', 'Choisis « Sur l’écran d’accueil ».'] : /Android/.test(a) ? ['Ouvre cette page dans Chrome.', 'Touche ⋮, en haut à droite.', 'Choisis « Ajouter à l’écran d’accueil », puis « Installer ».'] : ['Ouvre cette page dans Chrome ou Edge.', 'Clique sur l’icône d’installation, au bout de la barre d’adresse.'];
+  volet('Installer Le Souffleur', [el('ol', { class: 'pas' }, D.map(t => el('li', {}, t))), el('div', { class: 'pied' }, el('button', { class: 'principal', onclick: fermer }, 'D’accord'))]);
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; montrerInstaller(); });
+addEventListener('appinstalled', () => { invite = null; $('#b-installer').hidden = true; mot('Installée. Cherche Le Souffleur parmi tes applis.', 8000); });
+/** un enregistrement envoyé par le bouton « Partager » d'une autre appli */
+async function recevoirPartage() { if (!('caches' in self) || !await caches.has('partage-souffleur')) return []; const c = await caches.open('partage-souffleur'), F = []; if (/[?&]partage/.test(location.search)) for (const k of await c.keys()) { const r = await c.match(k); F.push(new File([await r.arrayBuffer()], decodeURIComponent(r.headers.get('X-Nom') || 'enregistrement'), { type: r.headers.get('Content-Type') || '' })); } await caches.delete('partage-souffleur'); return F; }
+
 /* ── ouvrir un enregistrement ───────────────────────────── */
+/** un import raté ne se tait jamais : il dit pourquoi, et reste à l'écran */
+function echecImport(texte, x, f) { $('#mot').hidden = true; if (x) console.warn('import :', x); volet('L’import n’a pas marché', [el('p', { class: 'dit' }, texte), x || f ? el('p', { class: 'dit' }, el('small', {}, [f && `${f.name}, ${f.type || 'type inconnu'}, ${(f.size / 1e6).toFixed(1)} Mo`, x && `${x.name} : ${x.message}`].filter(Boolean).join('. '))) : null, el('div', { class: 'pied' }, el('button', { class: 'principal', onclick: () => { fermer(); choisirFichiers(); } }, 'Choisir un autre fichier'))]); }
+const illisible = x => /NotReadable|NotFound|Security|NotAllowed/.test(x?.name) ? 'Le téléphone ne laisse pas l’appli lire ce fichier. Copie-le dans « Téléchargements » avec l’appli Fichiers, puis choisis-le là.' : null;
 const importer = liste => Garde.tenir(() => importerFichiers(liste));
 async function importerFichiers(liste) {
   const F2 = [...liste]; if (!F2.length) return; const proteges = F2.filter(f => /\.souffleur$/i.test(f.name)); if (proteges.length) return Paquet.ouvrir(proteges[0]);
-  const textes = F2.filter(f => /\.(html?|vtt|srt|txt|json)$/i.test(f.name)), sons = F2.filter(f => !textes.includes(f)); if (!await coffreOuvert()) return; await signalPret; const titre = (sons[0] || textes[0]).name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim().slice(0, 80); let f = null;
+  const textes = F2.filter(f => /\.(html?|vtt|srt|txt|json)$/i.test(f.name)), sons = F2.filter(f => !textes.includes(f)); if (!await coffreOuvert()) return echecImport('Il faut d’abord choisir ton code, ou le donner : c’est lui qui protège l’enregistrement.'); mot('J’ouvre le fichier…', 600000); await signalPret; const titre = (sons[0] || textes[0]).name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim().slice(0, 80); let f = null;
   try {
     if (sons[0]) {
       mot('J’ouvre l’enregistrement…', 600000); let g = null; const eveil = garderEveille();
-      try { for await (const { x, p } of Tranches.lire(sons[0])) { if (!g) { f = await Bibli.creer({ titre, etat: 'enCours', date: sons[0].lastModified || Date.now() }); g = new Rangeur(f.id); } for (let i = 0; i < x.length; i += 30 * SR) { g.ajouter(x.subarray(i, i + 30 * SR)); await g.file; } mot(`Je l’ouvre et je le ferme à clé : ${Math.round(p * 100)} %`, 600000); } } catch (x) { if (x.name === 'QuotaExceededError') throw x; console.error(x); if (!g || g.n < 2 * SR) { if (f) { Bibli.L = Bibli.L.filter(y => y !== f); await Bibli.garder(); } return mot(sons[0].size > 3e8 ? 'Ce fichier est trop long pour cet appareil. Coupe-le en deux, ou ouvre-le sur un ordinateur.' : 'Ce format de son ne s’ouvre pas ici.', 6000); } mot('La fin du fichier est abîmée. Le début est gardé.', 6000); } finally { eveil(); }
+      try { for await (const { x, p } of Tranches.lire(sons[0])) { if (!g) { f = await Bibli.creer({ titre, etat: 'enCours', date: sons[0].lastModified || Date.now() }); g = new Rangeur(f.id); } for (let i = 0; i < x.length; i += 30 * SR) { g.ajouter(x.subarray(i, i + 30 * SR)); await g.file; } mot(`Je l’ouvre et je le ferme à clé : ${Math.round(p * 100)} %`, 600000); } } catch (x) { if (x.name === 'QuotaExceededError') throw x; if (!g || g.n < 2 * SR) { if (f) { Bibli.L = Bibli.L.filter(y => y !== f); await Bibli.garder(); } return echecImport(illisible(x) || (!sons[0].size ? 'Ce fichier est vide. S’il est dans un nuage (Drive, OneDrive), télécharge-le d’abord.' : sons[0].size > 3e8 ? 'Ce fichier est trop long pour cet appareil. Coupe-le en deux, ou ouvre-le sur un ordinateur.' : 'Je ne sais pas lire ce format de son.'), x, sons[0]); } mot('La fin du fichier est abîmée. Le début est gardé.', 6000); } finally { eveil(); }
       const { duree } = await g.finir(); f.duree = duree; f.etat = 'son'; await Bibli.garder();
     }
     if (textes.length) {
@@ -97,7 +114,7 @@ async function importerFichiers(liste) {
       f ||= await Bibli.creer({ titre }); const p = piece || fusionner(T); p.id = f.id; p.titre = titre; p.muet = !sons[0]; delete p.demo; for (const q of Object.values(p.qui)) q.tete = teteSure(q.tete); await coffre.garder('p/' + f.id, p); await Bibli.noter(p); $('#mot').hidden = true; return ouvrirPiece(f.id, async () => { if (!piece && REC.la) { await distribuer(); misenpage(); sauver(); } distribution(); });
     }
     $('#mot').hidden = true; Bibli.montrer(); preparer(f);
-  } catch (x) { console.error(x); mot(x.name === 'QuotaExceededError' ? 'Pas assez de place sur cet appareil.' : 'Ce fichier n’a pas pu être lu.'); }
+  } catch (x) { echecImport(x.name === 'QuotaExceededError' ? 'Il n’y a pas assez de place sur cet appareil.' : illisible(x) || 'Ce fichier n’a pas pu être lu.', x, F2[0]); }
 }
 
 /* ── écrire la pièce ────────────────────────────────────── */
@@ -132,6 +149,7 @@ function assembler(f, r) {
 async function ouvrirReglages() {
   const G = await Oreille.presents().catch(() => ({})), noms = { oreille: 'Oreilles, pour écrire', troupe: 'Voix de comédiens', dico: 'Dictionnaire espagnol', visages: 'Crayons, pour les portraits' }, place = await navigator.storage?.estimate?.().catch(() => null), existe = await coffre.existe();
   volet('Réglages', [
+    installee() ? null : lien('installer', 'Installer l’appli', 'Son icône parmi tes autres applis', installer),
     existe ? el('p', { class: 'etq' }, 'Se referme à clé après') : null, existe ? el('div', { class: 'puces egales' }, puces('Se referme après', [[1, '1 min'], [5, '5 min'], [30, '30 min'], [120, '2 h']], reglages.lire().delai ?? 5, v => reglages.garder({ delai: v }))) : null,
     existe ? lien('cle', 'Changer de code', null, changerCode) : null,
     Object.keys(noms).some(g => G[g]) ? el('p', { class: 'etq' }, 'Installé sur cet appareil') : null, ...Object.keys(noms).filter(g => G[g]).map(g => el('div', { class: 'rang' }, el('span', { style: 'flex:1' }, noms[g], el('small', { class: 'gris' }, ' ' + POIDS[g] + ' Mo')), el('button', { class: 'puce petite', onclick: async () => { await Oreille.demander('oublier', { groupe: g }); if (g === 'troupe') { NAT.la = NAT.ok = false; NAT.pret = null; NAT.w?.terminate(); } ouvrirReglages(); } }, 'Retirer'))),

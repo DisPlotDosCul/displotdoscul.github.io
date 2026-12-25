@@ -58,3 +58,9 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 
 `python3 -m http.server 8123` à la racine, puis `python3 tests/souffleur.py`. Avec `--ecoute`, les modèles sont téléchargés (667 Mo) et l'exemple est vraiment transcrit.
 Après une modification, augmenter le numéro de `CACHE` dans `souffleur/sw.js`.
+
+## Installer et importer
+
+- « Installer l'appli » disparaît une fois l'appli installée (`start_url` finit par `?appli`). Sans invitation du navigateur, un mode d'emploi s'affiche.
+- Installée sur Android, l'appli apparaît dans le menu « Partager » (`share_target` du manifeste, reçu par `sw.js`).
+- Le bouton « Importer » propose tous les fichiers : une liste de formats grise les enregistrements sur certains téléphones. Un import raté affiche toujours sa raison.

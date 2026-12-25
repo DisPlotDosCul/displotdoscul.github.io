@@ -19,6 +19,7 @@ const ICONES = {
   cadenas: `<rect x="5" y="11" width="14" height="9.500" rx="2" ${trait}/><path d="M8 11V8a4 4 0 0 1 8 0v3" ${trait}/>`, reglages: `<path d="M4 7h9M17 7h3M4 17h3M11 17h9" ${trait}/><circle cx="15" cy="7" r="2" ${trait}/><circle cx="9" cy="17" r="2" ${trait}/>`,
   points: '<circle cx="5.500" cy="12" r="1.900" fill="currentColor"/><circle cx="12" cy="12" r="1.900" fill="currentColor"/><circle cx="18.500" cy="12" r="1.900" fill="currentColor"/>', cle: `<circle cx="8" cy="15" r="4" ${trait}/><path d="M11 12l8.500-8.500M16 7l3 3" ${trait}/>`,
   photo: `<path d="M4 8h3.500L9 5.500h6L16.500 8H20v11H4Z" ${trait}/><circle cx="12" cy="13" r="3.200" ${trait}/>`, de: `<rect x="4.500" y="4.500" width="15" height="15" rx="3" ${trait}/><circle cx="9" cy="9" r="1.500" fill="currentColor"/><circle cx="15" cy="15" r="1.500" fill="currentColor"/><circle cx="12" cy="12" r="1.500" fill="currentColor"/>`,
+  installer: `<path d="M7 3.500h10v17H7ZM12 7v7M9 11.500l3 3 3-3M10.500 17.500h3" ${trait}/>`,
   partager: `<path d="M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1" ${trait}/>`, bon: `<path d="M5 12.500l4.500 4.500L19 7.500" ${trait}/>`, plus: `<path d="M12 5v14M5 12h14" ${trait}/>`, stop: '<rect x="6.500" y="6.500" width="11" height="11" rx="2" fill="currentColor"/>',
   lire: '<path d="M8 5.500v13a1 1 0 0 0 1.500.900l10-6.500a1 1 0 0 0 0-1.800l-10-6.500A1 1 0 0 0 8 5.500Z" fill="currentColor"/>', pause: '<path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" fill="currentColor"/>',
 };
