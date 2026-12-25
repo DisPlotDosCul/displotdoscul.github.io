@@ -1,5 +1,5 @@
 // @ts-check
-// Générateur de recettes : à partir de « Mon plat » (aliments et quantités choisis pour leurs nutriments), d'un temps
+// Générateur de recettes : à partir de « Mon plat » (aliments et quantités choisis pour leurs nutriments), d'un temps
 // limite et du placard de la personne, propose jusqu'à trois recettes (bol, poêlée, plaque au four, velouté, salade…).
 // Tout est calculé par des règles écrites et sourcées (data/cuisine.json, data/retention.json, data/sources.json),
 // sans tirage au hasard : les mêmes choix donnent toujours les mêmes recettes.
@@ -11,7 +11,7 @@ import { aAcheter } from "./plat.js";
 /** @typedef {import("./aliments.js").Catalogue} Catalogue */
 
 // ---------------------------------------------------------------------------------------------------------------
-// Repères chiffrés, avec leur origine (voir le rapport « Science du goût et cuisson », règles 12 à 20).
+// Repères chiffrés, avec leur origine (voir le rapport « Science du goût et cuisson », règles 12 à 20).
 
 /** Sel par plat principal, sel des ingrédients compris (choix d'après le repère OMS de 5 g par jour). */
 export const BUDGET_SEL_G = 1.5;
@@ -65,7 +65,7 @@ const EBULLITION_MIN = 8;
  */
 
 /**
- * Nom court d'un aliment pour les phrases : la partie avant la première virgule, sans parenthèse ni « ou … ».
+ * Nom court d'un aliment pour les phrases : la partie avant la première virgule, sans parenthèse ni « ou … ».
  * @param {string} nom
  * @returns {string}
  */
@@ -83,7 +83,7 @@ export function nomCourt(nom) {
 }
 
 /**
- * Applique les règles « par_nom » de data/cuisine.json : pour chaque propriété, la première règle qui correspond l'emporte.
+ * Applique les règles « par_nom » de data/cuisine.json : pour chaque propriété, la première règle qui correspond l'emporte.
  * @param {Aliment} al
  * @param {any} cuisine
  * @returns {Traits}
@@ -99,7 +99,7 @@ export function decrire(al, cuisine) {
   const fam = cuisine.familles[al.famille] ?? { role: "autre" };
   let etat = p.etat;
   if (!etat) {
-    // Familles dont l'état est sûr (« crues », « sèches ») : l'état vient de la famille, pas du nom.
+    // Familles dont l'état est sûr (« crues », « sèches ») : l'état vient de la famille, pas du nom.
     if (["cereales-crues", "legumineuses-seches"].includes(al.famille)) etat = "sec";
     else if (["viandes-crues", "poissons-crus", "fruits-de-mer-crus"].includes(al.famille)) etat = "cru";
     else {
@@ -156,7 +156,7 @@ export function regleTemps(cuisine, technique, nom, type) {
 /** Ligne de la table USDA selon la technique et la famille de légume. */
 const LIGNES_LEGUMES = {
   //            feuilles racines autres
-  vapeur:     ["3015", "3464", "3784"], // pas de ligne « vapeur » pour les feuilles : « sautées » est la plus proche
+  vapeur:     ["3015", "3464", "3784"], // pas de ligne « vapeur » pour les feuilles : « sautées » est la plus proche
   eau:        ["3004", "3454", "3774"],
   mijoter:    ["3006", "3456", "3776"],
   four:       ["3001", "3451", "3771"],
@@ -261,8 +261,8 @@ export function facteur(retention, ligne, id, def) {
  * @property {string} [placard] identifiant dans le placard
  * @property {string} technique cru, pret, vapeur, eau, mijoter, four, poele, tomber, rechauffer, cuire, griller, dur, brouille, poche, deja_cuit, rehydrater, paquet
  * @property {string | null} ligne ligne de rétention ("1", code USDA ou null)
- * @property {string} [quantite] quantité à afficher (« 1 cuillère à café »)
- * @property {string} [achat] précision pour l'achat (« ≈ 50 g sec »)
+ * @property {string} [quantite] quantité à afficher (« 1 cuillère à café »)
+ * @property {string} [achat] précision pour l'achat (« ≈ 50 g sec »)
  * @property {string} [usage] base, gras, acide, finition, cuisson, umami, croquant, sel, poivre, moutarde
  */
 
@@ -432,7 +432,7 @@ function disponible(modele, case_, e) {
   return null;
 }
 
-/** « graines de courge (10 g) » pour un aliment du plat, « huile d'olive (1 cuillère à café) » pour le placard. @param {Ingredient} i */
+/** « graines de courge (10 g) » pour un aliment du plat, « huile d'olive (1 cuillère à café) » pour le placard. @param {Ingredient} i */
 function qte(i) {
   return `${i.nom} (${i.origine === "plat" ? gr(i.g) : i.quantite ?? gr(i.g)})`;
 }
@@ -468,7 +468,7 @@ function cuilleresAcide(masse) {
 }
 
 /**
- * Le sel en cuillères, pour l'afficher (« environ 1/8 de cuillère à café »).
+ * Le sel en cuillères, pour l'afficher (« environ 1/8 de cuillère à café »).
  * @param {number} g
  */
 export function texteSel(g) {
@@ -482,13 +482,13 @@ export function texteSel(g) {
   return `${gTexte} g de sel, soit environ ${proche[1]} de cuillère à café`.replace("environ 1 de cuillère", "environ 1 cuillère");
 }
 
-/** Joint une liste en français : « a, b et c ». @param {string[]} l */
+/** Joint une liste en français : « a, b et c ». @param {string[]} l */
 export function liste(l) {
   if (l.length <= 1) return l.join("");
   return l.slice(0, -1).join(", ") + " et " + l[l.length - 1];
 }
 
-/** Durée en texte : « 12 à 15 min ». @param {[number, number]} m */
+/** Durée en texte : « 12 à 15 min ». @param {[number, number]} m */
 export function texteMinutes(m) {
   return m[0] === m[1] ? `${m[0]} min` : `${m[0]} à ${m[1]} min`;
 }
@@ -535,7 +535,7 @@ function techniqueDe(x, format, e) {
         // Ciqual décrit l'aliment cuit : on le cuit de la même façon, sans perte à compter.
         const tech = ETAT_TECHNIQUE[t.etat];
         if (tech) return ing(tech === "etouffee" ? "vapeur" : tech, true, { achat: "pesé une fois cuit" });
-        // « cuit » sans précision : la technique du format, sans perte à compter non plus.
+        // « cuit » sans précision : la technique du format, sans perte à compter non plus.
         const libre = format === "plaque" && t.type !== "feuille" ? "four" : t.type === "feuille" ? "tomber" : format === "poelee" ? "poele" : format === "veloute" ? "mijoter" : "vapeur";
         return ing(libre, true, { achat: "pesé une fois cuit" });
       }
@@ -586,7 +586,7 @@ function techniqueDe(x, format, e) {
       if (t.type === "feve_fraiche" || t.etat === "cru" || t.etat === "surgele") return ing("eau");
       if (t.etat === "conserve") return ing(chaud ? "rechauffer" : "pret");
       if (t.etat === "sec") return ing("cuire", false);
-      // Cuites (Ciqual « bouilli ») : lentilles et pois cassés se cuisent dans le temps ; les autres se prennent déjà cuits.
+      // Cuites (Ciqual « bouilli ») : lentilles et pois cassés se cuisent dans le temps ; les autres se prennent déjà cuits.
       if (t.type === "lentille" || t.type === "pois_casse") {
         const ach = aAcheter(al, g, e.achats);
         return ing("cuire", true, ach.nom ? { achat: `≈ ${gr(ach.g)} sec` } : { achat: "pesé une fois cuit" });
@@ -813,7 +813,7 @@ function construire(e, items, format, modele) {
   if (gras) gras.ligne = "1";
   const nomGras = gras ? gras.nom : "huile";
   const deGras = de(nomGras);
-  /** La matière grasse pour un usage : en cuillères si elle vient du placard, « un peu » si c'est celle du plat. @param {number} n */
+  /** La matière grasse pour un usage : en cuillères si elle vient du placard, « un peu » si c'est celle du plat. @param {number} n */
   const grasPour = (n) => (gras && gras.origine === "placard" && n > 0 ? `${n} cuillère${n > 1 ? "s" : ""} à café ${deGras}` : `un peu ${deGras}`);
 
   // Ail : écrasé au départ, chauffé 3 min au plus, une partie crue à la fin (règle 12).
@@ -934,7 +934,7 @@ function construire(e, items, format, modele) {
   for (const i of cuisines.filter((x) => x.technique === "deja_cuit")) {
     taches.push({ id: "dejacuit-" + i.code, groupe: "froid", prep: 1, cuisson: [0, 0], active: false,
       texte: `${maj(i.nom)} : prenez-en ${gr(i.g)} déjà cuits (bocal ou conserve), rincez et égouttez. Secs, ils demandent un trempage la veille puis 1 h 30 à 2 h de cuisson.`, source: "ndsu-legumineuses" });
-    avertissements.push(`${maj(i.nom)} : le calcul suit Ciqual (« bouilli »). En bocal ou en conserve, c'est souvent plus salé : goûtez avant de saler.`);
+    avertissements.push(`${maj(i.nom)} : le calcul suit Ciqual (« bouilli »). En bocal ou en conserve, c'est souvent plus salé : goûtez avant de saler.`);
   }
   for (const i of cuisines.filter((x) => x.technique === "dur")) {
     const n = Math.max(1, Math.round(i.g / 50));
@@ -974,7 +974,7 @@ function construire(e, items, format, modele) {
     taches.push({ id: "plaque", groupe: "longue", prep: DECOUPE_MIN * Math.min(3, avecTemps.length), cuisson: [Math.max(...avecTemps.map(({ r }) => r.minutes[0])), duree], active: false, attend: "four",
       texte: `Au four : coupez en morceaux réguliers, mélangez avec ${grasPour(cacFour)}${texteEpices ? ` et ${texteEpices}` : ""}, et étalez en une seule couche. Enfournez ${phrases.join(" ; ")}. Retournez à mi-cuisson. C'est prêt quand c'est tendre et doré, pas brun${indicatif ? " (temps en partie indicatif : vérifiez avec la pointe d'un couteau)" : ""}${avecTemps.some(({ i }) => i.t.type === "volaille") ? " ; la volaille doit atteindre 74 °C à cœur" : ""}.`,
       source: avecTemps.find(({ r }) => r.source)?.r.source, note: notes.length ? maj(notes.join(" ; ")) + "." : undefined });
-    if (avecTemps.some(({ i }) => i.t.role === "feculent")) expl(securite, "Pommes de terre et féculents au four : jusqu'à une couleur « jaune doré », pas brune.", "reglement-2017-2158");
+    if (avecTemps.some(({ i }) => i.t.role === "feculent")) expl(securite, "Pommes de terre et féculents au four : jusqu'à une couleur « jaune doré », pas brune.", "reglement-2017-2158");
     if (avecTemps.some(({ i }) => i.t.type === "volaille")) expl(securite, "Volaille : 74 °C à cœur.", "foodsafety-temperatures");
     if (avecTemps.some(({ i }) => i.t.type === "poisson")) expl(securite, "Poisson : 63 °C à cœur, ou une chair opaque qui se détache.", "foodsafety-temperatures");
   }
@@ -1039,7 +1039,7 @@ function construire(e, items, format, modele) {
     const phrases = [];
     const huile = grasPour(cacPoele);
     let enCours = false;
-    /** Début de phrase : « Ajoutez… » si la poêle est déjà sur le feu, sinon la phrase qui la lance. @param {string} suite @param {string} seul */
+    /** Début de phrase : « Ajoutez… » si la poêle est déjà sur le feu, sinon la phrase qui la lance. @param {string} suite @param {string} seul */
     const debutPhrase = (suite, seul) => { const v = enCours ? `Ajoutez${suite}` : seul; enCours = true; return v; };
     if (basesPoele.length) {
       const quoi = liste(basesPoele.map((b) => b.origine === "placard" ? (b.placard === "gingembre" ? "le gingembre râpé (5 g)" : b.placard === "echalote" ? "1 échalote émincée" : "½ oignon émincé") : `${qte(b)}, émincé`));

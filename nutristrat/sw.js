@@ -3,7 +3,7 @@
 // À CHAQUE MODIFICATION D'UN FICHIER DE L'APPLI : augmenter VERSION. Le nouveau service worker recharge alors
 // tout depuis le site, et l'appli à jour s'affiche à la prochaine ouverture.
 // Le test tests/sw.test.js vérifie que la liste FICHIERS contient bien tous les fichiers de l'appli.
-var VERSION = "2026-12-26.1";
+var VERSION = "2026-12-26.2";
 var CACHE = "nutristrat-" + VERSION;
 var FICHIERS = [
   "./",
