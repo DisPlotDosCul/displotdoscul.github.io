@@ -9,6 +9,7 @@ import * as aPropos from "./vues/a-propos.js";
 import { choixTheme, enregistrerTheme, CHOIX_THEME } from "../storage/preferences.js";
 import { activerHorsLigne } from "../platform/web.js";
 import { brancherInstallation } from "./installer.js";
+import { brancherCrayon } from "./crayon.js";
 import { sauverPosition } from "./html.js";
 
 /** @type {Record<string, { titre: string, afficher: (el: HTMLElement) => void }>} */
@@ -80,3 +81,5 @@ window.addEventListener("hashchange", () => {
 afficherRoute();
 activerHorsLigne();
 brancherInstallation();
+// Crayon à idées : seulement pour l'administratrice, connectée au Ciné-club dans ce navigateur.
+brancherCrayon().catch(() => {});
