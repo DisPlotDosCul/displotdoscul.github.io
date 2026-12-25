@@ -1,0 +1,557 @@
+{
+  "schema": "nutristrat.familles/1",
+  "note": "Familles d'aliments : groupe affiché, origine (végétale, animale ou autre) et portion par défaut, toujours modifiable. « officiel » = repère français chiffré (PNNS, Santé publique France) ; « estimé » = tiré d'enquêtes ou de références étrangères (menuCH, FDA), en attendant les médianes françaises INCA3 ; « provisoire » = choix sans source, à remplacer dès que possible. « petite_quantite » = aliment mangé en petite quantité (épices, herbes…), signalé par un badge. « a_cuire » = forme crue, sèche ou à reconstituer, avant préparation, masquée par défaut. « exclure » = retiré de l'explorateur (édulcorants). Les règles « par_nom » complètent la famille : pour chaque propriété, la première règle qui correspond et qui la donne l'emporte.",
+  "groupes": {
+    "legumes": "Légumes",
+    "fruits": "Fruits",
+    "legumineuses": "Légumineuses et tofu",
+    "feculents": "Céréales, pains, pommes de terre",
+    "oleagineux": "Fruits à coque et graines",
+    "viandes": "Viandes et œufs",
+    "poissons": "Poissons et fruits de mer",
+    "laitiers": "Laitiers",
+    "graisses": "Huiles et matières grasses",
+    "aromates": "Herbes, épices, algues",
+    "boissons": "Boissons",
+    "autres": "Sucres et chocolat"
+  },
+  "familles": {
+    "legumes": {
+      "nom": "Légumes",
+      "groupe": "legumes",
+      "origine": "vegetale",
+      "g": 80,
+      "statut": "officiel",
+      "source": "sante-fr-fl",
+      "detail": "80 à 100 g"
+    },
+    "legumes-deshydrates": {
+      "nom": "Légumes séchés",
+      "groupe": "legumes",
+      "origine": "vegetale",
+      "g": 10,
+      "statut": "provisoire",
+      "petite_quantite": true
+    },
+    "tubercules": {
+      "nom": "Pommes de terre et tubercules",
+      "groupe": "feculents",
+      "origine": "vegetale",
+      "g": 150,
+      "statut": "provisoire"
+    },
+    "legumineuses": {
+      "nom": "Légumineuses",
+      "groupe": "legumineuses",
+      "origine": "vegetale",
+      "g": 100,
+      "statut": "estimé",
+      "source": "menuch",
+      "detail": "menuCH 61 à 80 g (petits effectifs), FDA 90 g ; 100 g par prudence"
+    },
+    "legumineuses-seches": {
+      "nom": "Légumineuses sèches (avant cuisson)",
+      "groupe": "legumineuses",
+      "origine": "vegetale",
+      "g": 40,
+      "statut": "provisoire",
+      "a_cuire": true
+    },
+    "fruits": {
+      "nom": "Fruits",
+      "groupe": "fruits",
+      "origine": "vegetale",
+      "g": 100,
+      "statut": "officiel",
+      "source": "sante-fr-fl",
+      "detail": "80 à 100 g"
+    },
+    "compotes": {
+      "nom": "Compotes",
+      "groupe": "fruits",
+      "origine": "vegetale",
+      "g": 100,
+      "statut": "provisoire"
+    },
+    "fruits-seches": {
+      "nom": "Fruits séchés",
+      "groupe": "fruits",
+      "origine": "vegetale",
+      "g": 30,
+      "statut": "estimé",
+      "source": "fda-racc",
+      "detail": "FDA 40 g"
+    },
+    "oleagineux": {
+      "nom": "Fruits à coque et graines",
+      "groupe": "oleagineux",
+      "origine": "vegetale",
+      "g": 25,
+      "statut": "estimé",
+      "source": "spf-reperes",
+      "detail": "« une petite poignée » ; menuCH 18 g, FDA 30 g"
+    },
+    "cereales": {
+      "nom": "Céréales, pâtes et riz cuits",
+      "groupe": "feculents",
+      "origine": "vegetale",
+      "g": 150,
+      "statut": "estimé",
+      "source": "menuch",
+      "detail": "pâtes cuites : menuCH 170 g, FDA 140 g"
+    },
+    "cereales-crues": {
+      "nom": "Céréales, pâtes et riz crus",
+      "groupe": "feculents",
+      "origine": "vegetale",
+      "g": 60,
+      "statut": "provisoire",
+      "a_cuire": true
+    },
+    "pains": {
+      "nom": "Pains",
+      "groupe": "feculents",
+      "origine": "vegetale",
+      "g": 55,
+      "statut": "estimé",
+      "source": "menuch",
+      "detail": "menuCH 61 g, FDA 50 g"
+    },
+    "biscottes": {
+      "nom": "Biscottes et pains grillés",
+      "groupe": "feculents",
+      "origine": "vegetale",
+      "g": 20,
+      "statut": "provisoire"
+    },
+    "farines": {
+      "nom": "Farines",
+      "groupe": "feculents",
+      "origine": "vegetale",
+      "g": 30,
+      "statut": "provisoire",
+      "a_cuire": true
+    },
+    "viandes": {
+      "nom": "Viandes cuites",
+      "groupe": "viandes",
+      "origine": "animale",
+      "g": 110,
+      "statut": "estimé",
+      "source": "menuch",
+      "detail": "menuCH 120 g (viande rouge), 131 g (poulet)"
+    },
+    "viandes-crues": {
+      "nom": "Viandes crues",
+      "groupe": "viandes",
+      "origine": "animale",
+      "g": 130,
+      "statut": "provisoire",
+      "a_cuire": true
+    },
+    "poissons": {
+      "nom": "Poissons cuits",
+      "groupe": "poissons",
+      "origine": "animale",
+      "g": 100,
+      "statut": "estimé",
+      "source": "menuch",
+      "detail": "menuCH 100 g ; FDA 85 g"
+    },
+    "poissons-crus": {
+      "nom": "Poissons crus",
+      "groupe": "poissons",
+      "origine": "animale",
+      "g": 120,
+      "statut": "provisoire",
+      "a_cuire": true
+    },
+    "fruits-de-mer": {
+      "nom": "Mollusques et crustacés cuits",
+      "groupe": "poissons",
+      "origine": "animale",
+      "g": 100,
+      "statut": "provisoire"
+    },
+    "fruits-de-mer-crus": {
+      "nom": "Mollusques et crustacés crus",
+      "groupe": "poissons",
+      "origine": "animale",
+      "g": 100,
+      "statut": "provisoire",
+      "a_cuire": true
+    },
+    "produits-de-la-mer": {
+      "nom": "Conserves et produits de la mer",
+      "groupe": "poissons",
+      "origine": "animale",
+      "g": 100,
+      "statut": "provisoire"
+    },
+    "oeufs": {
+      "nom": "Œufs",
+      "groupe": "viandes",
+      "origine": "animale",
+      "g": 50,
+      "statut": "estimé",
+      "source": "menuch",
+      "detail": "1 œuf ; menuCH 52 g, FDA 50 g",
+      "mesure": "1 œuf"
+    },
+    "vegetarien": {
+      "nom": "Tofu, tempeh, seitan",
+      "groupe": "legumineuses",
+      "origine": "vegetale",
+      "g": 100,
+      "statut": "provisoire"
+    },
+    "laits": {
+      "nom": "Laits",
+      "groupe": "laitiers",
+      "origine": "animale",
+      "g": 150,
+      "statut": "officiel",
+      "source": "spf-enns",
+      "mesure": "1 verre de 150 ml"
+    },
+    "yaourts": {
+      "nom": "Yaourts",
+      "groupe": "laitiers",
+      "origine": "animale",
+      "g": 125,
+      "statut": "officiel",
+      "source": "spf-enns",
+      "mesure": "1 pot"
+    },
+    "fromages-blancs": {
+      "nom": "Fromages blancs",
+      "groupe": "laitiers",
+      "origine": "animale",
+      "g": 100,
+      "statut": "officiel",
+      "source": "spf-enns"
+    },
+    "fromages": {
+      "nom": "Fromages",
+      "groupe": "laitiers",
+      "origine": "animale",
+      "g": 30,
+      "statut": "officiel",
+      "source": "spf-enns"
+    },
+    "cremes": {
+      "nom": "Crèmes",
+      "groupe": "laitiers",
+      "origine": "animale",
+      "g": 15,
+      "statut": "provisoire",
+      "mesure": "≈ 1 cuillère à soupe"
+    },
+    "eaux": {
+      "nom": "Eaux",
+      "groupe": "boissons",
+      "origine": "autre",
+      "g": 250,
+      "statut": "provisoire",
+      "mesure": "≈ 1 grand verre"
+    },
+    "jus": {
+      "nom": "Jus",
+      "groupe": "boissons",
+      "origine": "vegetale",
+      "g": 250,
+      "statut": "estimé",
+      "source": "anses-2016-boissons",
+      "mesure": "≈ 1 verre"
+    },
+    "boissons-vegetales": {
+      "nom": "Boissons végétales",
+      "groupe": "boissons",
+      "origine": "vegetale",
+      "g": 150,
+      "statut": "provisoire",
+      "mesure": "1 verre de 150 ml"
+    },
+    "cafe-the": {
+      "nom": "Café, thé, cacao",
+      "groupe": "boissons",
+      "origine": "autre",
+      "g": 150,
+      "statut": "provisoire",
+      "mesure": "≈ 1 tasse"
+    },
+    "sucres": {
+      "nom": "Sucres et miels",
+      "groupe": "autres",
+      "origine": "autre",
+      "g": 10,
+      "statut": "provisoire",
+      "petite_quantite": true,
+      "mesure": "≈ 2 cuillères à café"
+    },
+    "chocolat": {
+      "nom": "Chocolat et cacao",
+      "groupe": "autres",
+      "origine": "autre",
+      "g": 20,
+      "statut": "provisoire"
+    },
+    "matieres-grasses": {
+      "nom": "Beurres et matières grasses",
+      "groupe": "graisses",
+      "origine": "autre",
+      "g": 10,
+      "statut": "provisoire",
+      "petite_quantite": true
+    },
+    "huiles": {
+      "nom": "Huiles",
+      "groupe": "graisses",
+      "origine": "vegetale",
+      "g": 10,
+      "statut": "estimé",
+      "source": "menuch",
+      "detail": "menuCH 12,6 g",
+      "petite_quantite": true,
+      "mesure": "≈ 1 cuillère à soupe"
+    },
+    "huiles-de-poisson": {
+      "nom": "Huiles de poisson",
+      "groupe": "graisses",
+      "origine": "animale",
+      "g": 5,
+      "statut": "provisoire",
+      "petite_quantite": true
+    },
+    "condiments": {
+      "nom": "Condiments",
+      "groupe": "aromates",
+      "origine": "autre",
+      "g": 5,
+      "statut": "provisoire",
+      "petite_quantite": true
+    },
+    "aides-culinaires": {
+      "nom": "Levures et aides culinaires",
+      "groupe": "aromates",
+      "origine": "autre",
+      "g": 5,
+      "statut": "provisoire",
+      "petite_quantite": true
+    },
+    "epices": {
+      "nom": "Épices",
+      "groupe": "aromates",
+      "origine": "vegetale",
+      "g": 1,
+      "statut": "provisoire",
+      "source": "fda-racc",
+      "detail": "FDA 0,5 g",
+      "petite_quantite": true
+    },
+    "herbes-fraiches": {
+      "nom": "Herbes fraîches",
+      "groupe": "aromates",
+      "origine": "vegetale",
+      "g": 5,
+      "statut": "provisoire",
+      "petite_quantite": true
+    },
+    "herbes-sechees": {
+      "nom": "Herbes séchées",
+      "groupe": "aromates",
+      "origine": "vegetale",
+      "g": 1,
+      "statut": "provisoire",
+      "petite_quantite": true
+    },
+    "algues": {
+      "nom": "Algues",
+      "groupe": "aromates",
+      "origine": "vegetale",
+      "g": 5,
+      "statut": "provisoire",
+      "petite_quantite": true
+    }
+  },
+  "par_nom": [
+    {
+      "motif": "soja|végétal|amande|avoine|coco|noisette|cajou|épeautre|riz",
+      "familles": [
+        "laits",
+        "yaourts",
+        "fromages-blancs",
+        "fromages",
+        "cremes"
+      ],
+      "origine": "vegetale"
+    },
+    {
+      "motif": "^(beurre|huile de beurre|saindoux|lard|graisse d|graisse de)|laitière",
+      "familles": [
+        "matieres-grasses"
+      ],
+      "origine": "animale"
+    },
+    {
+      "motif": "^matière grasse tartinable",
+      "familles": [
+        "matieres-grasses"
+      ],
+      "origine": "vegetale"
+    },
+    {
+      "motif": "^édulcorant",
+      "familles": [
+        "sucres"
+      ],
+      "exclure": true
+    },
+    {
+      "motif": "en poudre",
+      "familles": [
+        "laits"
+      ],
+      "g": 25,
+      "statut": "provisoire",
+      "a_cuire": true,
+      "mesure": null
+    },
+    {
+      "motif": "concentré",
+      "familles": [
+        "laits"
+      ],
+      "g": 30,
+      "statut": "provisoire",
+      "mesure": "≈ 2 cuillères à soupe"
+    },
+    {
+      "motif": "déshydraté",
+      "familles": [
+        "tubercules"
+      ],
+      "g": 30,
+      "statut": "provisoire",
+      "a_cuire": true
+    },
+    {
+      "motif": "^(pomme de terre|patate douce|manioc|igname|taro|tapioca).*\\bcrue?\\b",
+      "familles": [
+        "tubercules"
+      ],
+      "a_cuire": true
+    },
+    {
+      "motif": "concentré",
+      "familles": [
+        "legumes"
+      ],
+      "g": 15,
+      "statut": "provisoire",
+      "mesure": "≈ 1 cuillère à soupe"
+    },
+    {
+      "motif": "salée, sèche",
+      "familles": [
+        "produits-de-la-mer"
+      ],
+      "a_cuire": true
+    },
+    {
+      "motif": "goji",
+      "g": 15,
+      "statut": "provisoire",
+      "detail": "souvent 10 à 20 g",
+      "petite_quantite": true
+    },
+    {
+      "motif": "^(ail|échalote|gingembre|piment|raifort|câpre|cornichon)\\b",
+      "g": 5,
+      "statut": "provisoire",
+      "petite_quantite": true
+    },
+    {
+      "motif": "^(lin|chia|pavot|chanvre|sésame)\\b",
+      "g": 10,
+      "statut": "provisoire",
+      "mesure": "≈ 1 cuillère à soupe"
+    },
+    {
+      "motif": "spiruline.*fraîche",
+      "g": 20,
+      "statut": "provisoire",
+      "petite_quantite": true
+    },
+    {
+      "motif": "^isolat",
+      "familles": [
+        "vegetarien"
+      ],
+      "g": 30,
+      "statut": "provisoire"
+    },
+    {
+      "motif": "^riz",
+      "familles": [
+        "cereales"
+      ],
+      "g": 130,
+      "statut": "estimé",
+      "source": "menuch",
+      "detail": "menuCH 112 g, FDA 140 g"
+    },
+    {
+      "motif": "jaune \\(jaune d'oeuf\\), (cru|cuit)",
+      "familles": [
+        "oeufs"
+      ],
+      "g": 17,
+      "statut": "provisoire",
+      "mesure": "≈ 1 jaune"
+    },
+    {
+      "motif": "blanc \\(blanc d'oeuf\\), (cru|cuit)",
+      "familles": [
+        "oeufs"
+      ],
+      "g": 33,
+      "statut": "provisoire",
+      "mesure": "≈ 1 blanc"
+    },
+    {
+      "motif": "en poudre",
+      "familles": [
+        "oeufs"
+      ],
+      "g": 10,
+      "statut": "provisoire",
+      "mesure": null
+    },
+    {
+      "motif": "^omelette|^tortilla|brouillé",
+      "familles": [
+        "oeufs"
+      ],
+      "g": 120,
+      "statut": "provisoire",
+      "mesure": null
+    },
+    {
+      "motif": "^oeuf de caille",
+      "familles": [
+        "oeufs"
+      ],
+      "g": 10,
+      "statut": "provisoire",
+      "mesure": "≈ 1 œuf de caille"
+    },
+    {
+      "motif": "^(huître|oursin)",
+      "familles": [
+        "fruits-de-mer-crus"
+      ],
+      "a_cuire": false
+    }
+  ]
+}

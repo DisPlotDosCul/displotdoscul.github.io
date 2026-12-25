@@ -1,21 +1,84 @@
 // @ts-check
-// Onglet Cuisiner : le générateur de recettes (jalons 4 et 5). Pour l'instant, ce qui arrive.
+// Onglet Cuisiner. Étape 1 : l'explorateur de nutriments (catégories → nutriment → aliments classés → fiche).
+// Les étapes 2 (mon plat et la liste de courses) et 3 (la recette) viendront ensuite.
+//   #/cuisiner                 catégories et nutriments
+//   #/cuisiner/n/<nutriment>   aliments classés pour ce nutriment
+//   #/cuisiner/a/<code>/<nut>  fiche d'un aliment (le nutriment est facultatif)
+import { chargerDonnees } from "../donnees.js";
+import { couverture } from "../../engine/classement.js";
+import { echapper, etapes, restaurerPosition } from "../html.js";
+import * as nutriment from "./nutriment.js";
+import * as aliment from "./aliment.js";
+
 export const titre = "Cuisiner";
+
+/** Numéro de l'affichage en cours : un chargement qui finit après un changement d'écran ne l'écrase pas. */
+let jeton = 0;
 
 /** @param {HTMLElement} el */
 export function afficher(el) {
+  const parties = location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
+  const monJeton = ++jeton;
+  const encore = () => monJeton === jeton;
+  el.innerHTML = `<h1 tabindex="-1">Cuisiner</h1><p class="note" role="status">Chargement des aliments…</p>`;
+  chargerDonnees()
+    .then((d) => {
+      if (!encore()) return;
+      if (parties[1] === "n" && parties[2] && parties[2] in d.nutriments.nutriments) nutriment.afficher(el, d, parties[2]);
+      else if (parties[1] === "a" && parties[2]) aliment.afficher(el, d, Number(parties[2]), parties[3]);
+      else afficherAccueil(el, d);
+      remettreFocus(el);
+      restaurerPosition();
+    })
+    .catch((e) => {
+      if (!encore()) return;
+      el.innerHTML = `<h1 tabindex="-1">Cuisiner</h1>
+        <p>Les données des aliments n'ont pas pu être chargées. Vérifiez la connexion, puis rouvrez l'appli : ensuite, elles resteront sur le téléphone.</p>
+        <p class="note">${echapper(e.message)}</p>`;
+    });
+}
+
+/** Le titre de chargement avait le focus et vient d'être remplacé : le lecteur d'écran repart du nouveau titre. @param {HTMLElement} el */
+function remettreFocus(el) {
+  if (document.activeElement === document.body || document.activeElement === null)
+    /** @type {HTMLElement | null} */ (el.querySelector("h1"))?.focus({ preventScroll: true });
+}
+
+/** Catégories ouvertes, le temps de la visite. @type {Set<string>} */
+const ouvertes = new Set();
+
+/** Part des aliments dont Ciqual connaît la teneur, calculée une fois. @type {Map<string, number>} */
+const parts = new Map();
+
+/**
+ * @param {HTMLElement} el
+ * @param {import("../donnees.js").Donnees} d
+ */
+function afficherAccueil(el, d) {
+  const defs = d.nutriments.nutriments;
+  const part = (/** @type {string} */ id) => {
+    if (!parts.has(id)) { const c = couverture(d.cat, id); parts.set(id, c.connus / c.total); }
+    return /** @type {number} */ (parts.get(id));
+  };
+  const categories = d.nutriments.categories.map((/** @type {any} */ c) => `
+    <details class="carte categorie"${ouvertes.has(c.id) ? " open" : ""} data-categorie="${echapper(c.id)}">
+      <summary><span class="categorie-nom">${echapper(c.nom)}</span><span class="categorie-resume">${echapper(c.resume ?? "")}</span></summary>
+      ${c.groupes.map((/** @type {any} */ g) => `
+        <h3>${echapper(g.nom)}</h3>
+        <ul class="puces">${g.nutriments.map((/** @type {string} */ id) => `
+          <li><a class="puce" href="#/cuisiner/n/${encodeURIComponent(id)}">${echapper(defs[id].nom)}${part(id) < 0.3 ? '<span class="puce-note">peu de données</span>' : ""}</a></li>`).join("")}
+        </ul>`).join("")}
+    </details>`).join("");
   el.innerHTML = `
     <h1 tabindex="-1">Cuisiner</h1>
-    <p class="chapeau">Des recettes faites pour vous, à partir de ce que vous avez, de votre moment de la journée et de votre budget.</p>
-    <section class="carte" aria-labelledby="cuisiner-bientot">
-      <h2 id="cuisiner-bientot">Bientôt ici</h2>
-      <ul class="a-venir">
-        <li>Ce qu'il y a dans le placard ou le frigo, pour ne rien jeter.</li>
-        <li>Le moment : matin, midi ou soir.</li>
-        <li>Le temps, le budget et les aliments à éviter (végétarien, végan, allergies).</li>
-        <li>Une fiche recette avec sa charge glycémique calculée, le « pourquoi ça marche » et des étapes à cocher.</li>
-        <li>Des smoothies de saison pour le matin.</li>
-      </ul>
-    </section>
-    <p class="note">Tout fonctionne sur votre téléphone, même sans réseau. Aucun compte, aucune publicité.</p>`;
+    ${etapes(1)}
+    <p class="chapeau">Choisissez ce que vous voulez apporter à votre corps : l'appli montre les aliments qui en donnent le plus, pour une portion qu'on mange vraiment.</p>
+    ${categories}
+    <p class="note">Teneurs : table Ciqual 2025 de l'ANSES, ${d.cat.aliments.length.toLocaleString("fr-FR")} aliments de base (plats tout prêts, biscuits et boissons sucrées non compris). Repères : ANSES, pour un adulte.</p>`;
+  document.title = "Cuisiner · NutriStrat";
+  el.querySelectorAll("details[data-categorie]").forEach((x) => x.addEventListener("toggle", () => {
+    const det = /** @type {HTMLDetailsElement} */ (x);
+    const id = /** @type {string} */ (det.dataset.categorie);
+    if (det.open) ouvertes.add(id); else ouvertes.delete(id);
+  }));
 }

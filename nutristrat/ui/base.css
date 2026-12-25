@@ -72,3 +72,82 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke
 .note{font-size:16px;color:var(--discret)}
 
 @media (prefers-reduced-motion:no-preference){.onglets a{transition:color .15s}}
+
+/* ---------- Explorateur de nutriments (onglet Cuisiner) ---------- */
+h3{font-size:18px;margin:16px 0 6px;color:var(--discret)}
+.retour{margin:0 0 4px}
+.retour a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:700}
+.etapes{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 16px;font-size:15px}
+.etapes li{flex:1;display:flex}
+.etape{flex:1;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;min-height:44px;
+  border:1px solid var(--trait);color:var(--discret);text-decoration:none;flex-wrap:wrap}
+.etapes li[aria-current="step"] .etape{border-color:var(--accent);color:var(--encre);font-weight:700}
+.etape-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:999px;background:var(--trait);color:var(--encre);font-size:14px}
+.etapes li[aria-current="step"] .etape-num{background:var(--accent);color:var(--sur-accent)}
+.etape-bientot{font-size:13px;font-weight:400;width:100%}
+.categorie summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;min-height:44px;justify-content:center}
+.categorie summary::-webkit-details-marker{display:none}
+.categorie-nom{font-size:22px;font-weight:700}
+.categorie-nom::before{content:"▸ ";color:var(--accent)}
+.categorie[open] .categorie-nom::before{content:"▾ "}
+.categorie-resume{font-size:16px;color:var(--discret)}
+.puces{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0}
+.puce{display:inline-flex;flex-direction:column;justify-content:center;min-height:48px;padding:6px 14px;border-radius:14px;
+  border:1.5px solid var(--trait);background:var(--fond);color:var(--encre);text-decoration:none;font-size:17px;cursor:pointer}
+.puce-note{font-size:13px;color:var(--discret)}
+.reference{margin:0 0 8px}
+.avertissement{border-left:4px solid var(--cg-moderee);background:var(--surface);padding:10px 12px;border-radius:0 12px 12px 0;margin:0 0 14px}
+.segmente{border:0;padding:0;margin:14px 0 4px;display:flex;flex-wrap:wrap;gap:6px}
+.segmente legend{font-weight:700;padding:0;margin-bottom:6px;width:100%}
+.segmente label{flex:1 1 auto;position:relative}
+.segmente input{position:absolute;opacity:0;inset:0;margin:0}
+.segmente span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 12px;border-radius:12px;
+  border:1.5px solid var(--trait);background:var(--surface);font-size:17px;text-align:center;cursor:pointer}
+.segmente input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--sur-accent);font-weight:700}
+.segmente input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.filtres{margin:8px 0 12px;border:1px solid var(--trait);border-radius:14px;padding:4px 14px;background:var(--surface)}
+.filtres summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.filtres[open]{padding-bottom:14px}
+.champ select{min-height:52px;border-radius:12px;border:1.5px solid var(--trait);background:var(--fond);padding:0 12px;font-size:18px;width:100%}
+.case{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:17px;cursor:pointer}
+.case input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--accent)}
+.resume{font-weight:700;margin:12px 0 6px}
+.classement{list-style:none;padding:0;margin:0}
+.ligne{display:flex;flex-direction:column;gap:4px;padding:12px 4px;border-top:1px solid var(--trait);text-decoration:none;color:var(--encre)}
+.classement li:first-child .ligne{border-top:0}
+.ligne-haut{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.ligne-nom{font-size:18px}
+.ligne-qte{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap;text-align:right}
+.ligne-qte strong{font-size:19px}
+.ligne-pc{font-size:15px;color:var(--discret)}
+.ligne-meta{font-size:15px;color:var(--discret)}
+.barre{display:block;height:8px;border-radius:999px;background:var(--trait);overflow:hidden}
+.barre>span{display:block;height:100%;background:var(--accent);border-radius:999px}
+.barre-limite>span{background:var(--cg-moderee)}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-block;font-size:14px;border:1.5px solid var(--accent);color:var(--accent);border-radius:999px;padding:1px 10px}
+.badge.plein{background:var(--accent);color:var(--sur-accent)}
+.badge.discret{border-color:var(--trait);color:var(--discret)}
+.badge.alerte{border-color:var(--cg-elevee);color:var(--cg-elevee);font-weight:700}
+.bouton-large{display:block;width:100%;min-height:52px;margin:12px 0;border-radius:999px;border:1.5px solid var(--accent);
+  background:var(--surface);color:var(--accent);font-weight:700;cursor:pointer}
+.approchees{margin:12px 0}
+.approchees summary,.comment-lire summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.approchees ul{padding-left:20px;font-size:17px}
+.approchees li{margin:4px 0}
+.comment-lire{margin-top:18px}
+.comment-lire .a-venir{font-size:17px}
+.raccourcis{display:flex;gap:8px;flex-wrap:wrap}
+.carte-focus{border:2px solid var(--accent)}
+.grand{font-size:21px;margin:0 0 8px}
+.biodispo{border-left:4px solid var(--accent);padding:4px 0 4px 12px;margin:10px 0}
+.composition{width:100%;border-collapse:collapse;font-size:17px}
+.composition th,.composition td{padding:8px 4px;border-top:1px solid var(--trait);vertical-align:top;text-align:left}
+.composition tr:first-child th,.composition tr:first-child td{border-top:0}
+.composition th{font-weight:400}
+.composition th a{color:var(--encre);text-decoration-color:var(--trait)}
+.composition td{white-space:nowrap}
+.composition td.pc{text-align:right;color:var(--discret)}
+.composition tr.choisi th,.composition tr.choisi td{font-weight:700;color:var(--encre)}
+.inconnu{color:var(--discret);font-style:italic}
+.fiab{display:inline-block;min-width:22px;margin-left:6px;font-size:13px;border:1px solid var(--trait);border-radius:6px;text-align:center;color:var(--discret)}

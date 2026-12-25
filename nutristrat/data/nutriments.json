@@ -1,0 +1,741 @@
+{
+  "schema": "nutristrat.nutriments/1",
+  "note": "Catalogue de l'explorateur. « col » = constituant de data/aliments.json ; « repli » = constituant utilisé si le premier est inconnu ; « somme » = nutriment calculé, connu seulement si toutes ses parties le sont. « repere » = repère ANSES pour un adulte (la plus haute des valeurs homme et femme quand aucun profil n'est rempli, pour ne jamais exagérer la couverture). « limite » = limite de sécurité ou plafond à ne pas dépasser. Aucune valeur n'est estimée : sans repère officiel, l'appli montre la quantité sans pourcentage.",
+  "categories": [
+    {
+      "id": "vitamines",
+      "nom": "Vitamines",
+      "resume": "A, D, E, K, C et les vitamines B",
+      "groupes": [
+        {
+          "nom": "Vitamines liposolubles (qui se dissolvent dans le gras)",
+          "nutriments": [
+            "vit_a",
+            "beta_carotene",
+            "vit_d",
+            "vit_e",
+            "vit_k1",
+            "vit_k2"
+          ]
+        },
+        {
+          "nom": "Vitamines hydrosolubles (qui se dissolvent dans l'eau)",
+          "nutriments": [
+            "vit_c",
+            "vit_b1",
+            "vit_b2",
+            "vit_b3",
+            "vit_b5",
+            "vit_b6",
+            "vit_b9",
+            "vit_b12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mineraux",
+      "nom": "Minéraux",
+      "resume": "calcium, fer, magnésium, zinc, iode, sel…",
+      "groupes": [
+        {
+          "nom": "Minéraux",
+          "nutriments": [
+            "calcium",
+            "magnesium",
+            "potassium",
+            "phosphore",
+            "fer",
+            "zinc"
+          ]
+        },
+        {
+          "nom": "Oligo-éléments",
+          "nutriments": [
+            "iode",
+            "selenium",
+            "cuivre",
+            "manganese"
+          ]
+        },
+        {
+          "nom": "À surveiller",
+          "nutriments": [
+            "sodium",
+            "sel",
+            "chlorure"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proteines",
+      "nom": "Protéines",
+      "resume": "la quantité de protéines",
+      "groupes": [
+        {
+          "nom": "Protéines",
+          "nutriments": [
+            "proteines"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glucides",
+      "nom": "Glucides et fibres",
+      "resume": "fibres, amidon et sucres",
+      "groupes": [
+        {
+          "nom": "Fibres",
+          "nutriments": [
+            "fibres"
+          ]
+        },
+        {
+          "nom": "Glucides",
+          "nutriments": [
+            "glucides",
+            "amidon",
+            "sucres",
+            "polyols"
+          ]
+        },
+        {
+          "nom": "Détail des sucres",
+          "nutriments": [
+            "glucose",
+            "fructose",
+            "saccharose",
+            "lactose",
+            "maltose",
+            "galactose"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lipides",
+      "nom": "Graisses",
+      "resume": "oméga-3, oméga-6, graisses saturées…",
+      "groupes": [
+        {
+          "nom": "Oméga-3",
+          "nutriments": [
+            "ag_ala",
+            "epa_dha",
+            "ag_epa",
+            "ag_dha"
+          ]
+        },
+        {
+          "nom": "Oméga-6 et oméga-9",
+          "nutriments": [
+            "ag_linoleique",
+            "ag_arachidonique",
+            "ag_oleique"
+          ]
+        },
+        {
+          "nom": "Familles de graisses",
+          "nutriments": [
+            "lipides",
+            "agmi",
+            "agpi",
+            "ags"
+          ]
+        },
+        {
+          "nom": "Graisses saturées en détail",
+          "nutriments": [
+            "ag_4_0",
+            "ag_6_0",
+            "ag_8_0",
+            "ag_10_0",
+            "ag_12_0",
+            "ag_14_0",
+            "ag_16_0",
+            "ag_18_0"
+          ]
+        },
+        {
+          "nom": "Stérol",
+          "nutriments": [
+            "cholesterol"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "autres",
+      "nom": "Eau et énergie",
+      "resume": "l'eau des aliments et les calories",
+      "groupes": [
+        {
+          "nom": "Eau et énergie",
+          "nutriments": [
+            "eau",
+            "energie_kcal"
+          ]
+        }
+      ]
+    }
+  ],
+  "nutriments": {
+    "vit_a": {
+      "nom": "Vitamine A",
+      "unite": "µg",
+      "col": "vit_a",
+      "repere": {
+        "valeur": 750,
+        "type": "RNP",
+        "detail": "homme 750, femme 650 µg ER",
+        "source": "anses-2021-vm"
+      },
+      "note": "En équivalents rétinol : rétinol + bêta-carotène ÷ 12, comme l'ANSES (documentation Ciqual 2025, § 3.3.7). Ciqual ne donne cette valeur que si le rétinol et le bêta-carotène sont tous deux connus.",
+      "limite": {
+        "valeur": 3000,
+        "col": "retinol",
+        "detail": "rétinol seulement (abats, huiles de foie de poisson) ; le bêta-carotène n'a pas de limite",
+        "source": "anses-2021-vm"
+      }
+    },
+    "beta_carotene": {
+      "nom": "Bêta-carotène",
+      "unite": "µg",
+      "col": "beta_carotene",
+      "note": "Précurseur de la vitamine A (12 µg = 1 µg ER). Pas de repère officiel propre, et pas de limite de sécurité pour l'alimentation (EFSA 2024)."
+    },
+    "vit_d": {
+      "nom": "Vitamine D",
+      "unite": "µg",
+      "col": "vit_d",
+      "repere": {
+        "valeur": 15,
+        "type": "AS",
+        "source": "anses-2021-vm"
+      },
+      "limite": {
+        "valeur": 100,
+        "source": "anses-2021-vm"
+      },
+      "note": "Somme des vitamines D2 et D3. Le soleil en fournit aussi une grande partie."
+    },
+    "vit_e": {
+      "nom": "Vitamine E",
+      "unite": "mg",
+      "col": "vit_e_alpha",
+      "repli": "vit_e",
+      "repere": {
+        "valeur": 10,
+        "type": "AS",
+        "detail": "homme 10, femme 9 mg",
+        "source": "anses-2021-vm"
+      },
+      "limite": {
+        "valeur": 300,
+        "source": "anses-2021-vm"
+      },
+      "note": "Alpha-tocophérol, la forme retenue pour le repère. À défaut, Ciqual donne une « vitamine E » sans détail."
+    },
+    "vit_k1": {
+      "nom": "Vitamine K1",
+      "unite": "µg",
+      "col": "vit_k1",
+      "repere": {
+        "valeur": 79,
+        "type": "AS",
+        "source": "anses-2021-vm"
+      },
+      "note": "Le repère ne vise que la K1."
+    },
+    "vit_k2": {
+      "nom": "Vitamine K2",
+      "unite": "µg",
+      "col": "vit_k2",
+      "note": "Pas de repère officiel. Teneur inconnue pour 95 % des aliments de Ciqual."
+    },
+    "vit_c": {
+      "nom": "Vitamine C",
+      "unite": "mg",
+      "col": "vit_c",
+      "repere": {
+        "valeur": 110,
+        "type": "RNP",
+        "source": "anses-2021-vm"
+      }
+    },
+    "vit_b1": {
+      "nom": "Vitamine B1 (thiamine)",
+      "unite": "mg",
+      "col": "vit_b1",
+      "repere": {
+        "valeur": 1.1,
+        "type": "RNP",
+        "detail": "0,1 mg par mégajoule : 1,1 mg pour 2600 kcal (homme), 0,88 mg pour 2100 kcal (femme), calcul",
+        "source": "anses-2021-vm"
+      }
+    },
+    "vit_b2": {
+      "nom": "Vitamine B2 (riboflavine)",
+      "unite": "mg",
+      "col": "vit_b2",
+      "repere": {
+        "valeur": 1.6,
+        "type": "RNP",
+        "source": "anses-2021-vm"
+      }
+    },
+    "vit_b3": {
+      "nom": "Vitamine B3 (niacine)",
+      "unite": "mg",
+      "col": "vit_b3",
+      "repere": {
+        "valeur": 17.4,
+        "type": "RNP",
+        "detail": "1,6 mg d'équivalents niacine par mégajoule : 17,4 mg pour 2600 kcal (homme), 14,1 mg pour 2100 kcal (femme), calcul",
+        "source": "anses-2021-vm"
+      },
+      "note": "Ciqual donne la niacine préformée seule, sans le tryptophane que le corps transforme aussi en niacine (documentation Ciqual 2025, § 3.3.8) : le pourcentage est donc sous-estimé."
+    },
+    "vit_b5": {
+      "nom": "Vitamine B5",
+      "unite": "mg",
+      "col": "vit_b5",
+      "repere": {
+        "valeur": 6,
+        "type": "AS",
+        "detail": "homme 6, femme 5 mg",
+        "source": "anses-2021-vm"
+      }
+    },
+    "vit_b6": {
+      "nom": "Vitamine B6",
+      "unite": "mg",
+      "col": "vit_b6",
+      "repere": {
+        "valeur": 1.7,
+        "type": "RNP",
+        "detail": "homme 1,7, femme 1,6 mg",
+        "source": "anses-2021-vm"
+      },
+      "limite": {
+        "valeur": 12,
+        "source": "anses-2021-vm"
+      }
+    },
+    "vit_b9": {
+      "nom": "Vitamine B9 (folates)",
+      "unite": "µg",
+      "col": "vit_b9_dfe",
+      "repli": "vit_b9",
+      "repere": {
+        "valeur": 330,
+        "type": "RNP",
+        "detail": "en équivalents folates alimentaires",
+        "source": "anses-2021-vm"
+      },
+      "note": "La limite de sécurité (1000 µg) ne vise que l'acide folique ajouté, pas les folates naturels."
+    },
+    "vit_b12": {
+      "nom": "Vitamine B12",
+      "unite": "µg",
+      "col": "vit_b12",
+      "repere": {
+        "valeur": 4,
+        "type": "AS",
+        "source": "anses-2021-vm"
+      }
+    },
+    "calcium": {
+      "nom": "Calcium",
+      "unite": "mg",
+      "col": "calcium",
+      "repere": {
+        "valeur": 1000,
+        "type": "RNP",
+        "detail": "1000 mg de 18 à 24 ans, 950 mg ensuite",
+        "source": "anses-2021-vm"
+      },
+      "limite": {
+        "valeur": 2500,
+        "source": "anses-2021-vm"
+      }
+    },
+    "magnesium": {
+      "nom": "Magnésium",
+      "unite": "mg",
+      "col": "magnesium",
+      "repere": {
+        "valeur": 380,
+        "type": "AS",
+        "detail": "homme 380, femme 300 mg",
+        "source": "anses-2021-vm"
+      },
+      "note": "La limite de sécurité (250 mg) ne vise que le magnésium des compléments, pas celui des aliments."
+    },
+    "potassium": {
+      "nom": "Potassium",
+      "unite": "mg",
+      "col": "potassium",
+      "repere": {
+        "valeur": 3500,
+        "type": "AS",
+        "source": "anses-2021-vm"
+      }
+    },
+    "phosphore": {
+      "nom": "Phosphore",
+      "unite": "mg",
+      "col": "phosphore",
+      "repere": {
+        "valeur": 550,
+        "type": "AS",
+        "source": "anses-2021-vm"
+      }
+    },
+    "fer": {
+      "nom": "Fer",
+      "unite": "mg",
+      "col": "fer",
+      "repere": {
+        "valeur": 11,
+        "type": "RNP",
+        "detail": "11 mg ; 16 mg pour les femmes aux règles abondantes",
+        "source": "anses-2021-vm"
+      },
+      "limite": {
+        "valeur": 40,
+        "source": "efsa-ul-2024",
+        "detail": "niveau sûr de l'EFSA"
+      }
+    },
+    "zinc": {
+      "nom": "Zinc",
+      "unite": "mg",
+      "col": "zinc",
+      "repere": {
+        "valeur": 11.7,
+        "type": "RNP",
+        "detail": "homme 11,7, femme 9,3 mg, pour 600 mg de phytates par jour",
+        "source": "anses-2021-vm"
+      },
+      "limite": {
+        "valeur": 25,
+        "source": "anses-2021-vm"
+      }
+    },
+    "iode": {
+      "nom": "Iode",
+      "unite": "µg",
+      "col": "iode",
+      "repere": {
+        "valeur": 150,
+        "type": "AS",
+        "source": "anses-2021-vm"
+      },
+      "limite": {
+        "valeur": 600,
+        "source": "anses-2021-vm"
+      }
+    },
+    "selenium": {
+      "nom": "Sélénium",
+      "unite": "µg",
+      "col": "selenium",
+      "repere": {
+        "valeur": 70,
+        "type": "AS",
+        "source": "anses-2021-vm"
+      },
+      "limite": {
+        "valeur": 255,
+        "source": "anses-2021-vm"
+      }
+    },
+    "cuivre": {
+      "nom": "Cuivre",
+      "unite": "mg",
+      "col": "cuivre",
+      "repere": {
+        "valeur": 1.9,
+        "type": "AS",
+        "detail": "homme 1,9, femme 1,5 mg",
+        "source": "anses-2021-vm"
+      },
+      "limite": {
+        "valeur": 5,
+        "source": "anses-2021-vm"
+      }
+    },
+    "manganese": {
+      "nom": "Manganèse",
+      "unite": "mg",
+      "col": "manganese",
+      "note": "La page de l'ANSES ne donne pas de repère pour le manganèse : quantité seule.",
+      "limite": {
+        "valeur": 8,
+        "source": "efsa-ul-2024",
+        "detail": "niveau sûr de l'EFSA"
+      }
+    },
+    "sodium": {
+      "nom": "Sodium",
+      "unite": "mg",
+      "col": "sodium",
+      "limiter": true,
+      "limite": {
+        "valeur": 2300,
+        "source": "anses-2021-vm"
+      },
+      "note": "Repère ANSES : 1500 mg (apport satisfaisant) ; ne pas dépasser 2300 mg par jour."
+    },
+    "sel": {
+      "nom": "Sel",
+      "unite": "g",
+      "col": "sel",
+      "limiter": true,
+      "limite": {
+        "valeur": 5,
+        "source": "spf-reperes",
+        "detail": "repère PNNS : moins de 5 g par jour"
+      }
+    },
+    "chlorure": {
+      "nom": "Chlorure",
+      "unite": "mg",
+      "col": "chlorure",
+      "repere": {
+        "valeur": 2300,
+        "type": "AS",
+        "source": "anses-2021-vm"
+      }
+    },
+    "proteines": {
+      "nom": "Protéines",
+      "unite": "g",
+      "col": "proteines",
+      "repere": {
+        "valeur": 65,
+        "type": "borne basse",
+        "detail": "repère ANSES : 10 à 20 % de l'énergie ; ici 10 % de 2600 kcal, soit 65 g (calcul)",
+        "source": "anses-2016-macro"
+      },
+      "note": "Calculées avec le facteur de Jones propre à chaque famille d'aliments (documentation Ciqual 2025, § 3.3.3)."
+    },
+    "fibres": {
+      "nom": "Fibres",
+      "unite": "g",
+      "col": "fibres",
+      "repere": {
+        "valeur": 30,
+        "type": "objectif",
+        "source": "anses-2016-macro"
+      }
+    },
+    "glucides": {
+      "nom": "Glucides",
+      "unite": "g",
+      "col": "glucides",
+      "note": "Glucides assimilables (sucres, amidon, polyols), fibres non comprises. Repère ANSES : 40 à 55 % de l'énergie."
+    },
+    "amidon": {
+      "nom": "Amidon",
+      "unite": "g",
+      "col": "amidon"
+    },
+    "sucres": {
+      "nom": "Sucres",
+      "unite": "g",
+      "col": "sucres",
+      "limiter": true,
+      "note": "Sucres totaux, y compris ceux des fruits et du lait."
+    },
+    "polyols": {
+      "nom": "Polyols",
+      "unite": "g",
+      "col": "polyols"
+    },
+    "glucose": {
+      "nom": "Glucose",
+      "unite": "g",
+      "col": "glucose"
+    },
+    "fructose": {
+      "nom": "Fructose",
+      "unite": "g",
+      "col": "fructose"
+    },
+    "saccharose": {
+      "nom": "Saccharose",
+      "unite": "g",
+      "col": "saccharose"
+    },
+    "lactose": {
+      "nom": "Lactose",
+      "unite": "g",
+      "col": "lactose"
+    },
+    "maltose": {
+      "nom": "Maltose",
+      "unite": "g",
+      "col": "maltose"
+    },
+    "galactose": {
+      "nom": "Galactose",
+      "unite": "g",
+      "col": "galactose"
+    },
+    "ag_ala": {
+      "nom": "Oméga-3 végétal (ALA)",
+      "unite": "g",
+      "col": "ag_ala",
+      "repere": {
+        "valeur": 2.9,
+        "type": "objectif",
+        "detail": "1 % de l'énergie : 2,9 g pour 2600 kcal (homme), 2,4 g pour 2100 kcal (femme), calcul",
+        "source": "anses-2016-macro"
+      }
+    },
+    "epa_dha": {
+      "nom": "Oméga-3 marins (EPA + DHA)",
+      "unite": "mg",
+      "somme": [
+        "ag_epa",
+        "ag_dha"
+      ],
+      "facteur": 1000,
+      "repere": {
+        "valeur": 500,
+        "type": "objectif",
+        "source": "anses-2016-macro"
+      },
+      "note": "Ne jamais additionner l'ALA végétal à l'EPA et au DHA : le corps le transforme très peu."
+    },
+    "ag_epa": {
+      "nom": "EPA",
+      "unite": "mg",
+      "col": "ag_epa",
+      "facteur": 1000,
+      "repere": {
+        "valeur": 250,
+        "type": "objectif",
+        "source": "anses-2016-macro"
+      }
+    },
+    "ag_dha": {
+      "nom": "DHA",
+      "unite": "mg",
+      "col": "ag_dha",
+      "facteur": 1000,
+      "repere": {
+        "valeur": 250,
+        "type": "objectif",
+        "source": "anses-2016-macro"
+      }
+    },
+    "ag_linoleique": {
+      "nom": "Oméga-6 (acide linoléique)",
+      "unite": "g",
+      "col": "ag_linoleique",
+      "repere": {
+        "valeur": 11.8,
+        "type": "objectif",
+        "detail": "4 % de l'énergie : 11,8 g pour 2600 kcal (homme), 9,5 g pour 2100 kcal (femme), calcul",
+        "source": "anses-2016-macro"
+      }
+    },
+    "ag_arachidonique": {
+      "nom": "Acide arachidonique (oméga-6)",
+      "unite": "mg",
+      "col": "ag_arachidonique",
+      "facteur": 1000
+    },
+    "ag_oleique": {
+      "nom": "Oméga-9 (acide oléique)",
+      "unite": "g",
+      "col": "ag_oleique",
+      "note": "Repère ANSES : 15 à 20 % de l'énergie."
+    },
+    "lipides": {
+      "nom": "Lipides (graisses)",
+      "unite": "g",
+      "col": "lipides",
+      "note": "Repère ANSES : 35 à 40 % de l'énergie."
+    },
+    "agmi": {
+      "nom": "Graisses mono-insaturées",
+      "unite": "g",
+      "col": "agmi"
+    },
+    "agpi": {
+      "nom": "Graisses polyinsaturées",
+      "unite": "g",
+      "col": "agpi"
+    },
+    "ags": {
+      "nom": "Graisses saturées",
+      "unite": "g",
+      "col": "ags",
+      "limiter": true,
+      "note": "Repère ANSES : 12 % de l'énergie au plus."
+    },
+    "ag_4_0": {
+      "nom": "Acide butyrique (4:0)",
+      "unite": "g",
+      "col": "ag_4_0"
+    },
+    "ag_6_0": {
+      "nom": "Acide caproïque (6:0)",
+      "unite": "g",
+      "col": "ag_6_0"
+    },
+    "ag_8_0": {
+      "nom": "Acide caprylique (8:0)",
+      "unite": "g",
+      "col": "ag_8_0"
+    },
+    "ag_10_0": {
+      "nom": "Acide caprique (10:0)",
+      "unite": "g",
+      "col": "ag_10_0"
+    },
+    "ag_12_0": {
+      "nom": "Acide laurique (12:0)",
+      "unite": "g",
+      "col": "ag_12_0"
+    },
+    "ag_14_0": {
+      "nom": "Acide myristique (14:0)",
+      "unite": "g",
+      "col": "ag_14_0"
+    },
+    "ag_16_0": {
+      "nom": "Acide palmitique (16:0)",
+      "unite": "g",
+      "col": "ag_16_0"
+    },
+    "ag_18_0": {
+      "nom": "Acide stéarique (18:0)",
+      "unite": "g",
+      "col": "ag_18_0"
+    },
+    "cholesterol": {
+      "nom": "Cholestérol",
+      "unite": "mg",
+      "col": "cholesterol"
+    },
+    "eau": {
+      "nom": "Eau",
+      "unite": "g",
+      "col": "eau",
+      "note": "L'eau des aliments compte dans l'hydratation, en plus des boissons."
+    },
+    "energie_kcal": {
+      "nom": "Énergie",
+      "unite": "kcal",
+      "col": "energie_kcal",
+      "note": "Calculée selon le règlement européen 1169/2011."
+    }
+  }
+}
