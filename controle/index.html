@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Le Contrôle</title>
+<meta name="theme-color" content="#0c2b2a"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg"><link rel="apple-touch-icon" href="icone-ios-180.png"><meta name="apple-mobile-web-app-title" content="Le Contrôle">
+<script src="../commun/installer.js?v=1" data-nom="Le Contrôle" data-sw></script>
 <meta name="description" content="Quatre petites applis rétrofuturistes inspirées d'un monde où tout est mesuré. Contrôle : une minute de mesures (geste, attention, temps, code), une machine qui prédit le résultat suivant et qu'on essaie de déjouer. Invalide : renverser un « tu n'y arriveras jamais » avec des preuves. Souffle : carnet d'apnée et respiration. Escalier : un objectif monté marche par marche.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap">
 <style>
@@ -71,13 +74,13 @@ ol,ul{margin:0;padding:0;list-style:none}li{overflow-wrap:anywhere;padding:10px 
 dialog{border:0;border-radius:10px;background:var(--bg);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:20px}dialog::backdrop{background:#0c2b2ab8}
 dialog h1{font-size:28px}
 #toast{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:92px;background:var(--deep);color:#eef3e4;border-radius:6px;padding:6px 8px 6px 18px;min-height:56px;display:flex;align-items:center;gap:8px;white-space:nowrap}#toast button[hidden]+*,#toast span{padding-right:10px}#toast button{border:0;background:none;color:var(--lamp);font-weight:600;min-height:44px;padding:0 12px}
-.home{text-align:center;margin:0 0 8px}.home a{color:var(--soft)}
+.home{text-align:center;margin:0 18px 8px}.home .b{max-width:604px;margin:0 auto 12px}.home a{color:var(--soft)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <main id="v"></main>
-<p class="home"><small><a href="/">← Mes applis</a> · <a href="/a-propos/#confidentialite">Confidentialité</a></small></p>
+<p class="home"><button type="button" class="b l" data-installer hidden>Installer l’appli</button><small><a href="/">← Mes applis</a> · <a href="/a-propos/#confidentialite">Confidentialité</a></small></p>
 <nav aria-label="Applis"><a href="#controle">Contrôle</a><a href="#invalide">Invalide</a><a href="#souffle">Souffle</a><a href="#escalier">Escalier</a></nav>
 <section id="lab" aria-label="Épreuve" hidden><p id="say" role="status"></p><button id="disc" type="button"></button><div id="low"><div id="tick"></div><div id="keys" hidden></div><button id="quit" type="button">Arrêter</button></div></section>
 <dialog id="dlg"></dialog>

@@ -38,6 +38,16 @@
   </div>
 </header>
 
+<section class="installer" id="installer" aria-label="Installer l'appli" hidden>
+  <button class="installer-oui" id="installer-oui" type="button">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>
+    Installer l'appli
+  </button>
+  <button class="installer-non" id="installer-non" type="button" aria-label="Masquer ce bouton">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</section>
+
 <main id="vue" tabindex="-1"></main>
 
 <nav class="onglets" aria-label="Navigation principale">
@@ -58,6 +68,12 @@
     <span>Outils</span>
   </a>
 </nav>
+<dialog class="aide-installer" id="aide-installer" aria-labelledby="aide-installer-titre">
+  <h2 id="aide-installer-titre">Installer NutriStrat</h2>
+  <ol id="aide-installer-gestes"></ol>
+  <p class="note" id="aide-installer-note"></p>
+  <button class="installer-oui" id="aide-installer-fermer" type="button">D'accord</button>
+</dialog>
 <noscript><p style="padding:16px">NutriStrat a besoin de JavaScript pour fonctionner.</p></noscript>
 </body>
 </html>

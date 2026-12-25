@@ -6,7 +6,7 @@
   var APP = document.currentScript.dataset.app, CLE = APP + ".enligne", SDK = "https://www.gstatic.com/firebasejs/10.14.1/firebase-";
   var CFG = { apiKey: "AIzaSyAjvzP8i2UYZxJqfJUygmCq1jo3sSoVZys", authDomain: "cineclub-displotdoscul.firebaseapp.com", projectId: "cineclub-displotdoscul",
     storageBucket: "cineclub-displotdoscul.firebasestorage.app", messagingSenderId: "638647051579", appId: "1:638647051579:web:32ea9cf25fb3ece88e431e" };
-  var D = null, invite = null, dlg = null, fb = null;
+  var D = null, dlg = null, fb = null;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
   function $(id) { return document.getElementById(id); }
 
@@ -81,7 +81,7 @@
   function dit(t) { $("ptMsg").textContent = t; }
   function dessiner() {
     var on = !!ls(CLE); $("ptLigne").textContent = on ? "Ne plus sauvegarder en ligne" : "Sauvegarder en ligne"; $("ptEtat").textContent = on ? "Sauvegarde en ligne activée." : "Tout est gardé sur cet appareil seulement.";
-    $("ptInst").hidden = matchMedia("(display-mode: standalone)").matches || navigator.standalone || !(invite || /iPhone|iPad/.test(navigator.userAgent));
+    $("ptInst").hidden = INSTALLER.installee();
     if (on) ouvrirSession().then(function (u) { if (!u) $("ptEtat").textContent = "Sauvegarde en ligne en pause : connexion à refaire."; if (!u) $("ptLigne").textContent = "Se reconnecter"; });
   }
   function enLigne() {
@@ -109,10 +109,9 @@
     $("ptLigne").onclick = enLigne; $("ptCol").onclick = function () { importer($("ptTexte").value); };
     $("ptDl").onclick = function () { var o = D.exporter(); o.app = APP; enregistrer(APP + "-" + new Date().toISOString().slice(0, 10) + ".json", new Blob([JSON.stringify(o)], { type: "application/json" })); dit("Copie téléchargée."); };
     $("ptFic").onchange = function (e) { var f = e.target.files[0]; if (f) f.text().then(importer); e.target.value = ""; };
-    $("ptInst").onclick = function () { if (invite) { invite.prompt(); invite = null; dessiner(); } else dit("Dans Safari : Partager, puis « Sur l’écran d’accueil »."); };
+    $("ptInst").onclick = function () { dlg.close(); INSTALLER.ouvrir(); };
   }
   window.PONT = { brancher: function (d) { D = d; }, ouvrir: function () { if (!dlg) fenetre(); dit(""); dessiner(); dlg.showModal(); } };
-  addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); invite = e; if (dlg && dlg.open) dessiner(); });
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();

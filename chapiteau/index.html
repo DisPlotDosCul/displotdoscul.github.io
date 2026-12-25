@@ -4,9 +4,10 @@
 <title>Le Chapiteau · spectacles entre amis</title>
 <meta name="description" content="Les spectacles à l'affiche en ce moment, et ceux que tes amis te conseillent.">
 <meta name="theme-color" content="#c8102e"><link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-title" content="Le Chapiteau">
+<script src="../commun/installer.js?v=1" data-nom="Le Chapiteau" data-sw></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Work+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../clubs/club.css?v=2">
+<link rel="stylesheet" href="../clubs/club.css?v=3">
 <style>
 :root{color-scheme:light;--fond:#ffd24a;--encre:#2b0a12;--carte:#fffaf0;--surcarte:#2b0a12;--creux:#ffe9a8;--trait:#d9b98a;--champ:#fff;--vif:#c8102e;--survif:#fff;--fort:#b00d28;
 --barre:#2b0a12;--surbarre:#fff3d9;--feuille:#fffaf0;--surfeuille:#2b0a12;--coin:8px;--rond:10px;--gras:400;--titre:Chango,"Cooper Black",serif;--texte:"Work Sans","Segoe UI",sans-serif}
@@ -32,7 +33,7 @@ h2{font-size:25px}
 @media(min-width:700px){#scene{height:max(400px,34vw)}#scene h1{text-align:left;padding-left:4vw;font-size:clamp(40px,5vw,70px);max-width:7em;line-height:.95}}
 </style></head><body>
 <header id="scene"><svg id="toile" viewBox="0 0 800 440" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
-<div class="haut"><a href="../">← Applis</a><a href="../clairiere/">La Clairière →</a></div>
+<div class="haut"><a href="../">← Applis</a><button type="button" data-installer hidden>Installer</button><a href="../clairiere/">La Clairière →</a></div>
 <h1>Le Chapiteau</h1><button type="button" class="gros" data-conseille>Conseiller un spectacle</button></header>
 <nav id="nav" aria-label="Pages"></nav><main id="vue"></main>
 <footer>À l’affiche : « Que faire à Paris », Ville de Paris (données ouvertes, ODbL) · <a href="../a-propos/">À propos et confidentialité</a></footer>

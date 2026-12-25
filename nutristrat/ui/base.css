@@ -48,6 +48,19 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke
 .champ .aide{font-size:16px;color:var(--discret)}
 .champ input{min-height:52px;border-radius:12px;border:1.5px solid var(--trait);background:var(--fond);padding:0 14px;font-size:20px;width:100%}
 
+/* Installer l'appli : bandeau sous l'en-tête, masquable, et fenêtre d'aide */
+.installer{max-width:640px;margin:12px auto 0;padding:0 18px;display:flex;gap:8px}
+.installer .installer-oui{flex:1}
+.installer-oui{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:0 18px;border:0;
+  border-radius:999px;background:var(--accent);color:var(--sur-accent);font-weight:700;cursor:pointer}
+.installer-non{min-width:52px;min-height:52px;border:0;background:none;color:var(--discret);display:grid;place-items:center;cursor:pointer}
+.installer svg{width:24px;height:24px}
+.aide-installer{border:0;border-radius:20px;background:var(--surface);color:var(--encre);width:min(440px,calc(100vw - 24px));padding:22px}
+.aide-installer::backdrop{background:rgba(20,14,8,.65)}
+.aide-installer h2{margin-top:0}
+.aide-installer ol{margin:0;padding-left:26px}
+.aide-installer li{margin-bottom:10px}
+
 /* Badge de charge glycémique */
 .badge-cg{display:inline-flex;align-items:baseline;gap:10px;border-radius:14px;padding:10px 16px;border:2px solid currentColor;background:var(--surface)}
 .badge-cg .valeur{font-size:32px;font-weight:700}

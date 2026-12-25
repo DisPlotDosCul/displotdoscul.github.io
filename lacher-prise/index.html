@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Test Lâcher-prise</title>
+<meta name="theme-color" content="#2F6B62"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg"><link rel="apple-touch-icon" href="icone-ios-180.png"><meta name="apple-mobile-web-app-title" content="Lâcher-prise">
+<script src="../commun/installer.js?v=1" data-nom="Lâcher-prise" data-sw></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -25,6 +28,7 @@ h1,h2,h3{font-family:Outfit,system-ui,sans-serif;margin:0;text-wrap:balance}
 header{padding:28px 0 8px}
 h1{font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:700;letter-spacing:-.01em}
 .sub{color:var(--mute);margin:6px 0 18px}
+.inst{float:right;margin:4px 0 0 12px}
 .name{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .name label{font-weight:600}
 .name input{font:inherit;font-size:16px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px;flex:1 1 220px;max-width:340px}
@@ -93,6 +97,7 @@ h1{font-size:clamp(32px,6vw,46px);line-height:1.05;font-weight:700;letter-spacin
 </head>
 <body>
 <header class="wrap">
+  <button type="button" class="btn inst" data-installer hidden>Installer</button>
   <h1>Lâcher-prise</h1>
   <p class="sub">Auto-évaluation en 12 concepts</p>
   <div class="name"><label for="prenom">Prénom</label><input id="prenom" type="text" autocomplete="given-name" placeholder="Facultatif" maxlength="40"></div>

@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Paris architectural</title>
+<meta name="theme-color" content="#2F6B62"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icons/icon-32.png"><link rel="apple-touch-icon" href="../icons/icon-180.png"><meta name="apple-mobile-web-app-title" content="Carte logement">
+<script src="../../commun/installer.js?v=1" data-nom="Carte logement" data-sw></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -708,7 +711,7 @@ html,body{margin:0;height:100%;font-family:Inter,system-ui,sans-serif;color:var(
 .lab.c{font-weight:600;font-size:11px;color:#7d776d}
 .pin{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px #0006}
 
-.top2{position:absolute;top:50px;right:8px;z-index:1000;display:flex;gap:4px}
+.top2{position:absolute;top:50px;left:8px;right:8px;z-index:1000;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px;pointer-events:none}.top2 .chip{pointer-events:auto}
 .bd{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:9px;font:700 10.5px Inter,sans-serif;color:#fff;margin:2px 3px 0 0}
 .bd.M{border-radius:50%;padding:0;width:18px}
 .bd.R{border-radius:4px}
@@ -738,6 +741,7 @@ html,body{margin:0;height:100%;font-family:Inter,system-ui,sans-serif;color:var(
   <button class="chip" data-x="R">RER</button>
   <button class="chip" data-x="T">Tram</button>
   <button class="chip off" data-x="names">Noms</button>
+  <button type="button" class="chip" data-installer hidden>Installer</button>
 </div>
 <div class="leg" id="leg"></div>
 <div class="card" id="card"><button class="x" id="cx">×</button><div id="cc"></div></div>

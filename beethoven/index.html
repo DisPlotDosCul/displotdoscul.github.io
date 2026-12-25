@@ -7,6 +7,7 @@
 <meta name="description" content="16 œuvres pour piano de Beethoven dans l’ordre, avec sa vie, son époque et ce qu’il faut guetter en écoutant.">
 <meta name="theme-color" content="#16151a"><link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png"><meta name="apple-mobile-web-app-title" content="Beethoven">
+<script src="../commun/installer.js?v=1" data-nom="Beethoven" data-sw></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#f2a950;--ink:#2a1207;--hot:#8f1d12;--on:#fff}
@@ -70,7 +71,7 @@ dialog li [aria-current]{background:#ffffff1f}
   <ul id="play"></ul>
   <div id="cols"></div>
   <details id="src"><summary>Sources et prudence</summary><p>Dates de composition et biographie : <a href="https://www.beethoven.de/en/g/zeittafel-beethoven-in-bonn">Beethoven-Haus de Bonn</a>, <a href="https://en.wikipedia.org/wiki/Ludwig_van_Beethoven">Wikipédia (anglais)</a> et ses pages sur chaque œuvre, <a href="https://www.henle.de/Polonaise-in-C-major-op.-89/HN-1307">éditions Henle</a>. Surdité : <a href="https://medicalxpress.com/news/2011-12-deafness-beethoven-music.pdf">étude du British Medical Journal</a>. Piano Broadwood : <a href="https://www.sjsu.edu/beethoven/collection/keyboards/broadwood-grand-fortepiano.php">San José State University</a>. Le clavier qui s’éteint est une image de sa surdité, pas une mesure. Était-il totalement sourd à la fin ? Les spécialistes ne sont pas d’accord : on l’a longtemps cru, mais le musicologue Theodore Albrecht pense, d’après ses carnets, qu’il entendait encore un peu de l’oreille gauche jusqu’en 1826 (<a href="https://uk.news.yahoo.com/deaf-genius-beethoven-able-hear-120513611.html">article du Guardian</a>). « Récit douteux » signale une anecdote rapportée par un témoin peu fiable.</p></details>
-  <p id="pied"><button type="button" id="inst" hidden>Installer l’appli</button> <a href="../">Toutes les applis</a></p>
+  <p id="pied"><button type="button" data-installer hidden>Installer l’appli</button> <a href="../">Toutes les applis</a></p>
 </main>
 <nav id="bar" aria-label="Changer d’œuvre"><button id="prev" type="button" aria-label="Œuvre précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="all" type="button"></button><button id="next" type="button" aria-label="Œuvre suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></nav>
 <dialog id="dlg" aria-label="Toutes les œuvres"><ol id="ol"></ol></dialog>
@@ -184,6 +185,5 @@ addEventListener('keydown',e=>{if($('#dlg').open)return;if(e.key==='ArrowRight')
 route(false);
 }
 </script>
-<script>{let p=null;const b=document.getElementById("inst");addEventListener("beforeinstallprompt",e=>{e.preventDefault();p=e;b.hidden=false});b.onclick=()=>{p?.prompt();p=null;b.hidden=true};if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})}</script>
 </body>
 </html>
