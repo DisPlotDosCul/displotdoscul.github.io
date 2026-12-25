@@ -88,6 +88,10 @@
     "vitc-cuisson": {
       "titre": "Yuan et al. 2009 (brocoli) : l'ébullition fait perdre environ un tiers de la vitamine C, la vapeur presque rien",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2722699"
+    },
+    "bognar-2002": {
+      "titre": "Bognár A. 2002. Tables on weight yield of food and retention factors of food constituents for the calculation of nutrient composition of cooked foods (dishes). BFE-R-02-03, Karlsruhe",
+      "url": "https://publikationen.bibliothek.kit.edu/9642002/1928"
     }
   }
 }

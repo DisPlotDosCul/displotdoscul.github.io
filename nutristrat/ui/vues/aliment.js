@@ -5,7 +5,8 @@ import { teneur } from "../../engine/aliments.js";
 import { reference, niveau, depasseLimite } from "../../engine/classement.js";
 import { nombre, pourcent, masse, valeurCiqual } from "../../engine/affichage.js";
 import { messages, consignes } from "../../engine/biodispo.js";
-import { echapper, etapes } from "../html.js";
+import { echapper, etapes, annoncer, rafraichirEtapes } from "../html.js";
+import { elementDuPlat, mettreDansLePlat, retirerDuPlat } from "../plat-etat.js";
 import { lienSource, phraseReference, badges, STATUT_PORTION } from "./nutriment.js";
 
 /** @typedef {import("../donnees.js").Donnees} Donnees */
@@ -62,6 +63,7 @@ export function afficher(el, d, code, idNutriment) {
   const sourcePortion = p.source ? ` Source : ${lienSource(d, p.source)}.` : p.statut === "provisoire" ? " Aucune source pour l'instant." : "";
   const groupe = d.familles.groupes[al.groupe];
   const consigne = consignes(d.biodispo, al);
+  const depart = elementDuPlat(d, code)?.g ?? quantites.get(code) ?? p.g;
 
   el.innerHTML = `
     <p class="retour">${retour}</p>
@@ -73,13 +75,14 @@ export function afficher(el, d, code, idNutriment) {
       <div class="champ">
         <label for="qte">Quantité (g)</label>
         <span class="aide" id="qte-aide">Portion habituelle : ${masse(p.g)}${p.mesure ? " (" + echapper(p.mesure) + ")" : ""}, ${STATUT_PORTION[p.statut]}.${p.detail ? " " + echapper(p.detail) + "." : ""}${sourcePortion}</span>
-        <input id="qte" inputmode="decimal" autocomplete="off" aria-describedby="qte-aide qte-erreur" value="${valeurCiqual(quantites.get(code) ?? p.g)}">
+        <input id="qte" inputmode="decimal" autocomplete="off" aria-describedby="qte-aide qte-erreur" value="${valeurCiqual(depart)}">
         <span class="aide" id="qte-erreur" role="status"></span>
       </div>
       <div class="raccourcis">
         <button type="button" class="puce" data-g="${p.g}">Portion (${masse(p.g)})</button>
         <button type="button" class="puce" data-g="100">100 g</button>
       </div>
+      <div class="actions-plat" id="actions-plat"></div>
     </section>
     <div id="focus-nutriment"></div>
     <div id="tableau"></div>
@@ -90,6 +93,32 @@ export function afficher(el, d, code, idNutriment) {
   const erreur = /** @type {HTMLElement} */ (el.querySelector("#qte-erreur"));
   const zoneFocus = /** @type {HTMLElement} */ (el.querySelector("#focus-nutriment"));
   const zoneTableau = /** @type {HTMLElement} */ (el.querySelector("#tableau"));
+  const zonePlat = /** @type {HTMLElement} */ (el.querySelector("#actions-plat"));
+  let gActuel = depart;
+
+  function dessinerActionsPlat() {
+    const e = elementDuPlat(d, code);
+    if (!e) zonePlat.innerHTML = `<button type="button" class="bouton-principal" data-plat="ajouter">Ajouter ${masse(gActuel)} à mon plat</button>`;
+    else if (e.g !== gActuel) zonePlat.innerHTML = `<button type="button" class="bouton-principal" data-plat="ajouter">Mettre ${masse(gActuel)} dans mon plat (au lieu de ${masse(e.g)})</button>
+      <a class="lien-plat" href="#/cuisiner/plat">Voir mon plat</a>`;
+    else zonePlat.innerHTML = `<p class="dans-plat">✓ Dans mon plat : ${masse(e.g)}. <a href="#/cuisiner/plat">Voir mon plat</a></p>
+      <button type="button" class="bouton-discret" data-plat="retirer">Retirer de mon plat</button>`;
+  }
+  zonePlat.addEventListener("click", (ev) => {
+    const b = /** @type {HTMLElement} */ (ev.target).closest("[data-plat]");
+    if (!b) return;
+    const nomCourt = /** @type {Aliment} */ (al).nom;
+    if (/** @type {HTMLElement} */ (b).dataset.plat === "ajouter") {
+      mettreDansLePlat(d, code, gActuel, nut);
+      annoncer(`${nomCourt} : ${masse(gActuel)} dans mon plat.`, { lien: "#/cuisiner/plat", libelle: "Voir mon plat" });
+    } else {
+      retirerDuPlat(d, code);
+      annoncer(`${nomCourt} : retiré de mon plat.`);
+    }
+    dessinerActionsPlat();
+    rafraichirEtapes(el);
+    /** @type {HTMLElement | null} */ (zonePlat.querySelector("button"))?.focus();
+  });
 
   /** @param {number} g */
   function dessiner(g) {
@@ -110,14 +139,17 @@ export function afficher(el, d, code, idNutriment) {
     if (Number.isNaN(g)) { erreur.textContent = "Tapez un nombre de grammes, par exemple 80."; return; }
     erreur.textContent = "";
     quantites.set(code, g);
+    gActuel = g;
     dessiner(g);
+    dessinerActionsPlat();
   }
   champ.addEventListener("input", lire);
   el.querySelectorAll("[data-g]").forEach((b) => b.addEventListener("click", () => {
     champ.value = valeurCiqual(Number(/** @type {HTMLElement} */ (b).dataset.g));
     lire();
   }));
-  dessiner(quantites.get(code) ?? p.g);
+  dessiner(depart);
+  dessinerActionsPlat();
 }
 
 /**

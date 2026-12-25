@@ -1,14 +1,18 @@
 // @ts-check
 // Onglet Cuisiner. Étape 1 : l'explorateur de nutriments (catégories → nutriment → aliments classés → fiche).
-// Les étapes 2 (mon plat et la liste de courses) et 3 (la recette) viendront ensuite.
+// Étape 2 : mon plat et la liste de courses. L'étape 3 (la recette) viendra ensuite.
 //   #/cuisiner                 catégories et nutriments
 //   #/cuisiner/n/<nutriment>   aliments classés pour ce nutriment
 //   #/cuisiner/a/<code>/<nut>  fiche d'un aliment (le nutriment est facultatif)
+//   #/cuisiner/plat            étape 2 : mon plat
+//   #/cuisiner/courses         la liste de courses du plat
 import { chargerDonnees } from "../donnees.js";
 import { couverture } from "../../engine/classement.js";
 import { echapper, etapes, restaurerPosition } from "../html.js";
 import * as nutriment from "./nutriment.js";
 import * as aliment from "./aliment.js";
+import * as plat from "./plat.js";
+import * as courses from "./courses.js";
 
 export const titre = "Cuisiner";
 
@@ -26,6 +30,8 @@ export function afficher(el) {
       if (!encore()) return;
       if (parties[1] === "n" && parties[2] && parties[2] in d.nutriments.nutriments) nutriment.afficher(el, d, parties[2]);
       else if (parties[1] === "a" && parties[2]) aliment.afficher(el, d, Number(parties[2]), parties[3]);
+      else if (parties[1] === "plat") plat.afficher(el, d);
+      else if (parties[1] === "courses") courses.afficher(el, d);
       else afficherAccueil(el, d);
       remettreFocus(el);
       restaurerPosition();

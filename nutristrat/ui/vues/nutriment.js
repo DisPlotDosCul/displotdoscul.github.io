@@ -2,7 +2,8 @@
 // Les aliments classés pour un nutriment : par portion réaliste par défaut, pour 100 g ou 100 kcal en bascule.
 import { classer, couverture, NIVEAUX, KCAL_MIN_POUR_100 } from "../../engine/classement.js";
 import { nombre, pourcent, masse, valeurCiqual } from "../../engine/affichage.js";
-import { echapper, etapes } from "../html.js";
+import { echapper, etapes, annoncer, rafraichirEtapes } from "../html.js";
+import { platActuel, mettreDansLePlat, retirerDuPlat } from "../plat-etat.js";
 import { reglagesExplorateur, enregistrerReglagesExplorateur } from "../../storage/preferences.js";
 
 /** @typedef {import("../donnees.js").Donnees} Donnees */
@@ -74,6 +75,15 @@ export function badges(l) {
   else if (l.niveau === "bon") b.push(`<span class="badge">Bon apport</span>`);
   if (l.aliment.petiteQuantite) b.push(`<span class="badge discret">Mangé en petite quantité</span>`);
   return b.length ? `<span class="badges">${b.join("")}</span>` : "";
+}
+
+/**
+ * Bouton « + » à côté d'un aliment : ajoute sa portion à « Mon plat », ou l'en retire.
+ * @param {string} nom @param {number} code @param {boolean} dedans
+ */
+export function boutonAjouter(nom, code, dedans) {
+  const libelle = dedans ? `Retirer ${nom} de mon plat` : `Ajouter ${nom} à mon plat`;
+  return `<button type="button" class="ajouter${dedans ? " dedans" : ""}" data-code="${code}" aria-pressed="${dedans}" aria-label="${echapper(libelle)}">${dedans ? "✓" : "+"}</button>`;
 }
 
 /**
@@ -182,6 +192,7 @@ export function afficher(el, d, id) {
     aideBase.textContent = AIDE_BASE[reglages.base];
     const unite = echapper(def.unite);
     const suffixe = c.reference ? (c.reference.sorte === "limite" ? " de la limite" : " du repère") : "";
+    const dansLePlat = new Set(platActuel(d).map((e) => e.code));
     liste.innerHTML = c.mesures.slice(0, n).map((l) => {
       const al = l.aliment;
       const largeur = l.pourcent === null ? 0 : Math.min(100, l.pourcent);
@@ -190,13 +201,13 @@ export function afficher(el, d, id) {
       else if (reglages.base === "100g") quoi = "Pour 100 g";
       else quoi = `${masse(/** @type {number} */ (l.masse))} pour 100 kcal`;
       const fiab = l.teneur.type === "mesure" && l.teneur.confiance ? ` · fiabilité ${l.teneur.confiance}` : "";
-      return `<li><a class="ligne" href="#/cuisiner/a/${al.code}/${encodeURIComponent(id)}">
+      return `<li class="ligne-li"><a class="ligne" href="#/cuisiner/a/${al.code}/${encodeURIComponent(id)}">
         <span class="ligne-haut"><span class="ligne-nom">${echapper(al.nom)}</span>
           <span class="ligne-qte"><strong>${nombre(/** @type {number} */ (l.quantite))} ${unite}</strong>${l.pourcent !== null ? `<span class="ligne-pc">${pourcent(l.pourcent)}${suffixe}</span>` : ""}</span></span>
         ${l.pourcent !== null ? `<span class="barre${c.reference?.sorte === "limite" ? " barre-limite" : ""}" aria-hidden="true"><span style="width:${largeur.toFixed(1)}%"></span></span>` : ""}
         <span class="ligne-meta">${quoi}${fiab}</span>
         ${badges(l)}
-      </a></li>`;
+      </a>${boutonAjouter(al.nom, al.code, dansLePlat.has(al.code))}</li>`;
     }).join("");
     const nb = c.mesures.length;
     resume.textContent = nb === 0
@@ -222,6 +233,24 @@ export function afficher(el, d, id) {
   /** @type {number | undefined} */
   let minuterie;
   texte.addEventListener("input", () => { clearTimeout(minuterie); minuterie = window.setTimeout(() => { lireReglages(); dessiner(true); }, 200); });
+  liste.addEventListener("click", (ev) => {
+    const b = /** @type {HTMLElement} */ (ev.target).closest("button.ajouter");
+    if (!b) return;
+    const code = Number(/** @type {HTMLElement} */ (b).dataset.code);
+    const al = d.parCode.get(code);
+    if (!al) return;
+    const dedans = b.getAttribute("aria-pressed") === "true";
+    if (dedans) {
+      retirerDuPlat(d, code);
+      annoncer(`${al.nom} : retiré de mon plat.`);
+    } else {
+      mettreDansLePlat(d, code, al.portion.g, id);
+      annoncer(`${al.nom} : ${masse(al.portion.g)} ajoutés à mon plat.`, { lien: "#/cuisiner/plat", libelle: "Voir mon plat" });
+    }
+    b.outerHTML = boutonAjouter(al.nom, code, !dedans);
+    /** @type {HTMLElement | null} */ (liste.querySelector(`button.ajouter[data-code="${code}"]`))?.focus();
+    rafraichirEtapes(el);
+  });
   plus.addEventListener("click", () => {
     const avant = montrees.get(id) ?? PAS;
     montrees.set(id, avant + PAS);

@@ -3,7 +3,7 @@
 // À CHAQUE MODIFICATION D'UN FICHIER DE L'APPLI : augmenter VERSION. Le nouveau service worker recharge alors
 // tout depuis le site, et l'appli à jour s'affiche à la prochaine ouverture.
 // Le test tests/sw.test.js vérifie que la liste FICHIERS contient bien tous les fichiers de l'appli.
-var VERSION = "2026-12-25.2";
+var VERSION = "2026-12-25.3";
 var CACHE = "nutristrat-" + VERSION;
 var FICHIERS = [
   "./",
@@ -23,6 +23,7 @@ var FICHIERS = [
   "ui/installer.js",
   "ui/html.js",
   "ui/donnees.js",
+  "ui/plat-etat.js",
   "ui/vues/cuisiner.js",
   "ui/vues/comprendre.js",
   "ui/vues/chercher.js",
@@ -30,19 +31,24 @@ var FICHIERS = [
   "ui/vues/a-propos.js",
   "ui/vues/nutriment.js",
   "ui/vues/aliment.js",
+  "ui/vues/plat.js",
+  "ui/vues/courses.js",
   "engine/nombres.js",
   "engine/cg.js",
   "engine/aliments.js",
   "engine/classement.js",
   "engine/affichage.js",
   "engine/biodispo.js",
+  "engine/plat.js",
   "data/aliments.json",
   "data/familles.json",
   "data/nutriments.json",
   "data/biodispo.json",
   "data/sources.json",
+  "data/achats.json",
   "storage/kv.js",
   "storage/preferences.js",
+  "storage/plat.js",
   "platform/web.js"
 ];
 

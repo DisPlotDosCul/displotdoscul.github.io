@@ -18,3 +18,10 @@ Appli de nutrition pratique (nom provisoire), dans `nutristrat/`. Plan complet :
 - `data/sources.json` : toutes les sources citées ; un test vérifie que chaque source citée existe.
 - Classement : par portion par défaut, pour 100 g ou 100 kcal en bascule ; traces et « < x » à part ; inconnus comptés et cachés ; pourcentage arrondi à 5 % et plafonné ; « bon apport » ≥ 15 %, « apport élevé » ≥ 30 % (pas les mentions légales « source de / riche en ») ; alerte quand une portion dépasse la limite de sécurité par jour.
 - Rapport de recherche à l'origine de ces choix : « Nutriments références et biodisponibilité » (25/12/2026), dans les fichiers du projet.
+
+## Mon plat et liste de courses (onglet Cuisiner, étape 2)
+
+- Bouton « + » à côté de chaque aliment classé (portion habituelle) et bouton dans la fiche (quantité choisie). Le plat est gardé sur le téléphone (`storage/plat.js`) et nettoyé à la lecture (`engine/plat.js`).
+- « Ce que le plat apporte » : total par nutriment ; « au moins » quand une teneur manque, « environ » quand il y a des traces ; alerte si le plat dépasse une limite de sécurité par jour (sur les seules teneurs mesurées, donc jamais exagérée).
+- Liste de courses rangée par rayon, à cocher, partageable. Riz, pâtes, lentilles et haricots choisis cuits s'achètent secs : quantité ÷ rendement de cuisson mesuré (`data/achats.json`, Bognár 2002).
+- Les teneurs du plat sont celles des aliments tels que choisis (cuits ou crus) : les pertes de cuisson viendront avec la recette (méthode EuroFIR, jamais appliquée à un aliment Ciqual déjà cuit).

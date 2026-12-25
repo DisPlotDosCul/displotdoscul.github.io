@@ -151,3 +151,50 @@ h3{font-size:18px;margin:16px 0 6px;color:var(--discret)}
 .composition tr.choisi th,.composition tr.choisi td{font-weight:700;color:var(--encre)}
 .inconnu{color:var(--discret);font-style:italic}
 .fiab{display:inline-block;min-width:22px;margin-left:6px;font-size:13px;border:1px solid var(--trait);border-radius:6px;text-align:center;color:var(--discret)}
+
+/* ---------- Mon plat et liste de courses ---------- */
+.cache{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.etape-compte{font-size:13px;font-weight:700;color:var(--accent);width:100%}
+.ligne-li{display:flex;align-items:stretch;gap:6px;border-top:1px solid var(--trait)}
+.classement li.ligne-li:first-child{border-top:0}
+.ligne-li .ligne{flex:1;border-top:0;min-width:0}
+.ajouter{flex:none;align-self:center;width:52px;height:52px;border-radius:999px;border:1.5px solid var(--accent);background:var(--surface);
+  color:var(--accent);font-size:26px;line-height:1;cursor:pointer}
+.ajouter.dedans{background:var(--accent);color:var(--sur-accent);font-size:22px}
+.annonce{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:8;max-width:600px;margin:0 auto;
+  display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:14px;
+  background:var(--encre);color:var(--fond);font-size:17px;box-shadow:0 4px 16px rgba(0,0,0,.25);
+  opacity:0;transform:translateY(12px);pointer-events:none}
+.annonce.visible{opacity:1;transform:none;pointer-events:auto}
+.annonce a{color:var(--fond);font-weight:700;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){.annonce{transition:opacity .2s,transform .2s}}
+.actions-plat{margin-top:12px}
+.bouton-principal{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:52px;margin:12px 0;padding:8px 18px;
+  border:0;border-radius:999px;background:var(--accent);color:var(--sur-accent);font-weight:700;text-decoration:none;cursor:pointer}
+.bouton-discret{min-height:48px;padding:0 16px;border-radius:999px;border:1.5px solid var(--trait);background:var(--surface);color:var(--encre);cursor:pointer;margin:4px 6px 4px 0}
+.dans-plat{font-weight:700;margin:8px 0}
+.lien-plat{display:inline-flex;min-height:44px;align-items:center}
+.plat{list-style:none;padding:0;margin:0 0 8px}
+.element{background:var(--surface);border:1px solid var(--trait);border-radius:16px;padding:12px 14px;margin:0 0 10px;display:flex;flex-direction:column;gap:6px}
+.element-nom{font-size:18px;color:var(--encre);text-decoration-color:var(--trait)}
+.element-pour{font-size:15px;color:var(--discret)}
+.element-reglages{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.qte-courte{display:flex;align-items:center;gap:6px}
+.qte-courte input{width:80px;min-height:48px;border-radius:12px;border:1.5px solid var(--trait);background:var(--fond);padding:0 10px;font-size:19px}
+.segmente.petit{margin:0;flex:1 1 140px;flex-wrap:nowrap;gap:4px}
+.segmente.petit span{min-height:48px;font-size:16px;padding:0 8px}
+.retirer{width:48px;height:48px;border-radius:999px;border:1.5px solid var(--trait);background:var(--fond);color:var(--discret);font-size:18px;cursor:pointer}
+.erreur:empty{display:none}
+.apport{padding:10px 0;border-top:1px solid var(--trait)}
+.apport:first-child{border-top:0;padding-top:0}
+.apport .note{margin:6px 0 0}
+.texte-alerte{color:var(--cg-elevee)}
+.rayon{font-size:19px;margin:18px 0 6px;color:var(--discret)}
+.courses,.deja{list-style:none;padding:0;margin:0}
+.case-courses{display:flex;gap:14px;align-items:flex-start;padding:12px 4px;border-top:1px solid var(--trait);cursor:pointer}
+.courses li:first-child .case-courses{border-top:0}
+.case-courses input{width:28px;height:28px;flex:none;margin-top:2px;accent-color:var(--accent)}
+.case-courses input:checked+span{text-decoration:line-through;color:var(--discret)}
+.note.bloc{display:block}
+.deja li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--trait)}
+.deja li:first-child{border-top:0}

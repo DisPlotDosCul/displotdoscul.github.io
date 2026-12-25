@@ -47,3 +47,30 @@ export function gestesInstallation() {
     return { gestes: ["Toucher ⋮, en haut à droite.", "Choisir « Ajouter à l'écran d'accueil », puis « Installer »."], note: "Rien de tout ça à l'écran ? Ouvrir d'abord cette page dans Chrome. Si l'appli est déjà installée, elle est rangée parmi les applis du téléphone." };
   return { gestes: ["Ouvrir cette page dans Chrome ou Edge.", "Cliquer sur l'icône d'installation, au bout de la barre d'adresse."], note: "" };
 }
+
+// ---------- Partager ou copier un texte (liste de courses) ----------
+/**
+ * Ouvre le partage du téléphone (SMS, messagerie, notes…) ; sinon copie le texte.
+ * @param {string} titre
+ * @param {string} texte
+ * @returns {Promise<"partage" | "copie" | "annule" | "echec">}
+ */
+export async function partagerTexte(titre, texte) {
+  if (navigator.share) {
+    try { await navigator.share({ title: titre, text: texte }); return "partage"; }
+    catch (e) { if (/** @type {any} */ (e)?.name === "AbortError") return "annule"; }
+  }
+  return copierTexte(texte);
+}
+
+/**
+ * @param {string} texte
+ * @returns {Promise<"copie" | "echec">}
+ */
+export async function copierTexte(texte) {
+  try { await navigator.clipboard.writeText(texte); return "copie"; }
+  catch { return "echec"; }
+}
+
+/** @returns {boolean} vrai si le téléphone sait partager directement */
+export function peutPartager() { return typeof navigator.share === "function"; }
