@@ -1,7 +1,7 @@
 /* ── le coffre ──────────────────────────────────────────────
-   Tout ce qui vient des gens (sons, textes, noms, portraits) est chiffré avant d'être rangé dans l'appareil.
-   AES-GCM 256 bits ; la clé des données est elle-même enfermée avec le code (PBKDF2-SHA-256, 600 000 tours).
-   Le code n'est écrit nulle part : sans lui, personne ne peut rouvrir le coffre. */
+   Tout ce qui vient des gens (sons, textes, noms, portraits) est chiffré avant d'être rangé dans l'appareil : AES-GCM 256 bits.
+   La clé est fabriquée ici, la première fois. Le navigateur la garde et ne la laisse sortir sous aucune forme : l'appli s'ouvre donc sans code,
+   et les données copiées ailleurs ne se lisent pas. Ce qui protège l'appli elle-même, c'est le verrouillage du téléphone. */
 const TOURS = 600000, utf = s => new TextEncoder().encode(s), hasard = n => crypto.getRandomValues(new Uint8Array(n));
 const TABLEAUX = { Uint8Array, Int16Array, Float32Array, BigInt64Array };
 /* un objet, avec ses tableaux de nombres, devient une suite d'octets (et retour) */
@@ -15,7 +15,7 @@ const sceller = async (cle, octets, nom) => { const iv = hasard(12); return { iv
 const desceller = async (cle, b, nom) => new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.iv, additionalData: utf(nom) }, cle, b.c));
 
 const coffre = {
-  db: null, cle: null, ferme: new Set(),
+  db: null, cle: null,
   base() { return this.db ||= new Promise((r, j) => { const q = indexedDB.open('souffleur', 1); q.onupgradeneeded = () => q.result.createObjectStore('k'); q.onsuccess = () => r(q.result); q.onerror = () => j(q.error); }); },
   async fais(mode, f) { const d = await this.base(); return new Promise((r, j) => { const t = d.transaction('k', mode), q = f(t.objectStore('k')); t.oncomplete = () => r(q?.result); t.onerror = t.onabort = () => j(t.error || Error('coffre')); }); },
   lire(k) { return this.fais('readonly', s => s.get(k)); },
@@ -23,29 +23,31 @@ const coffre = {
   oter(k) { return this.fais('readwrite', s => s.delete(k)); },
   oterTout(debut) { return this.fais('readwrite', s => s.delete(IDBKeyRange.bound(debut, debut + '\uffff'))); },
   cles(debut) { return this.fais('readonly', s => s.getAllKeys(IDBKeyRange.bound(debut, debut + '\uffff'))); },
-  async existe() { return !!(await this.lire('serrure').catch(() => null)); },
-  async creer(code) {
-    const brute = hasard(32), sel = hasard(16), s = await sceller(await cleDuCode(code, sel), brute, 'serrure'); await this.ranger('serrure', { v: 1, sel, tours: TOURS, ...s });
-    this.cle = await crypto.subtle.importKey('raw', brute, 'AES-GCM', false, ['encrypt', 'decrypt']); brute.fill(0); navigator.storage?.persist?.().catch(() => 0);
+  /** ouvre sans rien demander. Rend faux s'il reste un coffre d'avant, fermé par un code : il faudra ce code une dernière fois */
+  async preparer() {
+    let k = await this.lire('clef'); if (!k) { if (await this.lire('serrure')) return false; const c = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); await this.fais('readwrite', s => s.add(c, 'clef')).catch(() => 0); k = await this.lire('clef'); }
+    this.cle = k; navigator.storage?.persist?.().catch(() => 0); return true;
   },
-  async ouvrir(code) { const s = await this.lire('serrure'); try { const b = await desceller(await cleDuCode(code, s.sel, s.tours), s, 'serrure'); this.cle = await crypto.subtle.importKey('raw', b, 'AES-GCM', false, ['encrypt', 'decrypt']); b.fill(0); return true; } catch { return false; } },
-  async changer(ancien, nouveauCode) { const s = await this.lire('serrure'); let b; try { b = await desceller(await cleDuCode(ancien, s.sel, s.tours), s, 'serrure'); } catch { return false; } const sel = hasard(16); await this.ranger('serrure', { v: 1, sel, tours: TOURS, ...await sceller(await cleDuCode(nouveauCode, sel), b, 'serrure') }); b.fill(0); return true; },
+  /** le coffre d'avant s'ouvre avec son code, puis n'en demande plus jamais */
+  async liberer(code) { const s = await this.lire('serrure'); let b; try { b = await desceller(await cleDuCode(code, s.sel, s.tours), s, 'serrure'); } catch { return false; } await this.ranger('clef', await crypto.subtle.importKey('raw', b, 'AES-GCM', false, ['encrypt', 'decrypt'])); b.fill(0); await this.oter('serrure'); return this.preparer(); },
   get ouvert() { return !!this.cle; },
-  fermer() { this.cle = null; for (const f of this.ferme) f(); },
   async garder(k, v, cle = this.cle) { if (!cle) throw Error('coffre fermé'); await this.ranger(k, await sceller(cle, emballer(v), k)); },
   async sortir(k, cle = this.cle) { const b = await this.lire(k); return b && cle ? deballer(await desceller(cle, b, k)) : undefined; },
-  /** tout disparaît : les pièces, les sons, les portraits et la serrure */
-  async detruire() { this.fermer(); await this.fais('readwrite', s => s.clear()); },
+  /** tout disparaît : les pièces, les sons, les portraits et la clé */
+  async detruire() { this.cle = null; await this.fais('readwrite', s => s.clear()); await this.preparer(); },
 };
 
-/* ── le mot de passe d'une autre personne : elle seule peut relire ce qui est fermé pour elle ── */
+/* ── ce qu'une personne garde pour elle : seule la réponse à sa question secrète l'ouvre ── */
 const EC = { name: 'ECDH', namedCurve: 'P-256' }, b64 = b => { const u = new Uint8Array(b); let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); }, deB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+/** « Médor », « medor » et « MÉDOR ! » sont la même réponse */
+const reponseNue = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
 const secret = {
-  /** fabrique une paire de clés ; la clé privée est enfermée avec le code de la personne */
-  async creer(code) { const p = await crypto.subtle.generateKey(EC, true, ['deriveKey']), sel = hasard(16), s = await sceller(await cleDuCode(code, sel), new Uint8Array(await crypto.subtle.exportKey('pkcs8', p.privateKey)), 'moi'); return { pub: b64(await crypto.subtle.exportKey('raw', p.publicKey)), sel: b64(sel), tours: TOURS, iv: b64(s.iv), c: b64(s.c) }; },
+  /** Fabrique une paire de clés ; la clé privée est enfermée avec la réponse. Une réponse est plus facile à deviner qu'un code : chaque essai coûte trois fois plus de calcul. */
+  async creer(reponse, q) { const p = await crypto.subtle.generateKey(EC, true, ['deriveKey']), sel = hasard(16), tours = TOURS * 3, s = await sceller(await cleDuCode(reponseNue(reponse), sel, tours), new Uint8Array(await crypto.subtle.exportKey('pkcs8', p.privateKey)), 'moi'); return { q, pub: b64(await crypto.subtle.exportKey('raw', p.publicKey)), sel: b64(sel), tours, iv: b64(s.iv), c: b64(s.c) }; },
   async commune(priv, pub) { return crypto.subtle.deriveKey({ name: 'ECDH', public: pub }, priv, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']); },
   /** ferme un objet pour cette personne : même l'appareil qui l'écrit ne peut plus le relire */
   async fermer(cles, objet) { const e = await crypto.subtle.generateKey(EC, true, ['deriveKey']), k = await this.commune(e.privateKey, await crypto.subtle.importKey('raw', deB64(cles.pub), EC, false, [])), s = await sceller(k, utf(JSON.stringify(objet)), 'livret'); return { e: b64(await crypto.subtle.exportKey('raw', e.publicKey)), iv: b64(s.iv), c: b64(s.c) }; },
-  async clePrivee(cles, code) { try { return await crypto.subtle.importKey('pkcs8', await desceller(await cleDuCode(code, deB64(cles.sel), cles.tours), { iv: deB64(cles.iv), c: deB64(cles.c) }, 'moi'), EC, false, ['deriveKey']); } catch { return null; } },
+  /** les livrets d'avant n'ont pas de question (q) : ils s'ouvrent toujours avec leur code */
+  async clePrivee(cles, reponse) { try { return await crypto.subtle.importKey('pkcs8', await desceller(await cleDuCode(cles.q ? reponseNue(reponse) : reponse, deB64(cles.sel), cles.tours), { iv: deB64(cles.iv), c: deB64(cles.c) }, 'moi'), EC, false, ['deriveKey']); } catch { return null; } },
   async ouvrir(priv, b) { const k = await this.commune(priv, await crypto.subtle.importKey('raw', deB64(b.e), EC, false, [])); return JSON.parse(new TextDecoder().decode(await desceller(k, { iv: deB64(b.iv), c: deB64(b.c) }, 'livret'))); },
 };

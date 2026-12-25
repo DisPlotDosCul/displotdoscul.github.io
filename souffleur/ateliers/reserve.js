@@ -1,21 +1,37 @@
 // La réserve : les modèles libres téléchargés une fois, vérifiés morceau par morceau, puis gardés sur l'appareil.
 // Rien n'est envoyé : ce sont de simples téléchargements, sans identifiant ni information sur l'utilisateur.
-import { CATALOGUE, MORCEAU, SOURCE } from './catalogue.js';
+import { CATALOGUE, CONVERTIS, MORCEAU, SOURCE } from './catalogue.js';
+import { convertir } from './entiers.js';
 const dossier = async () => (await navigator.storage.getDirectory()).getDirectoryHandle('souffleur-modeles', { create: true });
 const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/=+$/, '');
 const taille = async (d, f) => { try { return (await (await d.getFileHandle(f.n)).getFile()).size; } catch { return 0; } };
+/** combien d'octets de ce fichier sont là ; un fichier déjà relu en 8 bits compte comme présent */
+const dejaLa = async (d, f) => { const t = await taille(d, f), c = CONVERTIS[f.n]; return t !== f.t && c && await taille(d, { n: c[0] + '.bin' }) === c[1] ? f.t : t; };
 export const poids = g => CATALOGUE[g].reduce((s, f) => s + f.t, 0);
-export async function presents() { const d = await dossier(), o = {}; for (const g in CATALOGUE) { o[g] = true; for (const f of CATALOGUE[g]) if (await taille(d, f) !== f.t) { o[g] = false; break; } } return o; }
+export async function presents() { const d = await dossier(), o = {}; for (const g in CATALOGUE) { o[g] = true; for (const f of CATALOGUE[g]) if (await dejaLa(d, f) !== f.t) { o[g] = false; break; } } return o; }
 export async function ouvrir(n) { return (await (await dossier()).getFileHandle(n)).getFile(); }
 export async function octets(n) { return new Uint8Array(await (await ouvrir(n)).arrayBuffer()); }
 export async function json(n) { return JSON.parse(await (await ouvrir(n)).text()); }
 export async function ecrire(n, b) { const h = await (await (await dossier()).getFileHandle(n, { create: true })).createSyncAccessHandle(); try { h.truncate(0); h.write(b, { at: 0 }); h.flush(); } finally { h.close(); } }
-export async function oublier(g) { const d = await dossier(); for (const f of CATALOGUE[g]) await d.removeEntry(f.n).catch(() => 0); }
+export async function oublier(g) { const d = await dossier(); for (const f of CATALOGUE[g]) { await d.removeEntry(f.n).catch(() => 0); if (CONVERTIS[f.n]) await d.removeEntry(CONVERTIS[f.n][0] + '.bin').catch(() => 0); } }
+export async function oter(n) { await (await dossier()).removeEntry(n).catch(() => 0); }
+/** oublie un original dont la version relue en 8 bits est là */
+export async function jeter(n) { const d = await dossier(), c = CONVERTIS[n]; if (await taille(d, { n: c[0] + '.bin' }) === c[1]) await d.removeEntry(n).catch(() => 0); }
+/** Les poids relus en 8 bits : fabriqués une fois sur l'appareil, puis gardés à la place des originaux (sauf garder : la carte graphique s'en sert encore).
+    S'il n'y a pas la place de les ranger, ils restent en mémoire le temps de l'écriture. */
+export async function alleger(plan, sur, garder) {
+  const d = await dossier(), jeter = () => garder ? 0 : d.removeEntry(plan.source).catch(() => 0); if (await taille(d, { n: plan.nom }) === plan.octets) { await jeter(); return octets(plan.nom); }
+  const q = await (await d.getFileHandle(plan.source)).createSyncAccessHandle(), lire = (o, n) => { const b = new Uint8Array(n); if (q.read(b, { at: o }) !== n) throw Error('abime'); return b; };
+  try {
+    let h; try { h = await (await d.getFileHandle(plan.nom, { create: true })).createSyncAccessHandle(); h.truncate(0); convertir(plan, lire, (o, b) => { if (h.write(b, { at: o }) !== b.length) throw new DOMException('', 'QuotaExceededError'); }, sur); h.truncate(plan.octets); h.flush(); h.close(); }
+    catch (x) { h?.close(); await d.removeEntry(plan.nom).catch(() => 0); if (x.name !== 'QuotaExceededError') throw x; const R = new Uint8Array(plan.octets); convertir(plan, lire, (o, b) => R.set(b, o), sur); return R; }
+  } finally { q.close(); } await jeter(); return octets(plan.nom);
+}
 /** télécharge ce qui manque, en reprenant là où on s'était arrêté */
 export async function installer(groupes, sur, signal) {
   const d = await dossier(), F = groupes.flatMap(g => CATALOGUE[g]), total = F.reduce((s, f) => s + f.t, 0); let fait = 0;
   for (const f of F) {
-    let la = Math.min(f.t, await taille(d, f)); if (la !== f.t) la -= la % MORCEAU; if (la === f.t) { fait += f.t; sur(fait / total); continue; }
+    let la = Math.min(f.t, await dejaLa(d, f)); if (la !== f.t) la -= la % MORCEAU; if (la === f.t) { fait += f.t; sur(fait / total); continue; }
     const h = await (await d.getFileHandle(f.n, { create: true })).createSyncAccessHandle(); let essais = 0;
     try {
       h.truncate(la);

@@ -4,35 +4,42 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 
 ## Ce qu'elle fait
 
-- **Enregistrer** (téléphone sur la table) ou **ouvrir** un son. Les textes de noScribe, `.vtt`, `.srt` et `.txt` s'ouvrent aussi.
-- **Écrire** : qui parle, quoi, dans quelle langue. Les passages incertains sont signalés pour être réécoutés.
+- **Impro** : tout le monde s'inscrit (prénom, portrait, voix, une case d'accord), puis on commence ensemble. La pièce est à tous. On peut aussi commencer sans s'inscrire.
+- **Soirée** : chacun s'ajoute quand il arrive, même pendant l'enregistrement, et partage sa voix ou la garde derrière une question secrète.
+- **Importer** un son. Les textes de noScribe, `.vtt`, `.srt` et `.txt` s'ouvrent aussi.
+- **Écrire** en coulisses : qui parle, quoi, dans quelle langue. Les passages incertains sont signalés pour être réécoutés. Pendant ce temps on peut lire, importer, enregistrer ou éteindre l'écran.
 - **Lire** : livre de théâtre dont les pages tournent, une couleur, une tête et une voix par personnage, traduction en italique, lecture à voix haute depuis n'importe quelle phrase.
 - **Retravailler** : corriger à l'oreille (lent, éclairci, en boucle), réécrire pour la scène sans toucher à la transcription, couper, déplacer, ajouter des didascalies.
-- **Soirée** : chacun s'inscrit (prénom, portrait, voix) et choisit qui lira ses mots.
+- **Partager** : une seule page `.html`, lisible partout, avec les voix si on veut. Ouverte dans l'appli, elle rejoint l'étagère.
 
 ## Règles à garder
 
 1. **Rien ne sort de l'appareil.** Pas de serveur, pas de compte, pas de statistiques. La politique de sécurité de la page (`Content-Security-Policy` dans `index.html`) n'autorise que le site lui-même et Hugging Face, pour télécharger les modèles.
 2. **Rien n'est rangé en clair.** Tout ce qui vient des gens passe par `coffre.garder()` (`app/coffre.js`). Ne jamais écrire un titre, un nom ou un texte dans `localStorage`.
 3. **Aucun code tiers chargé à distance.** Les moteurs sont dans `moteur/`. Chaque modèle est figé à une version et vérifié par empreinte (`ateliers/catalogue.js`).
-4. **Les mots gardés par une personne** (`sec: 1`) ne doivent apparaître ni dans une sauvegarde, ni dans l'annulation, ni à l'écran pendant l'écriture d'une soirée.
-5. **Seulement des voix et des visages inventés** dans l'exemple et dans les tests.
+4. **Les mots gardés par une personne** (`sec: 1`) ne doivent apparaître ni dans une sauvegarde, ni dans l'annulation, ni à l'écran pendant l'écriture d'une soirée, ni dans la page partagée. Sa voix est remplacée par du silence dans l'enregistrement et rangée à part (`l/<pièce>/<personne>/…`), chiffrée avec sa clé.
+5. **Aucun code pour ouvrir l'appli.** La clé du coffre est une `CryptoKey` non exportable rangée dans IndexedDB (`clef`). Un coffre d'avant (`serrure`) demande son code une dernière fois.
+6. **Seulement des voix et des visages inventés** dans l'exemple et dans les tests.
 
 ## Les fichiers
 
 | Où | Quoi |
 | --- | --- |
-| `app/coffre.js` | Chiffrement, code, clés personnelles |
+| `app/coffre.js` | Chiffrement, clé de l'appareil, questions secrètes |
 | `app/piece.js` | Format d'une pièce, annulation, typographie |
 | `app/livre.js` | Mise en pages, pages qui tournent |
 | `app/son.js`, `app/micro.js` | Son rangé par morceaux de 10 s, micro réglé pour les voix lointaines |
 | `app/decoupe.js` | Longs fichiers MP3, M4A et WAV ouverts par tranches de 90 s, pour ne pas saturer un téléphone |
-| `app/oreille.js` | Dialogue avec l'atelier d'écoute, passage du texte à la pièce |
+| `app/oreille.js` | Dialogue avec l'atelier d'écriture, passage du texte à la pièce |
+| `app/ecrire.js` | File d'attente, arrière-plan (`Fond`), avancée et ruban du son |
+| `app/partage.js` | Page partagée, son en Opus, pièces reçues, fichiers `.souffleur` |
 | `app/voix.js` | Lecture à voix haute |
 | `app/volets.js` | Menus, « Qui est qui », corrections, traduction |
 | `app/visages.js` | Portraits : dessin, hasard, caméra |
-| `app/accueil.js`, `app/soiree.js` | Bibliothèque, code, copies protégées, soirée |
-| `ateliers/` | Calculs à part de la page : écoute, voix, portraits, traduction |
+| `app/accueil.js`, `app/soiree.js` | Étagère et import ; impro, soirée, « Mes tirades » |
+| `ateliers/ecoute-atelier.js` | L'atelier qui écrit (`ecriture.js`, `ecoute.js`) |
+| `ateliers/ouie-atelier.js` | L'atelier de l'ouïe (`ouie.js`) : qui parle, bruits, empreintes. Il travaille en avance |
+| `ateliers/` | Et aussi : voix, portraits, traduction |
 
 ## Comment elle écoute
 
@@ -48,11 +55,38 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 - Nombre de personnes, sur 14 extraits publics dont on connaît la réponse (VoxConverse, AMI, Simsamu ; 2 à 8 personnes, la moitié avec de la musique aussi forte que les voix) : juste 12 fois, une personne oubliée 2 fois. Prises de parole données à la mauvaise personne : 2 % du temps au plus. Le modèle a pu croiser certains de ces extraits pendant son entraînement : le chiffre est sans doute flatteur.
 - Deux vrais enregistrements privés (36 et 52 minutes), utilisés seulement pour les réglages et jamais mis dans le dépôt. Phrases à vérifier : un tiers dans une conversation, près de la moitié quand la musique couvre tout. Les 52 minutes ont été écrites en 76 minutes dans Chrome, sur un petit processeur à deux cœurs sans carte graphique, avec 1,4 Go de mémoire au plus fort.
 
-**Vitesse.** Une fois par appareil, l'atelier essaie la carte graphique sur l'enregistrement d'exemple : elle n'est utilisée que si elle donne le bon texte, et assez vite. Sinon le processeur fait tout ; les poids 4 bits du décodeur y sont relus en 8 bits (`oreille/plume-d8.json`), six fois plus rapide. `sw.js` ajoute les en-têtes qui permettent d'utiliser tous les cœurs.
+**Vitesse.** Quatre choses, sans toucher à ce qui est écouté :
+
+- **Poids en 8 bits.** Dans un navigateur, des poids 4 bits sont relus à chaque calcul. L'appareil les convertit une fois (`ateliers/entiers.js`, plans dans `oreille/*8.json`), puis oublie les originaux. Précision inchangée : sur 105 extraits difficiles, 9,0 % des mots diffèrent de la version complète, contre 8,7 % en 4 bits (soit un ou deux mots) ; sur « qui parle », 8,8 % d'erreur contre 9,0 %.
+- **Un moteur plus rapide.** `moteur/ort-wasm-relaxedsimd-threaded.*` est ONNX Runtime 1.31.1 compilé avec l'instruction « relaxed SIMD » (recette plus bas). Avant la première écriture, `Copiste.accorder()` essaie ce moteur, puis le moteur ordinaire ou la carte graphique : celui qui écrit exactement le bon texte et va le plus vite est retenu (`accord.json`).
+- **Deux ateliers en même temps** : l'ouïe prend de l'avance pendant que l'autre lit.
+- **Des brouillons vérifiés.** Quand un passage a déjà été lu, on propose ce texte au modèle par paquets, et on ne garde que ce qu'il aurait écrit lui-même.
+
+Mesures dans Chrome, deux cœurs, sans carte graphique : dix minutes d'entretien écrites en 5 minutes au lieu de 12 ; scène d'exemple (68 s, 7 voix) en 40 s au lieu de 116 ; 185 mots retrouvés sur 204, contre 186. Mémoire au plus fort : 1,5 Go. `sw.js` ajoute les en-têtes qui permettent d'utiliser tous les cœurs.
+
+**Arrière-plan.** Une page web s'arrête quand on la ferme vraiment. Tant que l'appli reste ouverte derrière les autres, ou écran éteint, une boucle inaudible (30 Hz, −50 dB) et une notification la tiennent éveillée. L'avancée est rangée toutes les 27 secondes d'enregistrement ; à la réouverture, l'écriture reprend seule.
 
 ## Changer un modèle
 
-`docs/souffleur/catalogue.py` télécharge les modèles, calcule tailles et empreintes, et fabrique `ateliers/catalogue.js`. `docs/souffleur/entiers.py` prépare le décodeur 8 bits. Après tout changement, relancer les tests avec `--ecoute`.
+`docs/souffleur/catalogue.py` télécharge les modèles, calcule tailles et empreintes, et fabrique `ateliers/catalogue.js`. `docs/souffleur/entiers.py` prépare les versions 8 bits, une ligne par modèle :
+
+```
+python3 docs/souffleur/entiers.py plume-e.onnx plume-e8.onnx plume-e8.json encoder_model_q4.onnx_data plume-e8.bin --points
+python3 docs/souffleur/entiers.py plume-d.onnx plume-d8.onnx plume-d8.json decoder_model_merged_q4.onnx_data plume-d8.bin --tous
+python3 docs/souffleur/entiers.py voix.onnx voix8.onnx voix8.json model_q4.onnx_data voix8.bin
+```
+
+ Après tout changement, relancer les tests avec `--ecoute`.
+
+## Refabriquer le moteur rapide
+
+Sources d'ONNX Runtime 1.31.1 et Emscripten 4.0.23, avec la liste des opérations utiles (`docs/souffleur/operations.config`). Compter une bonne heure sur deux cœurs.
+
+```
+python3 tools/ci_build/build.py --build_dir build --config Release --skip_submodule_sync --build_wasm --enable_wasm_simd --enable_wasm_relaxed_simd --enable_wasm_threads --disable_ml_ops --disable_generation_ops --disable_types string float4 float8 optional sparsetensor --include_ops_by_config operations.config --enable_wasm_api_exception_catching --skip_tests --target onnxruntime_webassembly --cmake_generator Ninja
+```
+
+Un nouveau modèle peut demander une opération absente de la liste : le moteur ordinaire, lui, les a toutes.
 
 ## Tests
 

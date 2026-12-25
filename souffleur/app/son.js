@@ -3,13 +3,13 @@
 const SR = 16000, MORCEAU = 10 * SR;
 let Signal; const signalPret = import('../ateliers/signal.js').then(m => Signal = m);
 class Bobine {
-  constructor(id, n, entier) { this.cle = coffre.cle; this.id = id; this.n = n; this.entier = entier; this.garde = new Map(); }
+  constructor(id, n, entier) { this.cle = coffre.cle; this.id = id; this.n = n; this.entier = entier; this.garde = new Map(); this.dessus = {}; /* les voix qu'une personne vient de rouvrir, posées par-dessus le silence */ }
   async morceau(k) {
     if (this.entier) return this.entier.subarray(k * MORCEAU, (k + 1) * MORCEAU); let m = this.garde.get(k); if (m) return m;
     m = coffre.sortir(`s/${this.id}/${k}`, this.cle).catch(() => null); this.garde.set(k, m); if (this.garde.size > 8) this.garde.delete(this.garde.keys().next().value); return m;
   }
   /** échantillons de a à b ; du silence là où il n'y a rien */
-  async lire(a, b) { const r = new Float32Array(Math.max(0, b - a)); for (let k = Math.max(0, Math.floor(a / MORCEAU)); k * MORCEAU < Math.min(b, this.n); k++) { const m = await this.morceau(k); if (!m) continue; const d = k * MORCEAU, i0 = Math.max(a, d), i1 = Math.min(b, d + m.length); for (let i = i0; i < i1; i++) r[i - a] = m[i - d] / 32768; } return r; }
+  async lire(a, b) { const r = new Float32Array(Math.max(0, b - a)); for (let k = Math.max(0, Math.floor(a / MORCEAU)); k * MORCEAU < Math.min(b, this.n); k++) { const m = await this.morceau(k); if (!m) continue; const d = k * MORCEAU, i0 = Math.max(a, d), i1 = Math.min(b, d + m.length); for (let i = i0; i < i1; i++) r[i - a] = m[i - d] / 32768; } for (const L of Object.values(this.dessus)) for (const { de, x } of L) for (let i = Math.max(a, de); i < Math.min(b, de + x.length); i++) r[i - a] = clamp(r[i - a] + x[i - de] / 32768, -1, 1); return r; }
 }
 /** reçoit le son au fil de l'eau, le chiffre et mesure ses niveaux */
 class Rangeur {
@@ -60,4 +60,3 @@ function ecouterReel(a, b, { vit = 1, ecl = false, boucle = false, sur } = {}) {
 /** tout l'enregistrement éclairci, en fichier WAV */
 async function toutEclaircir(sur) { const M = [], n = REC.bobine.n / SR; for (let t = 0; t < n; t += 30) { M.push(Signal.enEntiers(await extrait(t, Math.min(n, t + 30), true))); sur?.(t / n); } return Signal.wav(M); }
 /* les sons ouverts en clair ne survivent pas à la fermeture du coffre */
-coffre.ferme.add(() => { taire(); if (urlLue) { URL.revokeObjectURL(urlLue); urlLue = null; } lecteur.removeAttribute('src'); oublierSon(); });

@@ -22,7 +22,7 @@ const secondes = s => { const m = s.trim().replace(',', '.').split(':').map(Numb
 function lireTexte(nom, s) {   // noScribe, sous-titres, texte simple
   let seg = [], lang = null;
   if (/\.html?$/i.test(nom) || /^\s*</.test(s)) {
-    const d = new DOMParser().parseFromString(s, 'text/html');
+    const d = new DOMParser().parseFromString(s, 'text/html'), nous = d.getElementById('souffleur'); if (nous) { const o = d.getElementById('son'); return { piece: pieceSure(JSON.parse(nous.textContent)), son: o ? deB64(o.textContent.trim()) : null }; }
     lang = (d.body.textContent.match(/\([^()|]*?:\s*[^()|]*\((multilingual|auto|[a-z]{2})\)\s*\|/) || [])[1];
     for (const a of d.querySelectorAll('a[name^="ts_"]')) {
       const m = a.getAttribute('name').match(/^ts_(\d+)_(\d+)_(.*)$/); if (!m) continue; const qui = m[3].replace(/^\/\//, '');
@@ -30,7 +30,7 @@ function lireTexte(nom, s) {   // noScribe, sous-titres, texte simple
       x = x.replace(/\[\d\d:\d\d:\d\d\]/g, '').trim(); if (!x || /^\(\s*(\.+|\d+ .{0,20}pause)\s*\)$/i.test(x)) continue; seg.push({ a: m[1] / 1000, b: m[2] / 1000, s: qui, x });
     }
   } else if (/\.json$/i.test(nom)) {
-    const j = JSON.parse(s); if (j.l && j.qui) return { piece: j };
+    const j = JSON.parse(s); if (j.l && j.qui) return { piece: pieceSure(j) };
     seg = (j.segments || j).map(x => ({ a: +x.start, b: +x.end, s: String(x.speaker || ''), x: String(x.text || '').trim() })).filter(x => x.x);
   } else if (/-->/.test(s)) {
     for (const b of s.replace(/\r/g, '').split(/\n\n+/)) {

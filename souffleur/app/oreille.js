@@ -14,8 +14,9 @@ const Oreille = {
   },
   /** rend la mémoire : les modèles sont lourds */
   tuer(raison = 'arrêt') { this.w?.terminate(); this.w = null; this.bobine = null; for (const [, j] of this.att.values()) j(Error(raison)); this.att.clear(); },
-  presents() { return this.demander('etat'); },
-  async installer(groupes, sur) { this.sur.installe = m => sur(m.p); await Garde.tenir(() => this.demander('installer', { groupes })); },
+  /** ce qui est déjà installé ; demandé d'ici, sans déranger l'atelier qui travaille */
+  presents() { return import('../ateliers/reserve.js').then(m => m.presents()); },
+  async installer(groupes, sur) { this.sur.installe = m => sur(m.p); await this.demander('installer', { groupes }); },
 };
 /* poids à annoncer avant un téléchargement, en Mo */
 const POIDS = { oreille: 667, dico: 131, troupe: 399, visages: 21 };
@@ -23,24 +24,31 @@ const ERREURS = { reseau: 'La connexion a coupé. Ce qui est déjà télécharg�
 
 /* ── le copiste : de l'enregistrement à la pièce ────────────── */
 const Copiste = {
-  id: null, cle: null, part: 0, t0: 0, p0: 0, lignes: [], eveil: null,
-  async ecrire(f, langues, montrer) {
-    const id = f.id, son = await coffre.sortir('n/' + id), cle = this.cle = coffre.cle; if (!son) throw Error('son'); await signalPret;
-    const av = await coffre.sortir('e/' + id).catch(() => null), reprise = av && av.langues.join() === langues.join() ? av : null; this.id = id; this.lignes = reprise?.lignes || []; this.part = this.p0 = reprise?.part || 0; this.t0 = 0; Oreille.bobine = new Bobine(id, son.n);
-    Oreille.sur.phrases = m => montrer?.({ l: m.l }); Oreille.sur.reveil = () => montrer?.({ reveil: 1 });
-    Oreille.sur.etape = async m => { this.t0 ||= performance.now(); if (this.t0 && !this.p1) this.p1 = m.part; this.lignes.push(...m.l); this.part = m.part; montrer?.({ part: m.part, phase: m.phase, reste: this.reste() }); await coffre.garder('e/' + id, { langues, lignes: this.lignes, part: m.part, etat: m.etat }, cle).catch(console.error); };
-    this.p1 = 0; this.eveil = garderEveille(); let r;
-    Oreille.sur.accord = () => montrer?.({ accord: 1 });
-    try {
-      const temoin = Signal ? await temoinSonore() : null, demande = e => Oreille.demander('ecrire', { duree: son.n, bruits: bruitsDe(son.niv), langues, reprise: e, phrases: this.lignes.map(l => ({ a: l.a, b: l.b })), temoin });
-      try { r = await demande(reprise?.etat); } catch (x) { // la carte graphique peut lâcher (mémoire, veille) : on reprend au dernier morceau rangé, sur le processeur
-        if (x.message === 'arrêt' || !navigator.gpu) throw x; console.warn(x.message); await Oreille.demander('sansCarte').catch(() => 0); Oreille.tuer('arrêt'); Oreille.bobine = new Bobine(id, son.n); const e = await coffre.sortir('e/' + id, cle).catch(() => null); this.lignes = e?.lignes || []; r = await demande(e?.etat); }
-    } finally { this.eveil(); this.id = null; }
-    if (r.arret) return null; return { lignes: this.lignes, ...r };
+  id: null, cle: null, lignes: [], temps: [],
+  /** Une fois par appareil, avant la première écriture : quel moteur donne exactement le bon texte, et lequel va le plus vite ? Chacun est essayé dans un atelier neuf, refermé ensuite. */
+  async accorder(sur) {
+    const { json } = await import('../ateliers/reserve.js'), a = await json('accord.json').catch(() => null); if (a?.v === 3 && !(a.n < 3)) return; const son = await temoinSonore(); if (!son) return; const x = son.slice(33 * SR, 45 * SR), n = (a?.v === 3 && a.n || 0) + 1, { saitVite } = await import('../ateliers/moteur.js');
+    const noter = o => Oreille.demander('noter', { accord: { v: 3, gpu: false, ...o } }).catch(console.warn), essai = async mode => { sur({ accord: 1 }); try { return await Oreille.demander('essayer', { x, mode }); } catch (e) { if (e.message === 'arrêt') throw e; console.warn('essai', JSON.stringify(mode), e.message); return 0; } finally { Oreille.tuer('essai'); } };
+    Oreille.sur.allege = m => sur({ allege: m.p }); await noter({ n }); Oreille.tuer('essai');   // si l'appareil cale pendant un essai, le prochain lancement restera prudent
+    let vite = saitVite(), cpu = vite ? await essai({ vite }) : 0; if (!cpu) { vite = false; cpu = await essai({}); } let carte = 0; if (navigator.gpu && 'Suspending' in WebAssembly && (!cpu || cpu > 700)) carte = await essai({ gpu: true });
+    await noter({ vite, cpu, carte, gpu: !!carte && (!cpu || carte < .65 * cpu) });
   },
-  /** temps restant estimé, d'après la vitesse réelle de cet appareil */
-  reste() { const d = this.part - (this.p1 || this.p0); return d > .01 ? (performance.now() - this.t0) / 1000 * (1 - this.part) / d : null; },
-  arreter() { if (this.id) Oreille.demander('arreter').catch(() => 0); },
+  /** sur({ part, phase, t, l, echo, allege, accord, reveil }) : chaque petit pas */
+  async ecrire(f, langues, sur) {
+    const id = f.id, son = await coffre.sortir('n/' + id), cle = this.cle = coffre.cle; if (!son) throw Error('son'); await signalPret;
+    const av = await coffre.sortir('e/' + id).catch(() => null), reprise = av && av.v === 2 && av.langues.join() === langues.join() ? av : null; this.id = id; this.lignes = reprise?.lignes || []; this.temps = []; 
+    const pas = p => { const t = performance.now(), T = this.temps; T.push([t, p]); while (T.length > 2 && t - T[0][0] > 420000) T.shift(); };
+    Object.assign(Oreille.sur, { reveil: () => sur({ reveil: 1 }), allege: m => sur({ allege: m.p }), pret: m => { pas(m.part); sur({ part: m.part, pret: 1 }); }, avance: m => { pas(m.part); sur(m); },
+      etape: async m => { this.lignes.push(...m.l); sur({ part: m.part, range: 1 }); await coffre.garder('e/' + id, { v: 2, langues, lignes: this.lignes, part: m.part, etat: m.etat }, cle).catch(console.error); } });
+    try {
+      await this.accorder(sur); Oreille.bobine = new Bobine(id, son.n); const demande = e => Oreille.demander('ecrire', { duree: son.n, bruits: bruitsDe(son.niv), langues, reprise: e, phrases: this.lignes.map(l => ({ a: l.a, b: l.b })) }); let r;
+      try { r = await demande(reprise?.etat); } catch (x) { // la carte graphique peut lâcher (mémoire, veille) : on reprend au dernier morceau rangé, sur le processeur
+        const a = await import('../ateliers/reserve.js').then(m => m.json('accord.json')).catch(() => null); if (x.message === 'arrêt' || !a?.gpu) throw x; console.warn(x.message); Oreille.tuer('perdue'); await Oreille.demander('noter', { accord: { v: 3, gpu: false, raison: 'carte perdue' } }).catch(() => 0); Oreille.tuer('perdue'); Oreille.bobine = new Bobine(id, son.n); const e = await coffre.sortir('e/' + id, cle).catch(() => null); this.lignes = e?.lignes || []; this.temps = []; r = await demande(e?.etat); }
+      return { lignes: this.lignes, ...r };
+    } finally { this.id = null; }
+  },
+  /** temps restant, en secondes, d'après la vitesse réelle de ces dernières minutes ; rien tant qu'on ne sait pas */
+  reste() { const T = this.temps, a = T[0], b = T.at(-1); if (!a || b[1] - a[1] < .004 || b[0] - a[0] < 20000) return null; return (b[0] - a[0]) / 1000 * (1 - b[1]) / (b[1] - a[1]); },
 };
 /** l'enregistrement d'exemple sert de diapason : l'appli connaît déjà la bonne réponse */
 let temoinP; const temoinSonore = () => temoinP ||= fetch('demo/enregistrement.mp3').then(r => r.arrayBuffer()).then(decoder).then(x => x.slice(0, 47 * SR)).catch(() => null);

@@ -1,0 +1,17 @@
+// L'atelier de l'ouïe : il tourne à côté de celui qui écrit, pour que les deux avancent en même temps.
+import { Ouie } from './ouie.js';
+import { empreinte } from './ecoute.js';
+import { Source } from './signal.js';
+import { FILS, leger, moteur, session } from './moteur.js';
+let ort, O = null; const pret = {}, attente = new Map(); let nSon = 0; const son = (a, b) => new Promise(r => { const k = ++nSon; attente.set(k, r); postMessage({ veut: k, a, b }); });
+const reveil = async vite => ort ||= await moteur(FILS.ouie, { vite }), marque = () => pret.marque ||= session(ort, 'empreinte.onnx');
+const FAIRE = {
+  async commencer({ duree, bruits, mem, vite }) {
+    await reveil(vite); const sur = p => postMessage({ evt: 'allege', p }), voix = await (pret.voix ||= leger(ort, 'voix8', sur)), m = await marque(), sons = await (pret.sons ||= session(ort, 'bruits.onnx'));
+    O = new Ouie({ ort, voix, marque: m, sons, source: new Source(son, bruits, duree), T: Math.floor(duree / 160), mem });
+  },
+  bloc: ({ a, clair }) => O.bloc(a, clair),
+  marquer: ({ a, b }) => O.marquer(a, b),
+  async empreinte({ x, vite }) { await reveil(vite); return empreinte(ort, await marque(), x); },
+};
+onmessage = async e => { const m = e.data; if (m.son) { attente.get(m.son)?.(m.x); attente.delete(m.son); return; } try { postMessage({ n: m.n, r: await FAIRE[m.quoi](m) }); } catch (x) { console.error(x); postMessage({ n: m.n, err: String(x?.message || x) }); } };
