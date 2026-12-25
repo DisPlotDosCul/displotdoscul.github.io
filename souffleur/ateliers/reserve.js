@@ -27,7 +27,7 @@ export async function installer(groupes, sur, signal) {
             const { done, value } = await lec.read(); if (done) break; let v = value; if (saut) { const s = Math.min(saut, v.length); saut -= s; v = v.subarray(s); }
             while (v.length) {
               const but = Math.min(MORCEAU, f.t - la), k = Math.min(but - n, v.length); if (k <= 0) throw Error('trop long'); b.set(v.subarray(0, k), n); n += k; v = v.subarray(k); sur((fait + la + n) / total);
-              if (n === but) { if (b64(await crypto.subtle.digest('SHA-256', b.subarray(0, n))) !== f.h[la / MORCEAU]) throw Error('morceau abîmé'); h.write(b.subarray(0, n), { at: la }); la += n; n = 0; essais = 0; if (la === f.t) break; }
+              if (n === but) { if (b64(await crypto.subtle.digest('SHA-256', b.subarray(0, n))) !== f.h[la / MORCEAU]) throw Error('morceau abîmé'); h.write(b.subarray(0, n), { at: la }); h.flush(); la += n; n = 0; essais = 0; if (la === f.t) break; }
             }
           }
           if (la < f.t) throw Error('coupure');
