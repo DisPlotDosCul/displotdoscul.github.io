@@ -92,6 +92,124 @@
     "bognar-2002": {
       "titre": "Bognár A. 2002. Tables on weight yield of food and retention factors of food constituents for the calculation of nutrient composition of cooked foods (dishes). BFE-R-02-03, Karlsruhe",
       "url": "https://publikationen.bibliothek.kit.edu/9642002/1928"
+    },
+    "usda-r6": {
+      "titre": "USDA. Table of Nutrient Retention Factors, Release 6 (2007), domaine public (CC0)",
+      "url": "https://catalog.data.gov/dataset/usda-table-of-nutrient-retention-factors-release-6-2007",
+      "url2": "https://corpora.tika.apache.org/base/docs/govdocs1/672/672061.pdf"
+    },
+    "eurofir-2007": {
+      "titre": "EuroFIR D2.2.9 (Vásquez-Caicedo et al. 2007) : règles de calcul des recettes ; rendements au niveau de la recette, rétentions au niveau de l'ingrédient",
+      "url": "https://fao.org/uploads/media/vasquez-caicedo_et_al__2007_recipe_rulesD2.2.9_02.pdf"
+    },
+    "ksu-legumes": {
+      "titre": "Kansas State University (Lafene). Cooking Vegetables : temps à la vapeur, au micro-ondes et au four (245 °C)",
+      "url": "https://www.k-state.edu/lafene/services/nutrition/cooking/Cooking-Vegetables.pdf"
+    },
+    "usu-four": {
+      "titre": "Utah State University Extension. Roasting Vegetables : temps de rôtissage à 220 °C (425 °F)",
+      "url": "https://extension.usu.edu/fscreate/files/handout_roasting_vegetables.pdf"
+    },
+    "lee-2018": {
+      "titre": "Lee et al. 2018 : vitamine C et temps de cuisson de dix légumes (bouillis, blanchis, vapeur, micro-ondes)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6049644"
+    },
+    "lozniak-2018": {
+      "titre": "Ložnjak & Jakobsen 2018 : vitamine D de la truite selon la cuisson (vapeur 6 min, poché 8, poêlé 8, four 210 °C 10)",
+      "url": "https://backend.orbit.dtu.dk/ws/portalfiles/portal/145162919/ANSA_1_s2.0_S0308814618302061_main.pdf"
+    },
+    "unl-graines": {
+      "titre": "University of Nebraska–Lincoln Extension. Griller noix et graines : 1 à 2 min à la poêle, 5 à 10 min au four à 175 °C",
+      "url": "https://food.unl.edu/article/toasting-nuts-and-seeds-using-microwave-oven-or-stovetop"
+    },
+    "usarice": {
+      "titre": "USA Rice. How to cook rice : temps et volumes d'eau par variété",
+      "url": "https://usarice.com/thinkrice/how-to/how-to-cook-rice"
+    },
+    "purdue-pates": {
+      "titre": "Purdue Extension. How to cook pasta : 10 à 20 min en tout, eau à chauffer comprise",
+      "url": "https://www.extension.purdue.edu/county/lawrence/com-dev/food-fun-4h/_docs/2025/february/02-italy-how-to-cook-pasta.pdf"
+    },
+    "oldways-cereales": {
+      "titre": "Oldways Whole Grains Council. Cooking whole grains : volumes d'eau et temps",
+      "url": "https://oldwayspt.org/wp-content/uploads/2024/05/WGC-CookingWholeGrains_1.pdf"
+    },
+    "ndsu-legumineuses": {
+      "titre": "North Dakota State University Extension. Pocket guide to preparing pulse foods : trempage et temps de cuisson",
+      "url": "https://www.ndsu.edu/agriculture/extension/publications/pocket-guide-preparing-pulse-foods"
+    },
+    "osu-oeufs": {
+      "titre": "Oregon State University Extension. Perfect hard-cooked eggs : 12 min hors du feu pour un gros œuf",
+      "url": "https://extension.oregonstate.edu/imported-publication/perfect-hard-cooked-eggs"
+    },
+    "lpi-ail": {
+      "titre": "Linus Pauling Institute. Garlic : l'allicine se forme dans l'ail écrasé ; écraser et attendre 10 min avant de chauffer",
+      "url": "https://lpi.oregonstate.edu/mic/articles/dietary-factors/phytochemicals/garlic",
+      "url2": "https://pubmed.ncbi.nlm.nih.gov/17256959/"
+    },
+    "okunade-2018": {
+      "titre": "Okunade et al. 2018 : 1 g de graines de moutarde en poudre sur 200 g de brocoli cuit multiplie par 4,6 le sulforaphane absorbé",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29806738/"
+    },
+    "goltz-2012": {
+      "titre": "Goltz et al. 2012 (Purdue) : 3 g d'huile mono-insaturée suffisent pour absorber les caroténoïdes d'une salade",
+      "url": "https://www.purdue.edu/newsroom/releases/2012/Q2/study-no-fat,-low-fat-dressings-dont-get-most-nutrients-out-of-salads.html"
+    },
+    "dewanto-2002": {
+      "titre": "Dewanto et al. 2002 (Cornell) : tomate chauffée 30 min, lycopène disponible +164 %, vitamine C −29 %",
+      "url": "https://news.cornell.edu/stories/2002/04/cooking-tomatoes-boosts-disease-fighting-power"
+    },
+    "kurihara-2015": {
+      "titre": "Kurihara 2015 : umami, synergie du glutamate et des nucléotides (environ 8 fois plus fort ensemble)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4515277"
+    },
+    "hara-2023": {
+      "titre": "Hara et al. 2023 : un peu d'acide renforce le salé et rend le plat plus agréable",
+      "url": "https://www.jstage.jst.go.jp/article/jnsv/69/4/69_292/_article/-char/en"
+    },
+    "oms-sel": {
+      "titre": "OMS. Réduction de la consommation de sel : moins de 5 g par jour ; 1 g de sel = 400 mg de sodium",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction"
+    },
+    "acl-sel": {
+      "titre": "ACL (États-Unis) 2023. Salt and sodium : 1 cuillère à café de sel de table = 2 330 mg de sodium",
+      "url": "https://ACL.gov/sites/default/files/nutrition/SaltAndSodium2023.pdf"
+    },
+    "bianchi-2019": {
+      "titre": "Bianchi et al. 2019 : le sel absorbé par les pâtes suit la salinité de l'eau de cuisson",
+      "url": "https://vtechworks.lib.vt.edu/items/725fa8b7-11c2-4a48-abcf-4f12aef035d3/full"
+    },
+    "sharafi-2013": {
+      "titre": "Sharafi et al. 2013 : sucré et sel atténuent l'amertume des légumes (kale, chou de Bruxelles, asperge)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3652488"
+    },
+    "gluchowski-2021": {
+      "titre": "Głuchowski et al. 2021 : la chaleur prolongée fait perdre au basilic sa couleur et ses arômes frais",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8746197/"
+    },
+    "pellegrino-2019": {
+      "titre": "Pellegrino et al. 2019 : les aliments aimés associent plus souvent des textures contrastées",
+      "url": "https://oar.a-star.edu.sg/storage/e/e0q875j07p/8-pellegrino-et-al-2019-texture-contrast-v15-1-cgf-002.pdf"
+    },
+    "meengs-2012": {
+      "titre": "Meengs et al. 2012 : trois légumes au lieu d'un, 48 g de légumes mangés en plus",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3418806"
+    },
+    "foodsafety-temperatures": {
+      "titre": "FoodSafety.gov. Températures minimales à cœur : volaille 74 °C, haché 71 °C, pièces 63 °C + 3 min, poisson 63 °C, œufs 71 °C, restes 74 °C",
+      "url": "https://www.foodsafety.gov/print/pdf/node/10"
+    },
+    "anses-2023-ecoli": {
+      "titre": "Anses 2023. Infections à E. coli : viande hachée cuite à cœur (70 °C) pour les enfants, les personnes âgées et immunodéprimées",
+      "url": "https://www.anses.fr/fr/actualite/infections-alimentaires-e-coli-comment-proteger-davantage-consommateurs"
+    },
+    "fss-riz": {
+      "titre": "Food Standards Scotland. Rice : refroidir en 1 h, manger sous 24 h, réchauffer une seule fois",
+      "url": "https://www.foodstandards.gov.scot/consumers/food-safety/at-home/rice"
+    },
+    "reglement-2017-2158": {
+      "titre": "Règlement (UE) 2017/2158, annexe : friture 160–175 °C, four 180–220 °C, cuire jusqu'à « jaune doré »",
+      "url": "https://legislation.gov.uk/eur/2017/2158/annexes/adopted/data.xht"
     }
   }
 }

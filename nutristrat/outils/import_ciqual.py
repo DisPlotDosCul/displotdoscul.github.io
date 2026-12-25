@@ -76,6 +76,15 @@ FAMILLES = {
     "0905": "matieres-grasses",
     "1002": "condiments", "1003": "aides-culinaires", "1005": "epices",
     "100601": "herbes-fraiches", "100602": "herbes-sechees", "1007": "algues",
+    "1004": "sels",
+}
+
+# Quelques aliments gardés un par un, hors de leur famille Ciqual : les sauces dont les recettes ont besoin
+# pour l'umami et le sel (leur sel est compté dans le budget du plat).
+CODES = {
+    11104: "condiments",  # Sauce soja, préemballée
+    11112: "condiments",  # Harissa (sauce au piment), préemballée
+    11194: "condiments",  # Sauce nuoc mâm ou sauce au poisson, préemballée
 }
 
 
@@ -97,6 +106,9 @@ def valeur(brut):
 
 
 def famille(alim):
+    code = int(texte(alim, "alim_code"))
+    if code in CODES:
+        return CODES[code]
     for cle in (texte(alim, "alim_ssssgrp_code"), texte(alim, "alim_ssgrp_code")):
         if cle in FAMILLES:
             return FAMILLES[cle]

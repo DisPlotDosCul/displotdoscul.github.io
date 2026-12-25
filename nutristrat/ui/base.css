@@ -84,7 +84,6 @@ h3{font-size:18px;margin:16px 0 6px;color:var(--discret)}
 .etapes li[aria-current="step"] .etape{border-color:var(--accent);color:var(--encre);font-weight:700}
 .etape-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:999px;background:var(--trait);color:var(--encre);font-size:14px}
 .etapes li[aria-current="step"] .etape-num{background:var(--accent);color:var(--sur-accent)}
-.etape-bientot{font-size:13px;font-weight:400;width:100%}
 .categorie summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;min-height:44px;justify-content:center}
 .categorie summary::-webkit-details-marker{display:none}
 .categorie-nom{font-size:22px;font-weight:700}
@@ -198,3 +197,25 @@ h3{font-size:18px;margin:16px 0 6px;color:var(--discret)}
 .note.bloc{display:block}
 .deja li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--trait)}
 .deja li:first-child{border-top:0}
+/* Étape 3 : recette */
+.lien-courses{display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;padding:8px 18px}
+.placard{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 12px}
+.placard .case{margin-top:8px}
+.recette-carte{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--encre);border:1.5px solid var(--trait)}
+.recette-carte:hover,.recette-carte:focus-visible{border-color:var(--accent)}
+.recette-titre{font-size:19px;font-weight:700;color:var(--accent)}
+.recette-temps{font-size:16px;color:var(--discret)}
+.recette-carte .badge{align-self:flex-start}
+.ingredients{list-style:none;padding:0;margin:0}
+.ingredients li{padding:8px 0;border-top:1px solid var(--trait);font-size:17px}
+.ingredients li:first-child{border-top:0}
+.etapes-recette{list-style:none;padding:0;margin:0 0 8px}
+.etapes-recette>li{background:var(--surface);border:1px solid var(--trait);border-radius:16px;padding:4px 12px 8px;margin:0 0 10px}
+.etapes-recette .case-courses{border-top:0;font-size:17px;line-height:1.5}
+.etapes-recette .case-courses input:checked+span{text-decoration:none;opacity:.55}
+.etape-temps{display:block;font-size:14px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
+.etape-outils{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding-left:42px}
+.etape-outils .note{margin:0}
+.minuteur[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--sur-accent);font-variant-numeric:tabular-nums}
+.explications{padding-left:20px;margin:0 0 8px}
+.explications li{margin:6px 0}

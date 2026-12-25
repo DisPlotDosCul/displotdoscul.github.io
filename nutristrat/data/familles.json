@@ -331,6 +331,15 @@
       "statut": "provisoire",
       "petite_quantite": true
     },
+    "sels": {
+      "nom": "Sel",
+      "groupe": "aromates",
+      "origine": "autre",
+      "g": 1,
+      "statut": "provisoire",
+      "detail": "1 g : quantité de travail, pas une portion mesurée",
+      "petite_quantite": true
+    },
     "aides-culinaires": {
       "nom": "Levures et aides culinaires",
       "groupe": "aromates",
