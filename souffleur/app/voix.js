@@ -63,13 +63,13 @@ async function dire(l, jeton) {
   if (NAT.ok || (NAT.la && await NAT.demarrer().catch(() => false))) { const b = await NAT.son(txt, lang, q); if (jeton !== lect.jeton) return; if (b) return jouer(b, 0, b.duration, q.h); }
   return parler(txt, lang, l.p, t.f);
 }
-function preparer(L) { if (!NAT.ok || R.ecoute === 'reel') return; for (const l of L) { const t = tx(l), vf = veutVF(t), q = P.qui[l.p]; if (!q.m && !clip(l, t, vf)) NAT.son(aLire(vf ? t.f : t.o), vf ? 'fr' : t.l, q); } }
+function preparerVoix(L) { if (!NAT.ok || R.ecoute === 'reel') return; for (const l of L) { const t = tx(l), vf = veutVF(t), q = P.qui[l.p]; if (!q.m && !clip(l, t, vf)) NAT.son(aLire(vf ? t.f : t.o), vf ? 'fr' : t.l, q); } }
 async function lire(depuis) {
   arreter(); ctx(); const jeton = lect.jeton; let L = parlees(); if (!L.length) return mot('Il n’y a encore rien à lire.');
   let k = Math.max(0, L.findIndex(x => x.i === depuis)); lect.on = true; etatLecture();
   while (k < L.length) {
     const l = L[k]; R.lu = l.i; await montrer(l.i); if (jeton !== lect.jeton) return;
-    marquer(l.i); preparer(L.slice(k + 1, k + 4)); await dire(l, jeton); if (jeton !== lect.jeton) return;
+    marquer(l.i); preparerVoix(L.slice(k + 1, k + 4)); await dire(l, jeton); if (jeton !== lect.jeton) return;
     const V = visibles(), a = V.findIndex(x => x.i === l.i), suite = V[a + 1];
     await dodo(suite && suite.k !== 'r' ? 900 : suite && suite.e && suite.e === l.e ? 60 : suite && suite.p !== l.p ? 260 : 120); if (jeton !== lect.jeton) return;
     L = parlees(); k = L.findIndex(x => x.i === l.i) + 1; if (!k) break;

@@ -34,8 +34,10 @@ function tx(l) {
   return { o: j || l.o || '', f: fr(l) ? '' : (j && l.t.f != null ? l.t.f : l.f) || '', l: l.l || 'fr' };
 }
 const cache = l => l.q && l.q.some(q => q === 'trou' || q === 'inv');
+/* « hors » : une voix qui n'est pas quelqu'un de la soirée (télé, musique, voisin) ; elle ne figure plus dans la pièce */
+const dehors = l => l.k === 'r' && P.qui[l.p]?.hors, rang = k => { const i = LETTRES.indexOf(k); return i < 0 || k.length > 1 ? 99 : i; }, gens = () => Object.entries(P.qui).filter(([, q]) => !q.hors).sort((a, b) => rang(a[0]) - rang(b[0]));
 function visibles() {
-  let L = P.l;
+  let L = P.l.some(dehors) ? P.l.filter(l => !dehors(l)) : P.l;
   if (R.vue === 'fidele') L = L.map((x, n) => [x, n]).filter(([x]) => x.k === 'r' && (x.o || cache(x))).sort((a, b) => (a[0].a ?? 1e9) - (b[0].a ?? 1e9) || a[1] - b[1]).map(x => x[0]);
   else if (!R.edition) L = L.filter(x => !x.z);
   return R.edition ? L : L.filter(x => x.k !== 'r' || x.sec || (tx(x).o && !cache(x)));
@@ -44,7 +46,7 @@ const parlees = () => visibles().filter(x => x.k === 'r' && !cache(x) && !x.z &&
 const ligne = i => P.l.find(x => x.i === i);
 /* d'abord les phrases douteuses, dans l'ordre ; ensuite seulement les voix sans texte */
 const trou = l => l.q && l.q[0] === 'trou';
-const aVerifier = () => P.l.filter(x => x.q && x.q.length).sort((a, b) => !!trou(a) - !!trou(b) || (a.a ?? 0) - (b.a ?? 0));
+const aVerifier = () => P.l.filter(x => x.q && x.q.length && !dehors(x)).sort((a, b) => !!trou(a) - !!trou(b) || (a.a ?? 0) - (b.a ?? 0));
 
 /* ── le texte ───────────────────────────────────────────── */
 function typo(s, l) {

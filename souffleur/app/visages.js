@@ -37,7 +37,7 @@ function teteAuHasard(g, o = {}) {
   if (coupe === 'frange') { met(c, dome + S('L', Z - 2.500, y - 8, 'C', 60, y - 10.5, 40, y - 10.5, L + .5, y - 8, 'Z')); met(noir, S('M', 41, t - 5, 'L', 40, y - 10, 'M', 50, t - 6, 'L', 50, y - 10.3, 'M', 59, t - 5, 'L', 60, y - 10), { s: .8 }); }
   if (coupe === 'chignon') met(c, dome + S('C', Z - 1, y - 10, Z - 6, y - 17, 50, y - 19, 'C', L + 6, y - 17, L + 1, y - 10, X, y - 1, 'Z'));
   if (coupe === 'boucles') { let d = ''; for (let i = 0; i < 7; i++) { const x = L + 1 + i * (2 * a - 2) / 6, z = t + 2 + Math.abs(i - 3) * 1.8, R = 5.4; d += S('M', x - R, z, 'a', R, R, 0, 1, 0, 2 * R, 0, 'a', R, R, 0, 1, 0, -2 * R, 0, 'Z'); } met(c, d); }
-  if (coupe === 'bonnet') { const q = ch(['#2f5706', '#a34700', '#0a3bb5', '#4d5a75', '#93172a']); met(q, S('M', X - 1, y - 11, 'C', X - 3, t - 9, 40, t - 15, 50, t - 15, 'C', 60, t - 15, Z + 3, t - 9, Z + 1, y - 11, 'Z')); met(assombrir(q, .75), S('M', X - 2, y - 10, 'C', 40, y - 15.5, 60, y - 15.5, Z + 2, y - 10, 'L', Z + 2, y - 16, 'C', 60, y - 21, 40, y - 21, X - 2, y - 16, 'Z')); }
+  if (coupe === 'bonnet') { const q = ch(['#2f5706', '#a34700', '#0a3bb5', '#4d5a75', '#1d5f6e']); met(q, S('M', X - 1, y - 11, 'C', X - 3, t - 9, 40, t - 15, 50, t - 15, 'C', 60, t - 15, Z + 3, t - 9, Z + 1, y - 11, 'Z')); met(assombrir(q, .75), S('M', X - 2, y - 10, 'C', 40, y - 15.5, 60, y - 15.5, Z + 2, y - 10, 'L', Z + 2, y - 16, 'C', 60, y - 21, 40, y - 21, X - 2, y - 16, 'Z')); }
   if (lun) { for (const s of [-1, 1]) met('#241a17', O(50 + s * e, y + 1, 6.9, 6.3), { s: 1.5 }); met('#241a17', S('M', 50 - e + 6.9, y, 'Q', 50, y - 1.6, 50 + e - 6.9, y), { s: 1.5 }); }
   return { v: 1, t: T };
 }

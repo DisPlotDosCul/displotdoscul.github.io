@@ -1,9 +1,9 @@
 // Le Souffleur, appli installable : la page reste disponible sans réseau.
 // Toujours la version en ligne d'abord ; la copie gardée sert seulement hors connexion.
 // Rien de ce qui est enregistré par les gens ne passe ici : ce fichier ne garde que le code de l'appli.
-const CACHE = 'souffleur-v1', APPLI = ['./', 'style.css', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png',
-  ...['mots', 'outils', 'coffre', 'piece', 'son', 'oreille', 'visages', 'livre', 'voix', 'textes', 'volets', 'accueil', 'micro', 'soiree', 'depart'].map(f => `app/${f}.js`),
-  ...['attribution', 'catalogue', 'ecoute-atelier', 'ecoute', 'ecriture', 'entiers', 'micro-worklet', 'reserve', 'signal', 'traduction', 'visage-atelier', 'visage', 'voix-atelier'].map(f => `ateliers/${f}.js`),
+const CACHE = 'souffleur-v2', APPLI = ['./', 'style.css', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png',
+  ...['mots', 'outils', 'coffre', 'piece', 'son', 'decoupe', 'oreille', 'visages', 'livre', 'voix', 'textes', 'volets', 'accueil', 'micro', 'soiree', 'depart'].map(f => `app/${f}.js`),
+  ...['attribution', 'bruits', 'catalogue', 'ecoute-atelier', 'ecoute', 'ecriture', 'entiers', 'micro-worklet', 'reserve', 'signal', 'traduction', 'visage-atelier', 'visage', 'voix-atelier'].map(f => `ateliers/${f}.js`),
   'moteur/ort.wasm.min.mjs', 'moteur/ort-wasm-simd-threaded.mjs', 'moteur/ort-wasm-simd-threaded.wasm', 'moteur/ort.jspi.min.mjs', 'moteur/ort-wasm-simd-threaded.jspi.mjs', 'moteur/ort-wasm-simd-threaded.jspi.wasm', 'oreille/plume-d8.json', 'oreille/plume-d8.onnx',
   'polices/spectral-500.woff2', 'polices/spectral-500i.woff2', 'polices/spectral-700.woff2', 'polices/stardos.woff2', 'demo/piece.json', 'demo/voix.mp3', 'demo/enregistrement.mp3'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => Promise.all(APPLI.map(u => c.add(u).catch(() => 0)))).then(() => self.skipWaiting())));

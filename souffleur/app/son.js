@@ -27,7 +27,22 @@ async function chargerSon(p) {
   oublierSon(); await signalPret; let d; if (p.demo) { DEMO.son ||= await decoder(await (await fetch('demo/enregistrement.mp3')).arrayBuffer()); const e = Signal.enEntiers(DEMO.son); d = { n: e.length, niv: Signal.niveaux(Signal.passeHaut(Float32Array.from(DEMO.son))), e }; } else if (p.muet) return; else d = await coffre.sortir('n/' + p.id).catch(() => null);
   if (!d || P !== p) return; Object.assign(REC, { bobine: new Bobine(p.id, d.n, d.e), niv: d.niv, bruits: bruitsDe(d.niv), fond: Signal.fond(d.niv), duree: d.n / SR });
 }
-async function decoder(octets) { const b = await new OfflineAudioContext(1, 1, SR).decodeAudioData(octets), x = b.getChannelData(0); for (let c = 1; c < b.numberOfChannels; c++) { const y = b.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] += y[i]; } if (b.numberOfChannels > 1) for (let i = 0; i < x.length; i++) x[i] /= b.numberOfChannels; return x; }
+/* Beaucoup de téléphones enregistrent avec deux micros, un en haut, un en bas. Ils entendent la même voix avec un léger décalage :
+   les additionner creuse le son. On garde celui où les voix ressortent le mieux, sans changer d'avis pour un rien. */
+class Voie {
+  constructor() { this.h = [new Float64Array(130), new Float64Array(130)]; this.k = 0; }
+  ecart(h) { let t = 0; for (const v of h) t += v; const q = p => { let s = 0; for (let i = 0; i < 130; i++) if ((s += h[i]) >= p * t) return i; return 0; }; return q(.95) - q(.15); }
+  choisir(a, b) {
+    let ab = 0, aa = 0, bb = 0; for (let i = 0; i < a.length; i += 5) { ab += a[i] * b[i]; aa += a[i] * a[i]; bb += b[i] * b[i]; } if (aa < 1e-9 || bb < 1e-9) return aa >= bb ? a : b;
+    if (ab / Math.sqrt(aa * bb) > .97) { const r = new Float32Array(a.length); for (let i = 0; i < r.length; i++) r[i] = (a[i] + b[i]) / 2; return r; }   // le même son deux fois
+    for (const [c, x] of [a, b].entries()) for (let i = 0; i + 320 <= x.length; i += 320) { let s = 0; for (let j = i; j < i + 320; j += 2) s += x[j] * x[j]; const d = 10 * Math.log10(s / 160 + 1e-12); if (d > -115) this.h[c][Math.max(0, Math.min(129, Math.round(d + 125)))]++; }
+    if (this.ecart(this.h[1 - this.k]) > this.ecart(this.h[this.k]) + 2) this.k = 1 - this.k; return [a, b][this.k];
+  }
+}
+async function decoder(octets, voie = new Voie()) {
+  const b = await new OfflineAudioContext(1, 1, SR).decodeAudioData(octets), n = b.numberOfChannels, x = b.getChannelData(0); if (n === 2) return voie.choisir(x, b.getChannelData(1));
+  for (let c = 1; c < n; c++) { const y = b.getChannelData(c); for (let i = 0; i < x.length; i++) x[i] += y[i]; } if (n > 1) for (let i = 0; i < x.length; i++) x[i] /= n; return x;
+}
 /** un extrait, tel quel ou éclairci (voix lointaines remontées, voix trop fortes calmées) */
 async function extrait(a, b, clair) { const i = Math.round(a * SR), j = Math.round(b * SR); if (!clair) return REC.bobine.lire(i, j); const m = 9600, x = await REC.bobine.lire(i - m, j + m); return Signal.eclaircir(x, REC.bruit((a + b) / 2)).subarray(m, m + j - i); }
 

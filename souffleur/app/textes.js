@@ -1,8 +1,8 @@
 /* chacun reçoit la voix de lecture la plus proche de sa hauteur réelle, jamais deux fois la même */
 const HAUTEURS = { M5: 86, M2: 91, M3: 111, M4: 112, M1: 145, F5: 162, F3: 167, F1: 185, F2: 194, F4: 198 };
 async function distribuer() {
-  if (!REC.la || Object.keys(P.qui).length > 10) return; const S = 16000, hz = {};
-  for (const k in P.qui) {
+  if (!REC.la || gens().length > 10) return; const S = 16000, hz = {};
+  for (const [k] of gens()) {
     const f = []; for (const l of P.l.filter(l => l.k === 'r' && l.p === k && l.b && !cache(l)).sort((a, b) => (b.b - b.a) - (a.b - a.a)).slice(0, 10)) { const x = Signal.enEntiers(await extrait(l.a, Math.min(l.b, l.a + 4), true)); for (let i = 0; i + 900 < x.length; i += 480) {
       let e = 0; for (let j = 0; j < 640; j += 2) e += x[i + j] ** 2; if (e / 320 < 4e5) continue; let m = 0, ml = 0;
       for (let d = 46; d <= 228; d++) { let s = 0, e2 = 0; for (let j = 0; j < 640; j += 2) { s += x[i + j] * x[i + j + d]; e2 += x[i + j + d] ** 2; } const r = s / Math.sqrt(e * e2 || 1); if (r > m * 1.03) { m = r; ml = d; } } if (m > .6) f.push(S / ml);
