@@ -43,7 +43,9 @@ async function toutEffacer() { Copiste.arreter(); Oreille.tuer(); await coffre.d
 /* le coffre se referme seul : téléphone posé, appli quittée */
 const Garde = {
   t: Date.now(), delai: () => (reglages.lire().delai ?? 5) * 60000,
-  occupe: () => Micro.actif || lect.on, touche() { this.t = Date.now(); },
+  tient: 0, occupe() { return Micro.actif || lect.on || this.tient > 0; }, touche() { this.t = Date.now(); },
+  /** une opération longue vient d'être demandée (ouvrir, installer, copier) : le coffre attend qu'elle soit finie */
+  async tenir(faire) { this.tient++; try { return await faire(); } finally { this.tient--; this.touche(); } },
   fermer() { if (!coffre.ouvert) return; arreter(); refermerLivrets().then(ecrireMaintenant).finally(() => { for (const k in OUVERTS) delete OUVERTS[k]; passe.length = 0; coffre.fermer(); Bibli.L = []; if (!P.demo) P = { v: 1, titre: '', note: '', qui: {}, l: [] }; Soiree.oublier(); allerVue('accueil'); }); },
   voir() { if (coffre.ouvert && !this.occupe() && Date.now() - this.t > this.delai()) this.fermer(); },
 };
@@ -75,10 +77,13 @@ const Bibli = {
 };
 async function chargerDemo() { if (DEMO) return DEMO; const d = await (await fetch('demo/piece.json')).json(); BANDE = d.bande; for (const q of Object.values(d.piece.qui)) q.tete = teteAuHasard(...q.hasard); DEMO = d.piece; if (vueActuelle === 'accueil') Bibli.montrer(); return DEMO; }
 async function ouvrirDemo() { await chargerDemo(); if (!P.demo) { P = structuredClone(DEMO); passe.length = 0; } Object.assign(R, { edition: false, vue: 'piece', lu: null, ecoute: 'voix' }); cur = 0; allerVue('livre'); chargerSon(P); }
-async function ouvrirPiece(i, puis) { if (!await coffreOuvert()) return; const p = await coffre.sortir('p/' + i).catch(() => null); if (!p) return mot('Cette pièce ne s’ouvre pas.'); P = p; P.id = i; passe.length = 0; Object.assign(R, { edition: false, vue: 'piece', lu: null, ecoute: 'voix' }); cur = 0; allerVue('livre'); await chargerSon(P); puis?.(); }
+async function ouvrirPiece(i, puis) { if (!await coffreOuvert()) return; const p = await coffre.sortir('p/' + i).catch(() => null); if (!p) return mot('Cette pièce ne s’ouvre pas.'); P = p; P.id = i; passe.length = 0; Object.assign(R, { edition: false, vue: 'piece', lu: null, ecoute: 'voix' }); cur = 0; allerVue('livre'); await chargerSon(P); if (P.neuve) return premiereFois(); puis?.(); }
+/** la pièce vient d'être écrite : on lui donne des voix, on montre qui est qui, on traduit */
+async function premiereFois() { delete P.neuve; if (gens().length && !P.soiree) await distribuer(); misenpage(); sauver(); distribution(); if (P.l.some(l => l.k === 'r' && !fr(l) && l.o && !l.f)) traduireTout(); }
 
 /* ── ouvrir un enregistrement ───────────────────────────── */
-async function importer(liste) {
+const importer = liste => Garde.tenir(() => importerFichiers(liste));
+async function importerFichiers(liste) {
   const F2 = [...liste]; if (!F2.length) return; const proteges = F2.filter(f => /\.souffleur$/i.test(f.name)); if (proteges.length) return Paquet.ouvrir(proteges[0]);
   const textes = F2.filter(f => /\.(html?|vtt|srt|txt|json)$/i.test(f.name)), sons = F2.filter(f => !textes.includes(f)); if (!await coffreOuvert()) return; await signalPret; const titre = (sons[0] || textes[0]).name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim().slice(0, 80); let f = null;
   try {
@@ -114,8 +119,8 @@ async function lancerEcriture(f, dico) {
     });
     if (!r) { await Bibli.maj(f, { etat: 'son' }); if (vueActuelle === 'ecriture') allerVue('accueil'); return mot('En pause. Tu reprendras là où ça s’est arrêté.'); }
     dit.textContent = 'Je relie le livre'; reste.textContent = ''; if (p0 < .05) reglages.garder({ vitesse: Math.round((performance.now() - t1) / 10 / f.duree) / 100 });
-    const p = f.soiree ? await Soiree.assembler(f, r) : assembler(f, r); Oreille.tuer(); if (!p) { await Bibli.maj(f, { etat: 'son' }); return allerVue('accueil'); } const cle = Copiste.cle; p.id = f.id; p.titre = f.titre; p.langues = f.langues; if (p.voix) await coffre.garder('v/' + f.id, r.prises.map(x => ({ a: x.a, b: x.b, d: x.d, e: x.e })), cle); await coffre.garder('p/' + f.id, p, cle); await coffre.oter('e/' + f.id); f.etat = 'pret'; delete f.part;
-    if (!coffre.ouvert) return; await Bibli.noter(p); if (vueActuelle === 'ecriture') await ouvrirPiece(f.id, async () => { if (Object.keys(p.qui).length && !f.soiree) { await distribuer(); misenpage(); sauver(); } distribution(); if (p.l.some(l => l.k === 'r' && !fr(l) && l.o && !l.f)) traduireTout(); }); else { Bibli.montrer(); mot(`« ${f.titre} » est écrite.`, 8000); }
+    const p = f.soiree ? await Soiree.assembler(f, r) : assembler(f, r); Oreille.tuer(); if (!p) { await Bibli.maj(f, { etat: 'son' }); return allerVue('accueil'); } const cle = Copiste.cle; p.id = f.id; p.titre = f.titre; p.langues = f.langues; p.neuve = 1; if (p.voix) await coffre.garder('v/' + f.id, r.prises.map(x => ({ a: x.a, b: x.b, d: x.d, e: x.e })), cle); await coffre.garder('p/' + f.id, p, cle); await coffre.oter('e/' + f.id); f.etat = 'pret'; delete f.part;
+    if (!coffre.ouvert) return; await Bibli.noter(p); if (vueActuelle === 'ecriture') await ouvrirPiece(f.id); else { Bibli.montrer(); mot(`« ${f.titre} » est écrite.`, 8000); }
   } catch (x) { console.error(x); Oreille.tuer(); await Bibli.maj(f, { etat: 'son' }); if (vueActuelle === 'ecriture') allerVue('accueil'); mot(ERREURS[x.message] || (x.message === 'arrêt' ? 'En pause.' : 'Cet appareil n’a pas assez de mémoire pour écrire. Garde une copie protégée et ouvre-la sur un ordinateur.'), 9000); }
 }
 /** pièce ordinaire : les voix sont numérotées, corrigées par leurs empreintes, et les murmures signalés */
@@ -140,16 +145,17 @@ function changerCode() { const a = champCode('Code actuel'), n = champCode('Nouv
    Un fichier .souffleur : la pièce et son enregistrement, chiffrés avec un code choisi pour l'occasion. */
 const Paquet = {
   MAGIE: 'SOUFFLEUR1',
-  async faire(piece, code, bobine, niv, sur) {
+  faire(...a) { return Garde.tenir(() => this.fabriquer(...a)); },
+  async fabriquer(piece, code, bobine, niv, sur) {
     const sel = hasard(16), cle = await cleDuCode(code, sel), T = [], bloc = async (o, k) => { const s = await sceller(cle, emballer(o), 'bloc' + k), t = new Uint8Array(4); new DataView(t.buffer).setUint32(0, s.c.length, true); T.push(t, s.iv, s.c); }, n = bobine ? Math.ceil(bobine.n / MORCEAU) : 0;
     T.push(utf(this.MAGIE), sel, new Uint8Array(new Uint32Array([TOURS, n + 1]).buffer)); await bloc({ piece, son: bobine ? { n: bobine.n, niv } : null }, 0); for (let k = 0; k < n; k++) { await bloc(await bobine.morceau(k) || new Int16Array(0), k + 1); sur?.(k / n); } return new Blob(T, { type: 'application/octet-stream' });
   },
   async ouvrir(f) {
     if (!await coffreOuvert()) return; const t = new Uint8Array(await f.slice(0, 34).arrayBuffer()); if (new TextDecoder().decode(t.subarray(0, 10)) !== this.MAGIE) return mot('Ce fichier n’est pas une copie du Souffleur.'); const sel = t.slice(10, 26), v = new DataView(t.buffer), tours = v.getUint32(26, true), nb = v.getUint32(30, true); if (tours > 5e6 || nb > 40000) return mot('Ce fichier est abîmé.');
-    const z = champCode('Le code de ce fichier'), d = el('p', { class: 'dit', role: 'status' }), b = el('button', { class: 'principal', onclick: async () => {
+    const z = champCode('Le code de ce fichier'), d = el('p', { class: 'dit', role: 'status' }), b = el('button', { class: 'principal', onclick: () => Garde.tenir(async () => {
       b.disabled = true; d.textContent = 'J’ouvre…'; let o = 34; const cle = await cleDuCode(z.champ.value, sel, tours), lire = async k => { const e = new Uint8Array(await f.slice(o, o + 16).arrayBuffer()), n = new DataView(e.buffer).getUint32(0, true), c = new Uint8Array(await f.slice(o + 16, o + 16 + n).arrayBuffer()); o += 16 + n; return deballer(await desceller(cle, { iv: e.slice(4, 16), c }, 'bloc' + k)); }; let q; try { q = await lire(0); } catch { d.textContent = 'Ce n’est pas ce code, ou le fichier est abîmé.'; b.disabled = false; return; }
       const p = q.piece; for (const x of Object.values(p.qui || {})) x.tete = teteSure(x.tete); const fiche = await Bibli.creer({ titre: p.titre, etat: p.aEcrire ? 'son' : 'pret', duree: q.son ? q.son.n / SR : 0, langues: p.langues }); for (let k = 1; k < nb; k++) { await coffre.garder(`s/${fiche.id}/${k - 1}`, await lire(k)); d.textContent = `J’ouvre… ${Math.round(k / nb * 100)} %`; } if (q.son) await coffre.garder('n/' + fiche.id, q.son); if (p.aEcrire) { fermer(); Bibli.montrer(); return preparer(fiche); } p.id = fiche.id; await coffre.garder('p/' + p.id, p); await Bibli.noter(p); fermer(); ouvrirPiece(p.id);
-    } }, 'Ouvrir'); z.champ.onkeydown = e => { if (e.key === 'Enter') b.click(); }; volet('Un fichier protégé', [z, d, el('div', { class: 'pied' }, b)]); z.champ.focus();
+    }) }, 'Ouvrir'); z.champ.onkeydown = e => { if (e.key === 'Enter') b.click(); }; volet('Un fichier protégé', [z, d, el('div', { class: 'pied' }, b)]); z.champ.focus();
   },
 };
 function copieProtegee() {

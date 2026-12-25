@@ -191,7 +191,8 @@ const TRAD = {
   },
 };
 /** traduit tout ce qui ne l'est pas ; silencieux si rien à faire */
-async function traduireTout() {
+const traduireTout = () => Garde.tenir(traduireLaPiece);
+async function traduireLaPiece() {
   const p = P, L = p.l.filter(l => l.k === 'r' && !fr(l) && l.o && !l.f && !cache(l)); if (!L.length) return; mot('Je traduis…', 600000);
   try { const T = await TRAD.tout(L.map(l => ({ l: l.l, x: aLire(l.o) })), (k, q) => mot(k ? `Traduction ${k} sur ${L.length}` : `J’installe le dictionnaire : ${Math.round((q || 0) * 100)} %`, 600000)); let n = 0; L.forEach((l, i) => { if (T[i]) { l.f = T[i]; n++; } }); mot(n < L.length ? `${L.length - n} répliques restent à traduire : cette langue demande Chrome ou Edge à jour.` : 'C’est traduit.'); } catch (x) { console.error(x); mot(ERREURS[x.message] || 'La traduction n’a pas pu se faire ici.'); }
   if (P === p) { misenpage(R.lu || null); sauver(); } else await coffre.garder('p/' + p.id, p).catch(() => 0);

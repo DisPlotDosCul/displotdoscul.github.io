@@ -15,7 +15,7 @@ const Oreille = {
   /** rend la mémoire : les modèles sont lourds */
   tuer(raison = 'arrêt') { this.w?.terminate(); this.w = null; this.bobine = null; for (const [, j] of this.att.values()) j(Error(raison)); this.att.clear(); },
   presents() { return this.demander('etat'); },
-  async installer(groupes, sur) { this.sur.installe = m => sur(m.p); await this.demander('installer', { groupes }); },
+  async installer(groupes, sur) { this.sur.installe = m => sur(m.p); await Garde.tenir(() => this.demander('installer', { groupes })); },
 };
 /* poids à annoncer avant un téléchargement, en Mo */
 const POIDS = { oreille: 667, dico: 131, troupe: 399, visages: 21 };
