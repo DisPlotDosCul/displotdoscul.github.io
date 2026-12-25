@@ -19,7 +19,7 @@
 
 <section id="accueil" class="vue" aria-label="Mes pièces">
   <header class="barre"><h1><img src="icone-192.png" alt="" width="40" height="40">Le Souffleur</h1><button id="b-cle" class="rond" aria-label="Fermer à clé" hidden></button><button id="b-reglages" class="rond" aria-label="Réglages"></button></header>
-  <main class="defile"><button id="sous-cle" hidden><span class="serrure"></span><span>Tes pièces sont fermées à clé</span></button><ul id="etagere"></ul></main>
+  <main class="defile"><button id="sous-cle" hidden><span class="serrure"></span><span>Tes pièces sont fermées à clé</span></button><button id="b-installer" hidden></button><ul id="etagere"></ul></main>
   <footer class="scene"><button id="b-importer"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18V6h6l2 2.500h9V18ZM12 16v-5M9.5 13L12 10.500l2.5 2.5"/></svg>Importer</button><button id="b-micro" class="dome" aria-label="Enregistrer"><svg viewBox="0 0 124 76" aria-hidden="true">
       <defs><radialGradient id="lu2" cx=".5" cy=".95" r="1"><stop offset="0" stop-color="#fff6dc"/><stop offset=".55" stop-color="#ffd98c"/><stop offset="1" stop-color="#d98a35"/></radialGradient>
       <radialGradient id="ha2" cx=".5" cy="1" r=".62"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient></defs>
@@ -94,7 +94,7 @@
 <button id="nuit" aria-label="Rallumer l’écran"><span class="veille"></span><time></time></button>
 <div id="voile" hidden></div>
 <section id="volet" role="dialog" aria-modal="false" tabindex="-1" hidden></section>
-<input type="file" id="fichiers" multiple hidden accept="audio/*,video/*,.souffleur,.m4a,.mp3,.wav,.ogg,.opus,.aac,.flac,.amr,.mp4,.webm,.html,.htm,.vtt,.srt,.txt,.json">
+<input type="file" id="fichiers" multiple hidden>
 <div id="mes" aria-hidden="true"></div>
 <div id="papier" aria-hidden="true"></div>
 <p id="mot" role="status" hidden></p>
