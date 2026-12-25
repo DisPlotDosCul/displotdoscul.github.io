@@ -1,0 +1,56 @@
+/* ── le carnet ──────────────────────────────────────────────
+   Ce que l'appli apprend des corrections, pour mieux écrire la prochaine fois : des mots à connaître, des erreurs qui reviennent, et,
+   si la personne est d'accord, l'empreinte de sa voix. Il est chiffré dans le coffre avec le reste, ne sort jamais de l'appareil, et s'efface d'un geste.
+   { mots: ['Zélie', …], fautes: [{ de, vers, k: combien de fois, qui: nom }], gens: [{ id, nom, c, tete, e: empreinte, v, h, d, t }] } */
+const Carnet = {
+  d: null,
+  async lire() { return this.d ||= { mots: [], fautes: [], gens: [], ...(await coffre.sortir('carnet').catch(() => null) || {}) }; },
+  garder() { return coffre.garder('carnet', this.d); },
+  courant: new Set('voila comme avec chez aussi autre meme deux trois quatre cinq six sept huit neuf dix cent mille fois jour nuit temps monde vie main porte maison ville rue table chose gens homme femme enfant mere pere ami nom mot voix tete petit grand beau belle vieux jeune nouveau premier dernier seul vrai mal mieux moins peu beaucoup trop assez partir venir prendre donner parler savoir pouvoir vouloir devoir falloir croire penser trouver passer rester mettre tenir porter regarder suivre vivre connaitre entendre sortir attendre rendre arriver demander sentir tomber'.split(' ')),
+  /** un mot rare : un nom, un lieu, un mot de métier ; les autres sont trop courants pour être imposés */
+  rare(m, debut) { const n = net(m).join(''); return n.length > 3 && !/\d/.test(n) && !this.courant.has(n) && !['fr', 'es', 'en'].some(l => Mots.connait(n, l)) && (/^\p{Lu}/u.test(m) && !debut || n.length > 6); },
+  /** compare la phrase d'avant et la phrase corrigée ; rend les fautes nouvelles */
+  async retenir(avant, apres, qui) {
+    if (!coffre.ouvert || P.demo || !avant || !apres) return []; await this.lire(); const M = x => x.replace(/\[[^\]]*\]/g, ' ~ ').split(/\s+/).filter(m => /[\p{L}\p{N}~]/u.test(m)).map(m => m.replace(/^[^\p{L}\p{N}~]+|[^\p{L}\p{N}~]+$/gu, '')), A = M(avant), B = M(apres), a = A.map(m => net(m).join(' ')), b = B.map(m => net(m).join(' ')), { communs } = await import('../ateliers/relecture.js'), jb = [], ia = communs(a, b, undefined, jb), N = []; if (ia.length < .3 * Math.min(a.length, b.length) && a.length > 2) return []; ia.push(a.length); jb.push(b.length); let i0 = 0, j0 = 0;
+    for (let k = 0; k < ia.length; k++) { const X = A.slice(i0, ia[k]), Y = B.slice(j0, jb[k]); if (X.length && Y.length && X.length < 5 && Y.length < 5 && !X.includes('~') && !Y.includes('~')) { const de = net(X.join(' ')).join(' '), vers = Y.join(' '); if (de && de !== net(vers).join(' ')) { const v = this.d.fautes.find(f => f.de === de && f.vers === vers); if (v) { v.k++; v.qui ||= qui; } else this.d.fautes.unshift({ de, vers, k: 1, ...(qui ? { qui } : {}) }); N.push({ de, vers }); } } Y.forEach((m, i) => { if (m !== '~' && this.rare(m, j0 + i === 0)) this.connaitre(m); }); i0 = ia[k] + 1; j0 = jb[k] + 1; }
+    this.d.fautes.length = Math.min(this.d.fautes.length, 400); await this.garder(); return N;
+  },
+  connaitre(m) { m = m.trim(); if (m && !this.d.mots.some(x => net(x).join() === net(m).join())) { this.d.mots.unshift(m); this.d.mots.length = Math.min(this.d.mots.length, 200); } },
+  /** ce que l'atelier d'écriture doit savoir pour cet enregistrement. Une faute vue une seule fois sur un mot très courant ne suffit pas. */
+  async pour(f) { const d = await this.lire(), table = inscrits(f) ? (await coffre.sortir('i/' + f.id))?.gens || [] : [], la = new Set((f.presents || []).map(i => d.gens.find(g => g.id === i)?.nom)); return { mots: [...new Set([...table.map(g => g.nom), ...d.gens.filter(g => !f.presents || f.presents.includes(g.id)).map(g => g.nom), ...d.mots])].filter(m => m.length > 2).slice(0, 120), fautes: d.fautes.filter(x => x.k > 1 || la.has(x.qui) || x.de.length > 3 && !this.courant.has(x.de) && !Mots.connait(x.de, 'fr')).slice(0, 150).map(x => [x.de, x.vers, x.k + (la.has(x.qui) ? 2 : 0)]) }; },
+  /** la voix d'une personne présente : on la lui fait lire, on compare avec le texte, et on retient ce que l'oreille confond chez elle */
+  async ecouterPresents(f) { const d = await this.lire(); for (const i of f.presents || []) { const g = d.gens.find(x => x.id === i); if (!g?.voix) continue; if (!g.e) g.e = await Oreille.demander('empreinte', { x: Signal.enReels(g.voix) }); if (!g.lue) { const lg = g.lg || 'fr', T = await Oreille.demander('relire', { x: Signal.enReels(g.voix), bruit: -60, langue: lg }), but = PRESENTATION[lg].p.join(' ').replace('{n}', g.nom); if (T[0]) await this.retenir(T[0], but, g.nom); g.lue = 1; delete g.voix; } await this.garder(); } },
+  /** à qui sont ces voix ? { numéro de voix: personne connue }. Sans la liste des présents, il faut une ressemblance très nette. */
+  async reconnaitre(r, f) {
+    const d = await this.lire(), G = d.gens.filter(g => g.e && (!f.presents?.length || f.presents.includes(g.id))); if (!G.length) return {}; const { moyenne, pareil } = await import('../ateliers/ecoute.js'), V = [...new Set(r.qui.filter(v => v >= 0))], C = V.map(v => { const L = r.prises.filter((p, i) => r.qui[i] === v && p.e && p.d >= .7 && !p.m); return L.reduce((s, p) => s + p.d, 0) > 1.5 ? moyenne(L.map(p => [p.e, Math.min(6, p.d)])) : null; }), min = f.presents?.length ? .4 : .55, N = {};
+    const D = V.flatMap((v, i) => C[i] ? G.map(g => [pareil(C[i], g.e), v, g]) : []).sort((a, b) => b[0] - a[0]), pris = new Set(); for (const [s, v, g] of D) if (s > min && !(v in N) && !pris.has(g.id)) { const autre = D.find(x => x[1] === v && x[2] !== g); if (!f.presents?.length && autre && s - autre[0] < .1) continue; N[v] = g; pris.add(g.id); } return N;
+  },
+  /** se souvenir d'une voix, avec l'accord de la personne */
+  async memoriser(k) {
+    const q = P.qui[k], E = await coffre.sortir('v/' + P.id).catch(() => null); if (!E || !P.voix) return mot('Les empreintes de cette pièce ne sont plus là.'); const L = E.filter((p, i) => P.voix[i] === k && p.e && p.d >= .7); if (L.reduce((s, p) => s + p.d, 0) < 4) return mot('Je ne l’ai pas assez entendue pour la reconnaître plus tard.');
+    demander(`Reconnaître ${q.n} la prochaine fois ?`, 'Je garde l’empreinte de sa voix, chiffrée dans ce téléphone. Demande-lui son accord. Tu peux l’oublier dans Réglages.', 'Elle est d’accord'.replace('Elle', q.n), async () => { const { moyenne } = await import('../ateliers/ecoute.js'), d = await this.lire(), vu = d.gens.find(g => g.nom === q.n), g = vu || { id: id(), nom: q.n }; Object.assign(g, { c: q.c, tete: q.tete || null, v: q.v, h: q.h, d: q.d, t: q.t || 0, e: moyenne(L.map(p => [p.e, Math.min(6, p.d)])) }); if (!vu) d.gens.push(g); await this.garder(); mot(`Je reconnaîtrai ${q.n}.`); });
+  },
+  async montrer() {
+    const d = await this.lire(), oter = (L, x) => { L.splice(L.indexOf(x), 1); this.garder(); this.montrer(); }, champ = el('input', { class: 'champ', placeholder: 'Un prénom, un lieu, un surnom', 'aria-label': 'Mot à connaître', enterkeyhint: 'done', onkeydown: e => { if (e.key === 'Enter' && champ.value.trim()) { for (const m of champ.value.split(',')) this.connaitre(m); this.garder(); this.montrer(); } } });
+    volet('Ce que j’ai appris', [el('p', { class: 'etq' }, 'Les mots que je connais'), champ, el('div', { class: 'mots-connus' }, d.mots.map(m => el('button', { class: 'puce petite', 'aria-label': 'Oublier ' + m, onclick: () => oter(d.mots, m) }, m, ic('fermer', 14)))),
+      d.fautes.length ? el('p', { class: 'etq' }, 'Mes erreurs, que tu as corrigées') : null, ...d.fautes.slice(0, 30).map(x => el('div', { class: 'rang serre' }, el('span', { style: 'flex:1' }, el('s', { class: 'gris' }, x.de), ' ', el('b', {}, x.vers)), el('button', { class: 'rond', 'aria-label': 'Oublier', onclick: () => oter(d.fautes, x) }, ic('fermer', 18)))),
+      d.gens.length ? el('p', { class: 'etq' }, 'Les voix que je reconnais') : null, ...d.gens.map(g => el('div', { class: 'rang' }, medaillon({ n: g.nom, c: g.c, tete: g.tete }, 40), el('span', { style: 'flex:1' }, g.nom), el('button', { class: 'puce petite', onclick: () => oter(d.gens, g) }, 'Oublier'))),
+      d.mots.length + d.fautes.length + d.gens.length ? el('div', { class: 'pied' }, el('button', { class: 'puce', onclick: () => demander('Tout oublier ?', 'Je repars sans rien savoir. Tes pièces ne changent pas.', 'Oublier', async () => { this.d = null; await coffre.oter('carnet'); }) }, 'Tout oublier')) : null], { retour: ouvrirReglages });
+  },
+};
+
+/* ── corriger, et en tirer une leçon ── */
+let enCorrection = null;                               // { l, o: le texte quand on a ouvert la phrase }
+/** la phrase est corrigée : on retient l'erreur, et on propose de la corriger partout dans la pièce */
+async function finCorrection() {
+  const c = enCorrection; enCorrection = null; if (!c || c.l.o === c.o || c.l.muet && !c.o) return; const p = P, N = await Carnet.retenir(c.o, c.l.o, P.qui[c.l.p]?.n.length > 1 ? P.qui[c.l.p].n : null).catch(() => []), long = N.filter(x => x.de.length > 3 && !Carnet.courant.has(x.de) && !Mots.connait(x.de, 'fr')); if (!long.length || P !== p) return;
+  const { de, vers } = long[0], trouve = l => l !== c.l && l.k === 'r' && l.o && (' ' + net(l.o).join(' ') + ' ').includes(` ${de} `), L = P.l.filter(trouve); if (!L.length) return mot(`Retenu : « ${vers} ».`);
+  mot(`« ${de} » revient ${L.length} fois.`, 9000, ['Corriger partout', () => { avant(); const re = new RegExp('(^|[^\\p{L}\\p{N}])' + de.split(' ').map(m => [...m].map(x => ({ a: '[aàâä]', e: '[eéèêë]', i: '[iîï]', o: '[oôö]', u: '[uùûü]', c: '[cç]', n: '[nñ]' })[x] || x).join('')).join('[^\\p{L}\\p{N}]+') + '(?![\\p{L}\\p{N}])', 'giu'); let n = 0; for (const l of L) { const o = l.o.replace(re, (_, a) => a + vers); if (o !== l.o) { l.o = o; n++; } } misenpage(); sauver(); mot(`${n} ${n > 1 ? 'phrases corrigées' : 'phrase corrigée'}.`); }]);
+}
+/** l'instant où commence le mot placé à cet endroit du texte */
+function instant(l, pos) { const n = compterMots(l.o.slice(0, pos)), N = compterMots(l.o); if (l.b == null) return null; return +(l.w?.length === N && l.w[n] != null ? n ? l.w[n] : l.a : l.a + (l.b - l.a) * pos / Math.max(1, l.o.length)).toFixed(2); }
+const compterMots = s => s.replace(/\[[^\]]*\]/g, ' ').split(/\s+/).filter(m => /[\p{L}\p{N}]/u.test(m)).length;
+/** coupe la phrase au caractère p ; rend la seconde moitié, déjà rangée juste après */
+function couperLigne(l, p) { const n = compterMots(l.o.slice(0, p)), t = instant(l, p), x = { ...structuredClone(l), i: id(), o: l.o.slice(p).trim(), j: '' }; if (t != null) { x.a = t; x.b = l.b; l.b = Math.max(l.a + .1, t); } if (l.w) { if (l.w.length === compterMots(l.o)) { x.w = l.w.slice(n); l.w = l.w.slice(0, n); } else { delete x.w; delete l.w; } } for (const c of ['t', 'alt', 'f']) { delete x[c]; if (c !== 'alt') delete l[c]; } l.o = l.o.slice(0, p).trim(); P.l.splice(P.l.indexOf(l) + 1, 0, x); return x; }
+/** ces mots-là, c'est quelqu'un d'autre qui les a dits ; rend la réplique donnée */
+function donner(l, p0, p1, k) { while (p0 > 0 && /\S/.test(l.o[p0 - 1])) p0--; while (p1 < l.o.length && /\S/.test(l.o[p1])) p1++; let m = l; if (l.o.slice(p1).trim()) couperLigne(l, p1); if (l.o.slice(0, p0).trim()) m = couperLigne(l, p0); m.p = k; m.fixe = 1; return m; }

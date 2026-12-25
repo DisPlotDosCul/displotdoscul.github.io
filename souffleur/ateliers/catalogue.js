@@ -43,4 +43,4 @@ export const CATALOGUE = {
   ],
 };
 // Sans carte graphique, l’appareil relit ces poids en 8 bits (voir entiers.js), puis oublie les originaux : { fichier d’origine: [nom du plan, taille du résultat] }.
-export const CONVERTIS = {"encoder_model_q4.onnx_data": ["plume-e8", 380306752], "decoder_model_merged_q4.onnx_data": ["plume-d8", 151343104], "model_q4.onnx_data": ["voix8", 105794560]};
+export const CONVERTIS = {"encoder_model_q4.onnx_data": ["plume-e8", 380306752], "decoder_model_merged_q4.onnx_data": ["plume-d8", 151343104], "model_q4.onnx_data": ["voix8", 105794560], "tts-son.onnx": ["tts-son8", 79364480], "tts-voix.onnx": ["tts-voix8", 35284992]};

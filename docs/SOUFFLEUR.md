@@ -6,20 +6,24 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 
 - **Impro** : tout le monde s'inscrit (prénom, portrait, voix, une case d'accord), puis on commence ensemble. La pièce est à tous. On peut aussi commencer sans s'inscrire.
 - **Soirée** : chacun s'ajoute quand il arrive, même pendant l'enregistrement, et partage sa voix ou la garde derrière une question secrète.
-- **Importer** un son. Les textes de noScribe, `.vtt`, `.srt` et `.txt` s'ouvrent aussi.
-- **Écrire** en coulisses : qui parle, quoi, dans quelle langue. Les passages incertains sont signalés pour être réécoutés. Pendant ce temps on peut lire, importer, enregistrer ou éteindre l'écran.
-- **Lire** : livre de théâtre dont les pages tournent, une couleur, une tête et une voix par personnage, traduction en italique, lecture à voix haute depuis n'importe quelle phrase.
-- **Retravailler** : corriger à l'oreille (lent, éclairci, en boucle), réécrire pour la scène sans toucher à la transcription, couper, déplacer, ajouter des didascalies.
-- **Partager** : une seule page `.html`, lisible partout, avec les voix si on veut. Ouverte dans l'appli, elle rejoint l'étagère.
+- **Importer** un son. Il est recopié dans le coffre, puis ouvert par tranches : on peut quitter l'appli, elle reprend où elle en était. Les textes de noScribe, `.vtt`, `.srt` et `.txt` s'ouvrent aussi.
+- **Écrire** en coulisses : qui parle, quoi, dans quelle langue. On dit la langue qu'on parle surtout, celles qui passent, qui est là et les noms qu'on prononce. Les passages incertains sont signalés pour être réécoutés ; ceux qui sont trop brouillés deviennent `[~]`. Pendant ce temps on peut lire, importer, enregistrer ou éteindre l'écran.
+- **Lire** : livre de théâtre dont les pages tournent, une couleur, une tête et une voix par personnage, traduction en italique, lecture à voix haute depuis n'importe quelle phrase, à la vitesse voulue. Chaque comédien (femme ou homme) est choisi et réglé d'après la vraie voix : hauteur, douceur, rythme.
+- **La voix de chacun** : ses notes, ses harmoniques, et des conseils de jeu.
+- **Retravailler** : corriger à l'oreille (lent, éclairci, en boucle), réécrire pour la scène sans toucher à la transcription, couper, déplacer, ajouter des didascalies. Des mots choisis dans une phrase passent à quelqu'un d'autre d'un geste. Chaque correction s'apprend.
+- **Partager** : pour Le Souffleur, en page `.html` lisible partout, en PDF, en Word, en texte ou en son. Une pièce reçue rejoint l'étagère de l'autre.
 
 ## Règles à garder
 
-1. **Rien ne sort de l'appareil.** Pas de serveur, pas de compte, pas de statistiques. La politique de sécurité de la page (`Content-Security-Policy` dans `index.html`) n'autorise que le site lui-même et Hugging Face, pour télécharger les modèles.
+1. **Rien ne sort de l'appareil.** Pas de serveur, pas de compte, pas de statistiques. Trois barrières : la règle de la page (`Content-Security-Policy` dans `index.html`), celle que `sw.js` pose sur chaque atelier (`connect-src 'self'`), et `ateliers/verrou.js`, à importer en premier dans tout atelier qui touche à un son ou à un texte. Seul `ateliers/installateur.js` va sur internet, chercher les modèles chez Hugging Face, et il ne reçoit jamais rien des gens. « Réglages, Rien ne sort d'ici » refait l'essai en direct.
 2. **Rien n'est rangé en clair.** Tout ce qui vient des gens passe par `coffre.garder()` (`app/coffre.js`). Ne jamais écrire un titre, un nom ou un texte dans `localStorage`.
 3. **Aucun code tiers chargé à distance.** Les moteurs sont dans `moteur/`. Chaque modèle est figé à une version et vérifié par empreinte (`ateliers/catalogue.js`).
 4. **Les mots gardés par une personne** (`sec: 1`) ne doivent apparaître ni dans une sauvegarde, ni dans l'annulation, ni à l'écran pendant l'écriture d'une soirée, ni dans la page partagée. Sa voix est remplacée par du silence dans l'enregistrement et rangée à part (`l/<pièce>/<personne>/…`), chiffrée avec sa clé.
 5. **Aucun code pour ouvrir l'appli.** La clé du coffre est une `CryptoKey` non exportable rangée dans IndexedDB (`clef`). Un coffre d'avant (`serrure`) demande son code une dernière fois.
-6. **Seulement des voix et des visages inventés** dans l'exemple et dans les tests.
+6. **Ce que l'appli apprend reste dans l'appareil** (`carnet`, dans le coffre) et s'oublie d'un geste. L'empreinte d'une voix n'est gardée qu'avec l'accord de la personne.
+7. **Seulement des voix et des visages inventés** dans l'exemple et dans les tests.
+
+**Limite connue.** Toutes les applis du site partagent la même adresse, donc le même espace de rangement du navigateur : une faille dans une autre appli pourrait atteindre le coffre du Souffleur. Une adresse à part (une autre organisation GitHub, ou un nom de domaine) réglerait ça.
 
 ## Les fichiers
 
@@ -30,10 +34,15 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 | `app/livre.js` | Mise en pages, pages qui tournent |
 | `app/son.js`, `app/micro.js` | Son rangé par morceaux de 10 s, micro réglé pour les voix lointaines |
 | `app/decoupe.js` | Longs fichiers MP3, M4A et WAV ouverts par tranches de 90 s, pour ne pas saturer un téléphone |
+| `app/arrivages.js` | Import : copie chiffrée du fichier, tranches, reprise |
 | `app/oreille.js` | Dialogue avec l'atelier d'écriture, passage du texte à la pièce |
 | `app/ecrire.js` | File d'attente, arrière-plan (`Fond`), avancée et ruban du son |
-| `app/partage.js` | Page partagée, son en Opus, pièces reçues, fichiers `.souffleur` |
-| `app/voix.js` | Lecture à voix haute |
+| `app/partage.js`, `app/formats.js` | Page partagée, son en Opus, PDF, Word, pièces reçues, fichiers `.souffleur` |
+| `recevoir.html` | Reçoit une pièce ouverte ailleurs et la passe à l'appli, de fenêtre à fenêtre |
+| `app/voix.js` | Lecture à voix haute, vitesse et silences |
+| `app/timbres.js`, `ateliers/timbre.js` | Portrait des voix : notes, harmoniques, choix du comédien |
+| `app/carnet.js` | Ce qu'on apprend des corrections, voix connues |
+| `app/etanche.js`, `ateliers/verrou.js` | L'essai « Rien ne sort d'ici », le verrou des ateliers |
 | `app/volets.js` | Menus, « Qui est qui », corrections, traduction |
 | `app/visages.js` | Portraits : dessin, hasard, caméra |
 | `app/accueil.js`, `app/soiree.js` | Étagère et import ; impro, soirée, « Mes tirades » |
@@ -46,10 +55,26 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 1. Première écoute de tout l'enregistrement pour **faire connaissance avec les voix** (Nemotron 3 Diarization, mémoire des voix par ordre d'arrivée).
 2. Seconde écoute, sur le son éclairci, en connaissant déjà tout le monde. C'est elle qui sépare les voix proches.
 3. Chaque prise de parole est écrite seule (Cohere Transcribe 2 Nano) et comparée à une longue écoute qui donne le contexte. Si elles diffèrent, troisième écoute sur le son éclairci ; si le doute reste, la phrase est signalée.
-4. Un modèle de bruits (CED-tiny) note chaque seconde : on parle, on chante, il y a de la musique. Une voix couverte par la musique ne compte pas comme une personne : ses mots vont dans « La musique », mise de côté mais jamais effacée. Les rires et les débuts de musique deviennent des didascalies.
-5. Une empreinte (CAM++) vérifie à qui est chaque prise de parole. Elle réunit une personne entendue comme deux voix, et sépare deux personnes confondues. Elle sert aussi à corriger le nombre de personnes et à reconnaître les inscrits d'une soirée.
+4. **La langue** : la première choisie est attendue, les autres sont possibles, et plus la phrase est courte, plus on s'en tient à la langue attendue de cette personne. Le modèle ne peut écrire qu'en lettres latines.
+5. **Les mots connus** (`carnet`) : quand un mot entendu sonne comme un nom connu, le modèle réécoute et le nom ne gagne que si le son peut le dire (`Ecriture.retoucher`).
+6. **La mise au propre** (`ateliers/relecture.js`), une fois tout écrit : une phrase entendue chez deux personnes reste à celle dont la voix domine à cet instant ; un mot dit pendant que cette voix se tait passe à l'autre ; un mot deviné sans y croire, que les autres écoutes n'ont pas entendu, devient `[~]`.
+7. Un modèle de bruits (CED-tiny) note chaque seconde : on parle, on chante, il y a de la musique. Une voix couverte par la musique ne compte pas comme une personne : ses mots vont dans « La musique », mise de côté mais jamais effacée. Les rires et les débuts de musique deviennent des didascalies.
+8. Une empreinte (CAM++) vérifie à qui est chaque prise de parole. Elle réunit une personne entendue comme deux voix, et sépare deux personnes confondues. Elle sert aussi à corriger le nombre de personnes et à reconnaître les inscrits d'une soirée.
 
 **Mesures (25 décembre 2026).**
+
+- Seize dialogues français transcrits à la main (Simsamu, licence MIT ; 55 minutes, appels d'urgence joués, l'une des deux voix sort d'un haut-parleur). Avant et après la mise au propre, le choix de la langue et le nouveau choix entre les écoutes :
+
+  | | avant | après |
+  | --- | --- | --- |
+  | Écart avec la transcription humaine | 21,5 % des mots | 18,5 % |
+  | Mots donnés à la mauvaise personne | 2,4 % | 1,2 % |
+  | … parmi les trois premiers mots d'une réplique | 3,8 % | 2,5 % |
+  | Répliques dans une langue jamais parlée | 14 sur 770 (dix dialogues) | 2 sur 1 225 |
+
+  Une partie de l'écart vient des hésitations et des mots coupés, que chacun transcrit à sa façon. Les mots remplacés par `[~]` étaient faux trois fois sur quatre.
+- Noms connus : en donnant les noms propres de ces dialogues, douze phrases de plus les écrivent juste (« Avicenne », « Detoury », « Kardegic »), une avec un nom qui n'a pas été dit.
+- Essayé et laissé de côté : une seconde longue écoute avec un vote mot à mot (18,4 % au lieu de 18,9 % avant `[~]`, pour un quart de temps en plus), des empreintes glissantes pour recouper les prises de parole (aucun gain sur 17 extraits publics).
 
 - Fausse conversation de 7 voix de synthèse (bruit, voix lointaines, étouffées, saturées, simultanées, français et espagnol) : 186 mots retrouvés sur 204, 7 voix sur 7.
 - Nombre de personnes, sur 14 extraits publics dont on connaît la réponse (VoxConverse, AMI, Simsamu ; 2 à 8 personnes, la moitié avec de la musique aussi forte que les voix) : juste 12 fois, une personne oubliée 2 fois. Prises de parole données à la mauvaise personne : 2 % du temps au plus. Le modèle a pu croiser certains de ces extraits pendant son entraînement : le chiffre est sans doute flatteur.
@@ -64,6 +89,8 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 
 Mesures dans Chrome, deux cœurs, sans carte graphique : dix minutes d'entretien écrites en 5 minutes au lieu de 12 ; scène d'exemple (68 s, 7 voix) en 40 s au lieu de 116 ; 186 mots retrouvés sur 204, comme avant. Mémoire au plus fort : 1,5 Go. `sw.js` ajoute les en-têtes qui permettent d'utiliser tous les cœurs.
 
+**Voix de comédiens.** Supertonic parle deux fois trop vite et laisse une demi-seconde de vide avant et après chaque phrase : `voix-atelier.js` ralentit, rogne le vide et met toutes les voix au même niveau. Ses deux gros modèles passent en 8 bits : une phrase de 2,8 s se fabrique en 1,8 s au lieu de 4,9 (un seul cœur), et 115 Mo restent au lieu de 358. Textes relus par l'oreille : aussi compréhensibles qu'avant.
+
 **Arrière-plan.** Une page web s'arrête quand on la ferme vraiment. Tant que l'appli reste ouverte derrière les autres, ou écran éteint, une boucle inaudible (30 Hz, −50 dB) et une notification la tiennent éveillée. L'avancée est rangée toutes les 27 secondes d'enregistrement ; à la réouverture, l'écriture reprend seule.
 
 ## Changer un modèle
@@ -74,6 +101,8 @@ Mesures dans Chrome, deux cœurs, sans carte graphique : dix minutes d'entretien
 python3 docs/souffleur/entiers.py plume-e.onnx plume-e8.onnx plume-e8.json encoder_model_q4.onnx_data plume-e8.bin --points
 python3 docs/souffleur/entiers.py plume-d.onnx plume-d8.onnx plume-d8.json decoder_model_merged_q4.onnx_data plume-d8.bin --tous
 python3 docs/souffleur/entiers.py voix.onnx voix8.onnx voix8.json model_q4.onnx_data voix8.bin
+python3 docs/souffleur/entiers.py tts-son.onnx tts-son8.onnx tts-son8.json tts-son.onnx tts-son8.bin --points --dedans
+python3 docs/souffleur/entiers.py tts-voix.onnx tts-voix8.onnx tts-voix8.json tts-voix.onnx tts-voix8.bin --points --dedans
 ```
 
  Après tout changement, relancer les tests avec `--ecoute`.

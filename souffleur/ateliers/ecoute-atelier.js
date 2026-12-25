@@ -1,4 +1,5 @@
-// L'atelier d'écriture tourne à part de la page. Il ne parle à internet que pour installer les modèles.
+// L'atelier d'écriture tourne à part de la page. Il lit les sons : il n'a donc aucun accès à internet (voir verrou.js).
+import './verrou.js';
 import '../app/mots.js';
 import { Plume } from './ecoute.js';
 import { Ecriture } from './ecriture.js';
@@ -6,7 +7,7 @@ import { reconnaitre, verifier } from './attribution.js';
 import { Source, eclaircir } from './signal.js';
 import { FILS, leger, moteur, session } from './moteur.js';
 import * as reserve from './reserve.js';
-const pret = {}; let coupe = null, ort = null, accord = { gpu: false };
+const pret = {}; let ort = null, accord = { gpu: false };
 /* ── l'ouïe, dans son atelier à elle ── */
 let ouieW = null, nOuie = 0; const attOuie = new Map(), avance = { plume: 1, ouie: 0 };
 const allege = (qui, p) => { avance[qui] = p; if (qui === 'plume' && p === 1) return; postMessage({ evt: 'allege', p: .85 * avance.plume + .15 * avance.ouie }); };
@@ -20,12 +21,11 @@ let encPret; const encLa = new Promise(r => encPret = r);
 /* le processeur calcule sur des poids en 8 bits, relus une fois puis gardés ; la carte graphique, sur les originaux */
 const plume = (gpu = accord.gpu, garder = false) => pret.plume ||= (async () => {
   const v = await reserve.json('plume-mots.json'), t = await reserve.json('plume-reperes.json'), V = { ...v.model.vocab }, T = { ...t.model.vocab }; for (const a of v.added_tokens) V[a.content] = a.id; for (const a of t.added_tokens) T[a.content] = a.id;
-  const enc = gpu ? await session(ort, 'plume-e.onnx', 'encoder_model_q4.onnx_data', true) : await leger(ort, 'plume-e8', p => allege('plume', p * .8), garder); encPret(); const dec = await leger(ort, 'plume-d8', p => allege('plume', .8 + p * .2)); avance.plume = 1; return new Plume(ort, enc, dec, V, T, t.model.merges);
+  const enc = gpu ? await session(ort, 'plume-e.onnx', 'encoder_model_q4.onnx_data', true) : await leger(ort, 'plume-e8', p => allege('plume', p * .8), garder); encPret(); const dec = await leger(ort, 'plume-d8', p => allege('plume', .8 + p * .2)); avance.plume = 1; return new Plume(ort, enc, dec, V, T, t.model.merges, v.model.merges);
 })();
 const attente = new Map(); let nSon = 0; const son = (a, b) => new Promise(r => { const k = ++nSon; attente.set(k, r); postMessage({ veut: k, a, b }); });
 const FAIRE = {
-  async installer({ groupes }) { coupe = new AbortController(); let av = 0; await reserve.installer(groupes, p => { const t = Date.now(); if (t - av > 120 || p === 1) { av = t; postMessage({ evt: 'installe', p }); } }, coupe.signal); },
-  arreterInstallation() { coupe?.abort(); },
+  sortie: () => self.sortieRefusee(),
   oublier: ({ groupe }) => reserve.oublier(groupe),
   /** combien de millisecondes pour lire douze secondes, avec ce moteur ? Le texte doit être exactement le bon : la page connaît déjà la réponse. */
   async essayer({ x, mode }) {
@@ -35,11 +35,11 @@ const FAIRE = {
   noter: ({ accord: a }) => reserve.ecrire('accord.json', new TextEncoder().encode(JSON.stringify(a))),
   async empreinte({ x }) { await regler(); return ouir('empreinte', { x, vite: accord.vite }); },
   /** écrit toute la soirée ; rend les phrases et l'empreinte de chaque prise de parole */
-  async ecrire({ duree, bruits, langues, reprise, phrases }) {
+  async ecrire({ duree, bruits, langues, reprise, phrases, lexique }) {
     postMessage({ evt: 'reveil' }); /* le plus lourd d'abord, seul : la mémoire monte moins haut */ await regler(); const lui = plume(); await Promise.race([encLa, lui]); const deux = ouir('commencer', { duree, bruits, mem: reprise?.mem, vite: accord.vite }); deux.catch(() => 0); const P = await lui; await deux; await (accord.gpu ? reserve.oter('plume-e8.bin') : reserve.jeter('encoder_model_q4.onnx_data'));
-    const ouie = { bloc: (a, clair) => ouir('bloc', { a, clair }), marquer: (a, b) => ouir('marquer', { a, b }) }, E = new Ecriture({ ouie, plume: P, source: new Source(son, bruits, duree), duree, langues }, reprise), S = [...(phrases || [])]; postMessage({ evt: 'pret', part: E.part });
+    const ouie = { bloc: (a, clair) => ouir('bloc', { a, clair }), marquer: (a, b) => ouir('marquer', { a, b }) }, E = new Ecriture({ ouie, plume: P, source: new Source(son, bruits, duree), duree, langues, lexique }, reprise), S = [...(phrases || [])]; postMessage({ evt: 'pret', part: E.part });
     for (;;) { const L = await E.avancer(o => postMessage({ evt: 'avance', phase: E.phase, ...o })); if (!L) break; S.push(...L); postMessage({ evt: 'etape', part: E.part, l: L, etat: E.etat() }); } await E.rassembler();
-    const murmures = E.murmures(S), { qui, proches, voix: V } = verifier(E.prises); return { prises: E.prises, murmures, qui, voix: V, proches, bruits: E.didascalies() };
+    const murmures = E.murmures(S), verdict = verifier(E.prises), { qui, proches, voix: V } = verdict; return { lignes: E.propre(S, verdict), prises: E.prises, murmures, qui, voix: V, proches, bruits: E.didascalies() };
   },
   reconnaitre: ({ prises, inscrits }) => reconnaitre(prises, inscrits),
   /** relire un court extrait, dans une langue imposée ou non : sert quand on corrige à l'oreille */

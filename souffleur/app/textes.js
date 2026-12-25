@@ -1,22 +1,3 @@
-/* chacun reçoit la voix de lecture la plus proche de sa hauteur réelle, jamais deux fois la même */
-const HAUTEURS = { M5: 86, M2: 91, M3: 111, M4: 112, M1: 145, F5: 162, F3: 167, F1: 185, F2: 194, F4: 198 };
-async function distribuer() {
-  if (!REC.la || gens().length > 10) return; const S = 16000, hz = {};
-  for (const [k] of gens()) {
-    const f = []; for (const l of P.l.filter(l => l.k === 'r' && l.p === k && l.b && !cache(l)).sort((a, b) => (b.b - b.a) - (a.b - a.a)).slice(0, 10)) { const x = Signal.enEntiers(await extrait(l.a, Math.min(l.b, l.a + 4), true)); for (let i = 0; i + 900 < x.length; i += 480) {
-      let e = 0; for (let j = 0; j < 640; j += 2) e += x[i + j] ** 2; if (e / 320 < 4e5) continue; let m = 0, ml = 0;
-      for (let d = 46; d <= 228; d++) { let s = 0, e2 = 0; for (let j = 0; j < 640; j += 2) { s += x[i + j] * x[i + j + d]; e2 += x[i + j + d] ** 2; } const r = s / Math.sqrt(e * e2 || 1); if (r > m * 1.03) { m = r; ml = d; } } if (m > .6) f.push(S / ml);
-    } }
-    if (f.length > 8) hz[k] = f.sort((a, b) => a - b)[f.length >> 1];
-  }
-  const K = Object.keys(hz).sort((a, b) => hz[a] - hz[b]), V = Object.keys(HAUTEURS), n = K.length, m = V.length; if (!n) return;
-  const C = Array.from({ length: n + 1 }, () => new Float64Array(m + 1).fill(1e9)), cout = (i, j) => Math.abs(Math.log2(hz[K[i]] / HAUTEURS[V[j]])); C[0].fill(0);
-  for (let i = 1; i <= n; i++) for (let j = i; j <= m; j++) C[i][j] = Math.min(C[i][j - 1], C[i - 1][j - 1] + cout(i - 1, j - 1));
-  const pris = new Set(); for (let i = n, j = m; i; j--) if (C[i][j] !== C[i][j - 1]) { const q = P.qui[K[--i]]; q.v = V[j - 1]; q.h = 1; q.d = 1; pris.add(q.v); }
-  const libres = V.filter(v => !pris.has(v)); for (const k in P.qui) if (!hz[k]) { P.qui[k].v = libres.shift() || P.qui[k].v; }
-}
-
-
 /* ── ouvrir des fichiers ────────────────────────────────── */
 const secondes = s => { const m = s.trim().replace(',', '.').split(':').map(Number); return m.reduce((a, b) => a * 60 + b, 0); };
 function lireTexte(nom, s) {   // noScribe, sous-titres, texte simple

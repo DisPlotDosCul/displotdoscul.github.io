@@ -1,9 +1,9 @@
 /* ── la pièce ───────────────────────────────────────────────
    ligne : i identifiant, k 's' scène | 'd' didascalie | 'r' phrase ; x texte (s, d)
    phrase : p personnage, j indication de jeu, o ce qui a été dit, l langue, f traduction, a-b secondes dans l'enregistrement,
-            e numéro d'ensemble, q raisons de vérifier, alt autres écoutes, t {o,f} version théâtre, z ôtée de la pièce,
+            w l'instant de chaque mot, e numéro d'ensemble, q raisons de vérifier, alt autres écoutes, t {o,f} version théâtre, z ôtée de la pièce,
             sec 1 : la personne garde ses mots pour elle (le texte est fermé avec sa clé, dans P.livrets)
-   personnage : n nom, c couleur, v voix, h hauteur, d débit, s voix de l'appareil, m rôle joué en silence, tete portrait dessiné */
+   personnage : n nom, c couleur, v voix, h hauteur, d débit, t douce ou vive (-1 à 1), s voix de l'appareil, tim portrait de sa vraie voix, m rôle joué en silence, tete portrait dessiné */
 const { net, langue: quelleLangue, ressemble, INVENTEES } = Mots;
 const LETTRES = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const LANGUES = { fr: 'Français', es: 'Espagnol', en: 'Anglais', it: 'Italien', pt: 'Portugais', de: 'Allemand' };
@@ -56,5 +56,6 @@ function typo(s, l) {
   return s;
 }
 function morceaux(s, l) { return s.split(/(\[[^\]]+\])/).filter(Boolean).map(x => x[0] === '[' ? el('span', { class: 'perdu' }, x) : typo(x, l)); }
+const FLOU = '[~]';                                    // un passage trop brouillé pour être écrit
 const aLire = s => s.replace(/\[[^\]]*\]/g, ' ').replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
 

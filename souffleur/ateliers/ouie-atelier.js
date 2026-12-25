@@ -1,4 +1,5 @@
 // L'atelier de l'ouïe : il tourne à côté de celui qui écrit, pour que les deux avancent en même temps.
+import './verrou.js';
 import { Ouie } from './ouie.js';
 import { empreinte } from './ecoute.js';
 import { Source } from './signal.js';

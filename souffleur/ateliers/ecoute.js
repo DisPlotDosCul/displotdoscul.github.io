@@ -109,8 +109,10 @@ function couper(ort, t, L) { const [, H, n, d] = t.dims; if (n === L) return t; 
 /** où reprendre le brouillon après ce qui vient d'être écrit : juste après le même mot, sinon un cran plus loin */
 function reprendre(D, i, R) { const a = R.at(-1), b = R.at(-2); let best = -1, m = 0; for (let k = Math.max(0, i - 4); k < Math.min(D.length, i + 9); k++) if (D[k] === a) { const n = 3 + (D[k - 1] === b ? 6 : 0) - Math.abs(k - i) * .5; if (n > m) { m = n; best = k; } } return best >= 0 ? best + 1 : i + 1; }
 export class Plume {
-  constructor(ort, enc, dec, vocab, vocabT, fusions = []) {
-    this.idT = vocabT; this.fus = new Map(fusions.map((m, i) => [Array.isArray(m) ? m.join(' ') : m, i])); this.ort = ort; this.enc = enc; this.dec = dec; this.mots = []; for (const [k, i] of Object.entries(vocab)) this.mots[i] = k; this.id = vocab; this.vide = vocabT['▁'];
+  constructor(ort, enc, dec, vocab, vocabT, fusions = [], paires = []) {
+    this.idT = vocabT; this.fus = new Map(fusions.map((m, i) => [Array.isArray(m) ? m.join(' ') : m, i])); this.ort = ort; this.enc = enc; this.dec = dec; this.mots = []; for (const [k, i] of Object.entries(vocab)) this.mots[i] = k; this.id = vocab; this.vide = vocabT['▁']; this.ecrit = new Map(paires.map((m, i) => [Array.isArray(m) ? m.join(' ') : m, i]));
+    /* les langues proposées s'écrivent toutes en lettres latines : aucun autre alphabet ne peut sortir */
+    this.tu = new Uint8Array(16384); this.mots.forEach((k, i) => { if (/[<>]/.test(k) && !/^<(\||0x)/.test(k)) return this.tu[i] = 1; const m = k.match(/^<0x([0-9A-F]{2})>$/), o = m ? parseInt(m[1], 16) : 0; if (o ? o > 0xCF && o !== 0xE2 : /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(k)) this.tu[i] = 1; });
     this.debut = l => ['▁', '<|startofcontext|>', '<|startoftranscript|>', '<|pnc|>', '<|verbatim|>', `<|${l || 'unklang'}|>`].map(t => vocab[t]);
   }
   texte(ids) { const o = []; const te = new TextEncoder(); for (const i of ids) { const k = this.mots[i]; if (!k || k.startsWith('<|')) continue; const m = k.match(/^<0x([0-9A-F]{2})>$/); if (m) o.push(parseInt(m[1], 16)); else o.push(...te.encode(k.replaceAll('▁', ' '))); } return new TextDecoder().decode(Uint8Array.from(o)).trim(); }
@@ -129,15 +131,25 @@ export class Plume {
     while (!fini) {
       const g = D.slice(ici, ici + elan), F = [...ids, ...g], n = F.length, o = await this.dec.run({ input_ids: new ort.Tensor('int64', BigInt64Array.from(F, BigInt), [1, n]), encoder_hidden_states: E.h, ...c }, ...(pr.length ? [suite] : [])), l = o.logits.data; let bon = 0, k = 0;
       for (let j = 0; j <= g.length; j++) { // la réponse à chaque jeton : tant que le brouillon dit pareil, on avance
-        const d = (n - g.length - 1 + j) * V; let m = -1e9; k = 0; for (let i = 0; i < V; i++) if (l[d + i] > m) { m = l[d + i]; k = i; } let z = 0; for (let i = 0; i < V; i++) z += Math.exp(l[d + i] - m); const p = -Math.log(z); s += p; pr.push(p); if (k === 3 || R.length >= max) { fini = true; break; } R.push(k); if (k !== g[j]) break; bon++;
+        const d = (n - g.length - 1 + j) * V; let m = -1e9; k = 0; for (let i = 0; i < V; i++) if (l[d + i] > m && !this.tu[i]) { m = l[d + i]; k = i; } let z = 0; for (let i = 0; i < V; i++) z += Math.exp(l[d + i] - m); const p = -Math.log(z); s += p; pr.push(p); if (k === 3 || R.length >= max) { fini = true; break; } R.push(k); if (k !== g[j]) break; bon++;
       }
       if (fini) break; if (s / Math.min(max, 1.5 * D.length + 8) < plancher) return { perdu: true }; elan = bon === g.length ? Math.min(32, elan * 2) : Math.max(8, bon + 4); const L = n - g.length + bon, passe = c['past_key_values.0.decoder.key'].dims[2] + L, c2 = {}; for (let q = 0; q < 4; q++) for (const w of ['key', 'value']) { c2[`past_key_values.${q}.decoder.${w}`] = couper(ort, o[`present.${q}.decoder.${w}`], passe); const e = o[`present.${q}.encoder.${w}`]; c2[`past_key_values.${q}.encoder.${w}`] = e?.dims[2] ? e : c[`past_key_values.${q}.encoder.${w}`]; } c = c2; ids = [k]; ici = reprendre(D, ici + bon, R);
     }
     return { x: this.texte(R), p: s / pr.length, n: R.length, ids: R, pr };
   }
+  /** à quel point chaque mot est sûr (0 : certain ; plus c'est bas, plus il est deviné), ou null si les mots ne se comptent pas pareil */
+  suretes(r) { const M = [], n = r.x.split(/\s+/).filter(Boolean).length; r.ids.forEach((i, k) => { const m = this.mots[i]; if (!m || m.startsWith('<|')) return; if (m[0] === '▁' && (m !== '▁' || !M.length) || !M.length) M.push([]); M.at(-1).push(r.pr[k]); }); return M.length === n ? M.map(L => Math.min(...L)) : null; }
+  /** un texte, en jetons du modèle qui écrit */
+  jetons(x) { return x.trim().split(/\s+/).flatMap(m => this.fondre('▁' + m, this.ecrit).flatMap(c => this.id[c] !== undefined ? [this.id[c]] : [...new TextEncoder().encode(c)].map(b => this.id['<0x' + b.toString(16).toUpperCase().padStart(2, '0') + '>'])).filter(i => i !== undefined)); }
+  /** ce son peut-il dire ce texte ? La somme des vraisemblances, à comparer entre deux textes pour le même son */
+  async peser(E, langue, ids) {
+    const ort = this.ort, vide = d => new ort.Tensor('float32', new Float32Array(0), d), V = 16384, c = {}, D = this.debut(langue), F = [...D, ...ids]; for (let k = 0; k < 4; k++) for (const q of ['key', 'value']) { c[`past_key_values.${k}.decoder.${q}`] = vide([1, 4, 0, 128]); c[`past_key_values.${k}.encoder.${q}`] = vide([1, 8, 0, 128]); }
+    const o = await this.dec.run({ input_ids: new ort.Tensor('int64', BigInt64Array.from(F, BigInt), [1, F.length]), encoder_hidden_states: E.h, ...c }, ['logits']), l = o.logits.data; let s = 0; for (let j = 0; j <= ids.length; j++) { const d = (D.length - 1 + j) * V; let m = -1e9; for (let i = 0; i < V; i++) if (l[d + i] > m) m = l[d + i]; let z = 0; for (let i = 0; i < V; i++) z += Math.exp(l[d + i] - m); s += l[d + (ids[j] ?? 3)] - m - Math.log(z); } o.logits.dispose?.(); return s;
+  }
+  fondre(x, F) { const s = [...x]; for (;;) { let m = 1e9, k = -1; for (let i = 0; i + 1 < s.length; i++) { const r = F.get(s[i] + ' ' + s[i + 1]); if (r !== undefined && r < m) { m = r; k = i; } } if (k < 0) return s; s.splice(k, 2, s[k] + s[k + 1]); } }
   /** découpe un mot comme la tête d'horodatage l'a appris */
   morceaux(mot) {
-    let s = [...('▁' + mot)]; for (;;) { let m = 1e9, k = -1; for (let i = 0; i + 1 < s.length; i++) { const r = this.fus.get(s[i] + ' ' + s[i + 1]); if (r !== undefined && r < m) { m = r; k = i; } } if (k < 0) break; s.splice(k, 2, s[k] + s[k + 1]); }
+    const s = this.fondre('▁' + mot, this.fus);
     const o = []; for (const c of s) { if (this.idT[c] !== undefined) o.push(this.idT[c]); else for (const b of new TextEncoder().encode(c)) { const j = this.idT['<0x' + b.toString(16).toUpperCase().padStart(2, '0') + '>']; if (j !== undefined) o.push(j); } } return o.filter(i => i !== this.vide);
   }
   /** quand chaque mot est-il dit ? [{ x: mot, a, b }] en secondes, ou null si le texte ne tient pas dans le son */

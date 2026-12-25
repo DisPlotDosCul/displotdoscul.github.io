@@ -13,10 +13,13 @@ class Bobine {
 }
 /** reçoit le son au fil de l'eau, le chiffre et mesure ses niveaux */
 class Rangeur {
-  constructor(id) { this.id = id; this.k = 0; this.t = new Int16Array(MORCEAU); this.p = 0; this.n = 0; this.niv = []; this.e = {}; this.file = Promise.resolve(); this.cle = coffre.cle; }
+  constructor(id, repris) { this.id = id; this.k = 0; this.t = new Int16Array(MORCEAU); this.p = 0; this.n = 0; this.niv = []; this.e = {}; this.file = Promise.resolve(); this.cle = coffre.cle; if (repris) { const { k, p, n, niv, e, t } = repris; Object.assign(this, { k, p, n, e, niv: [niv] }); this.t.set(t); } }
+  /** de quoi reprendre exactement ici plus tard */
+  etat() { return { k: this.k, p: this.p, n: this.n, e: this.e, t: this.t.slice(0, this.p), niv: this.niveaux() }; }
+  niveaux() { const r = new Float32Array(this.niv.reduce((s, m) => s + m.length, 0)); let o = 0; for (const m of this.niv) { r.set(m, o); o += m.length; } this.niv = [r]; return r; }
   ajouter(x) { for (let i = 0; i < x.length;) { const j = Math.min(x.length - i, MORCEAU - this.p); for (let q = 0; q < j; q++) { const v = x[i + q]; this.t[this.p + q] = (v > 1 ? 1 : v < -1 ? -1 : v) * 32767; } this.p += j; i += j; this.n += j; if (this.p === MORCEAU) this.poser(); } }
   poser() { if (!this.p) return; const m = this.t.slice(0, this.p), k = this.k++; this.p = 0; const y = Signal.enReels(m); Signal.passeHaut(y, this.e); this.niv.push(Signal.niveaux(y)); this.file = this.file.then(() => coffre.garder(`s/${this.id}/${k}`, m, this.cle)); }
-  async finir() { this.poser(); await this.file; const niv = new Float32Array(this.niv.reduce((s, m) => s + m.length, 0)); let o = 0; for (const m of this.niv) { niv.set(m, o); o += m.length; } await coffre.garder('n/' + this.id, { n: this.n, niv }, this.cle); return { n: this.n, duree: this.n / SR }; }
+  async finir() { this.poser(); await this.file; const niv = this.niveaux(); await coffre.garder('n/' + this.id, { n: this.n, niv }, this.cle); return { n: this.n, duree: this.n / SR }; }
 }
 /** le bruit de fond change au cours d'une soirée : on le mesure autour de chaque moment, toutes les 10 s */
 function bruitsDe(niv) { const R2 = []; for (let i = 0; i * 500 < niv.length || !i; i++) R2.push(Signal.fond(niv.subarray(Math.max(0, i * 500 - 3000), i * 500 + 3500))); return R2; }
@@ -30,7 +33,8 @@ async function chargerSon(p) {
 /* Beaucoup de téléphones enregistrent avec deux micros, un en haut, un en bas. Ils entendent la même voix avec un léger décalage :
    les additionner creuse le son. On garde celui où les voix ressortent le mieux, sans changer d'avis pour un rien. */
 class Voie {
-  constructor() { this.h = [new Float64Array(130), new Float64Array(130)]; this.k = 0; }
+  constructor(e) { this.h = (e?.h || [0, 0]).map(h => Float64Array.from(h || { length: 130 }, v => v || 0)); this.k = e?.k || 0; }
+  etat() { return { h: this.h.map(h => [...h]), k: this.k }; }
   ecart(h) { let t = 0; for (const v of h) t += v; const q = p => { let s = 0; for (let i = 0; i < 130; i++) if ((s += h[i]) >= p * t) return i; return 0; }; return q(.95) - q(.15); }
   choisir(a, b) {
     let ab = 0, aa = 0, bb = 0; for (let i = 0; i < a.length; i += 5) { ab += a[i] * b[i]; aa += a[i] * a[i]; bb += b[i] * b[i]; } if (aa < 1e-9 || bb < 1e-9) return aa >= bb ? a : b;
