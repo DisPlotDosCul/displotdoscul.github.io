@@ -210,6 +210,130 @@
     "reglement-2017-2158": {
       "titre": "Règlement (UE) 2017/2158, annexe : friture 160–175 °C, four 180–220 °C, cuire jusqu'à « jaune doré »",
       "url": "https://legislation.gov.uk/eur/2017/2158/annexes/adopted/data.xht"
+    },
+    "anses-2021-avis": {
+      "titre": "Anses. Avis relatif à l'actualisation des références nutritionnelles en vitamines et minéraux (2018-SA-0238, 2021), tableaux 2 et 3",
+      "url": "https://www.anses.fr/system/files/NUT2018SA0238Ra.pdf"
+    },
+    "anses-2019-seniors": {
+      "titre": "Anses. Repères alimentaires pour les femmes ménopausées et les hommes de plus de 65 ans (avis 2017-SA-0143, 2019), tableaux 1 et 2",
+      "url": "https://www.anses.fr/fr/system/files/NUT2017SA0143.pdf"
+    },
+    "thomas-2016": {
+      "titre": "Thomas, Erdman et Burke 2016 : position commune ACSM, Academy of Nutrition and Dietetics et Diététistes du Canada sur la nutrition du sportif",
+      "url": "https://www.dietitians.ca/DietitiansOfCanada/media/Documents/Resources/noap-position-paper.pdf?ext=.pdf"
+    },
+    "issn-2017-timing": {
+      "titre": "Kerksick et al. 2017 : position de l'ISSN sur le moment des prises alimentaires",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471"
+    },
+    "hudson-2020": {
+      "titre": "Hudson et al. 2020 : répartition des protéines dans la journée, preuves limitées et incohérentes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7285146/"
+    },
+    "trommelen-2023": {
+      "titre": "Trommelen et al. 2023 : 100 g contre 25 g de protéines après la musculation, 36 hommes jeunes",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10772463/"
+    },
+    "monteyne-2023": {
+      "titre": "Monteyne et al. 2023 : régime végétalien contre omnivore, 10 semaines de musculation",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10308267"
+    },
+    "pinckaers-2021": {
+      "titre": "Pinckaers et al. 2021 : protéines végétales, digestibilité et associations",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8566416"
+    },
+    "burke-2017": {
+      "titre": "Burke et al. 2017 : régime cétogène et performance chez 21 marcheurs de haut niveau",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5407976"
+    },
+    "gejl-2021": {
+      "titre": "Gejl et Nybo 2021 : méta-analyse sur l'entraînement avec peu de glucides",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8127206"
+    },
+    "rigoli-2024": {
+      "titre": "Rigoli et al. 2024 : revue sur l'alimentation des danseurs (12 études)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11676647/"
+    },
+    "van-rens-2022": {
+      "titre": "van Rens et al. 2022 : enquête auprès de 500 artistes de cirque",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1469029221002259"
+    },
+    "cio-2023": {
+      "titre": "Mountjoy et al. 2023 : consensus du CIO sur le déficit énergétique relatif dans le sport (REDs)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37752011/"
+    },
+    "de-souza-2014": {
+      "titre": "De Souza et al. 2014 : consensus sur la Triade de l'athlète féminine",
+      "url": "https://intermountainhealthcare.org/-/media/files/project-echo/bjsm-triad-consensus-paper-2014.pdf?la=en"
+    },
+    "has-2010": {
+      "titre": "HAS 2010 : anorexie mentale, repérage et prise en charge",
+      "url": "https://has-sante.fr/portail/upload/docs/application/pdf/2010-09/fs_anorexie_1_cdp_300910.pdf"
+    },
+    "hew-butler-2015": {
+      "titre": "Hew-Butler et al. 2015 : consensus sur l'hyponatrémie liée à l'effort",
+      "url": "https://bjsm.bmj.com/content/49/22/1432.long"
+    },
+    "sim-2019": {
+      "titre": "Sim et al. 2019 : le fer chez le sportif",
+      "url": "https://acuresearchbank.acu.edu.au/download/6da8df5cf1062e16d95c18701d5812bbf4af2bc1fe551a89ba489e016d34e1d7/591843/AM_Sim_2019_Iron_considerations_for_the_athlete_a.pdf"
+    },
+    "anses-2016-complements": {
+      "titre": "Anses 2016 : compléments alimentaires pour sportifs, des risques pour des bénéfices hypothétiques",
+      "url": "https://www.anses.fr/fr/content/complements-alimentaires-destines-aux-sportifs-des-risques-pour-la-sante-pour-des-benefices"
+    },
+    "anses-cafeine": {
+      "titre": "Anses : caféine, nos conseils pour éviter les effets indésirables",
+      "url": "https://www.anses.fr/fr/article/cafeine-nos-conseils-eviter-effets-indesirables"
+    },
+    "efsa-2015-cafeine": {
+      "titre": "EFSA 2015 : la sécurité de la caféine expliquée (200 mg par prise, 400 mg par jour)",
+      "url": "https://www.efsa.europa.eu/sites/default/files/corporate_publications/files/efsaexplainscaffeine150527.pdf"
+    },
+    "gardiner-2023": {
+      "titre": "Gardiner et al. 2023 : méta-analyse sur la caféine et le sommeil",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36870101/"
+    },
+    "guest-2021": {
+      "titre": "Guest et al. 2021 : position de l'ISSN sur la caféine (demi-vie, variations)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7777221"
+    },
+    "inrs-horaires": {
+      "titre": "INRS : travail en horaires atypiques, démarche de prévention",
+      "url": "https://www.inrs.fr/risques/travail-horaires-atypiques/demarche-de-prevention.html"
+    },
+    "lowden-2010": {
+      "titre": "Lowden et al. 2010 : alimentation et travail posté",
+      "url": "https://www.sjweh.fi/sjwehfile/files/year2010/j_10_2/150_lowden.pdf"
+    },
+    "buffey-2022": {
+      "titre": "Buffey et al. 2022 : interrompre la position assise et glycémie après le repas (méta-analyse)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9325803/"
+    },
+    "nutr-rev-2015": {
+      "titre": "Nutrition Reviews 2015 : vivre seul et qualité de l'alimentation, revue de 41 études",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26269488/"
+    },
+    "darmon-2015": {
+      "titre": "Darmon et Drewnowski 2015 : prix des aliments et qualité de l'alimentation (Nutrition Reviews)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4586446/"
+    },
+    "li-2017": {
+      "titre": "Li et al. 2017 : vitamines des fruits et légumes frais, conservés 5 jours ou surgelés",
+      "url": "https://researchwith.montclair.edu/en/publications/selected-nutrient-analyses-of-fresh-fresh-stored-and-frozen-fruit/"
+    },
+    "onni-2025": {
+      "titre": "Onni et al. 2025 : revue des groupes d'aliments et de la mortalité (études d'observation)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11931306/"
+    },
+    "efsa-2017-drv": {
+      "titre": "EFSA 2017 : valeurs nutritionnelles de référence, rapport de synthèse (eau : p. 20 à 23)",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf"
+    },
+    "spf-ameliorer": {
+      "titre": "Santé publique France 2019 : « Commencez par améliorer un plat que vous aimez déjà »",
+      "url": "https://www.santepubliquefrance.fr/presse/2019/commencez-par-ameliorer-un-plat-que-vous-aimez-deja"
     }
   }
 }

@@ -1,6 +1,8 @@
 // @ts-check
 // Chargement des données de l'explorateur, une seule fois par visite. Le service worker les garde pour le hors-ligne.
 import { construireCatalogue } from "../engine/aliments.js";
+import { reperesAdaptes } from "../engine/profil.js";
+import { chargerProfil } from "../storage/profil.js";
 
 /**
  * @typedef {Object} Donnees
@@ -14,6 +16,7 @@ import { construireCatalogue } from "../engine/aliments.js";
  * @property {any} retention data/retention.json (pertes à la cuisson, table USDA)
  * @property {Map<number, import("../engine/aliments.js").Aliment>} parCode
  * @property {Set<string>} ids identifiants des nutriments
+ * @property {Record<string, any>} reperesOrigine repères de data/nutriments.json, avant adaptation au profil
  */
 
 /** @type {Promise<Donnees> | null} */
@@ -32,7 +35,11 @@ export function chargerDonnees() {
     promesse = Promise.all(["aliments.json", "familles.json", "nutriments.json", "biodispo.json", "sources.json", "achats.json", "cuisine.json", "retention.json"].map(lireJson))
       .then(([table, familles, nutriments, biodispo, sources, achats, cuisine, retention]) => {
         const cat = construireCatalogue(table, familles, nutriments);
-        return {
+        /** @type {Record<string, any>} */
+        const reperesOrigine = {};
+        for (const [id, def] of Object.entries(nutriments.nutriments)) if (/** @type {any} */ (def).repere) reperesOrigine[id] = /** @type {any} */ (def).repere;
+        /** @type {Donnees} */
+        const d = {
           cat,
           nutriments,
           familles,
@@ -43,9 +50,26 @@ export function chargerDonnees() {
           retention,
           parCode: new Map(cat.aliments.map((a) => [a.code, a])),
           ids: new Set(Object.keys(nutriments.nutriments)),
+          reperesOrigine,
         };
+        appliquerProfil(d);
+        return d;
       })
       .catch((e) => { promesse = null; throw e; });
   }
   return promesse;
+}
+
+/**
+ * Remplace les repères par ceux du profil (âge, repères femme ou homme, règles…), ou remet ceux d'origine.
+ * Les écrans lisent def.repere au moment d'afficher : il suffit d'appeler cette fonction après un changement de profil.
+ * @param {Donnees} d
+ */
+export function appliquerProfil(d) {
+  const defs = d.nutriments.nutriments;
+  /** @type {Record<string, any>} */
+  const origine = {};
+  for (const id of Object.keys(d.reperesOrigine)) origine[id] = { ...defs[id], repere: d.reperesOrigine[id] };
+  const adaptes = reperesAdaptes(chargerProfil(), origine);
+  for (const id of Object.keys(d.reperesOrigine)) defs[id].repere = adaptes[id] ?? d.reperesOrigine[id];
 }

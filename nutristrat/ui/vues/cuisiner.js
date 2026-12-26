@@ -11,6 +11,8 @@
 import { chargerDonnees } from "../donnees.js";
 import { couverture } from "../../engine/classement.js";
 import { echapper, etapes, restaurerPosition } from "../html.js";
+import { chargerProfil } from "../../storage/profil.js";
+import { avertissements, profilRempli } from "../../engine/profil.js";
 import * as nutriment from "./nutriment.js";
 import * as aliment from "./aliment.js";
 import * as plat from "./plat.js";
@@ -79,12 +81,17 @@ function afficherAccueil(el, d) {
           <li><a class="puce" href="#/cuisiner/n/${encodeURIComponent(id)}">${echapper(defs[id].nom)}${part(id) < 0.3 ? '<span class="puce-note">peu de données</span>' : ""}</a></li>`).join("")}
         </ul>`).join("")}
     </details>`).join("");
+  const profil = chargerProfil();
+  const reperes = profilRempli(profil)
+    ? `Repères : ANSES, adaptés à <a href="#/profil">votre profil</a>.`
+    : `Repères : ANSES, pour un adulte. <a href="#/profil">Les adapter à vous</a>.`;
   el.innerHTML = `
     <h1 tabindex="-1">Cuisiner</h1>
     ${etapes(1)}
     <p class="chapeau">Choisissez ce que vous voulez apporter à votre corps : l'appli montre les aliments qui en donnent le plus, pour une portion qu'on mange vraiment.</p>
+    ${avertissements(profil).map((a) => `<p class="avertissement">${echapper(a.texte)} <a href="#/profil">Mon profil</a></p>`).join("")}
     ${categories}
-    <p class="note">Teneurs : table Ciqual 2025 de l'ANSES, ${d.cat.aliments.length.toLocaleString("fr-FR")} aliments de base (plats tout prêts, biscuits et boissons sucrées non compris). Repères : ANSES, pour un adulte.</p>`;
+    <p class="note">Teneurs : table Ciqual 2025 de l'ANSES, ${d.cat.aliments.length.toLocaleString("fr-FR")} aliments de base (plats tout prêts, biscuits et boissons sucrées non compris). ${reperes}</p>`;
   document.title = "Cuisiner · NutriStrat";
   el.querySelectorAll("details[data-categorie]").forEach((x) => x.addEventListener("toggle", () => {
     const det = /** @type {HTMLDetailsElement} */ (x);

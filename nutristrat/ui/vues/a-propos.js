@@ -32,7 +32,7 @@ export function afficher(el) {
     </section>
     <section class="carte">
       <h2>Vie privée</h2>
-      <p>Gratuit, sans compte, sans publicité, sans traceur. Vos favoris et réglages restent sur votre téléphone.</p>
+      <p>Gratuit, sans compte, sans publicité, sans traceur. Votre profil, vos favoris et vos réglages restent sur votre téléphone : rien n'est envoyé.</p>
     </section>
     <section class="carte">
       <h2>Cagnotte solidaire</h2>
