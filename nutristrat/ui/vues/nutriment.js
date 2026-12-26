@@ -5,6 +5,8 @@ import { nombre, pourcent, masse, valeurCiqual } from "../../engine/affichage.js
 import { echapper, etapes, annoncer, rafraichirEtapes } from "../html.js";
 import { platActuel, mettreDansLePlat, retirerDuPlat } from "../plat-etat.js";
 import { reglagesExplorateur, enregistrerReglagesExplorateur } from "../../storage/preferences.js";
+import { chargerProfil } from "../../storage/profil.js";
+import { effectif } from "../../engine/profil.js";
 
 /** @typedef {import("../donnees.js").Donnees} Donnees */
 /** @typedef {import("../../engine/classement.js").Ligne} Ligne */
@@ -24,6 +26,7 @@ export const TYPE_REPERE = Object.freeze({
   AS: "apport jugé suffisant ; les études ne permettent pas de faire plus précis",
   objectif: "objectif conseillé",
   "borne basse": "bas de la fourchette conseillée",
+  "par kilo": "repère exprimé par kilo de poids",
 });
 
 export const STATUT_PORTION = Object.freeze({ officiel: "officielle", "estimé": "estimée", provisoire: "provisoire" });
@@ -59,7 +62,9 @@ export function phraseReference(d, def) {
   }
   if (!def.repere) return `<p class="reference">Pas de repère officiel chiffré : quantités seules, sans pourcentage.</p>`;
   const r = def.repere;
-  return `<p class="reference">Repère par jour pour un adulte : <strong>${valeurCiqual(r.valeur)} ${u}</strong>, ${echapper(TYPE_REPERE[/** @type {keyof typeof TYPE_REPERE} */ (r.type)] ?? r.type)}.${r.detail ? ` <span class="note">${echapper(r.detail)}.</span>` : ""} <span class="note">Source : ${lienSource(d, r.source)}</span></p>`;
+  const pour = r.profil ? `pour vous <span class="note">(${echapper(r.profil)}, <a href="#/profil">mon profil</a>)</span>` : "pour un adulte";
+  const note = r.note ? ` <span class="note">${echapper(r.note)} Source : ${lienSource(d, r.noteSource)}</span>` : "";
+  return `<p class="reference">Repère par jour ${pour} : <strong>${valeurCiqual(r.valeur)} ${u}</strong>, ${echapper(TYPE_REPERE[/** @type {keyof typeof TYPE_REPERE} */ (r.type)] ?? r.type)}.${r.detail ? ` <span class="note">${echapper(r.detail)}.</span>` : ""} <span class="note">Source : ${lienSource(d, r.source)}</span>${note}</p>`;
 }
 
 /**
@@ -95,6 +100,9 @@ export function afficher(el, d, id) {
   const def = d.nutriments.nutriments[id];
   const reglages = reglagesExplorateur();
   if (reglages.groupe && !(reglages.groupe in d.familles.groupes)) reglages.groupe = "";
+  // Calories masquées par défaut : le classement « pour 100 kcal » n'apparaît que si la personne l'a demandé dans son profil.
+  const calories = effectif(chargerProfil()).calories;
+  if (!calories && reglages.base === "100kcal") reglages.base = "portion";
   const cov = couverture(d.cat, id);
   const peuConnu = cov.connus / cov.total < 0.5;
   const groupes = Object.entries(d.familles.groupes);
@@ -112,7 +120,7 @@ export function afficher(el, d, id) {
       <legend>Classer</legend>
       ${radio("base", "portion", "Par portion", reglages.base === "portion")}
       ${radio("base", "100g", "Pour 100 g", reglages.base === "100g")}
-      ${radio("base", "100kcal", "Pour 100 kcal", reglages.base === "100kcal")}
+      ${calories ? radio("base", "100kcal", "Pour 100 kcal", reglages.base === "100kcal") : ""}
     </fieldset>
     <p class="note" id="aide-base"></p>
     <details class="filtres"${reglages.groupe || reglages.origine !== "toutes" || reglages.inclureACuire || recherche ? " open" : ""}>
@@ -148,12 +156,12 @@ export function afficher(el, d, id) {
     <details class="carte comment-lire">
       <summary>Comment lire ce classement</summary>
       <ul class="a-venir">
-        <li>Le pourcentage compare la quantité au repère par jour de l'ANSES pour un adulte. Quand le repère n'est pas le même pour les hommes et les femmes, l'appli prend le plus haut. Il est arrondi à 5 % près, et plafonné à « 100 % et plus ».</li>
+        <li>Le pourcentage compare la quantité au repère par jour de l'ANSES, adapté à <a href="#/profil">votre profil</a> si vous l'avez rempli. Sans réponse, quand le repère n'est pas le même pour les hommes et les femmes, l'appli prend le plus haut. Il est arrondi à 5 % près, et plafonné à « 100 % et plus ».</li>
         <li>« Bon apport » : au moins ${NIVEAUX.bon} % du repère en une portion. « Apport élevé » : au moins ${NIVEAUX.eleve} %. Ce ne sont pas les mentions légales « source de » ou « riche en ».</li>
         <li>Portion « officielle » : repère chiffré de Santé publique France. « Estimée » : tirée d'enquêtes sur ce que les gens mangent. « Provisoire » : choix de l'appli, sans source pour l'instant.</li>
         <li>La fiabilité vient de Ciqual : A (très fiable) à D (peu fiable, donnée ancienne ou estimée).</li>
         <li>Une teneur inconnue n'est jamais comptée comme zéro : l'aliment est simplement retiré de la liste.</li>
-        <li>Pour 100 kcal, les aliments de moins de ${KCAL_MIN_POUR_100} kcal pour 100 g (eaux, thé, café…) sont retirés : il faudrait en boire plus d'un litre.</li>
+        ${calories ? `<li>Pour 100 kcal, les aliments de moins de ${KCAL_MIN_POUR_100} kcal pour 100 g (eaux, thé, café…) sont retirés : il faudrait en boire plus d'un litre.</li>` : ""}
         <li>Les teneurs varient d'un produit à l'autre, selon la variété, la saison ou la cuisson : les chiffres sont des ordres de grandeur, arrondis à 2 chiffres.</li>
       </ul>
     </details>`;

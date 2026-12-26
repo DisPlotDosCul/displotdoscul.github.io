@@ -31,9 +31,16 @@ test("le service worker garde tous les fichiers de l'appli, et seulement des fic
   assert.deepEqual(manquants, [], "fichiers absents de la liste FICHIERS de sw.js (l'appli ne marcherait pas hors-ligne)");
 });
 
+// Seule exception : le crayon à idées de l'administratrice, qui écrit dans la base du Ciné-club. Il ne contacte ces
+// deux adresses que si elle est connectée (vérifié sur l'appareil, voir platform/administratrice.js).
+const EXCEPTIONS = {
+  "platform/administratrice.js": ["https://firestore.googleapis.com/v1/projects/", "https://securetoken.googleapis.com/v1/token"],
+};
+
 test("aucune requête vers un site tiers dans les fichiers chargés par l'appli", () => {
   for (const f of fichiersDe(RACINE).filter((f) => /\.(html|css|js|webmanifest)$/.test(f))) {
-    const texte = readFileSync(join(RACINE, f), "utf8");
+    let texte = readFileSync(join(RACINE, f), "utf8");
+    for (const permis of EXCEPTIONS[f] ?? []) texte = texte.split(permis).join("");
     // Les liens cliquables (<a href>) vers les sources sont permis ; rien d'autre ne doit pointer dehors.
     const sansLiens = texte.replace(/<a\s[^>]*href="https?:\/\/[^"]*"/g, "");
     assert.doesNotMatch(sansLiens, /https?:\/\//, `${f} charge quelque chose depuis un autre site`);
