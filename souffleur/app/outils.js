@@ -3,6 +3,8 @@ const $ = s => document.querySelector(s);
 let vueActuelle = 'accueil';
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const dodo = ms => new Promise(r => setTimeout(r, ms));
+/** laisse l'écran se dessiner avant de continuer */
+const image = () => new Promise(r => { setTimeout(r, 60); requestAnimationFrame(() => setTimeout(r)); });
 const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const mmss = s => { s = Math.floor(s); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); };
 const trait = 'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';

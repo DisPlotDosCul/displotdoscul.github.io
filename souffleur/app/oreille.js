@@ -42,7 +42,7 @@ const Copiste = {
     Object.assign(Oreille.sur, { reveil: () => sur({ reveil: 1 }), allege: m => sur({ allege: m.p }), pret: m => { pas(m.part); sur({ part: m.part, pret: 1 }); }, avance: m => { pas(m.part); sur(m); },
       etape: async m => { this.lignes.push(...m.l); sur({ part: m.part, range: 1 }); await coffre.garder('e/' + id, { v: 2, langues, lignes: this.lignes, part: m.part, etat: m.etat }, cle).catch(console.error); } });
     try {
-      await this.accorder(sur); await Carnet.ecouterPresents(f); const lexique = await Carnet.pour(f); Oreille.bobine = new Bobine(id, son.n); const demande = e => Oreille.demander('ecrire', { duree: son.n, bruits: bruitsDe(son.niv), langues, reprise: e, phrases: this.lignes, lexique }); let r;
+      await this.accorder(sur); await Carnet.ecouterPresents(f); const lexique = await Carnet.pour(f); lexique.lieux = await lieux(langues); Oreille.bobine = new Bobine(id, son.n); const demande = e => Oreille.demander('ecrire', { duree: son.n, bruits: bruitsDe(son.niv), langues, reprise: e, phrases: this.lignes, lexique }); let r;
       try { r = await demande(reprise?.etat); } catch (x) { // la carte graphique peut lâcher (mémoire, veille) : on reprend au dernier morceau rangé, sur le processeur
         const a = await import('../ateliers/reserve.js').then(m => m.json('accord.json')).catch(() => null); if (x.message === 'arrêt' || !a?.gpu) throw x; console.warn(x.message); Oreille.tuer('perdue'); await Oreille.demander('noter', { accord: { v: 3, gpu: false, raison: 'carte perdue' } }).catch(() => 0); Oreille.tuer('perdue'); Oreille.bobine = new Bobine(id, son.n); const e = await coffre.sortir('e/' + id, cle).catch(() => null); this.lignes = e?.lignes || []; this.temps = []; r = await demande(e?.etat); }
       return { lignes: this.lignes, ...r };
@@ -62,7 +62,7 @@ function composer(S, qui, nomDe, bruits) {
   const noms = {}, Q = {}, L = []; let k = 0, mus = null; S = S.filter(s => s.x || s.q.includes('trou')).sort((a, b) => a.a - b.a || a.b - b.b);
   for (const s of S) {
     const v = qui ? qui(s) : s.v; if (v == null || v < 0) continue; if (v === MUS) { mus = noms[v] = MUS; } else if (!(v in noms)) { noms[v] = LETTRES[k] || 'P' + (k + 1); Q[noms[v]] = { ...nouveau(k), ...(nomDe?.(v) || {}) }; k++; }
-    const l = { i: id(), k: 'r', p: noms[v], o: s.x, l: s.l || 'fr', a: +s.a.toFixed(2), b: +s.b.toFixed(2), ...(s.k >= 0 ? { n: s.k } : {}) }; if (s.q.length && v !== MUS) l.q = s.q; if (s.alt?.length) l.alt = s.alt.slice(0, 4); if (s.w?.length) l.w = s.w.map(w => w[0]); L.push(l);
+    const l = { i: id(), k: 'r', p: noms[v], o: s.x, l: s.l || 'fr', a: +s.a.toFixed(2), b: +s.b.toFixed(2), ...(s.k >= 0 ? { n: s.k } : {}) }; if (s.q.length && v !== MUS) l.q = s.q; if (s.alt?.length) l.alt = s.alt.slice(0, 4); if (s.w?.length) l.w = s.w.map(w => w[0]); if (s.dt?.some(d => d > 9)) l.dt = s.dt; L.push(l);
   }
   const pris = new Set(Object.values(Q).filter(q => q.sien != null || q.n.length > 1).map(q => q.c)); for (const q of Object.values(Q)) if (q.n.length === 1 && pris.has(q.c)) { const c = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].find(c => !Object.values(Q).some(z => z.c === c)); if (c != null) q.c = c; } /* une couleur par personne */
   if (mus) Q[MUS] = { ...nouveau(9), n: 'La musique', hors: 1 }; return { qui: Q, l: mettreEnScene(L, bruits), noms };

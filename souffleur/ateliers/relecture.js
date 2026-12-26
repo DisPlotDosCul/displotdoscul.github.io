@@ -40,3 +40,12 @@ export function flouter(l) {
   if (F.filter(Boolean).length > .6 * n) return { ...l, x: FLOU, w: null, q, alt };
   const O = []; for (const m of M) { if (parole(m)) k++; if (F[Math.max(0, k)]) { const fin = m.match(/[.?!…]+$/)?.[0] || ''; if (O.at(-1)?.startsWith(FLOU)) O[O.length - 1] = FLOU + fin; else if (parole(m)) O.push(FLOU + fin); else O.push(m); } else O.push(m); } return { ...l, x: O.join(' '), w: l.w.filter((_, i) => !F[i]), q, alt };
 }
+
+/* ── de quoi douter ? ───────────────────────────────────────
+   Pour chaque mot, la probabilité (en %) qu'il soit faux. Réglée sur seize dialogues dont on connaît le texte exact : le modèle hésite, une autre écoute dit autre chose, ses voisins sont fragiles, le mot n'existe pas. */
+const POIDS = [-4.42, -1.44, 3.35, 0, 2, .54, 1.24, .68, 2.49, .48, .35, .54, -.39, -.36, .04, .34, -.19, .2, 1.13, .59, .59, 1.34, .16, .12];
+export function douter(l, rang) {
+  const M = nus(l.x || ''), w = l.w?.length === M.length ? l.w : null; if (!M.length) return null; const { net, connait } = self.Mots, moy = w ? w.reduce((s, q) => s + Math.max(-3, q[2] ?? -1), 0) / w.length : -1, vit = Math.min(6, M.length / Math.max(.3, l.b - l.a)) / 6, a = q => l.q?.includes(q) ? 1 : 0;
+  return M.map((m, i) => { const c = net(m).join(''); if (!c) return 0; const r = /^\d+$/.test(c) ? 500 : Math.min(...net(m).map(rang).map((v, k, T) => -v)) * -1, p = Math.max(-4, w?.[i][2] ?? -1), n = w?.[i][3] ?? -1, pv = Math.max(-4, w ? Math.min(w[i - 1]?.[2] ?? 0, w[i + 1]?.[2] ?? 0) : -1), bord = !i || i === M.length - 1;
+    const X = [1, -p, Math.sqrt(Math.max(0, -p) + 1e-3), 0, +(n === 0), +(n === 1), +(n < 0), -pv, -moy, +(M.length < 4), +(M.length < 8), +(!!w && w[i][1] - w[i][0] < .09), +(c.length > 5), +connait(c, l.l || 'fr'), +bord, vit, a('diff'), a('seul'), a('doute'), a('flou'), Math.log10(r + 10) / 6, +(r > 1e5), +(/^\p{Lu}/u.test(m) && c.length > 3 && !bord), +(r < 60)]; let s = 0; X.forEach((x, j) => s += x * POIDS[j]); return Math.round(100 / (1 + Math.exp(-s))); });
+}

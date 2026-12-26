@@ -7,7 +7,7 @@ import { communs, propre } from './relecture.js';
 const { net, langue, parmi, euh, ressemble, ecartSon, son, INVENTEES } = globalThis.Mots;
 const V = 8, AVANCE = 4, PREMIER = .38;
 /** réglages mesurés sur des dialogues publics transcrits à la main (voir docs/SOUFFLEUR.md) */
-export const REG = { langue: 2, sur: 2, connu: 9 };
+export const REG = { langue: 2, sur: 2, connu: 9, grande: 1.2, lieu: .3, lieuG: 12, appel: .97, sure: -.12 };
 const boucle = x => { const y = x.replace(/(\S+(?:\s+\S+){0,5}?)(?:[\s,.!?…]+\1){3,}/giu, '$1'); return { x: y, b: y !== x }; };
 
 export class Ecriture {
@@ -81,12 +81,14 @@ export class Ecriture {
     const a = Math.max(0, t.a - .12), b = Math.min(this.S, t.b + .2), dans = m => (m.a + m.b) / 2 > t.a - .15 && (m.a + m.b) / 2 < t.b + .15, M = this.mots.filter(m => m.v === t.v && dans(m)), C = []; for (const m of this.mots) if (dans(m)) m.pris = 1;
     const X = M.map(m => m.x).join(' '); let brouillon = M.flatMap(m => m.j || []); if (M.length) C.push({ x: X, p: -.1, M, c: M.every(m => m.p != null) ? M.map(m => m.p) : null });
     for (const clair of [false, true]) { if (clair && z === 2 && C.length) break; if (clair && C.some(c => c.E && c.p > -.15 && M.length && ressemble(c.x, X) > .9)) break; const E = await this.plume.entendre(await this.source.extrait(a, b, clair)); if (!E) continue; const r = await this.lireUne(E, t.v, brouillon), y = boucle(r.x); brouillon = r.ids; if (net(y.x).length) C.push({ x: y.x, p: r.p - (y.b ? .5 : 0), E, l: r.l, c: y.b ? null : r.c }); else E.fin(); }
+    // la grande oreille, quand elle est là, réécoute ce qui n'est pas limpide : son avis pèse plus lourd, et son désaccord est un signe d'erreur
+    if (this.grande && z !== 2 && !limpide(C)) { const E = await this.grande.entendre(await this.source.extrait(a, b, false)); if (E) { const petite = this.plume; this.plume = this.grande; let r; try { r = await this.lireUne(E, t.v, brouillon); } finally { this.plume = petite; } const y = boucle(r.x); if (net(y.x).length) C.push({ x: y.x, p: r.p - (y.b ? .5 : 0), E, G: 1, l: r.l, c: y.b ? null : r.c }); else E.fin(); } }
     const lib = () => C.forEach(c => c.E?.fin()); const trou = { a: t.a, b: t.b, v: t.v, x: '', l: this.langues[0], q: ['trou'], alt: [] }; if (!C.length) return t.b - t.a > .35 ? [trou] : [];
     const meme = this.recent.filter(r => r.v !== t.v && r.x && Math.min(r.b, t.b) - Math.max(r.a, t.a) > .3 * Math.min(r.b - r.a, t.b - t.a)), copie = (x, r) => { const n = net(x), m = net(r.x); return ressemble(x, r.x) > .72 ? 2 : n.every(w => m.includes(w)) ? 1 : 0; };
     const gout = c => { const g = parmi(c.x, this.langues); return g.sur ? .5 * Math.min(1, 1.4 * this.croire(t.v, g.l)) : .3; };
     
-    for (const c of C) c.s = (meme.some(r => copie(c.x, r)) ? -1.5 : 0) + C.reduce((s, d) => s + (d === c ? 0 : ressemble(c.x, d.x)), 0) + REG.sur * Math.exp(3 * c.p) - (INVENTEES.test(c.x) ? 2 : 0) + gout(c); C.sort((x, y) => y.s - x.s); await this.retoucher(C[0], C);
-    const m = C[0], autres = C.slice(1), acc = autres.length ? Math.max(...autres.map(c => ressemble(m.x, c.x))) : 0, W = m.M ? m.M.map(w => ({ ...w })) : surs((await this.plume.reperes(m.E, m.x) || []).map(w => ({ x: w.x, a: a + w.a, b: a + w.b })), m); lib(); appuyer(W, m.x, autres.map(c => c.x));
+    for (const c of C) c.s = (meme.some(r => copie(c.x, r)) ? -1.5 : 0) + C.reduce((s, d) => s + (d === c ? 0 : ressemble(c.x, d.x)), 0) + REG.sur * Math.exp(3 * c.p) - (INVENTEES.test(c.x) ? 2 : 0) + gout(c) + (c.G ? REG.grande : 0); C.sort((x, y) => y.s - x.s); await this.retoucher(C[0], C);
+    const m = C[0], autres = C.slice(1), acc = autres.length ? Math.max(...autres.map(c => ressemble(m.x, c.x))) : 0, W = m.M ? m.M.map(w => ({ ...w })) : surs((await (m.G ? this.grande : this.plume).reperes(m.E, m.x) || []).map(w => ({ x: w.x, a: a + w.a, b: a + w.b })), m); lib(); appuyer(W, m.x, autres.map(c => c.x));
     const q = []; if (INVENTEES.test(m.x) || net(m.x).length / (t.b - t.a) > 11) q.push('inv'); else if (acc < .8 && autres.length) q.push('diff'); else if (!autres.length) q.push('seul'); if (m.p < -.45 && !q.length) q.push('doute');
     // deux personnes en même temps : le même texte ne peut pas être dit par les deux
     const wa = W.length ? W[0].a : t.a, wb = W.length ? W[W.length - 1].b : t.b, iou = (p, r) => Math.max(0, Math.min(p[1], r[1]) - Math.max(p[0], r[0])) / (Math.max(p[1], r[1]) - Math.min(p[0], r[0]));
@@ -102,11 +104,18 @@ export class Ecriture {
   /** Ce qu'on a appris des corrections : un nom, un mot qu'on se trompe toujours à écrire. On ne remplace jamais les yeux fermés :
       le modèle réécoute, et le mot connu ne gagne que si le son peut vraiment le dire. */
   async retoucher(m, C) {
-    const X = this.lexique, u = C.find(c => c.E); if (!u || !X || !(X.mots?.length || X.fautes?.length)) return; const M = m.x.split(/\s+/).filter(Boolean), P = M.map(x => net(x).join(' ')), O = [], n = M.length, poser = (i, j, y, g) => { const fin = M[j - 1].match(/[.,;:?!…»"]+$/)?.[0] || '', deb = M[i].match(/^(?:[«"(¿¡]+|[ldjqcnmst]['’](?=\p{L}))/iu)?.[0] || ''; O.push({ i, j, y: deb + y + fin, g }); };
+    const X = this.lexique, u = C.find(c => c.E && c.G) || C.find(c => c.E), plume = u?.G ? this.grande : this.plume; if (!u || !X || !(X.mots?.length || X.fautes?.length || X.lieux?.length)) return; const M = m.x.split(/\s+/).filter(Boolean), P = M.map(x => net(x).join(' ')), O = [], n = M.length, poser = (i, j, y, g) => { const fin = M[j - 1].match(/[.,;:?!…»"]+$/)?.[0] || '', deb = M[i].match(/^(?:[«"(¿¡]+|[ldjqcnmst]['’](?=\p{L}))/iu)?.[0] || ''; O.push({ i, j, y: deb + y + fin, g }); };
     for (const [de, vers, k] of X.fautes || []) { const D = net(de), z = D.length; for (let i = 0; i + z <= n; i++) if (D.join(' ') === P.slice(i, i + z).join(' ')) poser(i, i + z, vers, 1.5 + Math.min(4, k || 1)); }
     for (const w of X.mots || []) { const a = son(w), z = w.split(/\s+/).length; if (a.length < 3) continue; for (let l = Math.max(1, z - 1); l <= z + 2; l++) for (let i = 0; i + l <= n; i++) { const s = P.slice(i, i + l).join(' ').replace(/^[ldjqcnmst] (?=.)/, ''); if (s === net(w).join(' ')) { O.length = O.filter(o => o.j <= i || o.i >= i + l).length; continue; } const d = ecartSon(s, w); if (d <= (a.length < 5 ? .2 : .4)) poser(i, i + l, w, REG.connu * (1 - d)); } }
-    if (!O.length) return; const l = m.l || parmi(m.x, this.langues).l; let base = await this.plume.peser(u.E, l, this.plume.jetons(m.x)), pris = []; O.sort((a, b) => b.g - a.g);
-    for (const o of O.slice(0, 6)) { if (pris.some(p => o.i < p.j && p.i < o.j)) continue; const L = [...pris, o].sort((a, b) => b.i - a.i), Y = M.slice(); for (const p of L) Y.splice(p.i, p.j - p.i, p.y); const x = Y.join(' '), s = await this.plume.peser(u.E, l, this.plume.jetons(x)); if (s > base - o.g) { pris.push(o); base = s; m.x = x; m.M = null; m.E ||= u.E; m.c = null; m.connu = 1; } }
+    if (X.lieux?.length) { // un lieu connu, écrit comme on l'entend : « porte choisi » pour Porte de Choisy
+      const T = P.map(p => son(p.replace(/^[ldjqcnmst] (?=.)/, ''))), pris = (i, l) => O.some(o => o.i < i + l && i < o.j);
+      for (const [w, a, z, nw] of X.lieux) for (let l = 1; l <= z + 1; l++) for (let i = 0; i + l <= n; i++) {
+        let k = 0; for (let j = i; j < i + l; j++) k += T[j].length; if (Math.abs(k - a.length) > Math.max(1, a.length * REG.lieu) || pris(i, l)) continue; const q = P.slice(i, i + l).join(' ').replace(/^[ldjqcnmst] (?=.)/, ''); if (q === nw) { if (z > 1 && M.slice(i, i + l).join(' ').replace(/^[ldjqcnmst]['’]|[.,;:!?…]+$/gi, '') !== w) poser(i, i + l, w, 2); continue; }
+        const d = ecartSon(q, w); if (d <= REG.lieu && (z > 1 || a.length > 5 || d < .13)) poser(i, i + l, w, REG.lieuG * (1 - d) - (z > 1 ? 0 : 3));
+      }
+    }
+    if (!O.length) return; const l = m.l || parmi(m.x, this.langues).l; let base = await plume.peser(u.E, l, plume.jetons(m.x)), pris = []; O.sort((a, b) => b.g - a.g);
+    for (const o of O.slice(0, 6)) { if (pris.some(p => o.i < p.j && p.i < o.j)) continue; const L = [...pris, o].sort((a, b) => b.i - a.i), Y = M.slice(); for (const p of L) Y.splice(p.i, p.j - p.i, p.y); const x = Y.join(' '), s = await plume.peser(u.E, l, plume.jetons(x)); if (s > base - o.g) { pris.push(o); base = s; m.x = x; m.M = null; if (!m.E) { m.E = u.E; m.G = u.G; } m.c = null; m.connu = 1; } }
   }
   /** les mots entendus dans la longue écoute que personne ne semble avoir dits : une petite phrase est réécoutée seule, une miette collée à une réplique est oubliée */
   async orphelins(fin) {
@@ -121,6 +130,8 @@ export class Ecriture {
     } this.mots = reste; return S;
   }
 }
+/** toutes les écoutes disent pareil, et chaque mot est sûr : rien à réécouter */
+const limpide = C => C.length > 1 && C.every(c => ressemble(c.x, C[0].x) >= REG.appel) && C.some(c => c.c?.every(p => p > REG.sure));
 const rond = v => Math.round(v * 100) / 100, parole = m => /[\p{L}\p{N}]/u.test(m), compter = x => x.split(/\s+/).filter(parole).length;
 /** à quel point chaque mot repéré est sûr */
 function surs(W, { x, c }) { const m = x.split(/\s+/).filter(Boolean); if (c?.length === m.length) { const s = c.filter((_, i) => parole(m[i])); if (s.length === W.length) W.forEach((w, i) => { w.p = s[i]; }); } return W; }

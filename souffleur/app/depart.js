@@ -7,19 +7,16 @@ livre.addEventListener('click', e => {
   if (b = c('.secret')) return questionDe(ligne(b.dataset.i).p);
   if (!R.edition) return;
   if (c('[data-titre]')) return ouvrirTitre();
-  if (b = c('.phr')) return ouvrirPhrase(b.dataset.i);
+  if (b = c('.phr')) { R.reprise = lect.on ? R.lu : null; return ouvrirPhrase(b.dataset.i); } /* on écoutait : la lecture reprendra au même endroit */
   if (b = c('.did,.scn')) return ouvrirTexte(b.dataset.i);
   if (b = c('h3[data-qui]')) return ouvrirPerso(b.dataset.qui);
 });
 $('#b-menu').onclick = menu; $('#b-lire').onclick = lireOuPause; $('#voile').onclick = fermer;
 $('#b-prec').onclick = () => aller(cur - pas()); $('#b-suiv').onclick = () => aller(cur + pas()); $('#b-debut').onclick = () => { arreter(); R.lu = null; aller(0); };
 $('#b-vitesse').textContent = enFois(ALLURE.v); $('#b-vitesse').onclick = () => changerVitesse(VITESSES[(VITESSES.indexOf(ALLURE.v) + 1) % VITESSES.length]); $('#b-edit').onclick = () => editer(true); $('#b-fini').onclick = () => editer(false);
-$('#b-doute').onclick = () => { const V = aVerifier(); V.length ? ouvrirPhrase((V.find(x => !!trou(x) === !!trou(V[0]) && ou[x.i] >= cur) || V[0]).i, true) : editer(false); };
+$('#b-doute').onclick = () => { const V = aVerifier(); if (!V.length && plusLoin()) return verifierPlus(); V.length ? ouvrirPhrase((V.find(x => !!trou(x) === !!trou(V[0]) && ou[x.i] >= cur) || V[0]).i, true) : editer(false); };
 $('#langue').onclick = e => { const v = e.target.dataset.v; if (!v || v === R.langue) return; R.langue = v; etatLangue(); reglages.garder({ langue: v }); if (lect.on) lire(R.lu); };
 function etatLangue() { for (const b of $('#langue').children) b.setAttribute('aria-checked', String(b.dataset.v === R.langue)); }
-/* Tous les fichiers sont proposés : avec une liste de formats, certains téléphones grisent les enregistrements.
-   Le choix n'est oublié qu'au clic suivant : le vider trop tôt peut couper l'accès au fichier. */
-const choisirFichiers = () => { const c = $('#fichiers'); c.value = ''; try { sessionStorage.setItem('choix', '1'); } catch { } c.click(); }, choixFini = () => { try { const v = sessionStorage.getItem('choix'); sessionStorage.removeItem('choix'); return v; } catch { return null; } };
 $('#fichiers').onchange = e => { choixFini(); importer([...e.target.files]); }; $('#fichiers').addEventListener('cancel', choixFini);
 addEventListener('dragover', e => e.preventDefault()); addEventListener('drop', e => { e.preventDefault(); if (e.dataTransfer?.files.length) importer(e.dataTransfer.files); });
 addEventListener('keydown', e => {
@@ -39,7 +36,7 @@ $('#b-importer').onclick = choisirFichiers; $('#b-impro').onclick = () => Soiree
 $('#table .arriver').onclick = () => Soiree.arriver(); $('#b-rideau').onclick = () => Soiree.commencer(); $('#b-sans').onclick = () => Soiree.sansInscription(); $('#b-suspendre').onclick = () => Plumes.suspendre(); $('#b-fond').onclick = () => { allerVue('accueil'); mot('J’écris en coulisses. Tu peux changer d’appli ou éteindre l’écran.', 6000); }; $('#nuit').onclick = () => Micro.reveiller();
 addEventListener('beforeunload', e => { if (Micro.actif) e.preventDefault(); });
 Object.assign(R, { t: reglages.lire().t || 0, langue: reglages.lire().langue || 'vo' });
-$('#b-installer').append(ic('installer', 24), 'Installer l’appli'); $('#b-installer').onclick = installer; montrerInstaller();
+$('#b-installer').append(ic('installer', 24), 'Installer l’appli'); $('#b-installer').onclick = installer; $('#ailleurs').append(ic('ouvrir', 26), el('span', {}, el('b', {}, 'Ouvre-moi dans ' + (Maison.ios ? 'Safari' : 'Chrome')), 'Cette fenêtre appartient à une autre appli : elle bloque les fichiers et le micro.')); $('#ailleurs').onclick = () => Maison.expliquer('Ouvrir dans ' + (Maison.ios ? 'Safari' : 'Chrome')); montrerInstaller(); Maison.chercher();
 if (/[?&]partage/.test(location.search)) { try { sessionStorage.setItem('appli', '1'); } catch { } montrerInstaller(); recevoirPartage().then(F => { history.replaceState(history.state, '', './'); F.length ? importer(F) : echecImport('Rien n’est arrivé. Réessaie de partager l’enregistrement.'); }).catch(x => echecImport('Le partage n’a pas marché. Essaie le bouton Importer.', x)); } else recevoirPartage().catch(() => 0);
 if (choixFini()) echecImport('Le téléphone a refermé l’appli pendant que tu choisissais le fichier. Ferme les autres applis, puis réessaie.');
 etatLangue(); Bibli.montrer(); ouvrirCoffre(); document.fonts?.ready.then(() => reObs.observe($('#plateau'))); (window.requestIdleCallback || setTimeout)(() => { chargerDemo(); });
