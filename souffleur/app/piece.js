@@ -46,7 +46,9 @@ const parlees = () => visibles().filter(x => x.k === 'r' && !cache(x) && !x.z &&
 const ligne = i => P.l.find(x => x.i === i);
 /* d'abord les phrases douteuses, dans l'ordre ; ensuite seulement les voix sans texte */
 const trou = l => l.q && l.q[0] === 'trou';
-const aVerifier = () => P.l.filter(x => x.q && x.q.length && !dehors(x)).sort((a, b) => !!trou(a) - !!trou(b) || (a.a ?? 0) - (b.a ?? 0));
+/* Trois niveaux d'exigence. Mesuré sur des dialogues dont on connaît le texte : l'essentiel montre une réplique sur trois et la moitié des erreurs ; tout, trois répliques sur cinq et près de huit erreurs sur dix. */
+const EXIGENCES = { 1: 30, 2: 20, 3: 15 }, exigence = () => EXIGENCES[P.exige] || 30, douteux = l => l.dt && !l.vu && !l.ed && l.dt.some(d => d >= exigence());
+const aVerifier = () => P.l.filter(x => (x.q && x.q.length || x.k === 'r' && douteux(x)) && !dehors(x)).sort((a, b) => !!trou(a) - !!trou(b) || (a.a ?? 0) - (b.a ?? 0));
 
 /* ── le texte ───────────────────────────────────────────── */
 function typo(s, l) {
@@ -55,6 +57,8 @@ function typo(s, l) {
   s = s.replace(/\s*([?!;»])/g, '\u202f$1').replace(/«\s*/g, '«\u202f').replace(/\s+:/g, '\u00a0:').replace(/([?!])\u202f(?=[?!])/g, '$1').replace(/^\u202f/, '');
   return s;
 }
+/** en correction, les mots dont l'appli doute sont soulignés */
+function avecDoutes(s, l) { const T = s.split(/(\s+|\[[^\]]*\])/), M = T.filter(m => m && m[0] !== '[' && /[\p{L}\p{N}]/u.test(m)); if (M.length !== l.dt.length) return morceaux(s, l.l || 'fr'); let k = 0; const e = exigence(); return T.map(m => !m ? '' : m[0] !== '[' && /[\p{L}\p{N}]/u.test(m) ? l.dt[k++] >= e ? el('u', { class: 'dt' }, typo(m, l.l)) : typo(m, l.l) : m[0] === '[' ? el('span', { class: 'perdu' }, m) : m); }
 function morceaux(s, l) { return s.split(/(\[[^\]]+\])/).filter(Boolean).map(x => x[0] === '[' ? el('span', { class: 'perdu' }, x) : typo(x, l)); }
 const FLOU = '[~]';                                    // un passage trop brouillé pour être écrit
 const aLire = s => s.replace(/\[[^\]]*\]/g, ' ').replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();

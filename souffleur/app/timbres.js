@@ -13,19 +13,36 @@ const Timbres = {
   async tous(sur) { const K = gens().map(x => x[0]); for (const [i, k] of K.entries()) { sur?.(i / K.length); await this.mesurer(k); } sauver(); },
   /** l'éclat dépend du téléphone et de la distance : on le compare aux autres voix de la même pièce */
   eclat(k) { const L = gens().map(([, q]) => q.tim?.eclat).filter(x => x != null).sort((a, b) => a - b); return L.length ? P.qui[k].tim.eclat - L[L.length >> 1] : 0; },
+  /** la troupe élargie : dix comédiens et leurs mélanges, chacun avec sa hauteur, son éclat et son empreinte */
+  banque: null, marques: {}, de: null,
+  async preparer() {
+    if (!this.banque) { this.banque = {}; try { const B = await (await fetch('oreille/troupe.json')).json(); for (const v in B) this.banque[v] = [B[v][0], B[v][1], Int8Array.from(atob(B[v][2]), c => c.charCodeAt(0))]; } catch { for (const v in ACTEURS) this.banque[v] = ACTEURS[v]; } }
+    if (this.de === P.id) return; this.de = P.id; this.marques = {}; const E = P.voix ? await coffre.sortir('v/' + P.id).catch(() => null) : null; if (!E) return; E.forEach((p, i) => { const k = P.voix[i]; if (!k || !p.e || p.d < .7) return; const m = this.marques[k] ||= new Float32Array(p.e.length); for (let j = 0; j < m.length; j++) m[j] += p.e[j] * Math.min(5, p.d); });
+    for (const k in this.marques) { const m = this.marques[k], S = {}; let s = 0, t = 0, n = 0; for (const v in this.banque) { const e = this.banque[v][2]; if (!e) continue; let d = 0, a = 0, b = 0; for (let j = 0; j < e.length; j++) { d += m[j] * e[j]; a += m[j] ** 2; b += e[j] ** 2; } S[v] = d / Math.sqrt(a * b + 1e-9); s += S[v]; t += S[v] ** 2; n++; } const moy = s / n, ec = Math.sqrt(Math.max(1e-6, t / n - moy * moy)); for (const v in S) S[v] = (S[v] - moy) / ec; this.marques[k] = S; } /* ressemblance, comparée à celle des autres comédiens */
+  },
   /** à quel point ce comédien est loin de cette voix */
-  loin(k, v) { const t = P.qui[k].tim, [hz, e] = ACTEURS[v]; return Math.abs(Math.log2(t.hz / hz)) * 4 + (t.hz < 145 && v[0] === 'F' || t.hz > 185 && v[0] === 'M' ? 2 : 0) + Math.abs(this.eclat(k) - (e + 20)) * .05; },
+  loin(k, v) { const t = P.qui[k].tim, [hz, e] = this.banque?.[v] || ACTEURS[v]; if (!t) return (v.length > 2 ? .4 : 0) - clamp(this.marques[k]?.[v] || 0, -2, 2.5) * .6; return Math.abs(Math.log2(t.hz / hz)) * 4 + (t.hz < 145 && v[0] === 'F' || t.hz > 185 && v[0] === 'M' ? 2 : 0) + Math.abs(this.eclat(k) - (e + 20)) * .05 - clamp(this.marques[k]?.[v] || 0, -2, 2.5) * .28; },
+  nomme(q) { return q.v + (q.w ? '+' + q.w : ''); },
+  donner(q, v) { const [a, b] = v.split('+'); q.v = a; if (b) q.w = b; else delete q.w; },
   /** règle le comédien sur la vraie voix : hauteur, rythme, douceur */
-  regler(k) { const q = P.qui[k], t = q.tim; if (!t) return; const [hz, e] = ACTEURS[q.v]; q.h = +clamp(t.hz / hz, .8, 1.25).toFixed(2); q.d = t.debit ? +clamp((t.debit / DEBIT) ** .7, .75, 1.35).toFixed(2) : 1; q.t = +clamp((this.eclat(k) - (e + 20)) / 9, -.9, .9).toFixed(2); },
+  regler(k) { const q = P.qui[k], t = q.tim; if (!t) return; const [hz, e] = this.banque?.[this.nomme(q)] || ACTEURS[q.v]; q.h = +clamp(t.hz / hz, .8, 1.25).toFixed(2); q.d = 1; q.rv = 2; /* le rythme vient de chaque vraie phrase, plus d'une moyenne */ q.t = +clamp((this.eclat(k) - (e + 20)) / 9, -.9, .9).toFixed(2); },
+  /** les pièces d'avant : la vitesse moyenne y était réglée d'office ; elle vient maintenant de chaque phrase */
+  rajeunir() { for (const [, q] of Object.entries(P.qui)) if (!q.rv) { if (q.tim?.debit && Math.abs(q.d - clamp((q.tim.debit / DEBIT) ** .7, .75, 1.35)) < .02) q.d = 1; q.rv = 2; } },
   /** le comédien le plus proche, parmi les femmes ou les hommes si on le demande, de préférence libre */
-  choisir(k, g) { const q = P.qui[k], pris = new Set(gens().filter(([x]) => x !== k).map(([, z]) => z.v)), L = Object.keys(ACTEURS).filter(v => !g || v[0] === g), note = v => (q.tim ? this.loin(k, v) : 0) + (pris.has(v) ? 1.5 : 0); q.v = L.sort((a, b) => note(a) - note(b))[0]; if (q.tim) this.regler(k); else q.h = q.d = 1; },
+choisir(k, g) { const q = P.qui[k], pris = gens().filter(([x]) => x !== k).map(([, z]) => this.nomme(z)), L = Object.keys(this.banque || ACTEURS).filter(v => !g || v[0] === g), note = v => this.loin(k, v) + memeTroupe(v, pris); this.donner(q, L.sort((a, b) => note(a) - note(b))[0]); if (q.tim) this.regler(k); else q.h = q.d = 1; },
 };
 /** chacun reçoit le comédien qui lui ressemble le plus, jamais deux fois le même tant qu'il en reste */
+/** deux personnes ne doivent pas avoir la même voix, ni presque la même */
+const memeTroupe = (v, pris) => { const [a, b] = v.split('+'), w = b?.slice(0, 2); let m = 0; for (const x of pris) { const [c, d] = x.split('+'), e = d?.slice(0, 2); m = Math.max(m, x === v ? 3 : a === c ? 1.1 : a === e || w === c ? .5 : w && w === e ? .25 : 0); } return m; };
 async function distribuer() {
-  if (!REC.la) return; await Timbres.tous(); const K = gens().filter(([, q]) => q.tim).map(x => x[0]), V = Object.keys(ACTEURS); if (!K.length) return; const A = {}, libre = new Set(V), D = K.flatMap(k => V.map(v => [Timbres.loin(k, v), k, v])).sort((a, b) => a[0] - b[0]);
-  for (const [, k, v] of D) if (!A[k] && libre.has(v)) { A[k] = v; libre.delete(v); } for (const k of K) A[k] ||= V.slice().sort((a, b) => Timbres.loin(k, a) - Timbres.loin(k, b))[0];
-  for (let mieux = true, n = 0; mieux && n < 30; n++) { mieux = false; for (const a of K) { for (const v of libre) if (Timbres.loin(a, v) < Timbres.loin(a, A[a]) - 1e-6) { libre.add(A[a]); A[a] = v; libre.delete(v); mieux = true; break; } for (const b of K) if (a < b && Timbres.loin(a, A[b]) + Timbres.loin(b, A[a]) < Timbres.loin(a, A[a]) + Timbres.loin(b, A[b]) - 1e-6) { [A[a], A[b]] = [A[b], A[a]]; mieux = true; } } }
-  for (const k of K) if (!P.qui[k].sien) { P.qui[k].v = A[k]; Timbres.regler(k); } for (const [k, q] of gens()) if (!A[k]) { const v = [...libre].find(x => x[0] === q.v?.[0]) || [...libre][0]; if (v) { q.v = v; libre.delete(v); } }
+  if (!REC.la) return; const p = P; await Promise.all([Timbres.preparer(), Timbres.tous()]); if (P !== p) return; const dit = {}; for (const l of P.l) if (l.k === 'r' && l.b) dit[l.p] = (dit[l.p] || 0) + l.b - l.a;
+  const K = gens().sort((a, b) => (dit[b[0]] || 0) - (dit[a[0]] || 0)), pris = K.filter(([, q]) => q.sien || q.main).map(([, q]) => Timbres.nomme(q)); /* celles qu'on a choisies à la main ne bougent pas */
+  for (const [k, q] of K) { if (q.sien || q.main) continue; const sexe = q.sexe, L = Object.keys(Timbres.banque).filter(v => !sexe || v[0] === sexe), note = v => Timbres.loin(k, v) + memeTroupe(v, pris); Timbres.donner(q, L.sort((a, b) => note(a) - note(b))[0]); pris.push(Timbres.nomme(q)); if (q.tim) Timbres.regler(k); else q.h = q.d = 1; q.rv = 2; } P.rv = 2;
+}
+/** les pièces d'avant reçoivent, elles aussi, des voix qui ressemblent aux vraies ; ce qui a été réglé à la main reste */
+async function rapprocher() {
+  if (P.rv || P.demo || P.neuve || !REC.la || P.livrets || !gens().length) return; const p = P; await dodo(1500); if (P !== p || lect.on) return; const loin = q => { if (!q.tim) return false; const [hz, e] = ACTEURS[q.v]; return Math.abs(q.h - clamp(q.tim.hz / hz, .8, 1.25)) > .021; };
+  Timbres.rajeunir(); for (const [, q] of gens()) { if (loin(q)) q.main = 1; else if (q.tim) q.sexe = q.v[0]; } avant(); await distribuer(); if (P !== p) return; for (const [, q] of gens()) delete q.sexe; misenpage(); sauver(); if (NAT.la && $('#mot').hidden) mot('Chaque voix d’écoute a été rapprochée de la vraie. Pour en changer, touche une tête.', 6000);
 }
 
 /* ── ce qu'on voit : ses notes, ses harmoniques, comment s'en servir pour jouer ── */
@@ -71,4 +88,18 @@ async function portraitDeVoix(k, retour) {
 async function troupeDesVoix(retour) {
   if (gens().some(([, q]) => q.tim === undefined)) { mot('J’écoute les voix…', 60000); await Timbres.tous(p => mot(`J’écoute les voix : ${Math.round(p * 100)} %`, 60000)); $('#mot').hidden = true; } const K = gens().filter(([, q]) => q.tim).sort((a, b) => b[1].tim.hz - a[1].tim.hz); if (!K.length) return mot('Je n’ai pas assez de voix seules à mesurer.'); const de = Math.min(...K.map(([, q]) => demiTon(q.tim.bas))) - 1, a = Math.max(...K.map(([, q]) => demiTon(q.tim.haut))) + 1, x = m => (m - de) / (a - de) * 100, exact = hz => 69 + 12 * Math.log2(hz / 440), dos = []; for (let m = Math.ceil(de / 12) * 12; m <= a; m += 12) dos.push(m);
   volet('Les voix de la troupe', [el('div', { class: 'echelle' }, dos.map(m => el('i', { class: 'repere', style: `left:calc(52px + (100% - 64px)*${x(m) / 100})` }, el('span', {}, enNote(m)))), K.map(([k, q]) => el('button', { class: 'portee', c: q.c, 'aria-label': `${q.n}, ${enNote(demiTon(q.tim.hz))}, de ${enNote(demiTon(q.tim.bas))} à ${enNote(demiTon(q.tim.haut))}`, onclick: () => portraitDeVoix(k, () => troupeDesVoix(retour)) }, medaillon(q, 40), el('span', { class: 'ligne' }, el('i', { style: `left:${x(exact(q.tim.bas))}%;right:${100 - x(exact(q.tim.haut))}%` }), el('b', { style: `left:${x(exact(q.tim.hz))}%` }), el('small', { style: `left:${clamp(x(exact(q.tim.hz)), 12, 80)}%` }, `${q.n.length > 1 ? q.n + ', ' : ''}${enNote(demiTon(q.tim.hz))}`)))))], { retour });
+}
+
+/* ── le ton ─────────────────────────────────────────────────
+   Crié, tout bas, très vite : ce que les mots ne disent pas devient une indication de jeu. Chacun est comparé à sa propre façon de parler, jamais aux autres ;
+   seuls les écarts francs sont notés, et tout s'efface d'un doigt dans la phrase. */
+async function tons() {
+  if (!REC.niv || P.demo || P.livrets) return 0; const p = P, L = P.l.filter(l => l.k === 'r' && l.b - l.a > .7 && l.o && !cache(l) && !l.muet && !l.j), M = new Map(), med = T => { const t = T.filter(x => x != null).sort((a, b) => a - b); return t.length > 5 ? t[t.length >> 1] : null; };
+  for (const l of L) { const x = REC.niv.subarray(Math.floor(l.a / REC.pas), Math.ceil(l.b / REC.pas)), t = Float32Array.from(x).sort(), haut = t[Math.floor(t.length * .9)], bruit = REC.bruit((l.a + l.b) / 2), s = Math.max(bruit + 7, haut - 24); let d = 0; for (const v of x) if (v > s) d += REC.pas; const n = (aLire(l.o).match(/\p{L}/gu) || []).length; M.set(l, { haut, net: haut - bruit, vite: d > .5 && n > 12 ? n / d : null, seul: !l.e }); }
+  const G = {}; for (const [l, m] of M) { const g = G[l.p] ||= { h: [], v: [] }; g.h.push(m.haut); g.v.push(m.vite); } for (const k in G) G[k] = { h: med(G[k].h), v: med(G[k].v) }; const { hauteurs } = await import('../ateliers/timbre.js'), O = [];
+  for (const [l, m] of M) {
+    const g = G[l.p], d = g.h == null ? 0 : m.haut - g.h, v = g.v && m.vite ? m.vite / g.v : 1; let j = null, k = 0; if (d > 8 && m.seul) { const x = Float32Array.from(await extrait(l.a, Math.min(l.b, l.a + 5), false)), F = Array.from(hauteurs(x).F).filter(Boolean).sort((a, b) => a - b), hz = P.qui[l.p].tim?.hz, st = F.length > 12 && hz ? 12 * Math.log2(F[F.length >> 1] / hz) : 0; if (P !== p) return 0; if (st > 3 || d > 14 && st > 1.5) { j = 'en criant'; k = d + st; } else if (d > 11) { j = 'fort'; k = d; } }
+    else if (d < -9 && m.net > 9 && m.seul) { j = 'tout bas'; k = -d; } if (!j && v > 1.65) { j = 'très vite'; k = v * 5; } else if (!j && v < .5) { j = 'lentement'; k = 5 / v; } if (j) O.push([k, l, j]);
+  }
+  O.sort((a, b) => b[0] - a[0]); const garde = O.slice(0, Math.ceil(L.length * .12)); for (const [, l, j] of garde) { l.j = j; l.ja = 1; if (j === 'en criant' && /[^.]\.$/.test(l.o)) l.o = l.o.slice(0, -1) + ' !'; } return garde.length;
 }

@@ -41,5 +41,12 @@
         }
       ]
     }
-  }
+  },
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://displotdoscul.github.io/souffleur/manifest.webmanifest"
+    }
+  ],
+  "prefer_related_applications": false
 }
