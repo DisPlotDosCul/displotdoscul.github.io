@@ -109,7 +109,11 @@ Mesures dans Chrome, deux cœurs, sans carte graphique : dix minutes d'entretien
 
 **Le micro (`app/veilleur.js`).** Aucun seuil fixe : une voix, c'est ce qui dépasse nettement le bruit de la pièce. Essayé avec des voix de synthèse jusqu'à 40 décibels plus faibles.
 
-**Essayé, pas encore dans l'appli.** Un modèle plus gros (Cohere Transcribe 2.0, 2 milliards de paramètres) relisant chaque prise de parole : 18,47 % → 16,95 % de mots différents. Il pèse près de 1,5 Go : pour un ordinateur. Le crochet existe (`this.grande`, dans `ecriture.js`), sans téléchargement. Parakeet Ultra fait moins bien que le modèle actuel sur ces dialogues.
+**L'écoute approfondie, sur ordinateur (`grande`, dans `ecoute-atelier.js`).** Le premier passage reste au petit modèle ; il rend ensuite sa mémoire, et Cohere Transcribe 2.0 (2 milliards de paramètres, licence Apache 2.0) fait le second. Sur les seize dialogues : 18,47 % → 16,35 % de mots différents (faux 642 → 552, oubliés 832 → 756, en trop 353 → 309). 1,7 Go à télécharger, 2,2 Go rangés, et Chrome monte à 4,6 Go de mémoire en tout : `grandOrdi()` ne la propose donc pas sur un téléphone. L'encodeur est coupé en deux moitiés, chargées l'une après l'autre. Avec lui, le repérage signale 22 % des répliques et 43 % des erreurs restantes au premier niveau, 43 % et 68 % au dernier. Parakeet Ultra fait moins bien que le petit modèle sur ces dialogues.
+
+**D'un appareil à l'autre (`emporter`).** Le fichier `.souffleur` contient la pièce, les corrections, les empreintes et tout l'enregistrement.
+
+**Les ateliers disent bonjour (`ouvrirAtelier`).** Juste après une mise à jour, Chrome peut ne jamais livrer le code d'un atelier, sans erreur. Sans réponse au bout de dix secondes, un autre est ouvert.
 
 Listes de mots : tirées de wordfreq (données sous licence CC BY-SA 4.0), sans accents, du plus courant au plus rare.
 
@@ -125,7 +129,14 @@ python3 docs/souffleur/entiers.py tts-son.onnx tts-son8.onnx tts-son8.json tts-s
 python3 docs/souffleur/entiers.py tts-voix.onnx tts-voix8.onnx tts-voix8.json tts-voix.onnx tts-voix8.bin --points --dedans
 ```
 
- Après tout changement, relancer les tests avec `--ecoute`.
+La grande oreille a son propre outil, qui prend le dessin de la version q4 et les poids de la version q4f16 :
+
+```
+python3 docs/souffleur/grande.py encoder_model_q4.onnx encoder_model_q4.onnx_data encoder_model_q4f16.onnx encoder_model_q4f16.onnx_data dossier
+python3 docs/souffleur/entiers.py decoder_model_merged_q4.onnx grande-d8.onnx grande-d8.json grande-d.data grande-d8.bin --tous
+```
+
+Après tout changement, relancer les tests avec `--ecoute`.
 
 ## Refabriquer le moteur rapide
 

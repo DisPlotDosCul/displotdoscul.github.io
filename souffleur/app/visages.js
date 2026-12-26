@@ -66,8 +66,8 @@ function teteDe(k, taille = 40) {
 const Portraitiste = {
   w: null, n: 0, att: new Map(),
   async pret(sur) { if (!(await Oreille.presents()).visages) await Oreille.installer(['visages'], sur); },
-  dessiner(img) { // ImageData → tête, ou null si aucun visage
-    this.w ||= Object.assign(new Worker('ateliers/visage-atelier.js', { type: 'module' }), { onmessage: e => { const a = this.att.get(e.data.n); this.att.delete(e.data.n); e.data.err ? a?.[1](Error(e.data.err)) : a?.[0](e.data.r); } });
+  async dessiner(img) { // ImageData → tête, ou null si aucun visage
+    this.w ||= Object.assign(await ouvrirAtelier('ateliers/visage-atelier.js'), { onmessage: e => { const a = this.att.get(e.data.n); this.att.delete(e.data.n); e.data.err ? a?.[1](Error(e.data.err)) : a?.[0](e.data.r); } });
     return new Promise((r, j) => { this.att.set(++this.n, [r, j]); this.w.postMessage({ n: this.n, d: img.data, w: img.width, h: img.height }, [img.data.buffer]); });
   },
 };

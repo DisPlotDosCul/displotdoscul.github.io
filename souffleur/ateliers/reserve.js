@@ -27,6 +27,13 @@ export async function alleger(plan, sur, garder) {
     catch (x) { h?.close(); await d.removeEntry(plan.nom).catch(() => 0); if (x.name !== 'QuotaExceededError') throw x; const R = new Uint8Array(plan.octets); convertir(plan, lire, (o, b) => R.set(b, o), sur); return R; }
   } finally { q.close(); } await jeter(); return octets(plan.nom);
 }
+/** la grande oreille : deux moitiés dont les poids se partagent les mêmes fichiers ; les originaux ne partent qu'une fois les deux relues */
+export async function allegerEnsemble(plans, sur) {
+  const d = await dossier(), F = []; for (const p of plans) if (await taille(d, { n: p.nom }) !== p.octets) F.push(p);
+  if (F.length) { const [a, b] = plans[0].source, Q = [await (await d.getFileHandle(a)).createSyncAccessHandle(), await (await d.getFileHandle(b)).createSyncAccessHandle()], coupe = plans[0].coupe, lire = (o, n) => { const x = new Uint8Array(n), k = o < coupe ? 0 : 1; if (Q[k].read(x, { at: o - k * coupe }) !== n) throw Error('abime'); return x; };
+    try { for (const [i, p] of F.entries()) { const h = await (await d.getFileHandle(p.nom, { create: true })).createSyncAccessHandle(); try { h.truncate(0); convertir(p, lire, (o, x) => { if (h.write(x, { at: o }) !== x.length) throw Error('place'); }, v => sur?.((i + v) / F.length)); h.truncate(p.octets); h.flush(); } catch (x) { h.truncate(0); throw x.name === 'QuotaExceededError' ? Error('place') : x; } finally { h.close(); } } } finally { for (const q of Q) q.close(); } }
+  for (const n of plans[0].source) await d.removeEntry(n).catch(() => 0);
+}
 /** télécharge ce qui manque, en reprenant là où on s'était arrêté */
 export async function installer(groupes, sur, signal) {
   const d = await dossier(), F = groupes.flatMap(g => CATALOGUE[g]), total = F.reduce((s, f) => s + f.t, 0); let fait = 0;
