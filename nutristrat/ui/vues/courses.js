@@ -7,6 +7,7 @@ import { echapper, etapes, annoncer } from "../html.js";
 import { platActuel, modifierElement } from "../plat-etat.js";
 import { lienSource } from "./nutriment.js";
 import { partagerTexte, copierTexte, peutPartager } from "../../platform/web.js";
+import { compteurPersonnes, brancherCompteur, personnes, textePersonnes } from "../personnes.js";
 
 /** @typedef {import("../donnees.js").Donnees} Donnees */
 /** @typedef {import("../../engine/plat.js").Element} Element */
@@ -15,17 +16,19 @@ import { partagerTexte, copierTexte, peutPartager } from "../../platform/web.js"
  * Ce qu'on lit sur la liste pour un élément : « Lentilles sèches : environ 37 g » ou « Carotte, crue : 80 g ».
  * @param {Donnees} d
  * @param {Element} e
+ * @param {number} [n] nombre de personnes : le plat est la part d'une personne
  * @returns {{ titre: string, quantite: string, precision: string, source?: string }}
  */
-export function ligneAchat(d, e) {
+export function ligneAchat(d, e, n = 1) {
   const al = /** @type {import("../../engine/aliments.js").Aliment} */ (d.parCode.get(e.code));
-  const a = aAcheter(al, e.g, d.achats);
-  if (!a.nom) return { titre: al.nom, quantite: masse(e.g), precision: "" };
+  const g = e.g * n;
+  const a = aAcheter(al, g, d.achats);
+  if (!a.nom) return { titre: al.nom, quantite: masse(g), precision: "" };
   const titre = a.nom.charAt(0).toUpperCase() + a.nom.slice(1);
   return {
     titre,
     quantite: "environ " + masse(a.g),
-    precision: `pour ${masse(e.g)} une fois cuit (« ${al.nom} »)${a.detail ? ", " + a.detail : ""}`,
+    precision: `pour ${masse(g)} une fois cuit (« ${al.nom} »)${a.detail ? ", " + a.detail : ""}`,
     source: a.source,
   };
 }
@@ -40,6 +43,7 @@ export function afficher(el, d) {
   const aAcheterListe = plat.filter((e) => !e.aiDeja);
   const dejaLa = plat.filter((e) => e.aiDeja);
   const groupes = Object.entries(d.familles.groupes);
+  const n = personnes();
 
   if (plat.length === 0) {
     el.innerHTML = `
@@ -57,7 +61,7 @@ export function afficher(el, d) {
     if (!dans.length) return "";
     return `<h2 class="rayon">${echapper(nomGroupe)}</h2>
       <ul class="courses">${dans.map((e) => {
-        const l = ligneAchat(d, e);
+        const l = ligneAchat(d, e, n);
         if (l.source) sources.add(l.source);
         return `<li><label class="case-courses">
           <input type="checkbox" data-code="${e.code}"${e.dansPanier ? " checked" : ""}>
@@ -70,7 +74,8 @@ export function afficher(el, d) {
     <p class="retour"><a href="#/cuisiner/plat">← Mon plat</a></p>
     <h1 tabindex="-1">Liste de courses</h1>
     ${etapes(2)}
-    <p class="chapeau">Pour un plat, une personne. Cochez au fur et à mesure dans le magasin.</p>
+    ${compteurPersonnes(n)}
+    <p class="chapeau">Le plat choisi est la part d'une personne : les quantités sont multipliées. Cochez au fur et à mesure dans le magasin.</p>
     ${aAcheterListe.length ? rayons : `<section class="carte"><p>Vous avez déjà tout ce qu'il faut.</p></section>`}
     <p class="resume" id="reste" role="status"></p>
     <div class="actions-courses">
@@ -84,6 +89,7 @@ export function afficher(el, d) {
     </section>` : ""}
     ${sources.size ? `<p class="note">Quantité sèche = quantité cuite ÷ rendement de cuisson mesuré (${d.achats.regles.map((/** @type {any} */ r) => `${echapper(r.achat)} ×${String(r.rendement).replace(".", ",")}`).join(", ")}). Source : ${[...sources].map((s) => lienSource(d, s, "Bognár 2002")).join(", ")}.</p>` : ""}`;
 
+  brancherCompteur(el, () => { const y = window.scrollY; afficher(el, d); window.scrollTo(0, y); });
   const reste = /** @type {HTMLElement} */ (el.querySelector("#reste"));
   function compter() {
     const p = platActuel(d).filter((e) => !e.aiDeja);
@@ -125,13 +131,14 @@ export function afficher(el, d) {
  */
 export function texteListe(d) {
   const plat = platActuel(d).filter((e) => !e.aiDeja);
-  const lignes = ["Liste de courses (NutriStrat)"];
+  const n = personnes();
+  const lignes = [`Liste de courses (NutriStrat), pour ${textePersonnes(n)}`];
   for (const [cle, nomGroupe] of Object.entries(d.familles.groupes)) {
     const dans = plat.filter((e) => d.parCode.get(e.code)?.groupe === cle);
     if (!dans.length) continue;
     lignes.push("", String(nomGroupe));
     for (const e of dans) {
-      const l = ligneAchat(d, e);
+      const l = ligneAchat(d, e, n);
       lignes.push(`${e.dansPanier ? "☑" : "☐"} ${l.titre} : ${l.quantite.replace(/\u202F/g, " ")}`);
     }
   }

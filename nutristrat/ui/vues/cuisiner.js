@@ -91,7 +91,7 @@ function afficherAccueil(el, d) {
     <p class="chapeau">Choisissez ce que vous voulez apporter à votre corps : l'appli montre les aliments qui en donnent le plus, pour une portion qu'on mange vraiment.</p>
     ${avertissements(profil).map((a) => `<p class="avertissement">${echapper(a.texte)} <a href="#/profil">Mon profil</a></p>`).join("")}
     ${categories}
-    <p class="note">Teneurs : table Ciqual 2025 de l'ANSES, ${d.cat.aliments.length.toLocaleString("fr-FR")} aliments de base (plats tout prêts, biscuits et boissons sucrées non compris). ${reperes}</p>`;
+    <p class="note">Teneurs : table Ciqual 2025 de l'ANSES (Agence nationale de sécurité sanitaire de l'alimentation, de l'environnement et du travail), ${d.cat.aliments.length.toLocaleString("fr-FR")} aliments de base (plats tout prêts, biscuits et boissons sucrées non compris). ${reperes}</p>`;
   document.title = "Cuisiner · NutriStrat";
   el.querySelectorAll("details[data-categorie]").forEach((x) => x.addEventListener("toggle", () => {
     const det = /** @type {HTMLDetailsElement} */ (x);

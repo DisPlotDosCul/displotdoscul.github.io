@@ -73,7 +73,7 @@ function reglesPossibles(p) { return p.table === "femme" && !["enceinte", "allai
 export const QUESTIONS = [
   { id: "age", partie: "reperes", titre: "Quel âge avez-vous ?", choix: [["moins18", "Moins de 18 ans"], ["18-24", "18 à 24 ans"], ["25-49", "25 à 49 ans"], ["50-64", "50 à 64 ans"], ["65+", "65 ans et plus"]] },
   { id: "table", partie: "reperes", titre: "Quels repères utiliser ?",
-    aide: "Quelques repères de l'ANSES diffèrent entre femmes et hommes (vitamines A, B5, B6 et E, magnésium, zinc, cuivre). Sans réponse, l'appli prend le plus haut des deux.",
+    aide: "Quelques repères de l'ANSES (Agence nationale de sécurité sanitaire de l'alimentation, de l'environnement et du travail) diffèrent entre femmes et hommes (vitamines A, B5, B6 et E, magnésium, zinc, cuivre). Sans réponse, l'appli prend le plus haut des deux.",
     choix: [["femme", "Repères femme"], ["homme", "Repères homme"], ["nr", "Je préfère ne pas répondre"]] },
   { id: "etat", partie: "reperes", titre: "En ce moment…", visible: (p) => p.table === "femme",
     choix: [["aucun", "Rien de particulier"], ["enceinte", "Enceinte"], ["allaite", "J'allaite"], ["menopause", "Ménopausée"], ["nr", "Je préfère ne pas répondre"]] },

@@ -101,7 +101,7 @@ function rendrePistes(d, p) {
   const tableau = lignes.length
     ? `<table class="composition tableau-profil"><thead><tr><th scope="col">Par jour</th><th scope="col">Pour vous</th><th scope="col">Sans profil</th></tr></thead><tbody>${lignes.join("")}</tbody></table>
        <p class="piste-meta">Sources : ${[...sourcesReperes].map((s) => lienCourt(d, s)).filter(Boolean).join(", ")}. L'explorateur, le plat et les recettes calculent leurs pourcentages avec ces repères.</p>`
-    : `<p class="note">Aucun repère ne change avec vos réponses actuelles : l'appli garde les repères adultes de l'ANSES, en prenant le plus haut quand femmes et hommes diffèrent.</p>`;
+    : `<p class="note">Aucun repère ne change avec vos réponses actuelles : l'appli garde les repères adultes de l'ANSES (Agence nationale de sécurité sanitaire de l'alimentation, de l'environnement et du travail), en prenant le plus haut quand femmes et hommes diffèrent.</p>`;
   const sections = pistes(p);
   return `<h3>Vos repères</h3>${tableau}${remarques.length ? `<ul class="pistes">${remarques.join("")}</ul>` : ""}`
     + sections.map((s) => `<h3>${echapper(s.titre)}</h3><ul class="pistes">${s.pistes.map((x) => piste(d, x)).join("")}</ul>`).join("")
@@ -121,6 +121,7 @@ export function afficher(el) {
     <h1 tabindex="-1">Mon profil</h1>
     <p class="chapeau">Quelques questions pour adapter les repères à vous. Tout est facultatif. Vos réponses restent sur ce téléphone : rien n'est envoyé.</p>
     <div id="profil-alertes">${rendreAlertes(p)}</div>
+    <a class="bouton-large lien-courses" href="#/exclusions">Ce que je ne mange pas : allergies, aliments retirés</a>
     <form id="profil-form" novalidate>
       ${PARTIES.map(([partie, nom]) => `
         <section class="carte" aria-labelledby="t-${partie}">

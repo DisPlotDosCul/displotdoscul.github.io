@@ -98,6 +98,7 @@ export function massePourBase(cat, al, base, portions) {
  * @property {boolean} [inclureACuire=false] garder les formes crues, sèches ou à reconstituer, avant préparation
  * @property {string} [texte] recherche dans le nom
  * @property {Record<number, number>} [portions] portions choisies par la personne
+ * @property {(al: Aliment) => boolean} [garder] exclusions de la personne (aliments retirés, régime, allergènes)
  */
 
 /**
@@ -111,6 +112,7 @@ export function massePourBase(cat, al, base, portions) {
  * @property {number} inconnus aliments sans valeur dans Ciqual pour ce nutriment
  * @property {number} sansEnergie aliments retirés de la vue « pour 100 kcal » (énergie inconnue ou trop faible)
  * @property {number} total aliments qui passent les filtres
+ * @property {number} exclus aliments retirés par les exclusions de la personne (comptés avant la recherche par nom)
  */
 
 /**
@@ -152,12 +154,13 @@ export function classer(cat, id, options = {}) {
   const mesures = [];
   /** @type {Ligne[]} */
   const approchees = [];
-  let inconnus = 0, sansEnergie = 0, total = 0;
+  let inconnus = 0, sansEnergie = 0, total = 0, exclus = 0;
 
   for (const al of cat.aliments) {
     if (groupes && !groupes.has(al.groupe)) continue;
     if (origine !== "toutes" && al.origine !== origine) continue;
     if (al.aCuire && !options.inclureACuire) continue;
+    if (options.garder && !options.garder(al)) { exclus++; continue; }
     if (mots.length) {
       const nom = normaliser(al.nom);
       if (!mots.every((m) => nom.includes(m))) continue;
@@ -189,7 +192,7 @@ export function classer(cat, id, options = {}) {
   }
   mesures.sort((a, b) => /** @type {number} */ (b.quantite) - /** @type {number} */ (a.quantite) || a.aliment.nom.localeCompare(b.aliment.nom, "fr"));
   approchees.sort((a, b) => a.aliment.nom.localeCompare(b.aliment.nom, "fr"));
-  return { id, def, reference: ref, base, mesures, approchees, inconnus, sansEnergie, total };
+  return { id, def, reference: ref, base, mesures, approchees, inconnus, sansEnergie, total, exclus };
 }
 
 /**

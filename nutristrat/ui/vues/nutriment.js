@@ -1,5 +1,7 @@
 // @ts-check
 // Les aliments classés pour un nutriment : par portion réaliste par défaut, pour 100 g ou 100 kcal en bascule.
+import { filtreExclusions } from "../../engine/exclusions.js";
+import { chargerExclusions } from "../../storage/exclusions.js";
 import { classer, couverture, NIVEAUX, KCAL_MIN_POUR_100 } from "../../engine/classement.js";
 import { nombre, pourcent, masse, valeurCiqual } from "../../engine/affichage.js";
 import { echapper, etapes, annoncer, rafraichirEtapes } from "../html.js";
@@ -156,7 +158,7 @@ export function afficher(el, d, id) {
     <details class="carte comment-lire">
       <summary>Comment lire ce classement</summary>
       <ul class="a-venir">
-        <li>Le pourcentage compare la quantité au repère par jour de l'ANSES, adapté à <a href="#/profil">votre profil</a> si vous l'avez rempli. Sans réponse, quand le repère n'est pas le même pour les hommes et les femmes, l'appli prend le plus haut. Il est arrondi à 5 % près, et plafonné à « 100 % et plus ».</li>
+        <li>Le pourcentage compare la quantité au repère par jour de l'ANSES (Agence nationale de sécurité sanitaire de l'alimentation, de l'environnement et du travail), adapté à <a href="#/profil">votre profil</a> si vous l'avez rempli. Sans réponse, quand le repère n'est pas le même pour les hommes et les femmes, l'appli prend le plus haut. Il est arrondi à 5 % près, et plafonné à « 100 % et plus ».</li>
         <li>« Bon apport » : au moins ${NIVEAUX.bon} % du repère en une portion. « Apport élevé » : au moins ${NIVEAUX.eleve} %. Ce ne sont pas les mentions légales « source de » ou « riche en ».</li>
         <li>Portion « officielle » : repère chiffré de Santé publique France. « Estimée » : tirée d'enquêtes sur ce que les gens mangent. « Provisoire » : choix de l'appli, sans source pour l'instant.</li>
         <li>La fiabilité vient de Ciqual : A (très fiable) à D (peu fiable, donnée ancienne ou estimée).</li>
@@ -196,6 +198,7 @@ export function afficher(el, d, id) {
       origine: reglages.origine,
       inclureACuire: reglages.inclureACuire,
       texte: recherche,
+      garder: filtreExclusions(chargerExclusions()),
     });
     aideBase.textContent = AIDE_BASE[reglages.base];
     const unite = echapper(def.unite);
@@ -232,9 +235,10 @@ export function afficher(el, d, id) {
       return `<li><a href="#/cuisiner/a/${l.aliment.code}/${encodeURIComponent(id)}">${echapper(l.aliment.nom)}</a> : ${t}</li>`;
     }).join("");
     const morceaux = [];
+    if (c.exclus) morceaux.push(`${c.exclus.toLocaleString("fr-FR")} aliment${c.exclus > 1 ? "s" : ""} retiré${c.exclus > 1 ? "s" : ""} par <a href="#/exclusions">ce que je ne mange pas</a>.`);
     if (c.inconnus) morceaux.push(`Teneur inconnue dans Ciqual pour ${c.inconnus.toLocaleString("fr-FR")} aliment${c.inconnus > 1 ? "s" : ""} : ils ne sont pas affichés.`);
     if (c.sansEnergie) morceaux.push(`${c.sansEnergie.toLocaleString("fr-FR")} aliment${c.sansEnergie > 1 ? "s" : ""} presque sans calories retiré${c.sansEnergie > 1 ? "s" : ""} de la vue pour 100 kcal.`);
-    inconnus.textContent = morceaux.join(" ");
+    inconnus.innerHTML = morceaux.join(" ");
   }
 
   el.querySelectorAll('input[type="radio"], #f-groupe, #f-cuire').forEach((x) => x.addEventListener("change", () => { lireReglages(); dessiner(true); }));

@@ -56,6 +56,7 @@ export function enregistrerReglagesExplorateur(r) {
  * @property {number | null} minutes temps disponible (null : pas de limite)
  * @property {boolean} four la personne a un four
  * @property {string[] | null} placard identifiants cochés ; null tant que la personne n'a rien changé (placard de base)
+ * @property {number} personnes nombre de personnes pour la recette et les courses (1 à 8)
  */
 
 /** @returns {ReglagesRecette} */
@@ -65,6 +66,7 @@ export function reglagesRecette() {
     minutes: v.minutes === null || [15, 30, 45, 60].includes(v.minutes) ? v.minutes ?? null : 30,
     four: v.four !== false,
     placard: Array.isArray(v.placard) ? v.placard.filter((/** @type {unknown} */ x) => typeof x === "string") : null,
+    personnes: Number.isInteger(v.personnes) && v.personnes >= 1 && v.personnes <= 8 ? v.personnes : 1,
   };
 }
 
