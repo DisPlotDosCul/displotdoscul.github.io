@@ -37,6 +37,17 @@ Appli de nutrition pratique (nom provisoire), dans `nutristrat/`. Plan complet :
 - Écran (`ui/vues/recette.js`) : réglages gardés sur le téléphone, étapes à cocher, minuteurs, écran gardé allumé (Wake Lock), recette à partager.
 - Tests : `tests/recette.test.js` génère toutes les recettes de 7 plats d'essai à tous les temps et vérifie sources, ordre, sel, ail, épices, velouté, plaque.
 
+## Profil (bouton en haut à droite)
+
+- `engine/profil.js` (pur), `storage/profil.js` (clé `profil`, sur le téléphone seulement), `ui/vues/profil.js` (`#/profil`). Rapport à l'origine des choix : « Nutrition selon sport et rythme de vie » (26/12/2026), dans les fichiers du projet.
+- Questions à choix, toutes facultatives : âge, repères femme / homme / sans réponse, état (enceinte, allaitement, ménopause), règles abondantes, alimentation, activité, heures, situations, quotidien, coucher, objectif. Une réponse à une question masquée ne compte plus (`effectif`).
+- Repères adaptés (`reperesAdaptes`), appliqués à `def.repere` par `appliquerProfil` dans `ui/donnees.js` (l'explorateur, le plat et les recettes les lisent tous). Sans réponse : la plus haute des deux valeurs, comme avant. Femme : A 650, E 9, B5 5, B6 1,6, magnésium 300, cuivre 1,5, zinc 9,3 ; calcium 950 dès 25 ans ; fer 16 si règles abondantes ou incertaines, 11 sinon et dès la ménopause ; zinc 14 / 11 (900 mg de phytates) en alimentation végétarienne (choix de l'appli). B1, B3, ALA, acide linoléique et protéines suivent l'énergie de référence (2600 / 2100 kcal, 2308 / 1877,8 après 65 ans) ; protéines 1 g/kg après 65 ans (poids de référence 65,1 / 55,6 kg), 1,2 g/kg pour un sportif adulte qui a donné sa tranche de poids.
+- Prudence : calories masquées par défaut (classement « pour 100 kcal » et énergie de référence seulement si la personne les demande) ; tranche de poids de 10 kg facultative, jamais écrite nulle part, ignorée avant 18 ans ; mode « sans chiffres de poids ni de calories » ; grossesse et allaitement signalés comme non pris en compte ; avant 18 ans, avertissement et pas de quantités par kilo ; aucun objectif de perte de poids.
+- Pistes (`pistes`) : chaque phrase porte sa confiance et ses sources (`data/sources.json`), ou dit « aucune étude trouvée ». Correspondance heures → glucides affichée comme extrapolation ; caféine jamais proposée pour la performance (ANSES) ; contorsion : « aucune étude », pistes adaptées de la danse.
+- Signaux d'alerte facultatifs : réponses jamais enregistrées ; un « oui » affiche le message d'orientation (sans score) et passe l'appli en mode sans chiffres. Aucun numéro d'écoute tant qu'il n'a pas été vérifié sur un site officiel.
+- Avant d'ouvrir de vrais repères de grossesse : rechercher la sécurité alimentaire (ANSES) et l'avis ANSES 2019 sur la grossesse ; relire les valeurs « V1 » du rapport PDF ouvert.
+- Tests : `tests/profil.test.js` (valeurs, calculs retrouvant les données, tranche jamais écrite, pas de kcal par défaut, sources existantes).
+
 ## Crayon à idées de l'administratrice et tâche du soir
 
 - Un onglet ✎ sur le bord droit de l'appli, visible seulement par l'administratrice : `ui/crayon.js`. NutriStrat n'a pas de compte ; `platform/administratrice.js` lit la connexion du Ciné-club que Firebase range sur le téléphone (même site, donc même mémoire), sans charger Firebase, et compare l'empreinte SHA-256 de l'adresse (vérifiée) à celle de `firestore.rules`. Pour toute autre personne, rien ne part sur Internet.
