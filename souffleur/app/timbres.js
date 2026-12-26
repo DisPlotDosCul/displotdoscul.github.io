@@ -99,7 +99,7 @@ async function tons() {
   const G = {}; for (const [l, m] of M) { const g = G[l.p] ||= { h: [], v: [] }; g.h.push(m.haut); g.v.push(m.vite); } for (const k in G) G[k] = { h: med(G[k].h), v: med(G[k].v) }; const { hauteurs } = await import('../ateliers/timbre.js'), O = [];
   for (const [l, m] of M) {
     const g = G[l.p], d = g.h == null ? 0 : m.haut - g.h, v = g.v && m.vite ? m.vite / g.v : 1; let j = null, k = 0; if (d > 8 && m.seul) { const x = Float32Array.from(await extrait(l.a, Math.min(l.b, l.a + 5), false)), F = Array.from(hauteurs(x).F).filter(Boolean).sort((a, b) => a - b), hz = P.qui[l.p].tim?.hz, st = F.length > 12 && hz ? 12 * Math.log2(F[F.length >> 1] / hz) : 0; if (P !== p) return 0; if (st > 3 || d > 14 && st > 1.5) { j = 'en criant'; k = d + st; } else if (d > 11) { j = 'fort'; k = d; } }
-    else if (d < -9 && m.net > 9 && m.seul) { j = 'tout bas'; k = -d; } if (!j && v > 1.65) { j = 'très vite'; k = v * 5; } else if (!j && v < .5) { j = 'lentement'; k = 5 / v; } if (j) O.push([k, l, j]);
+    else if (d < -9 && m.net > 6 && m.seul) { j = 'tout bas'; k = -d; } if (!j && v > 1.65) { j = 'très vite'; k = v * 5; } else if (!j && v < .5) { j = 'lentement'; k = 5 / v; } if (j) O.push([k, l, j]);
   }
   O.sort((a, b) => b[0] - a[0]); const garde = O.slice(0, Math.ceil(L.length * .12)); for (const [, l, j] of garde) { l.j = j; l.ja = 1; if (j === 'en criant' && /[^.]\.$/.test(l.o)) l.o = l.o.slice(0, -1) + ' !'; } return garde.length;
 }
