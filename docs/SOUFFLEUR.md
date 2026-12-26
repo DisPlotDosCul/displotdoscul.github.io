@@ -93,6 +93,26 @@ Mesures dans Chrome, deux cœurs, sans carte graphique : dix minutes d'entretien
 
 **Arrière-plan.** Une page web s'arrête quand on la ferme vraiment. Tant que l'appli reste ouverte derrière les autres, ou écran éteint, une boucle inaudible (30 Hz, −50 dB) et une notification la tiennent éveillée. L'avancée est rangée toutes les 27 secondes d'enregistrement ; à la réouverture, l'écriture reprend seule.
 
+## Ce que la version 6 ajoute
+
+**Repérer les erreurs (`douter`, dans `relecture.js`).** Chaque mot reçoit une probabilité d'être faux : hésitation du modèle, désaccord entre les écoutes, voisins fragiles, mot absent du lexique. Les poids sont appris sur les seize dialogues Simsamu (validation croisée, une moitié contre l'autre). Avant : 18 % des répliques signalées, 29 % des erreurs dedans. Maintenant, selon l'exigence choisie : 31 % des répliques et 52 % des erreurs, 44 % et 66 %, 59 % et 78 %.
+
+**Corriger partout (`app/partout.js`).** Un nom, ou un mot qui n'existe pas, est corrigé d'office dans le reste de la pièce, variantes comprises. Des mots ordinaires ont pu être bien entendus ailleurs : l'enregistrement est réécouté (`trancher`) avant de changer quoi que ce soit. Sur les dialogues d'essai : 1 correction d'office à tort pour 220 fautes, et la réécoute sépare bien les bons endroits des mauvais (marge de 5 : 10 bons, 0 mauvais).
+
+**Les lieux (`oreille/lieux.txt`).** Un nom de lieu écrit comme on l'entend (« porte choisie ») est comparé à la liste par le son, puis vérifié sur l'enregistrement. Phrases de synthèse bruitées : 14 lieux justes sur 60 sans la liste, 37 avec ; aucun changement sur les seize dialogues ordinaires.
+
+**Dire comme la vraie phrase (`ateliers/allure.js`).** La phrase du comédien est alignée sur la vraie (timbre, force), puis elle en prend le rythme, les silences, la mélodie et la force (PSOLA), entre 8,5 et 17,5 lettres par seconde. Sur 24 phrases : la mélodie suit la vraie (corrélation 0,02 → 0,59), et la phrase reste aussi compréhensible (6,0 % et 6,6 % d'écart à la relecture). Une phrase sans silence à la fin a été coupée : elle est refaite, plus longue.
+
+**La troupe (`oreille/troupe.json`).** Dix comédiens et leurs mélanges, avec hauteur, éclat et empreinte. Chaque personne reçoit d'office la voix la plus proche ; ce qui est réglé à la main (`main`) ne bouge plus.
+
+**Réécouter (`app/reecrire.js`).** `MOTEUR` est à augmenter quand l'écriture progresse vraiment : les pièces d'avant proposent alors d'être réécoutées. `fondre` garde tout ce que quelqu'un a touché (`ed`, `fixe`, `vu`, `t`, `j`, `z`). La version d'avant reste dans `a/<pièce>`.
+
+**Le micro (`app/veilleur.js`).** Aucun seuil fixe : une voix, c'est ce qui dépasse nettement le bruit de la pièce. Essayé avec des voix de synthèse jusqu'à 40 décibels plus faibles.
+
+**Essayé, pas encore dans l'appli.** Un modèle plus gros (Cohere Transcribe 2.0, 2 milliards de paramètres) relisant chaque prise de parole : 18,47 % → 16,95 % de mots différents. Il pèse près de 1,5 Go : pour un ordinateur. Le crochet existe (`this.grande`, dans `ecriture.js`), sans téléchargement. Parakeet Ultra fait moins bien que le modèle actuel sur ces dialogues.
+
+Listes de mots : tirées de wordfreq (données sous licence CC BY-SA 4.0), sans accents, du plus courant au plus rare.
+
 ## Changer un modèle
 
 `docs/souffleur/catalogue.py` télécharge les modèles, calcule tailles et empreintes, et fabrique `ateliers/catalogue.js`. `docs/souffleur/entiers.py` prépare les versions 8 bits, une ligne par modèle :

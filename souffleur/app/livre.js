@@ -10,7 +10,7 @@ function phrBloc(l) {
   const t = tx(l), q = P.qui[l.p]; if (l.sec && !t.o) return el('div', { class: 'phr secret', c: q.c, 'data-i': l.i }, el('span', { class: 'son' }, ic('cadenas', 20)), el('p', { class: 'vo' }, 'garde ses mots'));
   return el('div', { class: 'phr' + (l.q && l.q.length ? ' q' : '') + (l.z || (l.q && l.q.includes('inv')) ? ' coupe' : ''), c: q.c, 'data-i': l.i },
     el('button', { class: 'son', 'data-lire': l.i, 'aria-label': 'Lire à partir d’ici : ' + t.o.slice(0, 70) }, ic('son')),
-    el('p', { class: 'vo', lang: t.l }, t.o ? morceaux(t.o, t.l) : el('span', { class: 'perdu' }, cache(l) ? 'une voix, pas encore de texte' : 'réplique vide')),
+    el('p', { class: 'vo', lang: t.l }, t.o ? R.edition && t.o === l.o && douteux(l) ? avecDoutes(t.o, l) : morceaux(t.o, t.l) : el('span', { class: 'perdu' }, cache(l) ? 'une voix, pas encore de texte' : 'réplique vide')),
     t.f ? el('p', { class: 'vf', lang: 'fr' }, morceaux(t.f, 'fr')) : !fr(l) && t.o && R.edition ? el('p', { class: 'vf perdu' }, 'à traduire') : null);
 }
 const titreBloc = () => el('div', { class: 'titre' }, el('h1', { 'data-titre': 1 }, typo(P.titre || 'Sans titre')), P.note ? el('p', {}, P.note) : null);
@@ -96,7 +96,7 @@ function rendre() {
   $('#folio').textContent = (dbl && pages.length > 1 ? Math.min(cur + 2, pages.length) : cur + 1) + ' / ' + pages.length;
   $('#b-prec').disabled = $('#b-debut').disabled = cur === 0; $('#b-suiv').disabled = norme(pages.length - 1) === cur;
   $('#titre-haut').textContent = cur ? typo(P.titre || '') : '';
-  const V = aVerifier(), surs = V.filter(x => !trou(x)).length; $('#b-doute').replaceChildren(surs ? 'À vérifier ' : 'Oubliés ', el('b', {}, String(surs || V.length))); $('#b-doute').hidden = !V.length;
+  const V = aVerifier(), surs = V.filter(x => !trou(x)).length; $('#b-doute').replaceChildren(surs ? 'À vérifier ' : 'Oubliés ', el('b', {}, String(surs || V.length))); const plus = !V.length && plusLoin(); if (plus) $('#b-doute').replaceChildren('Vérifier plus'); $('#b-doute').hidden = !V.length && !plus;
   if (R.lu && lect.on) marquer(R.lu); if (choisi) livre.querySelector(`.phr[data-i="${choisi}"]`)?.classList.add('choisi');
 }
 /* une feuille souple : des bandes accrochées l'une à l'autre, chacune un peu en retard sur la précédente */
@@ -126,10 +126,10 @@ function feuille(dir, cible) {
 }
 async function aller(n) {
   n = clamp(norme(n), 0, norme(pages.length - 1)); F?.finir(); if (n === cur) return;
-  if (calme || document.hidden) { cur = n; rendre(); sauver(); return; }
+  if (calme || document.hidden) { cur = n; rendre(); sauver(); preparerPage(); return; }
   const dir = n > cur ? 1 : -1, f = feuille(dir, n);
   if (await f.animer(dir > 0 ? 1 : 0, 640) && f.vif) f.finir();
-  sauver();
+  sauver(); preparerPage();
 }
 const pas = () => dbl ? 2 : 1;
 { /* glisser la page du doigt */

@@ -38,7 +38,7 @@ function parler(txt, lang, k, f) {
 
 /* voix naturelles : modèle libre, téléchargé une fois, puis tout se passe sur l'appareil. Aucun son fabriqué n'est gardé. */
 const NAT = {
-  ok: false, w: null, attente: new Map(), memoire: new Map(), n: 0, pret: null, la: false,
+  ok: false, w: null, attente: new Map(), memoire: new Map(), n: 0, pret: null, la: false, file: [], occupe: null,
   async presente() { return this.la ||= (await Oreille.presents()).troupe; },
   demarrer() {
     return this.pret ||= (async () => {
@@ -47,13 +47,29 @@ const NAT = {
       this.w.postMessage({ preparer: 1 }); await p; return this.ok = true;
     })().catch(x => { this.pret = null; throw x; });
   },
-  /* rend un son prêt à jouer ; déjà fabriqué, il est relu */
-  son(txt, lang, q) {
-    const cle = [q.v, q.h, q.d, ALLURE.v, lang, txt].join('|'); let s = this.memoire.get(cle); if (s) return s;
-    s = (async () => { const n = ++this.n, r = await new Promise(ok => { this.attente.set(n, ok); this.w.postMessage({ n, txt, lang, voix: q.v, v: clamp(q.d * ALLURE.v / q.h, .45, 2.2) }); }); if (!r) return null; const b = ctx().createBuffer(1, r.p.length, r.sr), c = b.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = r.p[i] / 32768; return b; })();
-    this.memoire.set(cle, s); if (this.memoire.size > 120) this.memoire.delete(this.memoire.keys().next().value); return s;
+  /** Rend un son prêt à jouer ; déjà fabriqué, il est relu. La phrase qu'on attend passe devant celles qu'on prépare. */
+  son(txt, lang, q, l, vf, vite) {
+    const vrai = l && !vf && !l.muet && !l.sec && REC.la && l.b - l.a > .25 && q.suit !== 0, cle = [q.v, q.w || '', q.h, q.d, q.suit ?? 1, ALLURE.v, lang, vrai ? l.i + l.a + l.b : '', txt].join('|'), M = this.memoire; let e = M.get(cle);
+    if (e) { M.delete(cle); M.set(cle, e); if (vite && !e.fait) e.vite = ++this.n; } else { e = { cle, vite: vite ? ++this.n : 0, txt, lang, q, l, vrai }; e.p = new Promise(ok => e.ok = ok); M.set(cle, e); this.file.push(e); for (const [c, x] of M) { if (M.size <= 90) break; if (x.fait) M.delete(c); } }
+    if (vite && !e.fait && this.occupe && this.occupe !== e && !this.occupe.vite) this.w.postMessage({ laisse: this.occupe.n }); this.suivant(); return e.p;
+  },
+  /** on ne prépare plus ce que personne n'attend */
+  vider() { for (const e of this.file.splice(0)) { this.memoire.delete(e.cle); e.ok(null); } if (this.occupe) this.occupe.vite = 0; },
+  async suivant() {
+    if (this.occupe || !this.file.length || !this.w) return; this.file.sort((a, b) => b.vite - a.vite); const e = this.occupe = this.file.shift(), { q, l } = e, n = e.n = ++this.n; let r = null;
+    try {
+      const x = e.vrai ? await extrait(Math.max(0, l.a - .04), Math.min(l.a + 28, l.b + .1), false).catch(() => null) : null, son = x && Float32Array.from(x), d = clamp(q.d ?? 1, .5, 2) * ALLURE.v * (e.vrai ? 1 : clamp(((q.tim?.debit || 13.5) / 13.5) ** .7, .8, 1.25));
+      r = await new Promise(ok => { this.attente.set(n, ok); this.w.postMessage({ n, txt: e.txt, lang: e.lang, voix: q.v + (q.w ? '+' + q.w : ''), h: q.h, vite: d, vrai: son, note: q.tim?.hz, debit: q.tim?.debit, fort: e.vrai ? force(l) : 0 }, son ? [son.buffer] : []); });
+    } catch (x) { console.warn(x); }
+    this.occupe = null; if (r?.laisse) this.file.push(e); else if (!r?.p) { this.memoire.delete(e.cle); e.ok(null); } else { const b = ctx().createBuffer(1, r.p.length, r.sr), c = b.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = r.p[i] / 32768; e.fait = 1; e.q = e.l = null; e.ok(b); } this.suivant();
   },
 };
+/** de combien cette phrase a été dite plus fort, ou plus bas, que d'habitude par la même personne (décibels) */
+const forces = new Map();
+function force(l) {
+  if (!REC.niv) return 0; const haut = x => { const t = Array.from(REC.niv.subarray(Math.floor(x.a / REC.pas), Math.ceil(x.b / REC.pas))).sort((a, b) => a - b); return t.length ? t[Math.floor(t.length * .9)] : null; }, c = P.id + '|' + l.p; let m = forces.get(c);
+  if (m === undefined) { const L = P.l.filter(x => x.k === 'r' && x.p === l.p && x.b - x.a > .6).slice(0, 80).map(haut).filter(x => x != null).sort((a, b) => a - b); forces.set(c, m = L.length > 3 ? L[L.length >> 1] : null); } const h = haut(l); return m == null || h == null ? 0 : clamp((h - m) * .7, -7, 5);
+}
 
 /* ── la lecture ─────────────────────────────────────────── */
 /* le rythme choisi par la personne qui écoute : v la vitesse, s les silences entre les répliques (0 aucun, 1 courts, 3 longs) */
@@ -72,29 +88,33 @@ async function dire(l, jeton) {
   const t = tx(l), vf = veutVF(t), lang = vf ? 'fr' : t.l, txt = aLire(vf ? t.f : t.o), q = P.qui[l.p];
   if (!/[\p{L}\p{N}]/u.test(txt)) return dodo(600);
   if (q.m) return dodo(clamp(txt.length * 64, 800, 9000));          // ce rôle est joué par la personne qui répète
-  if (!vf && R.ecoute === 'reel' && REC.la && l.b) return ecouterReel(l.a - .05, l.b + .08, { vit: ALLURE.v });
+  if (!vf && (R.ecoute === 'reel' || R.edition) && REC.la && l.b && !l.muet) return ecouterReel(l.a - .05, l.b + .08, { vit: ALLURE.v });
   const c = clip(l, t, vf); if (c) { const b = await bande(), e = etirer(b, c[0], c[1] + .06, ALLURE.v); return jeton === lect.jeton ? e ? jouer(e) : jouer(b, c[0], c[1] + .06) : null; }
-  if (await comediens()) { const b = await NAT.son(txt, lang, q); if (jeton !== lect.jeton) return; if (b) return jouer(b, 0, b.duration, q.h, q.t); }
+  if (await comediens()) { attend(l.i); const b = await NAT.son(txt, lang, q, l, vf, true); if (jeton !== lect.jeton) return; attend(); if (b) return jouer(b, 0, b.duration, 1, q.t); }
   return parler(txt, lang, l.p, t.f);
 }
 /** les voix de comédiens sont-elles là ? On les réveille s'il le faut. */
-async function comediens() { if (NAT.ok) return true; if (!NAT.la) return false; if (!NAT.pret) mot('Les comédiens s’échauffent…', 60000); const o = await NAT.demarrer().catch(() => false); if (/échauffent/.test($('#mot').textContent)) $('#mot').hidden = true; return o; }
+async function comediens(discret) { if (NAT.ok) return true; if (!NAT.la) return false; if (!NAT.pret && !discret) mot('Les comédiens s’échauffent…', 60000); const o = await NAT.demarrer().catch(() => false); if (/échauffent/.test($('#mot').textContent)) $('#mot').hidden = true; return o; }
 /** à l'ouverture d'une pièce, sans rien demander : la première réplique partira aussitôt */
-function echauffer() { if (P.demo || Plumes.f || R.ecoute === 'reel') return; setTimeout(async () => { if (vueActuelle !== 'livre' || !await NAT.presente().catch(() => false)) return; if (await comediens()) preparerVoix(parlees().slice(0, 3)); }, 900); }
-function preparerVoix(L) { if (!NAT.ok || R.ecoute === 'reel') return; for (const l of L) { const t = tx(l), vf = veutVF(t), q = P.qui[l.p]; if (!q.m && !clip(l, t, vf)) NAT.son(aLire(vf ? t.f : t.o), vf ? 'fr' : t.l, q); } }
+function echauffer() { if (P.demo || Plumes.f || R.ecoute === 'reel') return; setTimeout(async () => { if (vueActuelle !== 'livre' || !await NAT.presente().catch(() => false)) return; if (await comediens(true)) preparerPage(0); }, 700); }
+/** les premières phrases de la page ouverte, prêtes avant qu'on les demande */
+let prepT; function preparerPage(ms = 500) { clearTimeout(prepT); if (!NAT.ok || P.demo || R.edition || R.ecoute === 'reel' || Plumes.f) return; prepT = setTimeout(() => { if (lect.on || vueActuelle !== 'livre') return; NAT.vider(); const vues = new Set([...livre.querySelectorAll('.page>.corps>.phr')].map(x => x.dataset.i)); preparerVoix(parlees().filter(l => vues.has(l.i)).slice(0, 6)); }, ms); }
+function preparerVoix(L) { if (!NAT.ok || R.ecoute === 'reel') return; for (const l of L) { const t = tx(l), vf = veutVF(t), q = P.qui[l.p]; if (!q.m && !clip(l, t, vf)) NAT.son(aLire(vf ? t.f : t.o), vf ? 'fr' : t.l, q, l, vf); } }
+/** la voix se prépare : le haut-parleur touché bat aussitôt */
+function attend(i) { livre.querySelectorAll('.attend').forEach(x => x.classList.remove('attend')); if (i) livre.querySelector(`.page>.corps>.phr[data-i="${i}"]`)?.classList.add('attend'); }
 async function lire(depuis) {
-  arreter(); ctx(); const jeton = lect.jeton, eveil = garderEveille(); lect.eveil = eveil; let L = parlees(); if (!L.length) return mot('Il n’y a encore rien à lire.');
+  arreter(); const mien = lect.jeton; if (depuis) { marquer(depuis); attend(depuis); await image(); if (mien !== lect.jeton) return; } ctx(); const jeton = lect.jeton, eveil = garderEveille(); lect.eveil = eveil; let L = parlees(); if (!L.length) return mot('Il n’y a encore rien à lire.');
   let k = Math.max(0, L.findIndex(x => x.i === depuis)), page = null; lect.on = true; etatLecture();
   while (k < L.length) {
     const l = L[k]; R.lu = l.i; await page; page = montrer(l.i).then(() => { if (jeton === lect.jeton) marquer(l.i); }); await Promise.race([page, dodo(140)]); if (jeton !== lect.jeton) return; // la voix n'attend pas que la page ait fini de tourner
-    marquer(l.i); preparerVoix(L.slice(k, k + 5)); await dire(l, jeton); if (jeton !== lect.jeton) return;
+    marquer(l.i); const dit = dire(l, jeton); preparerVoix(L.slice(k + 1, k + 6)); await dit; if (jeton !== lect.jeton) return;
     const V = visibles(), a = V.findIndex(x => x.i === l.i), suite = V[a + 1];
     await dodo((suite && suite.k !== 'r' ? 420 : suite && suite.e && suite.e === l.e ? 0 : suite && suite.p !== l.p ? 130 : 60) * ALLURE.s / ALLURE.v); if (jeton !== lect.jeton) return;
     L = parlees(); k = L.findIndex(x => x.i === l.i) + 1; if (!k) break;
   }
   R.lu = null; arreter();
 }
-function arreter() { lect.jeton++; lect.on = false; lect.eveil?.(); lect.eveil = null; taire(); taire = () => {}; marquer(); etatLecture(); sauver(); }
+function arreter() { lect.jeton++; lect.on = false; lect.eveil?.(); lect.eveil = null; taire(); taire = () => {}; NAT.vider(); marquer(); attend(); etatLecture(); sauver(); }
 function etatLecture() { document.body.classList.toggle('lecture', lect.on); $('#b-lire').setAttribute('aria-label', lect.on ? 'Mettre en pause' : 'Écouter'); }
 function lireOuPause() {
   if (lect.on) { const i = R.lu; arreter(); R.lu = i; return; }
@@ -104,7 +124,7 @@ function lireOuPause() {
 async function essai(k) {
   arreter(); ctx(); const l = parlees().find(x => x.p === k), q = P.qui[k], txt = l ? aLire(tx(l).o) : 'Bonjour, c’est ma voix.', lang = l ? tx(l).l : 'fr';
   const c = l && clip(l, tx(l), false); if (c && !q.t && q.v === DEMO?.qui[k]?.v && q.h === DEMO.qui[k].h && q.d === DEMO.qui[k].d) return jouer(await bande(), c[0], c[1] + .06);
-  const jeton = lect.jeton; if (await comediens()) { const b = await NAT.son(txt, lang, q); if (jeton !== lect.jeton) return; if (b) return jouer(b, 0, b.duration, q.h, q.t); }
+  const jeton = lect.jeton; if (await comediens()) { const b = await NAT.son(txt, lang, q, l, false, true); if (jeton !== lect.jeton) return; if (b) return jouer(b, 0, b.duration, 1, q.t); }
   parler(txt, lang, k, l && tx(l).f);
 }
 

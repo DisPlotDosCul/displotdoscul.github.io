@@ -1,0 +1,39 @@
+/* ── réécouter une pièce déjà écrite ────────────────────────
+   Quand l'appli entend mieux qu'avant, les anciennes pièces en profitent : l'enregistrement est réécouté en entier, puis fondu avec la pièce d'avant.
+   Les noms, les têtes, les voix, les phrases corrigées, la mise en scène : tout ce que quelqu'un a touché reste. La version d'avant est gardée. */
+const MOTEUR = 6;
+const parVoix = l => l.k === 'r' && l.a != null && l.b != null, memeInstant = (x, y) => Math.max(0, Math.min(x.b, y.b) - Math.max(x.a, y.a));
+/** une phrase que quelqu'un a touchée. Les pièces d'avant ne le notaient pas : on reconnaît aussi les corrections retenues dans le carnet */
+const touchee = (l, vers) => !!(l.ed || l.fixe || l.vu || l.t?.o || l.j && !l.ja || l.z || l.muet) || vers.some(v => (' ' + net(l.o || '').join(' ') + ' ').includes(' ' + v + ' '));
+/** O : la pièce d'avant ; N : la nouvelle écoute ; vers : les corrections connues, en mots simples. Rend la pièce fondue. */
+function fondre(O, N, vers = []) {
+  const D = {}, avant = O.l.filter(parVoix), neuf = N.l.filter(parVoix); for (const n of neuf) for (const o of avant) { const c = memeInstant(n, o); if (c > .05) { const e = D[n.p] ||= {}; e[o.p] = (e[o.p] || 0) + c; } } // qui est qui : ceux qui parlent aux mêmes instants
+  const C = Object.entries(D).flatMap(([n, e]) => Object.entries(e).map(([o, s]) => [s, n, o])).sort((a, b) => b[0] - a[0]), M = {}, pris = new Set(); for (const [, n, o] of C) if (!(n in M) && !pris.has(o)) { M[n] = o; pris.add(o); } for (const [, n, o] of C) if (!(n in M) && O.qui[o]?.hors) M[n] = o;
+  const qui = {}; for (const k in O.qui) if (pris.has(k) || O.l.some(l => l.p === k && touchee(l, vers))) qui[k] = O.qui[k]; for (const n in N.qui) { if (M[n]) { qui[M[n]] ||= O.qui[M[n]]; continue; } let k = n; if (O.qui[k] || qui[k]) { k = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].find(x => !O.qui[x] && !qui[x] && !N.qui[x]) || 'P' + n; } M[n] = k; const q = { ...N.qui[n] }; if (q.n === n) q.n = k; const c = new Set(Object.values(qui).map(x => x.c)); if (c.has(q.c)) q.c = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].find(x => !c.has(x)) ?? q.c; qui[k] = q; }
+  let L = N.l.map(l => l.k === 'r' ? { ...l, p: M[l.p] ?? l.p } : { ...l }); const garde = [], compte = { gardees: 0, changees: 0 };
+  for (const o of O.l) {
+    if (o.k !== 'r') { const auto = o.k === 's' ? /^Scène \d+$/ : /^(Un temps|Un long silence|On n’entend plus que|La musique|Musique|Des |Un |Une |On )/; if (o.x && !auto.test(o.x) && !L.some(l => l.k === o.k && l.x === o.x)) garde.push(o); continue; } if (!touchee(o, vers)) continue; compte.gardees++;
+    if (o.a == null || o.b == null) { garde.push(o); continue; } /* une réplique inventée, sans son */
+    const seulement = !o.ed && !o.fixe && !o.vu && !vers.some(v => (' ' + net(o.o || '').join(' ') + ' ').includes(' ' + v + ' ')), m = L.filter(l => parVoix(l)).map(l => [memeInstant(l, o) / Math.max(l.b - l.a, o.b - o.a, .01), l]).sort((a, b) => b[0] - a[0])[0];
+    if (seulement && m?.[0] > .55 && m[1].p === o.p) { for (const c of ['t', 'j', 'z']) if (o[c] && !(c === 'j' && o.ja)) m[1][c] = o[c]; continue; } /* le texte n'avait pas été touché : la nouvelle écoute prend l'indication de jeu, ou la version théâtre */
+    const R = []; for (const l of L) { // la phrase corrigée prend la place de ce que la nouvelle écoute a mis au même endroit
+      if (!parVoix(l) || memeInstant(l, o) < .05) { R.push(l); continue; } const part = memeInstant(l, o) / Math.max(.01, l.b - l.a); const deborde = l.w?.length === compterMots(l.o || '') && (l.b - o.b > .5 || o.a - l.a > .5), meme = memeInstant(l, o) > .8 * (o.b - o.a); if (l.p === o.p ? part > .5 && !deborde : part > .7 && (o.fixe || o.vu || o.ed) && meme && (part > .85 || ressemble(l.o || '', o.o || '') > .5)) continue; if (l.p !== o.p && !o.fixe || !l.w || l.w.length !== compterMots(l.o)) { R.push(l); continue; }
+      const T = l.o.split(/(?<=\S)\s+(?=\S)/).filter(Boolean), dedans = l.w.map(t => t > o.a - .05 && t < o.b - .05); if (T.length !== l.w.length || l.p !== o.p && ressemble(T.filter((_, i) => dedans[i]).join(' '), o.o || '') < .6) { R.push(l); continue; } const g = dedans.indexOf(true), d = dedans.lastIndexOf(true); if (g < 0) { R.push(l); continue; }
+      const bout = (i, j, a, b) => { if (j > i) R.push({ ...l, i: i ? id() : l.i, o: T.slice(i, j).join(' '), w: l.w.slice(i, j), ...(l.dt ? { dt: l.dt.slice(i, j) } : {}), a, b, alt: undefined }); }; bout(0, g, l.a, Math.min(l.b, o.a)); bout(d + 1, T.length, Math.max(l.a, o.b), l.b);
+    } L = R; garde.push(o);
+  }
+  const t = l => l.a, place = o => { let a = o.a; if (a == null) { const i = O.l.indexOf(o); a = O.l.slice(i + 1).find(x => x.a != null)?.a; if (a == null) return L.length; a -= .01; } let k = L.findIndex(l => l.a != null && t(l) > a); if (k < 0) return L.length; return k; };
+  for (const o of garde) { const k = place(o), j = [k - 1, k].find(j => L[j]?.k === 's' && /^Scène \d+$/.test(L[j].x)); if (o.k === 's' && j != null) L.splice(j, 1, { ...o }); else L.splice(k, 0, { ...o }); } const vieux = new Set(O.l.filter(l => l.k === 'r').map(l => net(l.o || '').join(' '))); compte.changees = L.filter(l => l.k === 'r' && !vieux.has(net(l.o || '').join(' '))).length;
+  for (const l of L) for (const c in l) if (l[c] === undefined) delete l[c]; const voix = N.voix?.map(v => v == null ? v : M[v] ?? v); return { p: { ...O, qui, l: L, voix, proches: (N.proches || []).map(([a, b]) => [M[a] ?? a, M[b] ?? b]).filter(([a, b]) => a !== b && qui[a] && qui[b]), langues: N.langues || O.langues }, compte };
+}
+/** met une pièce dans la file, sans rien demander : on sait déjà tout d'elle */
+async function reecrire(f) {
+  if (P.id === f.id) await ecrireMaintenant(); const p = await coffre.sortir('p/' + f.id), s = await coffre.lire('n/' + f.id).catch(() => null); if (!s) return mot('L’enregistrement de cette pièce n’est plus sur ce téléphone.'); f.langues ||= p?.langues || ['fr', 'es']; f.refaire = 1; f.etat = 'attente'; f.rang = Date.now(); delete f.part; await coffre.oter('e/' + f.id); await Bibli.garder(); fermer(); mot('Je réécoute tout l’enregistrement. La pièce actuelle reste lisible pendant ce temps.', 7000); Plumes.tourner(); Bibli.montrer();
+}
+/** la nouvelle écoute est finie : on la fond avec la pièce d'aujourd'hui */
+async function finirReecriture(f, N) {
+  const ouverte = P.id === f.id; if (ouverte) await ecrireMaintenant(); const O = await coffre.sortir('p/' + f.id); if (!O) return N; await Promise.all([Carnet.lire(), Lexique.charger('fr')]); const vers = [...new Set(Carnet.d.fautes.filter(x => net(x.vers).some((m, i) => m.length > 3 && (Lexique.rang(m) > 8000 || i && /\p{Lu}/u.test(x.vers.split(/[\s'’-]+/)[i]?.[0] || '')))).map(x => net(x.vers).join(' ')))], { p, compte } = fondre(O, N, vers); await coffre.garder('a/' + f.id, { p: O, v: await coffre.sortir('v/' + f.id).catch(() => null) }); p.moteur = MOTEUR; p.dernier = compte; return p;
+}
+async function revenir(f) { const a = await coffre.sortir('a/' + f.id).catch(() => null); if (!a) return; aSauver = null; const p = await coffre.sortir('p/' + f.id), v = await coffre.sortir('v/' + f.id).catch(() => null); await coffre.garder('p/' + f.id, a.p); if (a.v) await coffre.garder('v/' + f.id, a.v); await coffre.garder('a/' + f.id, { p, v }); await Bibli.noter(a.p); fermer(); mot('Voilà l’autre version. Tu peux changer d’avis au même endroit.', 6000); if (P.id === f.id || vueActuelle === 'livre') await ouvrirPiece(f.id); else Bibli.montrer(); }
+/** à l'ouverture d'une pièce écrite par une version d'avant */
+const proposees = new Set(); function proposerReecriture() { const f = Bibli.fiche(P.id); if (!f || P.demo || P.livrets || inscrits(f) || !REC.la || P.moteur === MOTEUR || f.etat !== 'pret' || proposees.has(f.id)) return false; proposees.add(f.id); mot('J’entends mieux qu’avant. Je réécris cette pièce ? Tes corrections restent.', 20000, ['Oui', () => reecrire(f)]); return true; }
