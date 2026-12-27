@@ -1,6 +1,7 @@
 // L'ouïe : qui parle et quand, à qui est cette voix, quels bruits autour. Elle travaille en avance sur l'écriture, dans son propre atelier.
 import { Oreille, PAS_BLOC, empreinte } from './ecoute.js';
 import { sonder } from './bruits.js';
+import { versionsDe } from './versions.js';
 export class Ouie {
   /** o : { ort, voix, marque, sons, source, T (trames de 10 ms), mem } */
   constructor(o) { Object.assign(this, o); this.o = new Oreille(o.ort, o.voix, o.mem); this.file = Promise.resolve(); }
@@ -14,6 +15,8 @@ export class Ouie {
       const n = Math.ceil(this.T * .01), i = a ? Math.min(n, Math.ceil(a * .01) + 1) : 0, j = Math.min(n, Math.ceil(Math.min(this.T, a + PAS_BLOC) * .01) + 1); if (j > i) O.B = { i, x: await sonder(this.ort, this.sons, (p, q) => this.source.son(p, q), i, j) }; return O;
     });
   }
+  /** la même voix, entendue de plusieurs façons */
+  versions(x) { return this.tour(() => versionsDe(this.ort, this.marque, x)); }
   /** l'empreinte de la voix entendue de a à b, en secondes */
   marquer(a, b) { return this.tour(async () => empreinte(this.ort, this.marque, await this.source.extrait(a, b))); }
 }

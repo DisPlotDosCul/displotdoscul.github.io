@@ -68,6 +68,6 @@ const FORMATS = {
   pdf: { t: 'PDF', d: 'Un livre à lire ou à imprimer.', faire: async s => new File([await enPdf(s)], nomDeFichier(s, 'pdf'), { type: 'application/pdf' }) },
   word: { t: 'Word', d: 'Un document à modifier dans Word, Pages ou Google Docs.', faire: async s => new File([enWord(s)], nomDeFichier(s, 'docx'), { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }) },
   texte: { t: 'Texte', d: 'Le texte seul, à coller dans un message.', faire: async s => new File([enTexte(s)], nomDeFichier(s, 'txt'), { type: 'text/plain' }) },
-  son: { t: 'Voix', d: 'Les vraies voix, à écouter comme un message vocal.', son: true, faire: async (s, v, sur) => { const { bouts } = aEnvoyer(s), B = s ? REC.bobine : new Bobine(P.id, REC.bobine.n); return new File([await enOpus((i, j) => B.lire(i, j), bouts, sur)], nomDeFichier(s, 'ogg'), { type: 'audio/ogg' }); } },
+  son: { t: 'Voix', d: 'Les vraies voix, à écouter comme un message vocal.', son: true, faire: async (s, v, sur) => { if (!await Voute.pret()) throw Error('voix fermées'); const { bouts } = aEnvoyer(s), B = s ? REC.bobine : new Bobine(P.id, REC.bobine.n); return new File([await enOpus((i, j) => B.lire(i, j), bouts, sur)], nomDeFichier(s, 'ogg'), { type: 'audio/ogg' }); } },
 };
 const nomDeFichier = (seul, ext) => `${nomFichier()}${seul ? ' - ' + nomFichier(P.qui[seul].n) : ''}.${ext}`;

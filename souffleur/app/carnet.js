@@ -27,7 +27,7 @@ const Carnet = {
   },
   /** se souvenir d'une voix, avec l'accord de la personne */
   async memoriser(k) {
-    const q = P.qui[k], E = await coffre.sortir('v/' + P.id).catch(() => null); if (!E || !P.voix) return mot('Les empreintes de cette pièce ne sont plus là.'); const L = E.filter((p, i) => P.voix[i] === k && p.e && p.d >= .7); if (L.reduce((s, p) => s + p.d, 0) < 4) return mot('Je ne l’ai pas assez entendue pour la reconnaître plus tard.');
+    const q = P.qui[k], E = await Voute.sortir('v/' + P.id, P.id).catch(() => null); if (!E || !P.voix) return mot('Les empreintes de cette pièce ne sont plus là.'); const L = E.filter((p, i) => P.voix[i] === k && p.e && p.d >= .7); if (L.reduce((s, p) => s + p.d, 0) < 4) return mot('Je ne l’ai pas assez entendue pour la reconnaître plus tard.');
     demander(`Reconnaître ${q.n} la prochaine fois ?`, 'Je garde l’empreinte de sa voix, chiffrée dans ce téléphone. Demande-lui son accord. Tu peux l’oublier dans Réglages.', 'Elle est d’accord'.replace('Elle', q.n), async () => { const { moyenne } = await import('../ateliers/ecoute.js'), d = await this.lire(), vu = d.gens.find(g => g.nom === q.n), g = vu || { id: id(), nom: q.n }; Object.assign(g, { c: q.c, tete: q.tete || null, v: q.v, h: q.h, d: q.d, t: q.t || 0, e: moyenne(L.map(p => [p.e, Math.min(6, p.d)])) }); if (!vu) d.gens.push(g); await this.garder(); mot(`Je reconnaîtrai ${q.n}.`); });
   },
   async montrer() {

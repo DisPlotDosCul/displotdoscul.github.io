@@ -24,7 +24,7 @@ installer(groupes, sur) { return new Promise((r, j) => { let fini = false; this.
 /** la grande oreille demande un ordinateur : de la mémoire, et du temps */
 const grandOrdi = () => !/Android|iPhone|iPad|Mobile/.test(navigator.userAgent) && crossOriginIsolated && (navigator.deviceMemory ?? 8) >= 8;
 const POIDS = { grande: 1657, oreille: 667, dico: 131, troupe: 399, visages: 21 };
-const ERREURS = { reseau: 'La connexion a coupé. Ce qui est déjà téléchargé est gardé.', place: 'Pas assez de place sur cet appareil.', abime: 'Le fichier reçu ne correspond pas à celui attendu. Réessaie plus tard.' };
+const ERREURS = { 'fermée': 'Les vraies voix de cette pièce sont fermées. Relance la réanalyse : ton geste les ouvrira.', reseau: 'La connexion a coupé. Ce qui est déjà téléchargé est gardé.', place: 'Pas assez de place sur cet appareil.', abime: 'Le fichier reçu ne correspond pas à celui attendu. Réessaie plus tard.' };
 
 /* ── le copiste : de l'enregistrement à la pièce ────────────── */
 const Copiste = {
@@ -45,9 +45,9 @@ const Copiste = {
     Object.assign(Oreille.sur, { reveil: () => sur({ reveil: 1 }), allege: m => sur({ allege: m.p }), pret: m => { pas(m.part); sur({ part: m.part, pret: 1 }); }, avance: m => { pas(m.part); sur(m); },
       etape: async m => { this.lignes.push(...m.l); sur({ part: m.part, range: 1 }); await coffre.garder('e/' + id, { v: 2, langues, ...(f.grande ? { grande: 1 } : {}), lignes: this.lignes, part: m.part, etat: m.etat }, cle).catch(console.error); } });
     try {
-      await this.accorder(sur); await Carnet.ecouterPresents(f); const lexique = await Carnet.pour(f); lexique.lieux = await lieux(langues); Oreille.bobine = new Bobine(id, son.n); const demande = e => Oreille.demander('ecrire', { duree: son.n, bruits: bruitsDe(son.niv), langues, reprise: e, phrases: this.lignes, lexique, grande: !!f.grande }); let r;
+      await this.accorder(sur); await Carnet.ecouterPresents(f); const lexique = await Carnet.pour(f); lexique.lieux = await lieux(langues); if (!await Voute.libre(id)) throw Error('fermée'); Oreille.bobine = new Bobine(id, son.n, null, true); const M = f.ancres && await Voute.sortir('m/' + id, id, true).catch(() => null), ancres = f.ancres ? { ...f.ancres, E: f.ancres.K.map(k => M?.[k] || null) } : undefined; const demande = e => Oreille.demander('ecrire', { duree: son.n, bruits: bruitsDe(son.niv), langues, reprise: e, phrases: this.lignes, lexique, grande: !!f.grande, musique: f.musique, combien: f.combien || undefined, ancres }); let r;
       try { r = await demande(reprise?.etat); } catch (x) { // la carte graphique peut lâcher (mémoire, veille) : on reprend au dernier morceau rangé, sur le processeur
-        const a = await import('../ateliers/reserve.js').then(m => m.json('accord.json')).catch(() => null); if (x.message === 'arrêt' || !a?.gpu) throw x; console.warn(x.message); Oreille.tuer('perdue'); await Oreille.demander('noter', { accord: { v: 3, gpu: false, raison: 'carte perdue' } }).catch(() => 0); Oreille.tuer('perdue'); Oreille.bobine = new Bobine(id, son.n); const e = await coffre.sortir('e/' + id, cle).catch(() => null); this.lignes = e?.lignes || []; this.temps = []; r = await demande(e?.etat); }
+        const a = await import('../ateliers/reserve.js').then(m => m.json('accord.json')).catch(() => null); if (x.message === 'arrêt' || !a?.gpu) throw x; console.warn(x.message); Oreille.tuer('perdue'); await Oreille.demander('noter', { accord: { v: 3, gpu: false, raison: 'carte perdue' } }).catch(() => 0); Oreille.tuer('perdue'); Oreille.bobine = new Bobine(id, son.n, null, true); const e = await coffre.sortir('e/' + id, cle).catch(() => null); this.lignes = e?.lignes || []; this.temps = []; r = await demande(e?.etat); }
       return { lignes: this.lignes, ...r };
     } finally { this.id = null; }
   },
@@ -61,11 +61,11 @@ function garderEveille() { let v = null, fin = false; const prendre = async () =
 
 /** les phrases trouvées deviennent une pièce ; les voix sont nommées par ordre d'entrée en scène, les chansons rangées à part */
 const MUS = 'Mus';
-function composer(S, qui, nomDe, bruits) {
+function composer(S, qui, nomDe, bruits, origine) {
   const noms = {}, Q = {}, L = []; let k = 0, mus = null; S = S.filter(s => s.x || s.q.includes('trou')).sort((a, b) => a.a - b.a || a.b - b.b);
   for (const s of S) {
     const v = qui ? qui(s) : s.v; if (v == null || v < 0) continue; if (v === MUS) { mus = noms[v] = MUS; } else if (!(v in noms)) { noms[v] = LETTRES[k] || 'P' + (k + 1); Q[noms[v]] = { ...nouveau(k), ...(nomDe?.(v) || {}) }; k++; }
-    const l = { i: id(), k: 'r', p: noms[v], o: s.x, l: s.l || 'fr', a: +s.a.toFixed(2), b: +s.b.toFixed(2), ...(s.k >= 0 ? { n: s.k } : {}) }; if (s.q.length && v !== MUS) l.q = s.q; if (s.alt?.length) l.alt = s.alt.slice(0, 4); if (s.w?.length) l.w = s.w.map(w => w[0]); if (s.dt?.some(d => d > 9)) l.dt = s.dt; L.push(l);
+    const l = { i: id(), k: 'r', p: noms[v], o: s.x, l: s.l || 'fr', a: +s.a.toFixed(2), b: +s.b.toFixed(2), ...(s.k >= 0 ? { n: s.k } : {}) }; if (origine) l.s = origine(s); if (s.q.length && v !== MUS) l.q = s.q; if (s.alt?.length) l.alt = s.alt.slice(0, 4); if (s.w?.length) l.w = s.w.map(w => w[0]); if (s.dt?.some(d => d > 9)) l.dt = s.dt; L.push(l);
   }
   const pris = new Set(Object.values(Q).filter(q => q.sien != null || q.n.length > 1).map(q => q.c)); for (const q of Object.values(Q)) if (q.n.length === 1 && pris.has(q.c)) { const c = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].find(c => !Object.values(Q).some(z => z.c === c)); if (c != null) q.c = c; } /* une couleur par personne */
   if (mus) Q[MUS] = { ...nouveau(9), n: 'La musique', hors: 1 }; return { qui: Q, l: mettreEnScene(L, bruits), noms };

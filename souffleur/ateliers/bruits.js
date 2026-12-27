@@ -24,8 +24,8 @@ export function ambiance(B, a, b) {
   let w = 0, p = 0, c = 0, m = 0; for (let s = Math.max(0, Math.floor(a) - 1); s < b && s * NB < B.length; s++) { const d = Math.min(s + 2, b) - Math.max(s, a); if (d <= 0) continue; w += d; p += d * B[s * NB]; c += d * B[s * NB + 1]; m += d * B[s * NB + 2]; }
   return w ? { p: p / w / 255, c: c / w / 255, m: m / w / 255 } : { p: 1, c: 0, m: 0 };
 }
-/** la musique couvre-t-elle la voix ? 2 : c'est une chanson ; 1 : quelqu'un parle peut-être dessous */
-export function couvert(B, a, b) { const { p, c, m } = ambiance(B, a, b); return m > .45 && p < .2 ? c >= .035 ? 2 : 1 : 0; }
+/** la musique couvre-t-elle la voix ? 2 : c'est une chanson ; 1 : quelqu'un parle peut-être dessous. musique : ce qu'on en a dit avant d'écrire (0 il n'y en avait pas, 1 il y en avait) */
+export function couvert(B, a, b, musique) { if (musique === 0) return 0; const { p, c, m } = ambiance(B, a, b), oui = musique === 1; return m > (oui ? .32 : .45) && p < (oui ? .35 : .2) ? c >= .035 ? 2 : 1 : 0; }
 /** les bruits qui méritent une didascalie, et la musique quand elle commence ou s'arrête */
 export function didascalies(B) {
   const n = B.length / NB, R = [], der = {}, j = c => CLES.indexOf(c), M = Float32Array.from({ length: n }, (_, s) => { let t = 0, k = 0; for (let i = Math.max(0, s - 4); i <= Math.min(n - 1, s + 4); i++) { t += B[i * NB + 2]; k++; } return t / k / 255; });

@@ -3,6 +3,7 @@ import './verrou.js';
 import * as reserve from './reserve.js';
 import { leger, moteur } from './moteur.js';
 import { dansSonAllure, relever } from './allure.js';
+import { desserrer } from './ton.js';
 const S = {}, styles = {}, PAS = 5, NATUREL = .78; /* à la vitesse d'origine, elles parlent deux fois trop vite et laissent une demi-seconde de vide de chaque côté */
 let ort, cfg, ix, file = Promise.resolve(); const T = (a, d) => new ort.Tensor('float32', a, d);
 async function preparer() {
@@ -38,9 +39,9 @@ async function brute(m, v) {
   const r = new Float32Array(M.reduce((s, x) => s + x.length, 0)); let o = 0; for (const x of M) { r.set(x, o); o += x.length; } let e = 0, mx = .05; for (const q of r) { e += q * q; mx = Math.max(mx, Math.abs(q)); } const g = Math.min(.9 / mx, .11 / Math.max(.004, Math.sqrt(e / Math.max(1, r.length)))); for (let i = 0; i < r.length; i++) r[i] *= g; // toutes les voix au même niveau
   brutes.set(cle, r); if (brutes.size > 40) brutes.delete(brutes.keys().next().value); return r;
 }
-/** m : { txt, lang, voix, h : hauteur, vite, vrai : la vraie phrase à 16 kHz (ou rien), note, fort, debit } */
+/** m : { txt, lang, voix, h : hauteur, vite, vrai : la vraie phrase à 16 kHz, ou ton : ce qu'on en a retenu (ou rien), note, fort, debit } */
 async function dire(m) {
-  const sr = cfg.ae.sample_rate / 2, h = m.h || 1, lettres = (m.txt.match(/[\p{L}\p{N}]/gu) || []).length, R = m.vrai?.length > 3200 ? relever(m.vrai) : null, dit = R ? R.dit.reduce((s, v) => s + v, 0) / 100 : 0, allant = R && lettres > 5 ? lettres / Math.max(.2, dit) : m.debit || 13.5;
+  const sr = cfg.ae.sample_rate / 2, h = m.h || 1, lettres = (m.txt.match(/[\p{L}\p{N}]/gu) || []).length, R = m.ton ? desserrer(m.ton, m.ton.de, m.ton.a) : m.vrai?.length > 3200 ? relever(m.vrai) : null, dit = R ? R.dit.reduce((s, v) => s + v, 0) / 100 : 0, allant = R && lettres > 5 ? lettres / Math.max(.2, dit) : m.debit || 13.5;
   const x = await brute(m, Math.round(Math.min(1.15, Math.max(.85, allant / 13.5)) * 10) / 10), r = dansSonAllure(x, sr, R, { note: m.note, lettres, vite: (m.vite || 1) / h, suivre: m.suivre ?? 1, niveau: null });
   let y = r.y; if (Math.abs(h - 1) > .01) { const n = Math.floor(y.length / h), z = new Float32Array(n); for (let i = 0; i < n; i++) { const p = i * h, k = Math.floor(p), f = p - k; z[i] = y[k] + ((y[k + 1] || 0) - y[k]) * f; } y = z; } // plus grave ou plus aigu : le corps entier change de taille
   const f = 10 ** (Math.max(-7, Math.min(5, m.fort || 0)) / 20); let mx = .01; for (const v of y) mx = Math.max(mx, Math.abs(v)); const g = Math.min(f, .97 / mx), p = Int16Array.from(y, v => v * g * 32767); postMessage({ n: m.n, p, sr }, [p.buffer]);
