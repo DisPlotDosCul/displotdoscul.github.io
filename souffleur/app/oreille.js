@@ -1,26 +1,29 @@
 /* ── l'atelier d'écoute, vu depuis la page ──────────────────── */
 const Oreille = {
   w: null, n: 0, att: new Map(), bobine: null, sur: {},
-  demander(quoi, o = {}, dons = []) {
-    if (!this.w) {
-      this.w = new Worker('ateliers/ecoute-atelier.js', { type: 'module' });
-      this.w.onmessage = async e => {
+jeton: 0, ouvre: null,
+  atelier() {
+    const j = this.jeton; return this.ouvre ||= ouvrirAtelier('ateliers/ecoute-atelier.js').then(w => {
+      if (j !== this.jeton) { w.terminate(); throw Error('arrêt'); } this.w = w;
+      w.onmessage = async e => {
         const m = e.data; if (m.veut) { const x = this.bobine ? await this.bobine.lire(m.a, m.b) : new Float32Array(m.b - m.a); return this.w?.postMessage({ son: m.veut, x }, [x.buffer]); }
         if (m.evt) return this.sur[m.evt]?.(m); const a = this.att.get(m.n); this.att.delete(m.n); if (a) m.err ? a[1](Error(m.err)) : a[0](m.r);
       };
-      this.w.onerror = e => { console.error(e.message); this.tuer('atelier'); };
-    }
-    return new Promise((r, j) => { this.att.set(++this.n, [r, j]); this.w.postMessage({ n: this.n, quoi, ...o }, dons); });
+      w.onerror = e => { console.error(e.message); this.tuer('atelier'); }; return w;
+    });
   },
+  demander(quoi, o = {}, dons = []) { return new Promise((r, j) => { const n = ++this.n; this.att.set(n, [r, j]); this.atelier().then(w => w.postMessage({ n, quoi, ...o }, dons)).catch(x => { this.ouvre = null; this.att.delete(n); j(x); }); }); },
   /** rend la mémoire : les modèles sont lourds */
-  tuer(raison = 'arrêt') { if (raison === 'arrêt' && this.inst) this.arretInst(); this.w?.terminate(); this.w = null; this.bobine = null; for (const [, j] of this.att.values()) j(Error(raison)); this.att.clear(); },
+  tuer(raison = 'arrêt') { if (raison === 'arrêt' && this.inst) this.arretInst(); this.jeton++; this.ouvre = null; this.w?.terminate(); this.w = null; this.bobine = null; for (const [, j] of this.att.values()) j(Error(raison)); this.att.clear(); },
   /** ce qui est déjà installé ; demandé d'ici, sans déranger l'atelier qui travaille */
   presents() { return import('../ateliers/reserve.js').then(m => m.presents()); },
   /** Les téléchargements se font dans un atelier à part, le seul relié à internet, qui ne reçoit ni son ni texte. */
-  installer(groupes, sur) { return new Promise((r, j) => { const w = this.inst = new Worker('ateliers/installateur.js', { type: 'module' }), fin = (f, x) => { w.terminate(); if (this.inst === w) this.inst = null; f(x); }; w.onmessage = e => { const m = e.data; if (m.p != null) sur(m.p); else if (m.err) fin(j, Error(m.err)); else fin(r); }; w.onerror = e => fin(j, Error(e.message || 'atelier')); this.arretInst = () => fin(j, Error('arrêt')); w.postMessage({ groupes }); }); },
+installer(groupes, sur) { return new Promise((r, j) => { let fini = false; this.arretInst = () => { fini = true; this.inst?.terminate(); this.inst = null; j(Error('arrêt')); }; ouvrirAtelier('ateliers/installateur.js').then(w => { if (fini) return w.terminate(); const fin = (f, x) => { fini = true; w.terminate(); if (this.inst === w) this.inst = null; f(x); }; this.inst = w; w.onmessage = e => { const m = e.data; if (m.p != null) sur(m.p); else if (m.err) fin(j, Error(m.err)); else fin(r); }; w.onerror = e => fin(j, Error(e.message || 'atelier')); w.postMessage({ groupes }); }, j); }); },
 };
 /* poids à annoncer avant un téléchargement, en Mo */
-const POIDS = { oreille: 667, dico: 131, troupe: 399, visages: 21 };
+/** la grande oreille demande un ordinateur : de la mémoire, et du temps */
+const grandOrdi = () => !/Android|iPhone|iPad|Mobile/.test(navigator.userAgent) && crossOriginIsolated && (navigator.deviceMemory ?? 8) >= 8;
+const POIDS = { grande: 1657, oreille: 667, dico: 131, troupe: 399, visages: 21 };
 const ERREURS = { reseau: 'La connexion a coupé. Ce qui est déjà téléchargé est gardé.', place: 'Pas assez de place sur cet appareil.', abime: 'Le fichier reçu ne correspond pas à celui attendu. Réessaie plus tard.' };
 
 /* ── le copiste : de l'enregistrement à la pièce ────────────── */
@@ -37,12 +40,12 @@ const Copiste = {
   /** sur({ part, phase, t, l, echo, allege, accord, reveil }) : chaque petit pas */
   async ecrire(f, langues, sur) {
     const id = f.id, son = await coffre.sortir('n/' + id), cle = this.cle = coffre.cle; if (!son) throw Error('son'); await signalPret;
-    const av = await coffre.sortir('e/' + id).catch(() => null), reprise = av && av.v === 2 && av.langues.join() === langues.join() ? av : null; this.id = id; this.lignes = reprise?.lignes || []; this.temps = []; 
+    const av = await coffre.sortir('e/' + id).catch(() => null), reprise = av && av.v === 2 && av.langues.join() === langues.join() && !!av.grande === !!f.grande ? av : null; this.id = id; this.lignes = reprise?.lignes || []; this.temps = []; 
     const pas = p => { const t = performance.now(), T = this.temps; T.push([t, p]); while (T.length > 2 && t - T[0][0] > 420000) T.shift(); };
     Object.assign(Oreille.sur, { reveil: () => sur({ reveil: 1 }), allege: m => sur({ allege: m.p }), pret: m => { pas(m.part); sur({ part: m.part, pret: 1 }); }, avance: m => { pas(m.part); sur(m); },
-      etape: async m => { this.lignes.push(...m.l); sur({ part: m.part, range: 1 }); await coffre.garder('e/' + id, { v: 2, langues, lignes: this.lignes, part: m.part, etat: m.etat }, cle).catch(console.error); } });
+      etape: async m => { this.lignes.push(...m.l); sur({ part: m.part, range: 1 }); await coffre.garder('e/' + id, { v: 2, langues, ...(f.grande ? { grande: 1 } : {}), lignes: this.lignes, part: m.part, etat: m.etat }, cle).catch(console.error); } });
     try {
-      await this.accorder(sur); await Carnet.ecouterPresents(f); const lexique = await Carnet.pour(f); lexique.lieux = await lieux(langues); Oreille.bobine = new Bobine(id, son.n); const demande = e => Oreille.demander('ecrire', { duree: son.n, bruits: bruitsDe(son.niv), langues, reprise: e, phrases: this.lignes, lexique }); let r;
+      await this.accorder(sur); await Carnet.ecouterPresents(f); const lexique = await Carnet.pour(f); lexique.lieux = await lieux(langues); Oreille.bobine = new Bobine(id, son.n); const demande = e => Oreille.demander('ecrire', { duree: son.n, bruits: bruitsDe(son.niv), langues, reprise: e, phrases: this.lignes, lexique, grande: !!f.grande }); let r;
       try { r = await demande(reprise?.etat); } catch (x) { // la carte graphique peut lâcher (mémoire, veille) : on reprend au dernier morceau rangé, sur le processeur
         const a = await import('../ateliers/reserve.js').then(m => m.json('accord.json')).catch(() => null); if (x.message === 'arrêt' || !a?.gpu) throw x; console.warn(x.message); Oreille.tuer('perdue'); await Oreille.demander('noter', { accord: { v: 3, gpu: false, raison: 'carte perdue' } }).catch(() => 0); Oreille.tuer('perdue'); Oreille.bobine = new Bobine(id, son.n); const e = await coffre.sortir('e/' + id, cle).catch(() => null); this.lignes = e?.lignes || []; this.temps = []; r = await demande(e?.etat); }
       return { lignes: this.lignes, ...r };

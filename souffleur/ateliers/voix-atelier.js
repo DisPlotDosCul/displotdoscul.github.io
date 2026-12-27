@@ -48,3 +48,4 @@ async function dire(m) {
 /* une phrase plus pressée arrive : celle qu'on préparait est laissée entre deux pas, et reprise plus tard */
 let laissee = 0; const pause = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
 onmessage = e => { const m = e.data; if (m.laisse) { laissee = m.laisse; return; } file = file.then(async () => { try { if (m.preparer) { await preparer(); postMessage({ pret: true }); } else await dire(m); } catch (x) { postMessage(x === LAISSE ? { n: m.n, laisse: 1 } : { n: m.n, err: String(x?.message || x) }); } }); };
+postMessage({ bonjour: 1 });

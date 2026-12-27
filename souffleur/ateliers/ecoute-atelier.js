@@ -6,15 +6,15 @@ import { Ecriture } from './ecriture.js';
 import { reconnaitre, verifier } from './attribution.js';
 import { douter } from './relecture.js';
 import { Source, eclaircir } from './signal.js';
-import { FILS, leger, moteur, session } from './moteur.js';
+import { FILS, leger, moitie, moteur, ouvrirAtelier, saitVite, session } from './moteur.js';
 import * as reserve from './reserve.js';
 const pret = {}; let ort = null, accord = { gpu: false };
 /* ── l'ouïe, dans son atelier à elle ── */
 let ouieW = null, nOuie = 0; const attOuie = new Map(), avance = { plume: 1, ouie: 0 };
 const allege = (qui, p) => { avance[qui] = p; if (qui === 'plume' && p === 1) return; postMessage({ evt: 'allege', p: .85 * avance.plume + .15 * avance.ouie }); };
 function ouir(quoi, o = {}, dons = []) {
-  if (!ouieW) { ouieW = new Worker(new URL('./ouie-atelier.js', import.meta.url), { type: 'module' }); ouieW.onerror = e => { for (const [, j] of attOuie.values()) j(Error(e.message || 'atelier')); attOuie.clear(); }; ouieW.onmessage = async e => { const m = e.data; if (m.veut) { const x = await son(m.a, m.b); return ouieW?.postMessage({ son: m.veut, x }, [x.buffer]); } if (m.evt) return allege('ouie', m.p); const a = attOuie.get(m.n); attOuie.delete(m.n); if (a) m.err ? a[1](Error(m.err)) : a[0](m.r); }; }
-  return new Promise((r, j) => { attOuie.set(++nOuie, [r, j]); ouieW.postMessage({ n: nOuie, quoi, ...o }, dons); });
+  ouieW ||= ouvrirAtelier(new URL('./ouie-atelier.js', import.meta.url)).then(w => { w.onerror = e => { for (const [, j] of attOuie.values()) j(Error(e.message || 'atelier')); attOuie.clear(); }; w.onmessage = async e => { const m = e.data; if (m.veut) { const x = await son(m.a, m.b); return w.postMessage({ son: m.veut, x }, [x.buffer]); } if (m.evt) return allege('ouie', m.p); const a = attOuie.get(m.n); attOuie.delete(m.n); if (a) m.err ? a[1](Error(m.err)) : a[0](m.r); }; return w; });
+  return new Promise((r, j) => { const n = ++nOuie; attOuie.set(n, [r, j]); ouieW.then(w => w.postMessage({ n, quoi, ...o }, dons), j); });
 }
 /** ce que cet appareil fait le mieux, mesuré une fois par la page (voir Copiste.accorder) */
 async function regler() { if (ort) return; const a = await reserve.json('accord.json').catch(() => null); if (a?.v === 3) accord = a; ort = await moteur(FILS.plume, accord); }
@@ -23,6 +23,13 @@ let encPret; const encLa = new Promise(r => encPret = r);
 const plume = (gpu = accord.gpu, garder = false) => pret.plume ||= (async () => {
   const v = await reserve.json('plume-mots.json'), t = await reserve.json('plume-reperes.json'), V = { ...v.model.vocab }, T = { ...t.model.vocab }; for (const a of v.added_tokens) V[a.content] = a.id; for (const a of t.added_tokens) T[a.content] = a.id;
   const enc = gpu ? await session(ort, 'plume-e.onnx', 'encoder_model_q4.onnx_data', true) : await leger(ort, 'plume-e8', p => allege('plume', p * .8), garder); encPret(); const dec = await leger(ort, 'plume-d8', p => allege('plume', .8 + p * .2)); avance.plume = 1; return new Plume(ort, enc, dec, V, T, t.model.merges, v.model.merges);
+})();
+/** La grande oreille, sur ordinateur : un modèle trois fois plus gros fait la seconde écoute. La petite rend d'abord sa mémoire, puis les deux moitiés se chargent l'une après l'autre. */
+const grande = () => pret.grande ||= (async () => {
+  const p = await pret.plume?.catch(() => null); if (p) for (const s of [p.enc, p.dec]) await s?.release?.(); const plan = async n => (await fetch(new URL(`../oreille/${n}.json`, import.meta.url))).json(), [a, b] = [await plan('grande-a8'), await plan('grande-b8')]; avance.ouie = 1; await reserve.allegerEnsemble([a, b], x => allege('plume', x * .9)); allege('plume', .92);
+  const o = accord.gpu ? await moteur(FILS.plume, { vite: saitVite() }) : ort, un = await moitie(o, a, 'grande-a8'), deux = await moitie(o, b, 'grande-b8'), dec = await leger(o, 'grande-d8', x => allege('plume', .92 + x * .07));
+  const v = await reserve.json('plume-mots.json'), t = await reserve.json('plume-reperes.json'), V = { ...v.model.vocab }, T = { ...t.model.vocab }; for (const x of v.added_tokens) V[x.content] = x.id; for (const x of t.added_tokens) T[x.content] = x.id;
+  return new Plume(o, { inputNames: un.inputNames, async run(x) { const r = await un.run(x), u = {}; for (const n of deux.inputNames) u[n] = r[n]; return { ...r, ...await deux.run(u) }; } }, dec, V, T, t.model.merges, v.model.merges);
 })();
 const attente = new Map(); let nSon = 0; const son = (a, b) => new Promise(r => { const k = ++nSon; attente.set(k, r); postMessage({ veut: k, a, b }); });
 /** la place de chaque mot dans sa langue, du plus courant au plus rare */
@@ -38,10 +45,10 @@ const FAIRE = {
   noter: ({ accord: a }) => reserve.ecrire('accord.json', new TextEncoder().encode(JSON.stringify(a))),
   async empreinte({ x }) { await regler(); return ouir('empreinte', { x, vite: accord.vite }); },
   /** écrit toute la soirée ; rend les phrases et l'empreinte de chaque prise de parole */
-  async ecrire({ duree, bruits, langues, reprise, phrases, lexique }) {
+  async ecrire({ duree, bruits, langues, reprise, phrases, lexique, grande: grandeOreille }) {
     postMessage({ evt: 'reveil' }); /* le plus lourd d'abord, seul : la mémoire monte moins haut */ await regler(); const lui = plume(); await Promise.race([encLa, lui]); const deux = ouir('commencer', { duree, bruits, mem: reprise?.mem, vite: accord.vite }); deux.catch(() => 0); const P = await lui; await deux; await (accord.gpu ? reserve.oter('plume-e8.bin') : reserve.jeter('encoder_model_q4.onnx_data'));
     const ouie = { bloc: (a, clair) => ouir('bloc', { a, clair }), marquer: (a, b) => ouir('marquer', { a, b }) }, E = new Ecriture({ ouie, plume: P, source: new Source(son, bruits, duree), duree, langues, lexique }, reprise), S = [...(phrases || [])]; postMessage({ evt: 'pret', part: E.part });
-    for (;;) { const L = await E.avancer(o => postMessage({ evt: 'avance', phase: E.phase, ...o })); if (!L) break; S.push(...L); postMessage({ evt: 'etape', part: E.part, l: L, etat: E.etat() }); } await E.rassembler();
+    for (;;) { if (grandeOreille && E.plume === P && (E.phase === 2 || E.a >= E.T)) { postMessage({ evt: 'reveil' }); E.plume = await grande(); postMessage({ evt: 'pret', part: E.part }); } const L = await E.avancer(o => postMessage({ evt: 'avance', phase: E.phase, ...o })); if (!L) break; S.push(...L); postMessage({ evt: 'etape', part: E.part, l: L, etat: E.etat() }); } await E.rassembler();
     const murmures = E.murmures(S), verdict = verifier(E.prises), { qui, proches, voix: V } = verdict; const lignes = E.propre(S, verdict); for (const l of lignes) if (l.x) l.dt = douter(l, await rangsDe(l.l || 'fr')); return { lignes, prises: E.prises, murmures, qui, voix: V, proches, bruits: E.didascalies() };
   },
   reconnaitre: ({ prises, inscrits }) => reconnaitre(prises, inscrits),
@@ -56,3 +63,4 @@ onmessage = async e => {
   const m = e.data; if (m.son) { attente.get(m.son)?.(m.x); attente.delete(m.son); return; }
   try { postMessage({ n: m.n, r: await FAIRE[m.quoi](m) }); } catch (x) { console.error(x); postMessage({ n: m.n, err: String(x?.message || x) }); }
 };
+postMessage({ bonjour: 1 });

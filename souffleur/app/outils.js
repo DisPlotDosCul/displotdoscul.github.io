@@ -56,3 +56,5 @@ const id = (() => { let n = 0; return () => 'n' + Date.now().toString(36) + (n++
 const dateCourte = t => new Date(t).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
 /* petites préférences sans secret : taille du texte, langue de lecture… */
 const reglages = { lire() { try { return JSON.parse(localStorage.getItem('souffleur-reglages')) || {}; } catch { return {}; } }, garder(o) { try { localStorage.setItem('souffleur-reglages', JSON.stringify({ ...this.lire(), ...o })); } catch { /* rien */ } } };
+/** Un atelier dit « bonjour » dès qu'il est prêt. Juste après une mise à jour de l'appli, il arrive que le navigateur n'en livre jamais le code, sans le dire : on en ouvre alors un autre. */
+const ouvrirAtelier = url => new Promise((ok, non) => { let n = 0; const tenter = () => { const w = new Worker(url, { type: 'module' }), t = setTimeout(() => { w.terminate(); if (++n < 4) tenter(); else non(Error('atelier')); }, 10000 + 10000 * n); w.onmessage = e => { if (!e.data?.bonjour) return; clearTimeout(t); w.onmessage = w.onerror = null; ok(w); }; w.onerror = e => { clearTimeout(t); w.terminate(); non(Error(e.message || 'atelier')); }; }; tenter(); });

@@ -42,7 +42,7 @@ const NAT = {
   async presente() { return this.la ||= (await Oreille.presents()).troupe; },
   demarrer() {
     return this.pret ||= (async () => {
-      if (!await this.presente()) { this.pret = null; return false; } this.w = new Worker('ateliers/voix-atelier.js', { type: 'module' });
+      if (!await this.presente()) { this.pret = null; return false; } this.w = await ouvrirAtelier('ateliers/voix-atelier.js');
       const p = new Promise((r, j) => { this.w.onmessage = e => { const m = e.data; if (m.allege != null) return mot(`Les comédiens s’échauffent, une seule fois : ${Math.round(m.allege * 100)} %`, 60000); if (m.pret) r(true); else if (m.err && !m.n) j(Error(m.err)); else { const a = this.attente.get(m.n); this.attente.delete(m.n); a?.(m.err ? null : m); } }; this.w.onerror = j; });
       this.w.postMessage({ preparer: 1 }); await p; return this.ok = true;
     })().catch(x => { this.pret = null; throw x; });
