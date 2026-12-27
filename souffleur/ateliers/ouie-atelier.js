@@ -3,6 +3,7 @@ import './verrou.js';
 import { Ouie } from './ouie.js';
 import { empreinte } from './ecoute.js';
 import { Source } from './signal.js';
+import { versionsDe } from './versions.js';
 import { FILS, leger, moteur, session } from './moteur.js';
 let ort, O = null; const pret = {}, attente = new Map(); let nSon = 0; const son = (a, b) => new Promise(r => { const k = ++nSon; attente.set(k, r); postMessage({ veut: k, a, b }); });
 const reveil = async vite => ort ||= await moteur(FILS.ouie, { vite }), marque = () => pret.marque ||= session(ort, 'empreinte.onnx');
@@ -13,7 +14,9 @@ const FAIRE = {
   },
   bloc: ({ a, clair }) => O.bloc(a, clair),
   marquer: ({ a, b }) => O.marquer(a, b),
+  versions: ({ x }) => O.versions(x),
   async empreinte({ x, vite }) { await reveil(vite); return empreinte(ort, await marque(), x); },
+  async inscrire({ x, vite }) { await reveil(vite); return versionsDe(ort, await marque(), x); },
 };
 onmessage = async e => { const m = e.data; if (m.son) { attente.get(m.son)?.(m.x); attente.delete(m.son); return; } try { postMessage({ n: m.n, r: await FAIRE[m.quoi](m) }); } catch (x) { console.error(x); postMessage({ n: m.n, err: String(x?.message || x) }); } };
 postMessage({ bonjour: 1 });

@@ -115,6 +115,21 @@ Mesures dans Chrome, deux cœurs, sans carte graphique : dix minutes d'entretien
 
 **Les ateliers disent bonjour (`ouvrirAtelier`).** Juste après une mise à jour, Chrome peut ne jamais livrer le code d'un atelier, sans erreur. Sans réponse au bout de dix secondes, un autre est ouvert.
 
+## Ce que la version 7 ajoute (27 décembre 2026)
+
+**La voûte des vraies voix (`app/voute.js`).** Le coffre a sa clé dans l'appli : une fausse appli, mise à la place de la vraie par un pirate, aurait donc la clé. Les vrais enregistrements ont une seconde serrure, que l'appli n'a pas : une clé d'accès de l'appareil (WebAuthn, extension « prf »), qui ne rend un secret qu'après l'empreinte, le visage ou le code de l'écran. Chaque pièce a sa propre serrure ; en ouvrir une n'ouvre pas les autres. Sont fermés : le son (`s/`), les empreintes des voix (`v/`, `w/`, `m/`) et les voix gardées pour soi (`l/`).
+Ce que ça ne fait pas : pendant l'écriture, le son est lisible par l'appli ; et si un pirate était dans l'appli au moment où quelqu'un ouvre une pièce, il pourrait entendre celle-là. Aucune page web ne peut promettre mieux tant que son code vient d'un site (voir WAICT, encore à l'état de projet). Seul l'effacement est sans reste. La clé d'accès est liée à l'adresse : avant un déménagement, il faut « Emporter » les pièces.
+
+**Le ton (`Ton`, `ateliers/ton.js`).** Pour lire avec la bonne intonation quand les voix sont fermées ou effacées, on retient d'avance la mélodie, la force et les sons de la langue, débarrassés du timbre de la personne.
+
+**Reconnaître quelqu'un (`ateliers/versions.js`, `reconnaitre`).** Chaque inscription est entendue de dix-sept façons (de loin, étouffée, dans le bruit, plus grave, plus aiguë), et comparée à vingt-quatre voix de synthèse témoins (`oreille/temoins.bin`). Mesuré sur seize dialogues à deux, abîmés exprès (voix jouées, distance, objet devant le micro, bruit) : paroles non reconnues 48 % → 9 %, voix à qui il faut demander un nom 3,7 → 0,6 par soirée, bonne personne proposée 97 fois sur 100. Sur les mêmes dialogues non abîmés : rien ne change (94 %).
+
+**Combien de personnes (`verifier`, `ajuster`).** Sur ces dialogues abîmés, l'appli seule trouve en moyenne trois personnes de trop, avant comme après : c'est donc demandé avant d'écrire, et modifiable ensuite. Quand le nombre est donné, les répliques données à la mauvaise personne passent de 39 % à 17 %. Quand trois répliques par personne ont été rendues à la main, la réanalyse descend à 9 %.
+
+**Trier les voix (`app/tri.js`).** Chaque réplique garde sa voix d'origine (`l.s`) : réunir, séparer ou changer d'avis n'efface rien. **En soirée**, une voix douteuse se fait entendre avant qu'on réponde, et rien ne s'efface sans l'avoir choisi ; si on ferme, la question attend.
+
+**Réanalyser.** Pour toutes les pièces, soirées comprises. Les répliques rendues à la main servent de modèles, et il faut une bonne raison pour changer ce que la pièce disait déjà.
+
 Listes de mots : tirées de wordfreq (données sous licence CC BY-SA 4.0), sans accents, du plus courant au plus rare.
 
 ## Changer un modèle

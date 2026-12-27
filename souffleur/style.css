@@ -301,3 +301,13 @@ body.tourne #vue-livre{z-index:2}.phr.secret{opacity:.72}.phr.secret .vo{font-st
 .phr.attend .son{opacity:1;animation:prepare .7s infinite alternate ease-in-out}@keyframes prepare{to{transform:scale(1.22);opacity:.55}}@media (prefers-reduced-motion:reduce){.phr.attend .son{animation:none}}
 /* les mots dont on doute */
 u.dt{text-decoration:underline wavy 1.5px color-mix(in oklab,var(--accent) 80%,transparent);text-underline-offset:4px}.doutes{flex-wrap:wrap;gap:6px;align-items:center}.doutes>span{color:var(--gris);margin-right:4px}.puce.dt{border-color:var(--accent)}
+
+/* combien on était, sur une ligne */
+.nombres{display:flex;gap:4px;padding:2px 0 6px}.nombres button{flex:1 1 0;min-width:0;height:44px;border:2px solid var(--trait);border-radius:10px;font:700 20px/1 Stardos,Georgia,serif;color:var(--encre)}.nombres [aria-checked=true]{background:var(--accent);border-color:var(--accent);color:var(--papier)}
+/* trier les voix : on écoute, on touche une tête */
+.tri li{padding:12px 0 10px;border-bottom:1px solid var(--trait)}.extrait{display:flex;align-items:center;gap:12px}.extrait p{flex:1;line-height:1.3;overflow-wrap:anywhere}.extrait small{display:block;color:var(--gris);font-size:14px;padding-top:2px}
+.ecouter-voix{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--c);color:var(--papier)}
+.a-qui{display:flex;flex-wrap:wrap;gap:6px 10px;padding:10px 0 0}.a-qui button{display:grid;justify-items:center;align-content:start;gap:3px;min-width:48px;font-size:14px;font-weight:700;line-height:1.1;color:var(--encre);opacity:.55}.a-qui button>span{max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a-qui [aria-checked=true]{opacity:1}.a-qui [aria-checked=true] .tete,.a-qui [aria-checked=true] i{box-shadow:0 0 0 3px var(--papier),0 0 0 6px var(--c,var(--accent))}.a-qui .avis{opacity:1}.a-qui .avis .tete{box-shadow:0 0 0 3px var(--papier),0 0 0 5px var(--doute)}.a-qui .tete{border-radius:50%}
+.a-qui .autre-voix{opacity:.8;color:var(--gris)}.a-qui .autre-voix i{display:grid;place-items:center;width:44px;height:44px;border:2px dashed var(--gris);border-radius:50%;font:700 22px/1 Stardos,Georgia,serif}.a-qui .autre-voix[aria-checked=true]{color:var(--encre);opacity:1}
+#b-voute{display:flex;align-items:center;gap:8px;min-height:48px;margin:4px 0 16px;padding:0 20px 0 14px;border-radius:24px;background:#fff;color:#1d2b30;font-weight:700;text-align:left}#b-voute[hidden]{display:none}

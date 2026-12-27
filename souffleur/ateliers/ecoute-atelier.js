@@ -3,8 +3,9 @@ import './verrou.js';
 import '../app/mots.js';
 import { Plume } from './ecoute.js';
 import { Ecriture } from './ecriture.js';
-import { reconnaitre, verifier } from './attribution.js';
+import { reconnaitre, suivre, verifier } from './attribution.js';
 import { douter } from './relecture.js';
+import { temoins } from './versions.js';
 import { Source, eclaircir } from './signal.js';
 import { FILS, leger, moitie, moteur, ouvrirAtelier, saitVite, session } from './moteur.js';
 import * as reserve from './reserve.js';
@@ -44,14 +45,16 @@ const FAIRE = {
   },
   noter: ({ accord: a }) => reserve.ecrire('accord.json', new TextEncoder().encode(JSON.stringify(a))),
   async empreinte({ x }) { await regler(); return ouir('empreinte', { x, vite: accord.vite }); },
+  /** une voix qu'on présente : on l'entend tout de suite de loin, étouffée, plus grave, plus aiguë, pour la reconnaître partout ensuite */
+  async inscrire({ x }) { await regler(); return ouir('inscrire', { x, vite: accord.vite }); },
   /** écrit toute la soirée ; rend les phrases et l'empreinte de chaque prise de parole */
-  async ecrire({ duree, bruits, langues, reprise, phrases, lexique, grande: grandeOreille }) {
+  async ecrire({ duree, bruits, langues, reprise, phrases, lexique, grande: grandeOreille, musique, combien, ancres }) {
     postMessage({ evt: 'reveil' }); /* le plus lourd d'abord, seul : la mémoire monte moins haut */ await regler(); const lui = plume(); await Promise.race([encLa, lui]); const deux = ouir('commencer', { duree, bruits, mem: reprise?.mem, vite: accord.vite }); deux.catch(() => 0); const P = await lui; await deux; await (accord.gpu ? reserve.oter('plume-e8.bin') : reserve.jeter('encoder_model_q4.onnx_data'));
-    const ouie = { bloc: (a, clair) => ouir('bloc', { a, clair }), marquer: (a, b) => ouir('marquer', { a, b }) }, E = new Ecriture({ ouie, plume: P, source: new Source(son, bruits, duree), duree, langues, lexique }, reprise), S = [...(phrases || [])]; postMessage({ evt: 'pret', part: E.part });
+    const ouie = { bloc: (a, clair) => ouir('bloc', { a, clair }), marquer: (a, b) => ouir('marquer', { a, b }), versions: x => ouir('versions', { x }, [x.buffer]) }, E = new Ecriture({ ouie, plume: P, source: new Source(son, bruits, duree), duree, langues, lexique, musique }, reprise), S = [...(phrases || [])]; postMessage({ evt: 'pret', part: E.part });
     for (;;) { if (grandeOreille && E.plume === P && (E.phase === 2 || E.a >= E.T)) { postMessage({ evt: 'reveil' }); E.plume = await grande(); postMessage({ evt: 'pret', part: E.part }); } const L = await E.avancer(o => postMessage({ evt: 'avance', phase: E.phase, ...o })); if (!L) break; S.push(...L); postMessage({ evt: 'etape', part: E.part, l: L, etat: E.etat() }); } await E.rassembler();
-    const murmures = E.murmures(S), verdict = verifier(E.prises), { qui, proches, voix: V } = verdict; const lignes = E.propre(S, verdict); for (const l of lignes) if (l.x) l.dt = douter(l, await rangsDe(l.l || 'fr')); return { lignes, prises: E.prises, murmures, qui, voix: V, proches, bruits: E.didascalies() };
+    const murmures = E.murmures(S), modeles = ancres && await E.modeles(ancres).catch(x => (console.warn(x), null)), verdict = modeles?.length ? suivre(E.prises, modeles, ancres.avant) : verifier(E.prises, { portraits: await E.portraits().catch(x => (console.warn(x), null)), temoins: await temoins(), combien }), { qui, proches, voix: V, liens, source } = verdict; const lignes = E.propre(S, verdict); for (const l of lignes) if (l.x) l.dt = douter(l, await rangsDe(l.l || 'fr')); return { lignes, prises: E.prises, murmures, qui, voix: V, proches, liens, source, bruits: E.didascalies(), ...(modeles?.length ? { modeles: modeles.map(m => m.slice(0, 51)) } : {}) };
   },
-  reconnaitre: ({ prises, inscrits }) => reconnaitre(prises, inscrits),
+  reconnaitre: async ({ prises, inscrits }) => reconnaitre(prises, inscrits, await temoins()),
   /** relire un court extrait, dans une langue imposée ou non : sert quand on corrige à l'oreille */
   async relire({ x, bruit, langue }) { await regler(); const P = await plume(), R = []; for (const y of [x, eclaircir(x, bruit)]) { const E = await P.entendre(y); if (!E) continue; const r = await P.ecrire(E, langue || null); E.fin(); if (r.x && !R.includes(r.x)) R.push(r.x); } return R; },
   /** lequel de ces textes colle le mieux au son ? */
