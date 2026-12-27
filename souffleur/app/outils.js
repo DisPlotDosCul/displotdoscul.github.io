@@ -15,6 +15,7 @@ const ICONES = {
   imprimer: `<path d="M7 9V4h10v5M7 17H4V9h16v8h-3M7 14h10v6H7Z" ${trait}/>`, chercher: `<circle cx="10.500" cy="10.500" r="6" ${trait}/><path d="M15 15l5 5" ${trait}/>`,
   traduire: `<path d="M3.500 6h10M8.500 3.500V6M11.500 6c-1 4-4 7-7.500 8.500M6 9c1 2.200 3 4 5.500 5M12.500 20.500l4-10 4 10M14 17h5" ${trait}/>`,
   lampe: `<path d="M9 18h6M10 21h4M8 14.500a6 6 0 1 1 8 0c-.8.700-1 1.500-1 3.500H9c0-2-.2-2.800-1-3.500Z" ${trait}/>`, voix: `<path d="M12 4a3 3 0 0 1 3 3v4a3 3 0 0 1-6 0V7a3 3 0 0 1 3-3ZM6 11a6 6 0 0 0 12 0M12 17v3.500" ${trait}/>`,
+  oeil: `<path d="M3 13c2.500 3 5.500 4.500 9 4.500s6.500-1.500 9-4.500M6 16l-1.500 2M18 16l1.500 2M10 17.500l-.5 2.500M14 17.500l.5 2.500" ${trait}/>`,
   gomme: `<path d="M5 7h14M9.500 7V4.500h5V7M7 7l1 13h8l1-13" ${trait}/>`, livre: `<path d="M12 6.500C9.500 4.500 6.500 4.500 3.500 5v13c3-.5 6-.5 8.500 1.500 2.500-2 5.500-2 8.500-1.500V5c-3-.5-6-.5-8.500 1.500ZM12 6.500v13" ${trait}/>`,
   haut: `<path d="M12 19V5M6.500 10.500L12 5l5.500 5.500" ${trait}/>`, bas: `<path d="M12 5v14M6.500 13.500L12 19l5.500-5.500" ${trait}/>`, suiv: `<path d="M9 5l7 7-7 7" ${trait}/>`, prec: `<path d="M15 5l-7 7 7 7" ${trait}/>`,
   micro: `<path d="M12 3.500a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3ZM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21" ${trait}/>`, table: `<ellipse cx="12" cy="13" rx="8.500" ry="4" ${trait}/><circle cx="6" cy="6" r="2" ${trait}/><circle cx="12" cy="4.500" r="2" ${trait}/><circle cx="18" cy="6" r="2" ${trait}/>`,
@@ -26,6 +27,8 @@ const ICONES = {
   partager: `<path d="M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1" ${trait}/>`, bon: `<path d="M5 12.500l4.500 4.500L19 7.500" ${trait}/>`, plus: `<path d="M12 5v14M5 12h14" ${trait}/>`, stop: '<rect x="6.500" y="6.500" width="11" height="11" rx="2" fill="currentColor"/>',
   lire: '<path d="M8 5.500v13a1 1 0 0 0 1.500.900l10-6.500a1 1 0 0 0 0-1.800l-10-6.500A1 1 0 0 0 8 5.500Z" fill="currentColor"/>', pause: '<path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" fill="currentColor"/>',
 };
+/** « d’Ana », « de Luis » */
+function deNom(n) { return (/^([aeiouàâäéèêëîïôöùûüœ]|h[eéè])/i.test(n) ? 'd’' : 'de ') + n; }
 function ic(n, t = 24) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('width', t); s.setAttribute('height', t); s.setAttribute('aria-hidden', 'true');

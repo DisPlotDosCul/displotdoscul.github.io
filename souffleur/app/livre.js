@@ -17,7 +17,7 @@ const titreBloc = () => el('div', { class: 'titre' }, el('h1', { 'data-titre': 1
 function persBloc() {
   if (!P.l.length) return el('div', { class: 'vide' }, el('p', {}, 'Cette pièce n’a pas encore de texte.'));
   return el('div', { class: 'pers' }, el('h2', {}, 'Personnages'), el('ul', {}, gens().map(([k, q]) => el('li', { c: q.c },
-    el('button', { class: 'qui' + (q.n.length > 3 ? ' long' : ''), 'data-qui': k, 'aria-label': `${q.n} : changer le nom, la tête, la voix` }, teteDe(k, 44), el('span', {}, el('b', {}, q.n), el('small', {}, P.livrets?.[k] && !OUVERTS[k] ? 'garde ses mots' : q.m ? 'c’est toi, en silence' : etiquetteVoix(k)))),
+    el('button', { class: 'qui' + (q.n.length > 3 ? ' long' : ''), 'data-qui': k, 'aria-label': `${q.n} : changer le nom, la tête, la voix` }, teteDe(k, 44), el('span', {}, el('b', {}, q.n), el('small', {}, gardeMots(k) ? 'garde ses mots' : gardeVoix(k) ? 'garde sa vraie voix' : q.m ? 'c’est toi, en silence' : etiquetteVoix(k)))),
     el('button', { class: 'son', 'data-essai': k, 'aria-label': 'Écouter la voix de ' + q.n }, ic('son'))))));
 }
 

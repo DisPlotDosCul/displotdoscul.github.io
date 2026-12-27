@@ -90,7 +90,7 @@ const Voute = {
 const Ton = {
   id: null, S: null,
   async retenir(i) {
-    if (await coffre.lire('y/' + i)) return; const p = await coffre.sortir('p/' + i), s = await coffre.sortir('n/' + i); if (!p || !s) return; const Z = []; for (const l of p.l.filter(l => l.k === 'r' && l.o && !l.sec && !l.muet && l.b - l.a > .25).sort((a, b) => a.a - b.a)) { const a = Math.max(0, l.a - .04), b = Math.min(l.a + 28, l.b + .1), d = Z.at(-1); if (d && a < d[1] + .3 && b - d[0] < 28) d[1] = Math.max(d[1], b); else Z.push([a, b]); } if (!Z.length) return;
+    if (await coffre.lire('y/' + i)) return; const p = await coffre.sortir('p/' + i), s = await coffre.sortir('n/' + i); if (!p || !s) return; const Z = []; for (const l of p.l.filter(l => l.k === 'r' && l.o && !l.sec && !l.muet && !p.livrets?.[l.p] && l.b - l.a > .25).sort((a, b) => a.a - b.a)) { const a = Math.max(0, l.a - .04), b = Math.min(l.a + 28, l.b + .1), d = Z.at(-1); if (d && a < d[1] + .3 && b - d[0] < 28) d[1] = Math.max(d[1], b); else Z.push([a, b]); } if (!Z.length) return;
     const w = await ouvrirAtelier('ateliers/ton-atelier.js'), B = new Bobine(i, s.n, null, true), S = []; await signalPret; try { for (const [a, b] of Z) { const x = await B.lire(Math.round(a * SR), Math.round(b * SR)), r = await new Promise((ok, non) => { w.onmessage = e => ok(e.data.r); w.onerror = () => non(Error('ton')); w.postMessage({ x }, [x.buffer]); }); if (r) S.push({ a, ...r }); } } finally { w.terminate(); } await coffre.garder('y/' + i, S);
   },
   /** comment cette phrase a été dite, si on l'a retenu */

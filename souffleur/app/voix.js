@@ -49,7 +49,7 @@ const NAT = {
   },
   /** Rend un son prêt à jouer ; déjà fabriqué, il est relu. La phrase qu'on attend passe devant celles qu'on prépare. */
   son(txt, lang, q, l, vf, vite) {
-    const vrai = l && !vf && !l.muet && !l.sec && (REC.la || P.muet) && l.b - l.a > .25 && q.suit !== 0, cle = [q.v, q.w || '', q.h, q.d, q.suit ?? 1, ALLURE.v, lang, vrai ? l.i + l.a + l.b : '', txt].join('|'), M = this.memoire; let e = M.get(cle);
+    const vrai = l && !vf && !l.muet && !l.sec && !P.livrets?.[l.p] && (REC.la || P.muet) && l.b - l.a > .25 && q.suit !== 0, cle = [q.v, q.w || '', q.h, q.d, q.suit ?? 1, ALLURE.v, lang, vrai ? l.i + l.a + l.b : '', txt].join('|'), M = this.memoire; let e = M.get(cle);
     if (e) { M.delete(cle); M.set(cle, e); if (vite && !e.fait) e.vite = ++this.n; } else { e = { cle, vite: vite ? ++this.n : 0, txt, lang, q, l, vrai }; e.p = new Promise(ok => e.ok = ok); M.set(cle, e); this.file.push(e); for (const [c, x] of M) { if (M.size <= 90) break; if (x.fait) M.delete(c); } }
     if (vite && !e.fait && this.occupe && this.occupe !== e && !this.occupe.vite) this.w.postMessage({ laisse: this.occupe.n }); this.suivant(); return e.p;
   },
@@ -88,7 +88,7 @@ async function dire(l, jeton) {
   const t = tx(l), vf = veutVF(t), lang = vf ? 'fr' : t.l, txt = aLire(vf ? t.f : t.o), q = P.qui[l.p];
   if (!/[\p{L}\p{N}]/u.test(txt)) return dodo(600);
   if (q.m) return dodo(clamp(txt.length * 64, 800, 9000));          // ce rôle est joué par la personne qui répète
-  if (!vf && (R.ecoute === 'reel' || R.edition) && REC.la && l.b && !l.muet) return ecouterReel(l.a - .05, l.b + .08, { vit: ALLURE.v });
+  if (!vf && (R.ecoute === 'reel' ? voixDansLaPiece(l.p) || R.edition && !gardeVoix(l.p) || OUVERTS[l.p] : R.edition && !gardeVoix(l.p)) && REC.la && l.b && !l.muet) return ecouterReel(l.a - .05, l.b + .08, { vit: ALLURE.v });
   const c = clip(l, t, vf); if (c) { const b = await bande(), e = etirer(b, c[0], c[1] + .06, ALLURE.v); return jeton === lect.jeton ? e ? jouer(e) : jouer(b, c[0], c[1] + .06) : null; }
   if (await comediens()) { attend(l.i); const b = await NAT.son(txt, lang, q, l, vf, true); if (jeton !== lect.jeton) return; attend(); if (b) return jouer(b, 0, b.duration, 1, q.t); }
   return parler(txt, lang, l.p, t.f);

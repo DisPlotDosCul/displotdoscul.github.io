@@ -3,7 +3,7 @@ livre.addEventListener('click', e => {
   if (livre.dataset.glisse) return; const c = s => e.target.closest(s); let b;
   if (b = c('[data-lire]')) { const i = b.dataset.lire; return lect.on && R.lu === i ? lireOuPause() : lire(i); }
   if (b = c('[data-essai]')) return essai(b.dataset.essai);
-  if (b = c('button[data-qui]')) return P.livrets?.[b.dataset.qui] && !OUVERTS[b.dataset.qui] ? questionDe(b.dataset.qui) : ouvrirPerso(b.dataset.qui);
+  if (b = c('button[data-qui]')) return gardeMots(b.dataset.qui) ? questionDe(b.dataset.qui) : ouvrirPerso(b.dataset.qui);
   if (b = c('.secret')) return questionDe(ligne(b.dataset.i).p);
   if (!R.edition) return;
   if (c('[data-titre]')) return ouvrirTitre();

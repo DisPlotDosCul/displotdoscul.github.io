@@ -3,7 +3,7 @@ import './verrou.js';
 import '../app/mots.js';
 import { Plume } from './ecoute.js';
 import { Ecriture } from './ecriture.js';
-import { reconnaitre, suivre, verifier } from './attribution.js';
+import { marge, reconnaitre, suivre, verifier } from './attribution.js';
 import { douter } from './relecture.js';
 import { temoins } from './versions.js';
 import { Source, eclaircir } from './signal.js';
@@ -46,7 +46,9 @@ const FAIRE = {
   noter: ({ accord: a }) => reserve.ecrire('accord.json', new TextEncoder().encode(JSON.stringify(a))),
   async empreinte({ x }) { await regler(); return ouir('empreinte', { x, vite: accord.vite }); },
   /** une voix qu'on présente : on l'entend tout de suite de loin, étouffée, plus grave, plus aiguë, pour la reconnaître partout ensuite */
-  async inscrire({ x }) { await regler(); return ouir('inscrire', { x, vite: accord.vite }); },
+  async inscrire({ x, peu }) { await regler(); return ouir('inscrire', { x, peu, vite: accord.vite }); },
+  /** quelles personnes inscrites ont presque la même voix ? */
+  async semblables({ inscrits: E }) { const T = await temoins(), O = []; for (let a = 0; a < E.length; a++) for (let b = a + 1; b < E.length; b++) { const m = (x, y) => marge([{ e: x[0], d: 6 }], y, T).d; if ((m(E[a], E[b]) + m(E[b], E[a])) / 2 > .05) O.push([a, b]); } return O; },
   /** écrit toute la soirée ; rend les phrases et l'empreinte de chaque prise de parole */
   async ecrire({ duree, bruits, langues, reprise, phrases, lexique, grande: grandeOreille, musique, combien, ancres }) {
     postMessage({ evt: 'reveil' }); /* le plus lourd d'abord, seul : la mémoire monte moins haut */ await regler(); const lui = plume(); await Promise.race([encLa, lui]); const deux = ouir('commencer', { duree, bruits, mem: reprise?.mem, vite: accord.vite }); deux.catch(() => 0); const P = await lui; await deux; await (accord.gpu ? reserve.oter('plume-e8.bin') : reserve.jeter('encoder_model_q4.onnx_data'));
