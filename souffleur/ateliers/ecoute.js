@@ -101,7 +101,7 @@ export async function empreinte(ort, session, x) {
 }
 export const pareil = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; };
 /** la moyenne de plusieurs empreintes, chacune comptant selon sa durée */
-export function moyenne(L) { const m = new Float32Array(512); for (const [e, w] of L) for (let i = 0; i < 512; i++) m[i] += e[i] * w; const k = 1 / (Math.hypot(...m) || 1); return m.map(v => v * k); }
+export function moyenne(L) { const n = L[0]?.[0].length || 512, m = new Float32Array(n); for (const [e, w] of L) for (let i = 0; i < n; i++) m[i] += e[i] * w; const k = 1 / (Math.hypot(...m) || 1); return m.map(v => v * k); }
 
 /* ---------- ce qui est dit ---------- */
 /** la mémoire du modèle, ramenée aux seuls jetons gardés */

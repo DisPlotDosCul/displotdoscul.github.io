@@ -140,6 +140,8 @@ Ce que ça ne fait pas : pendant l'écriture, le son est lisible par l'appli ; e
 
 **Qui d'autre est là ?** `f.autres === 0` (« personne d'autre ») : toute voix est à quelqu'un d'inscrit. Sinon, une voix inconnue est demandée ou écartée. Deux inscrits qui se ressemblent sont repérés (`semblables`) et leurs répliques trop serrées sont marquées à vérifier.
 
+**L'oreille fine (`ateliers/fine.js`).** ReDimNet2+ donne une empreinte bien plus sûre que CAM++, mais lente. À la fin de l'écriture, elle n'écoute que les trois meilleurs moments de chaque voix (`Ecriture.demeler`) et dit lesquelles sont la même personne. Sur seize dialogues à deux abîmés exprès : paroles à la mauvaise personne 17,4 % → 9,9 % quand le nombre est donné ; personnes en trop 42 → 13 quand il ne l'est pas ; rien de moins bon ailleurs, à une ou deux voix près (`docs/souffleur/VEILLE.md`). Ses poids (13 Mo, en 8 bits, fabriqués par `docs/souffleur/fine.py`) viennent de ce site, sont vérifiés, puis gardés sur l'appareil. Sans réseau la première fois, l'appli s'en passe.
+
 **Les façons de dire (`app/facons.js`).** Environ 390 mots en 12 thèmes, pour l'indication de jeu.
 
 Listes de mots : tirées de wordfreq (données sous licence CC BY-SA 4.0), sans accents, du plus courant au plus rare.

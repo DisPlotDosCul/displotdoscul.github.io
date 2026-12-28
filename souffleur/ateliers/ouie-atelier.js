@@ -1,7 +1,7 @@
 // L'atelier de l'ouïe : il tourne à côté de celui qui écrit, pour que les deux avancent en même temps.
 import './verrou.js';
 import { Ouie } from './ouie.js';
-import { empreinte } from './ecoute.js';
+import { empreinte } from './ecoute.js'; import { oreilleFine } from './fine.js';
 import { Source } from './signal.js';
 import { versionsDe } from './versions.js';
 import { FILS, leger, moteur, session } from './moteur.js';
@@ -14,7 +14,9 @@ const FAIRE = {
   },
   bloc: ({ a, clair }) => O.bloc(a, clair),
   marquer: ({ a, b }) => O.marquer(a, b),
-  versions: ({ x }) => O.versions(x),
+  versions: ({ x, peu }) => O.versions(x, peu),
+  /** l'oreille fine, sur quelques moments choisis */
+  async fines({ L }) { const F = await (pret.fine ||= oreilleFine(ort)), R = []; for (const [a, b] of L) R.push(await F.marquer(await O.source.extrait(a, b))); await F.s.release?.(); delete pret.fine; return R; },
   async empreinte({ x, vite }) { await reveil(vite); return empreinte(ort, await marque(), x); },
   async inscrire({ x, peu, vite }) { await reveil(vite); return versionsDe(ort, await marque(), x, peu); },
 };
