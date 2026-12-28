@@ -1,11 +1,12 @@
 // De la soirée au texte. Chaque prise de parole est écoutée seule, et aussi dans une longue fenêtre qui donne le contexte.
 // L'ouïe (qui parle, quels bruits) travaille en avance dans un autre atelier ; ici, on lit ce qui est dit.
 // Si les deux lectures ne s'accordent pas, une troisième écoute se fait sur le son éclairci. Si le doute reste, la phrase est signalée.
-import { PAS_BLOC, tours } from './ecoute.js';
+import { PAS_BLOC, moyenne, pareil, tours } from './ecoute.js';
 import { NB, couvert, didascalies } from './bruits.js';
 import { communs, propre } from './relecture.js';
-import { verifier } from './attribution.js';
+import { suivre, verifier } from './attribution.js';
 import { SIX } from './versions.js';
+import { conversations } from './conversations.js';
 const { net, langue, parmi, euh, ressemble, ecartSon, son, INVENTEES } = globalThis.Mots;
 const V = 8, AVANCE = 4, PREMIER = .38;
 /** réglages mesurés sur des dialogues publics transcrits à la main (voir docs/SOUFFLEUR.md) */
@@ -42,15 +43,47 @@ export class Ecriture {
   couvre(a, b) { return couvert(this.B, a, b, this.musique); }
   /** les voix d'une pièce déjà corrigée : pour chaque personne, les moments où l'on sait que c'est elle. Rien si l'une d'elles n'a pas deux secondes à elle. */
   async modeles({ L: ancres, E }) { const O = []; for (const [k, L] of ancres.entries()) { const M = []; let n = 0; for (const [a, b] of L) { if (n > 10 * 16000) break; const x = await this.source.extrait(a, b); M.push(x); n += x.length; } if (n < 32000) { if (!E?.[k]?.length) return null; O.push(E[k]); continue; } const x = new Float32Array(n); let i = 0; for (const m of M) { x.set(m, i); i += m.length; } O.push([...await this.ouie.versions(x), ...(E?.[k] || [])]); } return O; }
+  /** les moments où cette voix est la seule qu'on entende, en centièmes de seconde */
+  seule(v, mini) { const R = this.R, M = []; for (const p of this.prises) { if (p.v !== v || p.m) continue; let d = -1; const fin = Math.min(this.T, Math.floor(p.b * 100)); for (let i = Math.floor(p.a * 100); i <= fin; i++) { let ok = i < fin && R[i * V + v] >= 140; if (ok) for (let q = 0; q < V; q++) if (q !== v && R[i * V + q] >= 90) ok = false; if (ok) { if (d < 0) d = i; } else if (d >= 0) { if (i - d >= mini) M.push([d, Math.min(i, d + 400)]); d = -1; } } } return M; }
   /** Pour chaque voix trouvée, ses meilleurs moments (où elle parle seule, dix secondes au plus), entendus de plusieurs façons : c'est ce qui dit si deux voix sont la même personne. */
   async portraits(peu, sur) {
     const R = this.R, O = {}, W = [...new Set(this.prises.map(p => p.v))]; for (const [k, v] of W.entries()) { sur?.(k / W.length);
-      const M = []; for (const p of this.prises) { if (p.v !== v || p.m) continue; let d = -1; const fin = Math.min(this.T, Math.floor(p.b * 100)); for (let i = Math.floor(p.a * 100); i <= fin; i++) { let ok = i < fin && R[i * V + v] >= 140; if (ok) for (let q = 0; q < V; q++) if (q !== v && R[i * V + q] >= 90) ok = false; if (ok) { if (d < 0) d = i; } else if (d >= 0) { if (i - d >= 60) M.push([d, Math.min(i, d + 400)]); d = -1; } } }
-      M.sort((a, b) => b[1] - b[0] - a[1] + a[0]); const L = []; let n = 0; for (const [a, b] of M) { if (n > 1000) break; L.push(await this.source.extrait(a * .01, b * .01)); n += b - a; } if (n < 80) continue; const x = new Float32Array(L.reduce((s, m) => s + m.length, 0)); let i = 0; for (const m of L) { x.set(m, i); i += m.length; } O[v] = await this.ouie.versions(x, peu);
+      const M = this.seule(v, 60); M.sort((a, b) => b[1] - b[0] - a[1] + a[0]); const L = []; let n = 0; for (const [a, b] of M) { if (n > 1000) break; L.push(await this.source.extrait(a * .01, b * .01)); n += b - a; } if (n < 80) continue; const x = new Float32Array(L.reduce((s, m) => s + m.length, 0)); let i = 0; for (const m of L) { x.set(m, i); i += m.length; } O[v] = await this.ouie.versions(x, peu);
     } return O;
   }
+  /** Une chanson couvre quelqu'un : l'oreille des bruits croit entendre chanter. Mais une voix qui parle surtout sans musique est celle d'un acteur, pas d'un chanteur : ses mots lui reviennent, à vérifier.
+      Mesuré sur 16 dialogues avec une chanson en fond : 152 secondes de vraies paroles sur 1 893 partaient dans « La musique », 12 avec cette règle. */
+  rendre(S) {
+    const C = {}, L = {}, rendues = new Set(); for (const p of this.prises) { const T = p.m ? C : L; T[p.v] = (T[p.v] || 0) + p.b - p.a; }
+    for (const v in C) { if ((L[v] || 0) < 3 || C[v] / (C[v] + L[v]) > .6) continue; const N = this.prises.filter(p => p.v === +v && !p.m && p.e && p.d >= .7), c = N.length ? moyenne(N.map(p => [p.e, Math.min(6, p.d)])) : null; this.prises.forEach((p, i) => { if (p.v !== +v || !p.m || c && p.e && p.d >= .7 && pareil(p.e, c) < .2) return; delete p.m; rendues.add(i); }); }
+    for (const l of S) if (l.m === 2 && rendues.has(l.k)) { delete l.m; l.q = ['mus']; } return rendues.size;
+  }
   /** Qui est qui ? Les portraits d'abord ; puis l'oreille fine écoute les trois meilleurs moments de chaque voix, pour réunir celles d'une même personne. seuls : tout le monde s'est inscrit, on comparera aux inscriptions. */
-  async demeler({ temoins, combien, seuls, sobre, sur = () => 0 }) {
+  async demeler({ autour, combien, ...o }) {
+    if (o.seuls || !autour) { const r = await this.reunir({ combien, ...o }); if (o.seuls) r.groupes = this.tablees(p => p.v); else r.apart = this.ailleurs(r.qui); return r; }
+    const F = await this.isoler(combien); if (F) { for (const i of F.I) this.prises[i].m = 3; let r; try { r = await this.reunir({ combien, ...o }); } finally { for (const i of F.I) this.prises[i].m = 0; } for (const i of F.I) { r.qui[i] = -3; r.source[i] = 100 + F.source[i]; } this.prises.forEach((p, i) => { if (r.voix[p.v] === -2 && r.qui[i] === -3) r.voix[p.v] = -3; }); return r; }
+    // ils se parlaient tous : ceux qui ne jouaient pas sont, sans doute, ceux qui ont le moins parlé
+    const k = autour.autres || 0, r = await this.reunir({ combien: combien && k && k < 9 ? combien + k : undefined, ...o }), T = {}; r.qui.forEach((q, i) => { if (q >= 0) T[q] = (T[q] || 0) + this.prises[i].b - this.prises[i].a; }); const K = Object.keys(T).sort((a, b) => T[b] - T[a]), dehors = new Set((combien ? K.slice(combien) : k && k < 9 && K.length > k + 1 ? K.slice(-k) : []).map(Number));
+    if (dehors.size) { r.qui = r.qui.map(q => dehors.has(q) ? -3 : q); for (const v in r.voix) if (dehors.has(r.voix[v])) r.voix[v] = -3; r.proches = r.proches.filter(p => !p.some(x => dehors.has(x))); } return r;
+  }
+  /** qui parle avec qui, d'après les tours de parole. nom(p, i) : la voix de chaque prise. Rend, pour chaque voix, le numéro de sa conversation. */
+  tablees(nom) { const L = this.prises.map((p, i) => ({ v: nom(p, i), a: p.a, b: p.b, m: p.m })).filter(p => p.v >= 0 && !p.m), O = {}; if (L.length) conversations(L, this.S).G.forEach((g, k) => { for (const v of g.V) O[v] = k; }); return O; }
+  /** quelqu'un a dit qu'il y avait une télé, ou d'autres gens : on garde la conversation qu'on entend le mieux, les autres sont mises de côté. n : combien de personnes jouaient */
+  async isoler(n, avant) {
+    const { source } = verifier(this.prises), L = this.prises.map((p, i) => ({ v: source[i], a: p.a, b: p.b })).filter(p => p.v >= 0); if (!L.length) return null; const { G } = conversations(L, this.S); if (G.length < 2) return null;
+    /* on compare les voix seules : quand tout le monde parle, on ne sait pas qui est fort */
+    const force = async v => { const E = []; for (const w of new Set(this.prises.filter((_, i) => source[i] === v).map(p => p.v))) for (const [a, b] of this.seule(w, 25).sort((x, y) => y[1] - y[0] - x[1] + x[0]).slice(0, 8)) { const x = await this.source.extrait(a * .01, b * .01); for (let i = 0; i + 320 <= x.length; i += 320) { let s = 0; for (let j = i; j < i + 320; j++) s += x[j] * x[j]; E.push(10 * Math.log10(s / 320 + 1e-12)); } } E.sort((a, b) => a - b); return E.length > 20 ? E[Math.floor(E.length * .7)] : -120; };
+    for (const g of G) { g.f = -120; if (avant) { let s = 0, t = 0; for (const p of L) if (g.V.includes(p.v)) { t += p.b - p.a; for (const [a, b, , c] of avant) if (c >= .5) s += Math.max(0, Math.min(b, p.b) - Math.max(a, p.a)); } g.f = s / t; continue; } /* une pièce déjà corrigée : on sait où sont les acteurs */ for (const v of g.V) if (L.reduce((s, p) => s + (p.v === v ? p.b - p.a : 0), 0) > 3) g.f = Math.max(g.f, await force(v)); } G.sort((a, b) => b.f - a.f); const jeu = avant ? G.filter((g, i) => !i || g.f > .4).flatMap(g => g.V) : [...G[0].V]; let k = 1; while (!avant && n && jeu.length < n && k < G.length) jeu.push(...G[k++].V); /* pas assez de voix : la conversation suivante en fait partie */
+    const I = this.prises.map((_, i) => i).filter(i => source[i] >= 0 && !jeu.includes(source[i])); return I.length ? { I, source } : null;
+  }
+  /** la même chose pour une pièce déjà corrigée, dont on connaît les voix */
+  async retrouver(modeles, avant, autour) { const r = suivre(this.prises, modeles, avant); if (!autour) return r; const F = await this.isoler(modeles.length, avant); if (F) { for (const i of F.I) { r.qui[i] = -3; r.source[i] = 100 + F.source[i]; } const T = {}; this.prises.forEach((p, i) => { const t = T[p.v] ||= {}; t[r.qui[i]] = (t[r.qui[i]] || 0) + p.b - p.a; }); for (const v in T) r.voix[v] = +Object.entries(T[v]).sort((a, b) => b[1] - a[1])[0][0]; } return r; }
+  /** Personne n'a rien dit d'une télé, mais une conversation se tient à part, sans jamais répondre à l'autre : on le signalera. */
+  ailleurs(qui) {
+    const L = this.prises.map((p, i) => ({ v: qui[i], a: p.a, b: p.b, m: p.m })).filter(p => p.v >= 0 && !p.m); if (!L.length) return []; const { G, lien } = conversations(L, this.S); if (G.length < 2) return []; const [r, w] = lien(G[0].V, G[1].V); return G.length === 2 && G[1].t > 15 && w > 12 && r > .75 ? G[1].V : [];
+  }
+  /** Les portraits d'abord, puis l'oreille fine. */
+  async reunir({ temoins, combien, seuls, sobre, sur = () => 0 }) {
     if (sobre) return verifier(this.prises, { combien }); /* l'appareil a calé ici la dernière fois : on s'en tient aux empreintes déjà faites */
     const peu = combien && !seuls ? 6 : 0, portraits = await this.portraits(peu, p => sur(p * (seuls ? 1 : .6))).catch(x => (console.warn(x), null)); if (peu) temoins = temoins.map(t => SIX.map(i => t[i])); const premier = verifier(this.prises, { portraits, temoins, combien }); if (seuls || new Set(premier.source.filter(v => v >= 0)).size < 2) return premier;
     const n = {}, I = this.prises.map((_, i) => i).filter(i => { const p = this.prises[i]; return p.e && p.d >= .6 && !p.m && premier.source[i] >= 0; }).sort((a, b) => this.prises[b].d - this.prises[a].d).filter(i => (n[premier.source[i]] = (n[premier.source[i]] || 0) + 1) <= 3);
@@ -95,7 +128,7 @@ export class Ecriture {
     const z = this.couvre(t.a, t.b), k = this.marquer(t, z), L = await this.ecouter(t, z); for (const l of L) { l.k = k; this.dessous(l, z); } return L.filter(l => !z || l.x);
   }
   /** la musique couvre la voix : une chanson se range à part ; quelqu'un qui parle dessous reste, avec un doute */
-  dessous(l, z) { if (!z || !l.x) return; if (z === 2 || !this.langues.includes(langue(l.x, this.langues).l)) { l.m = 1; l.q = []; } else l.q = ['mus', ...l.q.filter(q => q !== 'diff' && q !== 'seul' && q !== 'doute')]; }
+  dessous(l, z) { if (!z || !l.x) return; const ailleurs = !this.langues.includes(langue(l.x, this.langues).l); if (z === 2 || ailleurs) { l.m = ailleurs ? 1 : 2; l.q = []; } else l.q = ['mus', ...l.q.filter(q => q !== 'diff' && q !== 'seul' && q !== 'doute')]; }
   async ecouter(t, z) {
     const a = Math.max(0, t.a - .12), b = Math.min(this.S, t.b + .2), dans = m => (m.a + m.b) / 2 > t.a - .15 && (m.a + m.b) / 2 < t.b + .15, M = this.mots.filter(m => m.v === t.v && dans(m)), C = []; for (const m of this.mots) if (dans(m)) m.pris = 1;
     const X = M.map(m => m.x).join(' '); let brouillon = M.flatMap(m => m.j || []); if (M.length) C.push({ x: X, p: -.1, M, c: M.every(m => m.p != null) ? M.map(m => m.p) : null });
