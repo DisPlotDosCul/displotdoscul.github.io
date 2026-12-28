@@ -10,15 +10,17 @@ import { conversations } from './conversations.js';
 const { net, langue, parmi, euh, ressemble, ecartSon, son, INVENTEES } = globalThis.Mots;
 const V = 8, AVANCE = 4, PREMIER = .38;
 /** réglages mesurés sur des dialogues publics transcrits à la main (voir docs/SOUFFLEUR.md) */
-export const REG = { langue: 2, sur: 2, connu: 9, grande: 1.2, lieu: .3, lieuG: 12, appel: .97, sure: -.12 };
+export const REG = { langue: 2, sur: 2, connu: 9, grande: 1.2, lieu: .3, lieuG: 12, appel: .97, sure: -.12, melange: .15, seule: 1, bord: .3 };
 const boucle = x => { const y = x.replace(/(\S+(?:\s+\S+){0,5}?)(?:[\s,.!?…]+\1){3,}/giu, '$1'); return { x: y, b: y !== x }; };
 
 export class Ecriture {
   /** o : { ouie, plume, source, duree, langues } — duree en échantillons */
   constructor(o, reprise) {
     Object.assign(this, o); this.T = Math.floor(o.duree / 160); this.S = this.T * .01; const p = reprise || {}; this.phase = p.phase || 1; this.a = this.d = p.a || 0; this.file = []; this.attente = []; this.mem = p.mem;
-    this.R = new Uint8Array(this.T * V); if (p.R) this.R.set(p.R); this.B = new Uint8Array(Math.ceil(this.S) * NB); if (p.B) this.B.set(p.B); this.lu = p.lu || 0; this.w = p.w || 0; this.fini = p.fini || Array(V).fill(0); this.prises = p.prises || []; this.mots = p.mots || []; this.penche = p.penche || {}; this.recent = p.recent || []; for (const x of this.prises) if (x.s) this.reconnaitre(x);
+    this.R = new Uint8Array(this.T * V); if (p.R) this.R.set(p.R); this.B = new Uint8Array(Math.ceil(this.S) * NB); if (p.B) this.B.set(p.B.subarray(0, this.B.length)); this.lu = p.lu || 0; this.w = p.w || 0; this.fini = p.fini || Array(V).fill(0); this.prises = p.prises || []; this.mots = p.mots || []; this.penche = p.penche || {}; this.recent = p.recent || []; for (const x of this.prises) if (x.s) this.reconnaitre(x);
   }
+  /** l'enregistrement continue : il y a plus à écouter. duree : en échantillons ; on s'arrête sur un morceau entier, avec de quoi entendre la suite */
+  allonger(duree) { this.ouvert = true; const T = Math.max(this.T0 || 0, Math.floor((Math.floor(duree / 160) - 500) / PAS_BLOC) * PAS_BLOC); this.T0 = this.T = T; this.S = T * .01; this.source.n = duree; const g = (x, n) => { if (x.length === n) return x; const y = new Uint8Array(n); y.set(x.subarray(0, Math.min(n, x.length))); return y; }; this.R = g(this.R, T * V); this.B = g(this.B, (Math.ceil(this.S) + 2) * NB); }
   etat() { return { phase: this.phase, a: this.a, R: this.R.slice(0, this.a * V), lu: this.lu, w: this.w, fini: this.fini, mots: this.mots, prises: this.prises, penche: this.penche, B: this.B, recent: this.recent.map(({ L, ...r }) => r), mem: this.mem }; }
   /** où l'on en est, de 0 à 1 : le premier passage prend entre un tiers et la moitié du temps */
   get part() { return this.phase === 1 ? PREMIER * this.lu / this.S : PREMIER + (1 - PREMIER) * Math.min(1, this.w / this.S); }
@@ -28,8 +30,8 @@ export class Ecriture {
       Premier passage : l'ouïe fait connaissance avec toutes les voix, et on lit de longues fenêtres pour le contexte. Second passage : chaque prise de parole est relue seule.
       sur({ part, l, echo }) : ce qui vient d'être fait, au fil de l'eau */
   async avancer(sur = () => {}) {
-    if (this.a >= this.T) { if (this.phase === 2) return null; this.phase = 2; this.a = this.d = 0; }
-    this.prevoir(); const { R, B, mem } = await this.file.shift(); this.prevoir(); this.R.set(R, this.a * V); if (B) this.B.set(B.x, B.i * NB); this.a = Math.min(this.T, this.a + PAS_BLOC); this.mem = mem; const fin = this.a === this.T, lim = this.a * .01;
+    if (this.a >= this.T) { if (this.phase === 2 || this.ouvert) return null; this.phase = 2; this.a = this.d = 0; }
+    this.prevoir(); const { R, B, mem } = await this.file.shift(); this.prevoir(); this.R.set(R, this.a * V); if (B) this.B.set(B.x, B.i * NB); this.a = Math.min(this.T, this.a + PAS_BLOC); this.mem = mem; const fin = this.a === this.T && !this.ouvert, lim = this.a * .01;
     if (this.phase === 1) { let w; while ((w = this.coupe(fin)) != null) { const echo = await this.fenetre(this.lu, w); this.lu = w; sur({ part: this.part, echo, t: w }); } return []; }
     for (const m of this.mots) if (m.v == null && (fin || m.b + .04 <= lim)) { let v = -1, p = 90; for (let k = 0; k < V; k++) { const q = this.proba(k, m.a - .04, m.b + .04); if (q > p) { p = q; v = k; } } m.v = v; }
     const de = Math.max(0, this.a - PAS_BLOC - 15000), L = tours(this.R.subarray(de * V, this.a * V)).map(t => ({ ...t, a: t.a + de * .01, b: t.b + de * .01 })).filter(t => t.b > this.fini[t.v] + .05 && (!t.ouverte || fin)).flatMap(t => this.partager(t)), S = [];
@@ -129,17 +131,34 @@ export class Ecriture {
   }
   /** la musique couvre la voix : une chanson se range à part ; quelqu'un qui parle dessous reste, avec un doute */
   dessous(l, z) { if (!z || !l.x) return; const ailleurs = !this.langues.includes(langue(l.x, this.langues).l); if (z === 2 || ailleurs) { l.m = ailleurs ? 1 : 2; l.q = []; } else l.q = ['mus', ...l.q.filter(q => q !== 'diff' && q !== 'seul' && q !== 'doute')]; }
+  /** quelqu'un d'autre parle-t-il pendant cette prise ? La part du temps où l'on entend deux voix. */
+  melange(t) { const i0 = Math.max(0, Math.floor(t.a * 100)), i1 = Math.min(this.a, Math.ceil(t.b * 100)); let n = 0; for (let i = i0; i < i1; i++) for (let v = 0; v < V; v++) if (v !== t.v && this.R[i * V + v] >= 128) { n++; break; } return n / Math.max(1, i1 - i0); }
+  /** Trois secondes où cette voix est seule, cherchées une fois dans tout l'enregistrement : c'est ce qu'il faut pour la séparer des autres. */
+  async montrer(v) {
+    const L = this.montrees ||= {}; if (v in L) return L[v]; const R = this.R, M = []; let d = -1;
+    for (let i = 0; i <= this.T; i++) { let ok = i < this.T && R[i * V + v] >= 150; if (ok) for (let q = 0; q < V; q++) if (q !== v && R[i * V + q] >= 60) { ok = false; break; } if (ok) { if (d < 0) d = i; } else if (d >= 0) { if (i - d >= 60) M.push([d, i]); d = -1; } }
+    M.sort((a, b) => b[1] - b[0] - a[1] + a[0]); const X = []; let n = 0; for (const [a, b] of M) { if (n >= 48000) break; const x = await this.source.extrait(a * .01 + .05, b * .01 - .05); X.push(x); n += x.length; } if (n < 40000) return L[v] = null;
+    const x = new Float32Array(n); let i = 0; for (const y of X) { x.set(y, i); i += y.length; } return L[v] = x;
+  }
+  /** de a à b, avec la voix v seulement : là où quelqu'un d'autre parle, elle est séparée ; ailleurs, le son reste tel quel */
+  async seulement(v, a, b) {
+    const x = await this.montrer(v); if (!x) return null; const y = await this.source.extrait(a, b), n = y.length, B = [], m = REG.bord; let d = -1; const i0 = Math.floor(a * 100), i1 = Math.min(this.a, Math.ceil(b * 100));
+    for (let i = i0; i <= i1; i++) { let autre = false; if (i < i1) for (let q = 0; q < V; q++) if (q !== v && this.R[i * V + q] >= 100) { autre = true; break; } if (autre) { if (d < 0) d = i; } else if (d >= 0) { const p = Math.max(a, d * .01 - m), z = Math.min(b, i * .01 + m); if (B.length && p < B.at(-1)[1] + .3) B.at(-1)[1] = z; else B.push([p, z]); d = -1; } }
+    for (const [p, z] of B) { const w = await this.ouie.isoler(v, x, p, z); if (!w) return null; const o = Math.round((p - a) * 16000), f = 480; for (let i = 0; i < w.length && o + i < n; i++) { const g = Math.min(1, p > a ? i / f : 1, z < b ? (w.length - i) / f : 1); y[o + i] = y[o + i] * (1 - g) + w[i] * g; } } return B.length ? y : null;
+  }
   async ecouter(t, z) {
     const a = Math.max(0, t.a - .12), b = Math.min(this.S, t.b + .2), dans = m => (m.a + m.b) / 2 > t.a - .15 && (m.a + m.b) / 2 < t.b + .15, M = this.mots.filter(m => m.v === t.v && dans(m)), C = []; for (const m of this.mots) if (dans(m)) m.pris = 1;
     const X = M.map(m => m.x).join(' '); let brouillon = M.flatMap(m => m.j || []); if (M.length) C.push({ x: X, p: -.1, M, c: M.every(m => m.p != null) ? M.map(m => m.p) : null });
-    for (const clair of [false, true]) { if (clair && z === 2 && C.length) break; if (clair && C.some(c => c.E && c.p > -.15 && M.length && ressemble(c.x, X) > .9)) break; const E = await this.plume.entendre(await this.source.extrait(a, b, clair)); if (!E) continue; const r = await this.lireUne(E, t.v, brouillon), y = boucle(r.x); brouillon = r.ids; if (net(y.x).length) C.push({ x: y.x, p: r.p - (y.b ? .5 : 0), E, l: r.l, c: y.b ? null : r.c }); else E.fin(); }
+    /* deux voix à la fois : on n'écoute que celle de cette personne */
+    if (this.ouie.isoler && z !== 2 && t.b - t.a > .5 && this.melange(t) > REG.melange) { const y = await this.seulement(t.v, a, b), E = y && await this.plume.entendre(y); if (E) { const r = await this.lireUne(E, t.v, brouillon), u = boucle(r.x); if (net(u.x).length) C.push({ x: u.x, p: r.p - (u.b ? .5 : 0), E, I: 1, l: r.l, c: u.b ? null : r.c }); else E.fin(); } }
+    for (const clair of [false, true]) { if (clair && (z === 2 && C.length || C.some(c => c.I))) break; if (clair && C.some(c => c.E && c.p > -.15 && M.length && ressemble(c.x, X) > .9)) break; const E = await this.plume.entendre(await this.source.extrait(a, b, clair)); if (!E) continue; const r = await this.lireUne(E, t.v, brouillon), y = boucle(r.x); brouillon = r.ids; if (net(y.x).length) C.push({ x: y.x, p: r.p - (y.b ? .5 : 0), E, l: r.l, c: y.b ? null : r.c }); else E.fin(); }
     // la grande oreille, quand elle est là, réécoute ce qui n'est pas limpide : son avis pèse plus lourd, et son désaccord est un signe d'erreur
     if (this.grande && z !== 2 && !limpide(C)) { const E = await this.grande.entendre(await this.source.extrait(a, b, false)); if (E) { const petite = this.plume; this.plume = this.grande; let r; try { r = await this.lireUne(E, t.v, brouillon); } finally { this.plume = petite; } const y = boucle(r.x); if (net(y.x).length) C.push({ x: y.x, p: r.p - (y.b ? .5 : 0), E, G: 1, l: r.l, c: y.b ? null : r.c }); else E.fin(); } }
     const lib = () => C.forEach(c => c.E?.fin()); const trou = { a: t.a, b: t.b, v: t.v, x: '', l: this.langues[0], q: ['trou'], alt: [] }; if (!C.length) return t.b - t.a > .35 ? [trou] : [];
     const meme = this.recent.filter(r => r.v !== t.v && r.x && Math.min(r.b, t.b) - Math.max(r.a, t.a) > .3 * Math.min(r.b - r.a, t.b - t.a)), copie = (x, r) => { const n = net(x), m = net(r.x); return ressemble(x, r.x) > .72 ? 2 : n.every(w => m.includes(w)) ? 1 : 0; };
     const gout = c => { const g = parmi(c.x, this.langues); return g.sur ? .5 * Math.min(1, 1.4 * this.croire(t.v, g.l)) : .3; };
     
-    for (const c of C) c.s = (meme.some(r => copie(c.x, r)) ? -1.5 : 0) + C.reduce((s, d) => s + (d === c ? 0 : ressemble(c.x, d.x)), 0) + REG.sur * Math.exp(3 * c.p) - (INVENTEES.test(c.x) ? 2 : 0) + gout(c) + (c.G ? REG.grande : 0); C.sort((x, y) => y.s - x.s); await this.retoucher(C[0], C);
+    for (const c of C) c.s = (meme.some(r => copie(c.x, r)) ? -1.5 : 0) + C.reduce((s, d) => s + (d === c ? 0 : ressemble(c.x, d.x)), 0) + REG.sur * Math.exp(3 * c.p) - (INVENTEES.test(c.x) ? 2 : 0) + gout(c) + (c.G ? REG.grande : 0) + (c.I ? REG.seule : 0); C.sort((x, y) => y.s - x.s); await this.retoucher(C[0], C);
     const m = C[0], autres = C.slice(1), acc = autres.length ? Math.max(...autres.map(c => ressemble(m.x, c.x))) : 0, W = m.M ? m.M.map(w => ({ ...w })) : surs((await (m.G ? this.grande : this.plume).reperes(m.E, m.x) || []).map(w => ({ x: w.x, a: a + w.a, b: a + w.b })), m); lib(); appuyer(W, m.x, autres.map(c => c.x));
     const q = []; if (INVENTEES.test(m.x) || net(m.x).length / (t.b - t.a) > 11) q.push('inv'); else if (acc < .8 && autres.length) q.push('diff'); else if (!autres.length) q.push('seul'); if (m.p < -.45 && !q.length) q.push('doute');
     // deux personnes en même temps : le même texte ne peut pas être dit par les deux

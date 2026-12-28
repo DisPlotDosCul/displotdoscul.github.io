@@ -8,15 +8,25 @@ Une fois par mois, une tâche programmée complète cette page. Elle n'ouvre une
 - **ReDimNet2+** (Lab260, Apache 2.0), comme oreille fine : trois moments par voix suffisent. Voir le tableau plus bas.
 - **Cohere Transcribe 2** (nano sur téléphone, 2B sur ordinateur) : toujours le meilleur modèle ouvert trouvé pour la transcription, y compris loin du micro.
 
+- **VoxLock** (Arbaz Siddiqui, Apache 2.0) : garde une voix qu'on lui montre et enlève les autres. Voir « Deux voix à la fois ».
+
 **Écarté pour l'instant**
+- **TIGER** (séparation de deux voix, Apache 2.0) : 13 secondes de calcul pour 4 secondes de son sur un ordinateur à deux cœurs, et bien moins bon que VoxLock sur les bancs d'essai publiés.
+- **Pocket TTS** (Kyutai, CC BY 4.0) pour des comédiens plus vrais : la partie qui imite une voix n'est ouverte qu'après avoir accepté des conditions, et la version française complète pèse plus de 300 Mo. À reprendre avec l'accord explicite de chaque personne imitée.
 - **ReDimNet2+ sur toutes les prises de parole** : pas plus juste que sur trois moments par voix, et environ une à deux secondes de calcul par extrait dans le navigateur.
 - **Chanter à la place de lire** pour s'inscrire : moins bon pour reconnaître la parole (voir VOIX.md). Un petit air reste proposé en plus.
 - **Un compte en ligne** pour mieux reconnaître les voix : contraire à la règle de l'appli. Les cartes de voix font le même travail sur l'appareil.
 
 **À regarder**
 - Se servir de l'oreille fine en soirée et en impro, pour comparer aux inscriptions.
-- Séparer deux personnes qui parlent en même temps, avec un seul micro.
 - WAICT (intégrité des applis web) : encore à l'état de projet.
+
+## Deux voix à la fois
+
+- 70 phrases publiques, chacune couverte par une autre voix (5 décibels plus faible, égale ou plus forte) : 61,5 % de mots faux sans séparation, 47,8 % avec. La même phrase sans l'autre voix : 21,2 %.
+- 16 conversations publiques resserrées pour que les gens se coupent la parole (10 à 22 % du temps à deux) : 31,8 % de mots faux, oubliés ou donnés à la mauvaise personne, puis 29,8 %. Mots oubliés : 1 892, puis 1 604.
+- Les mêmes 16 conversations sans se couper la parole : aucun changement (18,5 %).
+- Calcul : environ une seconde par seconde de voix mêlées, dans Chrome sur un seul cœur.
 
 ## Mesures des bruits de fond
 

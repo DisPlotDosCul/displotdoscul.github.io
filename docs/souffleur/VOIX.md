@@ -10,6 +10,19 @@
 | Petite voix, grosse voix ? | Changer exprès sa hauteur ou son timbre est ce qui éloigne le plus une voix d'elle-même. | Une phrase de chaque. |
 | Redire après coup ? | Mesuré ici, sur des dialogues abîmés exprès : trois répliques par personne rendues à la main font passer les erreurs de 39 % à 9 %. | « M'aider à reconnaître cette voix » : l'appli choisit les phrases où elle a hésité. |
 
+## Des phrases choisies critère par critère
+
+| Ce qu'il faut savoir d'une voix | Ce qui le donne | La phrase |
+|---|---|---|
+| Son grain, qui vient de la forme du nez et de la bouche | Les voyelles et les sons « m » et « n » portent le plus d'identité ; les « s », « f », « ch » n'en portent pas plus que la moyenne. | « Maman m'emmène en montagne, un matin de novembre. » |
+| Sa musique : hauteur, montée des questions | Une question longue, presque toute chantée par les cordes vocales. | « On mange où, demain midi ? Au moulin, au marché, ou à la maison ? » |
+| Ce qu'elle devient de loin | L'écart entre la voix prise de près et la voix entendue de loin est la première cause d'erreur. | « Ohé, tout le monde !… », dite de sa place, le téléphone au milieu de la table |
+| Ce qu'elle devient quand on joue | Petite voix, grosse voix, chuchotement, air fredonné. | Une phrase de chaque, facultative |
+| Ce qui la sépare d'une voix proche | Si deux inscrits se ressemblent trop, deux phrases de plus. | Choisies par l'appli |
+| Le bruit de fond | Rien à dire : il est mesuré pendant toute la soirée, toutes les dix secondes. | Aucune |
+
+Mesuré ici, à durée égale, sur 31 voix publiques inscrites en clair puis reconnues dans une version très abîmée (une seule empreinte, donc un cas exprès très dur) : trois secondes riches en « m » et « n » en reconnaissent 25 %, contre 19 % pour trois secondes prises au hasard ; cinq secondes, 28 % contre 24 %. Les sons « s », « f », « ch » n'apportent rien (21 %).
+
 ## Quelles voix prend-on ?
 
 - **Ce qu'une oreille reconnaît.** Méta-analyse de Laukka et Elfenbein (2021, 37 études) : beaucoup d'émotions, agréables ou non, se reconnaissent à la voix même entre cultures, et mieux au sein d'une même culture. Cowen et ses collègues (2019) en distinguent au moins 12 dans la façon de parler, et 24 dans les cris, rires et soupirs.
@@ -29,3 +42,5 @@
 - https://pmc.ncbi.nlm.nih.gov/articles/PMC8558768
 - https://arxiv.org/abs/2503.04713
 - Part du neutre : https://arxiv.org/pdf/2603.07138 et https://arxiv.org/pdf/2110.14957
+- Voyelles et nasales : https://www.isca-archive.org/interspeech_2015/gallardo15b_interspeech.pdf, https://arxiv.org/pdf/1807.05813 (revue des travaux de Huang et Epps, et de Moez), https://scholarlypublications.universiteitleiden.nl/access/item%3A3210580/view
+- Voix de loin : https://aclanthology.org/2024.lrec-main.1234.pdf (RoboVox, en français), https://arxiv.org/pdf/2005.08046

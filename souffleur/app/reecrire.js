@@ -1,7 +1,7 @@
 /* ── réécouter une pièce déjà écrite ────────────────────────
    Quand l'appli entend mieux qu'avant, les anciennes pièces en profitent : l'enregistrement est réécouté en entier, puis fondu avec la pièce d'avant.
    Les noms, les têtes, les voix, les phrases corrigées, la mise en scène : tout ce que quelqu'un a touché reste. La version d'avant est gardée. */
-const MOTEUR = 7;
+const MOTEUR = 8;
 const parVoix = l => l.k === 'r' && l.a != null && l.b != null, memeInstant = (x, y) => Math.max(0, Math.min(x.b, y.b) - Math.max(x.a, y.a));
 /** une phrase que quelqu'un a touchée. Les pièces d'avant ne le notaient pas : on reconnaît aussi les corrections retenues dans le carnet */
 const touchee = (l, vers) => !!(l.sec || l.ed || l.fixe || l.vu || l.t?.o || l.j && !l.ja || l.z || l.muet) || vers.some(v => (' ' + net(l.o || '').join(' ') + ' ').includes(' ' + v + ' '));

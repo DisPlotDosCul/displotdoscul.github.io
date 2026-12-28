@@ -333,3 +333,4 @@ button{transition:scale .12s,filter .12s}button.touche{scale:.94;filter:brightne
 .pas-lance{justify-self:center;display:flex;align-items:center;gap:9px;margin:0 auto 6px;padding:5px 16px;border-radius:99px;background:rgb(0 0 0/.45);color:#fff;font-weight:700;font-size:16px}.pas-lance i{width:12px;height:12px;border-radius:50%;border:2.5px solid #fff;opacity:.8}
 #table .dome::before{content:attr(data-t);position:absolute;left:50%;top:-24px;translate:-50% 0;font:700 20px/1 Stardos,Georgia,serif;color:#fff;white-space:nowrap;text-shadow:0 1px 6px #000}#table .dome:disabled::before{opacity:.45}#table .scene{margin-top:44px}
 @media (prefers-reduced-motion:reduce){.marche i{animation:none}}
+.utile{margin:0 0 10px;font-size:16px}.utile b{display:block}.lien.ordre{margin-top:6px;font-weight:500;color:var(--gris)}

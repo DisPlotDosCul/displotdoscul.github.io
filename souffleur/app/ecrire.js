@@ -7,17 +7,23 @@ const pourcent = p => (p * 100).toLocaleString('fr-FR', { minimumFractionDigits:
 /** Le téléphone endort les applis qu'on ne regarde pas, sauf celles qui jouent du son. Pendant l'écriture, une boucle inaudible (30 Hz, 300 fois plus faible qu'une voix)
     tient l'appli éveillée, et la notification de lecture montre l'avancée. */
 const Fond = {
-  a: null, voulu: false, cede: false,
+  a: null, voulu: false, cede: false, ctx: null,
   demarrer(geste) {
     this.voulu = true; if (geste) this.cede = false; if (Micro.flux) return; // le micro ouvert suffit, et rien ne doit s'ajouter à ce qu'il entend
-    if (!this.a) { const n = 80000, x = new Int16Array(n); for (let i = 0; i < n; i++) x[i] = Math.round(104 * Math.sin(2 * Math.PI * 30 * i / 8000)); const w = new DataView(new ArrayBuffer(44)), t = (o, s) => [...s].forEach((c, i) => w.setUint8(o + i, c.charCodeAt(0))); t(0, 'RIFF'); w.setUint32(4, 36 + n * 2, true); t(8, 'WAVEfmt '); w.setUint32(16, 16, true); w.setUint16(20, 1, true); w.setUint16(22, 1, true); w.setUint32(24, 8000, true); w.setUint32(28, 16000, true); w.setUint16(32, 2, true); w.setUint16(34, 16, true); t(36, 'data'); w.setUint32(40, n * 2, true); this.a = new Audio(URL.createObjectURL(new Blob([w, x], { type: 'audio/wav' }))); this.a.loop = true; this.a.onpause = () => { if (this.voulu) this.cede = true; }; /* une autre appli joue de la musique : on lui laisse la place */ }
+    if (!this.a) { const n = 80000, x = new Int16Array(n); for (let i = 0; i < n; i++) x[i] = Math.round(104 * Math.sin(2 * Math.PI * 30 * i / 8000)); const w = new DataView(new ArrayBuffer(44)), t = (o, s) => [...s].forEach((c, i) => w.setUint8(o + i, c.charCodeAt(0))); t(0, 'RIFF'); w.setUint32(4, 36 + n * 2, true); t(8, 'WAVEfmt '); w.setUint32(16, 16, true); w.setUint16(20, 1, true); w.setUint16(22, 1, true); w.setUint32(24, 8000, true); w.setUint32(28, 16000, true); w.setUint16(32, 2, true); w.setUint16(34, 16, true); t(36, 'data'); w.setUint32(40, n * 2, true); this.a = new Audio(URL.createObjectURL(new Blob([w, x], { type: 'audio/wav' }))); this.a.loop = true; this.a.onpause = () => { if (this.voulu) { this.cede = true; this.discret(true); } }; /* une autre appli joue de la musique : on lui laisse la place */ }
+    this.discret(false);
     this.a.play().catch(() => 0); const m = navigator.mediaSession; if (m) for (const [q, f] of [['pause', () => Plumes.suspendre()], ['play', () => Plumes.reprendre()], ['stop', () => Plumes.suspendre()]]) try { m.setActionHandler(q, f); } catch { /* inconnu ici */ }
   },
   /** la notification du téléphone : le titre, et une barre qui avance */
   dire(titre, sous, part, reste) { const m = navigator.mediaSession; if (!m || !this.voulu || lect.on) return; try { m.metadata = new MediaMetadata({ title: titre, artist: sous, album: 'Le Souffleur', artwork: [{ src: 'icone-512.png', sizes: '512x512', type: 'image/png' }] }); if (part > 0 && part < 1 && reste) { const d = reste / (1 - part); m.setPositionState({ duration: d, position: d * part, playbackRate: 1 }); } else m.setPositionState(); } catch { /* sans gravité */ } },
-  arreter() { this.voulu = false; this.a?.pause(); },
+  /** La même boucle, par un chemin qui ne réclame pas la place de la musique : le navigateur continue de voir une page qui fait du son. Moins solide que la première, mais mieux que rien. */
+  discret(oui) {
+    if (!oui) return this.ctx?.state === 'running' && this.ctx.suspend().catch(() => 0); if (Micro.flux) return;
+    try { if (!this.ctx) { const c = this.ctx = new AudioContext({ latencyHint: 'playback' }), o = c.createOscillator(), g = c.createGain(); o.frequency.value = 30; g.gain.value = .0032; o.connect(g).connect(c.destination); o.start(); } this.ctx.resume().catch(() => 0); } catch { /* sans gravité */ }
+  },
+  arreter() { this.voulu = false; this.a?.pause(); this.discret(false); Fenetre.dessiner(); },
   /** de retour après une autre appli qui a pris le son : la boucle est coupée, le téléphone pourrait endormir la suite */
-  revenir() { if (!this.voulu || !this.a?.paused || Micro.flux) return; if (!this.cede) return this.demarrer(); if (Plumes.f) mot('Une autre appli a pris le son : quand tu pars, je risque de m’endormir.', 12000, ['Garder éveillé', () => this.demarrer(true)]); },
+  revenir() { if (!this.voulu || !this.a?.paused || Micro.flux) return; if (!this.cede) return this.demarrer(); if (Plumes.f && !Fenetre.ouverte) Fenetre.possible ? mot('Tu écoutes de la musique ? Garde ma petite fenêtre ouverte, et je continue à écrire.', 14000, ['Petite fenêtre', () => Fenetre.ouvrir()]) : mot('Une autre appli a pris le son : quand tu pars, je risque de m’endormir.', 12000, ['Garder éveillé', () => this.demarrer(true)]); },
 };
 /* sans geste, le navigateur peut refuser la boucle : le premier toucher la lance */
 for (const e of ['pointerdown', 'visibilitychange']) document.addEventListener(e, () => { if (document.hidden) return; if (e === 'visibilitychange') return Fond.revenir(); if (Fond.voulu && !Fond.cede && (Fond.a?.paused ?? true)) Fond.demarrer(); }, { capture: true, passive: true });
@@ -43,7 +49,7 @@ const Plumes = {
   async reprendre() { const f = this.derniere && Bibli.fiche(this.derniere); if (f && f.etat === 'son') return this.confier(f); },
   async ecrire(f) {
     Object.assign(this, { f, dit: 'Je me prépare', detail: '', part: f.part || 0, phase: 0, t: 0, reste: null, fil: [], vus: [], ou: {}, niv: null, pauseDemandee: false, derniere: f.id }); this.eveil ||= garderEveille(); Fond.voulu = true; if (!Fond.cede && (Fond.a?.paused ?? true)) Fond.demarrer(); if (!grandOrdi()) NAT.reposer(); /* deux gros modèles à la fois : trop pour un téléphone */ f.etat = 'ecriture'; f.essais = (f.essais || 0) + 1; await Bibli.garder(); this.montrer(true);
-    const poser = o => { Object.assign(this, o); this.montrer(); }, p1 = f.part || 0; let t1 = performance.now(), tq = 0;
+    await Devance.arreter(); const poser = o => { Object.assign(this, o); this.montrer(); }, p1 = f.part || 0; let t1 = performance.now(), tq = 0;
     try {
       if (f.essais > 3) { f.essais = 0; throw Error('memoire'); } // elle s'est arrêtée trois fois sans avancer : on n'insiste pas
       coffre.sortir('n/' + f.id).then(s => { if (this.f === f && s) { this.niv = s.niv; this.montrer(); } }).catch(() => 0);
@@ -81,8 +87,8 @@ const Plumes = {
   dernier: 0,
   montrer(neuf) {
     const f = this.f, filet = $('#filet'), pas = $('#suivre'); filet.hidden = pas.hidden = !f || vueActuelle === 'ecriture'; if (vueActuelle === 'accueil' || Micro.actif) pas.hidden = true; if (f) { filet.firstChild.style.width = pas.firstChild.style.width = (this.barre ?? this.part) * 100 + '%'; const x = (f.refaire ? 'Réanalyse ' : 'J’écris ') + this.court(); if (pas.lastChild.textContent !== x) pas.lastChild.textContent = x; } document.title = f && this.part ? `${Math.round(this.part * 100)} % Le Souffleur` : 'Le Souffleur'; if (!f) return neuf || Bibli.montrer();
-    const t = Date.now(); if (neuf || t - this.dernier > 1500) { this.dernier = t; Fond.dire(`${f.refaire ? 'Je réanalyse' : 'J’écris'} « ${f.titre} »`, this.sous(), this.part, this.reste); const c = $(`#etagere [data-id="${f.id}"]`); if (c?.querySelector('.avance')) { c.querySelector('.avance i').style.width = this.part * 100 + '%'; c.querySelector('small').textContent = this.sous(); } }
-    if (vueActuelle !== 'ecriture') return; const E = $('#ecriture'), d = (s, x) => { const n = E.querySelector(s); if (n.textContent !== x) n.textContent = x; }; d('h2', f.titre); $('#b-fond').textContent = f.refaire ? 'Lire en attendant' : 'Faire autre chose'; d('.etat', this.dit); d('.combien-fait', this.barre != null ? Math.round(this.barre * 100) + ' %' : this.part ? pourcent(this.part) : ''); d('.reste', this.detail || (this.reste ? 'encore ' + dureeEnMots(this.reste) : this.part ? 'je mesure ma vitesse' : ''));
+    const t = Date.now(); if (neuf || t - this.dernier > 1500) { this.dernier = t; Fenetre.dessiner(); Fond.dire(`${f.refaire ? 'Je réanalyse' : 'J’écris'} « ${f.titre} »`, this.sous(), this.part, this.reste); const c = $(`#etagere [data-id="${f.id}"]`); if (c?.querySelector('.avance')) { c.querySelector('.avance i').style.width = this.part * 100 + '%'; c.querySelector('small').textContent = this.sous(); } }
+    if (vueActuelle !== 'ecriture') return; const E = $('#ecriture'), d = (s, x) => { const n = E.querySelector(s); if (n.textContent !== x) n.textContent = x; }; d('h2', f.titre); if (Fenetre.possible) { Fenetre.preparer(); $('#b-fenetre').hidden = Fenetre.ouverte; } $('#b-fond').textContent = f.refaire ? 'Lire en attendant' : 'Faire autre chose'; d('.etat', this.dit); d('.combien-fait', this.barre != null ? Math.round(this.barre * 100) + ' %' : this.part ? pourcent(this.part) : ''); d('.reste', this.detail || (this.reste ? 'encore ' + dureeEnMots(this.reste) : this.part ? 'je mesure ma vitesse' : ''));
     const z = E.querySelector('.fil'), cle = x => [x.x, x.c, x.echo].join('|'), la = [...z.children].map(n => n.dataset.k), muet = inscrits(f) && f.mode !== 'impro';
     if (la.join('¦') !== this.fil.map(cle).join('¦')) { for (const n of [...z.children]) if (!this.fil.some(x => cle(x) === n.dataset.k)) n.remove(); const deja = new Set([...z.children].map(n => n.dataset.k)); for (const x of this.fil) if (!deja.has(cle(x))) z.append(this.ligne(x, muet, cle(x))); }
     Ruban.voir();
