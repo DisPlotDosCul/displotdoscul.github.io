@@ -14,7 +14,7 @@ const PRESENTATION = {
 const monter = x => { let p = 1e-6; for (const v of x) if (Math.abs(v) > p) p = Math.abs(v); const k = Math.min(200, .6 / p); return k > 1.2 ? x.map(v => v * k) : x; };
 const QUESTIONS = ['Le nom de mon premier animal', 'L’année de naissance de ma mère', 'La rue où j’ai grandi', 'Le prénom de mon premier amour', 'Mon plat préféré quand j’étais petit·e'];
 const Soiree = {
-  f: null, gens: [],
+  f: null, gens: [], rappel: 0,
   sauver() { return coffre.garder('i/' + this.f.id, { gens: this.gens }); },
   async nouvelle(mode) { if (Micro.actif) return allerVue('micro'); if (!await coffreOuvert()) return; this.gens = []; this.f = await Bibli.creer({ titre: (mode === 'impro' ? 'Impro' : 'Soirée') + ' du ' + dateCourte(new Date()).replaceAll(' ', '\u00a0'), etat: 'table', mode }); this.table(); },
   async ouvrir(f) { this.f = f; this.gens = (await coffre.sortir('i/' + f.id))?.gens || []; this.table(); },
@@ -23,11 +23,11 @@ const Soiree = {
     allerVue('table'); const T = $('#table'), n = this.gens.length, N = Math.max(6, n + 1); T.dataset.mode = this.impro ? 'impro' : 'soiree'; T.querySelector('h2').textContent = this.f.titre;
     T.querySelector('.convives').replaceChildren(...this.gens.map((g, i) => { const a = Math.PI * (.5 + 2 * i / N); return el('button', { class: 'convive', style: `left:${50 + 41 * Math.cos(a)}%;top:${50 + 41 * Math.sin(a)}%`, 'aria-label': g.nom, onclick: () => this.options(g) }, medaillon({ n: g.nom, c: g.c, tete: g.tete }, 64), el('span', {}, g.acces !== 'tous' ? ic('cadenas', 14) : null, g.nom)); }));
     T.querySelector('.arriver').replaceChildren(ic('plus', 30), el('span', {}, this.impro ? n ? 'Moi aussi !' : 'Je joue !' : n ? 'Quelqu’un arrive' : 'J’arrive !')); $('#b-rideau').disabled = !n; $('#b-sans').hidden = !this.impro || !!n;
-    T.querySelector('.combien').textContent = this.impro ? n > 1 ? `${n} comédiens. Tout le monde est là ?` : n ? 'Un comédien. Qui d’autre ?' : 'Chacun s’inscrit, puis on commence ensemble' : n > 1 ? `${n} personnes. On peut s’ajouter plus tard.` : n ? 'Les autres peuvent s’ajouter plus tard' : 'Chacun s’ajoute en arrivant, ou ne fait rien';
+    this.rappeler(); T.querySelector('.combien').textContent = this.impro ? n > 1 ? `${n} comédiens. Tout le monde est là ?` : n ? 'Un comédien. Qui d’autre ?' : 'Chacun s’inscrit, puis on commence ensemble' : n > 1 ? `${n} personnes. On peut s’ajouter plus tard.` : n ? 'Les autres peuvent s’ajouter plus tard' : 'Chacun s’ajoute en arrivant, ou ne fait rien';
   },
   options(g) { volet(g.nom, [lien('photo', 'Changer sa tête', null, () => choisirTete({ n: g.nom, c: g.c, tete: g.tete }, async t => { g.tete = t; await this.sauver(); fermer(); this.table(); }, { titre: 'La tête de ' + g.nom })), lien('micro', 'Refaire sa voix', null, () => this.voix(g, async () => { await this.sauver(); fermer(); this.table(); })), lien('gomme', this.impro ? 'Ne joue plus' : 'Retirer de la table', 'Sa voix et son portrait sont effacés', async () => { this.gens = this.gens.filter(x => x !== g); await this.sauver(); fermer(); this.table(); })]); },
   /** jouer sans s'inscrire : une seule case, pour tout le monde ; les voix s'appelleront A, B, C… */
-  sansInscription() { const c = el('input', { type: 'checkbox', id: 'accord-tous', onchange: () => b.disabled = !c.checked }), b = el('button', { class: 'principal', disabled: true, onclick: async () => { fermer(); delete this.f.mode; this.f.accord = 1; await Bibli.garder(); Micro.preparer(this.f); } }, 'Continuer'); volet('Sans s’inscrire', [el('label', { class: 'accord' }, c, el('span', {}, 'Toutes les personnes présentes acceptent que leur voix soit enregistrée')), el('p', { class: 'dit' }, 'Les voix s’appelleront A, B, C… Tu leur donneras un nom après.'), el('div', { class: 'pied' }, b)]); },
+  sansInscription() { const c = el('input', { type: 'checkbox', id: 'accord-tous', onchange: () => b.disabled = !c.checked }), b = el('button', { class: 'principal', disabled: true, onclick: async () => { fermer(); delete this.f.mode; this.f.accord = 1; await Bibli.garder(); Micro.preparer(this.f); } }, 'Enregistrer'); volet('Sans s’inscrire', [el('label', { class: 'accord' }, c, el('span', {}, 'Toutes les personnes présentes acceptent que leur voix soit enregistrée')), el('p', { class: 'dit' }, 'Les voix s’appelleront A, B, C… Tu leur donneras un nom après.'), el('div', { class: 'pied' }, b)]); },
   /** l'inscription, une chose à la fois. apres() est appelé quand c'est fini, ou abandonné. */
   arriver(apres = () => this.table()) {
     const impro = this.impro, pris = this.gens.map(g => g.c), g = { id: id(), nom: '', c: [0, 1, 4, 3, 2, 5, 6, 8, 9, 7].find(c => !pris.includes(c)) ?? this.gens.length % 10, tete: null, acces: 'voix' }; let fini = false, accepte = !impro; const abandon = () => { setTimeout(() => { if (!fini && $('#volet').hidden) { fini = true; if (!Micro.actif) Micro.fermer(); apres(); } }); };
@@ -73,6 +73,11 @@ const Soiree = {
     volet(g.nom + ', ta voix', [el('div', { class: 'tete-voix' }, medaillon({ n: g.nom, c: g.c, tete: g.tete }, 84)), o, tete, ecoute, place, jeu, secours, pts, langues, el('div', { class: 'pied' }, el('button', { class: 'puce', onclick: recommencer }, 'Recommencer'), el('button', { class: 'puce', onclick: () => { pause = 0; passer(); } }, 'Phrase suivante'), el('button', { class: 'puce', onclick: () => { if (!tour) return passer(); pause = 0; S[k] = M.splice(0); Micro.preneur = null; finir(); } }, 'Finir'))], { retour, sur: () => { Micro.preneur = null; if (!ferme) { ferme = true; abandon?.(); } } }); montrer(); setTimeout(() => { if (!ferme) Micro.preneur = prendre; }, 300);
   },
   async commencer() { await Micro.preparer(this.f); },
+  /** ouverte par erreur, ou par curiosité : si personne ne s'est ajouté, il n'en reste rien */
+  async quitter() { clearInterval(this.rappel); const f = this.f; if (f?.etat === 'table' && !this.gens.length && Bibli.fiche(f.id) && this.vierge(f)) await Bibli.retirer(f); },
+  vierge: f => /^(Impro|Soirée) du /.test(f.titre),
+  /** quelqu'un s'est inscrit, et rien n'est lancé : on le rappelle, pour ne pas parler dans le vide */
+  rappeler() { clearInterval(this.rappel); if (!this.gens.length) return; let t = 0; const dire = () => { if (vueActuelle !== 'table') return clearInterval(this.rappel); if (document.hidden || !$('#volet').hidden) return; t += 5; if (t === 40 || t > 40 && t % 120 === 0) { navigator.vibrate?.([120, 80, 120]); mot('Rien ne s’enregistre encore.', 12000, ['Enregistrer', () => this.commencer()]); } }; this.rappel = setInterval(dire, 5000); },
   /** quelqu'un arrive pendant l'enregistrement : il continue, sauf le temps de prendre sa voix */
   retardataire() { this.arriver(() => Micro.boutons()); },
   /** à qui appartient chaque prise de parole ? sans : les voix dont on n'est pas sûr, à faire entendre à quelqu'un ; avis : à qui l'on pense */

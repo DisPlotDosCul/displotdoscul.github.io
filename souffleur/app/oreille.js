@@ -24,7 +24,7 @@ installer(groupes, sur) { return new Promise((r, j) => { let fini = false; this.
 /** la grande oreille demande un ordinateur : de la mémoire, et du temps */
 const grandOrdi = () => !/Android|iPhone|iPad|Mobile/.test(navigator.userAgent) && crossOriginIsolated && (navigator.deviceMemory ?? 8) >= 8;
 const POIDS = { grande: 1657, oreille: 667, dico: 131, troupe: 399, visages: 21 };
-const ERREURS = { 'fermée': 'Les vraies voix de cette pièce sont fermées. Relance la réanalyse : ton geste les ouvrira.', reseau: 'La connexion a coupé. Ce qui est déjà téléchargé est gardé.', place: 'Pas assez de place sur cet appareil.', abime: 'Le fichier reçu ne correspond pas à celui attendu. Réessaie plus tard.' };
+const ERREURS = { 'fermée': 'L’enregistrement de cette pièce est verrouillé. Relance la réanalyse : ton empreinte l’ouvrira.', reseau: 'La connexion a coupé. Ce qui est déjà téléchargé est gardé.', place: 'Pas assez de place sur cet appareil.', abime: 'Le fichier reçu ne correspond pas à celui attendu. Réessaie plus tard.' };
 
 /* ── le copiste : de l'enregistrement à la pièce ────────────── */
 const Copiste = {
