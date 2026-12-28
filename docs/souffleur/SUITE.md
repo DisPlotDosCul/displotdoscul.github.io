@@ -11,7 +11,7 @@ Liste tenue à jour pour reprendre le travail sans rien oublier, même dans un a
 - [x] **Les voix qui se ressemblent** (famille, amis) : le signaler à l'inscription, demander deux phrases de plus, et marquer « à vérifier » les répliques où l'écart est trop faible.
 - [x] **La carte de voix**, sans compte ni serveur : dans le téléphone, fermée par son verrou, elle s'améliore à chaque pièce ; elle s'emporte dans un fichier verrouillé et s'utilise pour s'inscrire sans refaire les phrases. Aussi pour les proches, avec leur accord.
 - [x] **Les façons de parler** : liste d'adjectifs pour qualifier une voix, tirée d'études fiables ; servir d'indications de jeu et de consignes d'inscription.
-- [ ] **Bruits de fond** (déjà là : questions « musique » et « d'autres gens », voix inconnues demandées ou écartées) : mieux écarter la musique, la télé et les gens qui ne jouent pas.
+- [x] **Bruits de fond** : la télé et les autres tables se reconnaissent à leurs tours de parole, les chansons ne prennent plus les mots des acteurs (mesures dans `VEILLE.md`). Reste : séparer deux voix qui parlent en même temps, avec un seul micro.
 - [ ] **Une adresse à part** (organisation « souffleur-appli »), sans automatisme et avec la branche principale protégée.
 - [x] **Veille mensuelle** des avancées : tâche programmée le 3 de chaque mois, notes dans `VEILLE.md`.
 

@@ -130,6 +130,16 @@ Ce que ça ne fait pas : pendant l'écriture, le son est lisible par l'appli ; e
 
 **Réanalyser.** Pour toutes les pièces, soirées comprises. Les répliques rendues à la main servent de modèles, et il faut une bonne raison pour changer ce que la pièce disait déjà.
 
+## Ce que la version 10 ajoute (28 décembre 2026)
+
+**Une réanalyse qui se voit et qui tient.** Elle passe par le même chemin qu'une première écriture (`Plumes.confier`) : avant, elle oubliait de lancer la boucle inaudible (`Fond`), et le téléphone l'endormait dès qu'on quittait l'appli. Une pastille (`#suivre`) montre où elle en est depuis la pièce. « Je vérifie qui parle » avance aussi (les 7 derniers pour cent, `ECRIT`). Si l'appareil ferme l'appli deux fois de suite à cette étape, elle reprend avec une vérification plus légère (`f.sobre`) au lieu de tourner en rond. Sur un téléphone, les comédiens rendent leur mémoire pendant l'écriture (`NAT.reposer`). Si une autre appli a pris le son, elle le dit au retour (`Fond.revenir`).
+
+**Une télé, une autre table (`ateliers/conversations.js`).** Le volume ne dit pas qui joue : un acteur peut être loin et la télé forte. Les tours de parole, si. Les gens d'une même conversation se laissent parler ; une télé n'attend personne. On compte donc, pour chaque paire de voix, le temps où elles se couvrent, contre celui que donnerait le hasard (les mêmes voix décalées de 7 à 58 secondes). Autour de 0,3 dans une conversation, autour de 1,1 entre inconnus ; on réunit sous 0,65. Quand quelqu'un a dit qu'il y avait une télé ou des gens autour (`f.tele`, `f.autres`), `Ecriture.isoler` garde la conversation qu'on entend le mieux et range l'autre dans « Autour, sans jouer » (`FOND`), jamais effacée : « Remettre », ou « C'était nous » pour échanger. Si les autres participaient à la conversation, ce sont ceux qui ont le moins parlé qui passent en fond. Si personne n'a rien dit, l'appli signale seulement (`P.apart`). En soirée et en impro, une voix inconnue qui appartient à une autre conversation que les inscrits n'est plus demandée.
+
+**La musique (`Ecriture.rendre`).** Une chanson en fond faisait partir de vraies paroles dans « La musique ». Une voix qui parle surtout sans musique est celle d'un acteur : ses mots lui reviennent, marqués « à vérifier ».
+
+**Des boutons qui répondent (`Ecoute`, `app/voix.js`).** Tout ce qui fait entendre quelque chose a trois états : au repos, « elle arrive », en train de parler. Un second appui arrête. À l'ouverture d'une fiche, la voix et celles des autres comédiens se préparent d'avance (`preparerEssais`), sur une phrase courte. La taille du texte se voit avant que le livre ne se remette en page.
+
 ## Ce que la version 8 ajoute (27 décembre 2026)
 
 **Chacun décide pour sa vraie voix (`app/soiree.js`, `app/piece.js`).** À l'inscription, en impro comme en soirée : « Moi seul·e » (la vraie voix est dans un livret chiffré avec la question secrète, les mots restent dans la pièce : `P.livrets[k].voix`), « Les autres, pour corriger » (`P.qui[k].vv` : audible dans le panneau d'une phrase, jamais dans un partage ni dans « Vraies voix »), ou « Les autres, et dans la pièce ». « Cacher aussi mes mots » garde l'ancien comportement. Avec sa réponse, chacun rouvre sa voix, corrige ses répliques, ou l'efface.

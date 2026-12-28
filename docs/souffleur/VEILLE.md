@@ -18,6 +18,23 @@ Une fois par mois, une tâche programmée complète cette page. Elle n'ouvre une
 - Séparer deux personnes qui parlent en même temps, avec un seul micro.
 - WAICT (intégrité des applis web) : encore à l'état de projet.
 
+## Mesures des bruits de fond
+
+16 dialogues à deux, avec une émission de télé ou une chanson 6 ou 12 décibels sous les voix (`mesures/mele.py`). Réglé et mesuré sur ces mêmes mélanges fabriqués : à confirmer dans une vraie soirée.
+
+| Nombre de joueurs donné | Avant | Après |
+|---|---|---|
+| Télé : nombre de personnes juste | 5 sur 16 | 16 sur 16 |
+| Télé : paroles à la mauvaise personne | 28,5 % | 5,8 % |
+| Télé : paroles de la télé dans la pièce | 2 011 s | 0 s |
+| Télé : paroles des acteurs mises de côté | 0 s | 0 s |
+| Chanson : paroles des acteurs rangées avec la musique | 152 s sur 1 893 | 15 s |
+| Chanson : paroles à la mauvaise personne, parmi celles gardées | 12,3 % | 14,1 % |
+
+« Après », pour la télé : quelqu'un a répondu « Télé, radio ». Si personne ne le dit, l'appli signale la conversation à part 16 fois sur 16. Sur 11 enregistrements sans télé où l'on répond « oui » à tort, 7 secondes d'acteurs sont mises de côté ; et l'appli signale une conversation à part une fois sur 11, à tort.
+
+Refaire la mesure : `node docs/souffleur/mesures/qui.mjs <dossier> <modèles> connu autour`.
+
 ## Mesures de l'oreille fine
 
 Part des paroles données à la mauvaise personne, et nombre de personnes. Mêmes enregistrements avant et après, tous publics ; « abîmés » : voix jouées, distance, objet devant le micro, bruit (`mesures/abime.py`).

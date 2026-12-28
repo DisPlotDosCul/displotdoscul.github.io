@@ -27,6 +27,8 @@ const ICONES = {
   partager: `<path d="M12 15V4M8 7.500L12 3.500l4 4M6 11H5v9h14v-9h-1" ${trait}/>`, bon: `<path d="M5 12.500l4.500 4.500L19 7.500" ${trait}/>`, plus: `<path d="M12 5v14M5 12h14" ${trait}/>`, stop: '<rect x="6.500" y="6.500" width="11" height="11" rx="2" fill="currentColor"/>',
   lire: '<path d="M8 5.500v13a1 1 0 0 0 1.500.900l10-6.500a1 1 0 0 0 0-1.800l-10-6.500A1 1 0 0 0 8 5.500Z" fill="currentColor"/>', pause: '<path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" fill="currentColor"/>',
 };
+/** « Ana, Luis et Zoé » */
+function enumerer(L) { return L.length < 2 ? L.join('') : L.slice(0, -1).join(', ') + ' et ' + L.at(-1); }
 /** « d’Ana », « de Luis » */
 function deNom(n) { return (/^([aeiouàâäéèêëîïôöùûüœ]|h[eéè])/i.test(n) ? 'd’' : 'de ') + n; }
 function ic(n, t = 24) {
