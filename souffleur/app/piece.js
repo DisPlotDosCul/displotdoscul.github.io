@@ -28,6 +28,8 @@ let sauvT, aSauver = null;
 function sauver() { if (P.demo || !P.id || !coffre.ouvert) return; aSauver = P; clearTimeout(sauvT); sauvT = setTimeout(ecrireMaintenant, 500); }
 async function ecrireMaintenant() { clearTimeout(sauvT); const p = aSauver; aSauver = null; if (!p || !coffre.ouvert) return; try { await coffre.garder('p/' + p.id, sansSecrets(p)); await Bibli.noter(p); } catch (x) { console.error(x); mot('Plus de place pour sauver. Libère un peu d’espace.'); } }
 
+/* ce que chacun a choisi pour lui (P.livrets) : garder sa vraie voix (voix: 1), ou sa voix et ses mots. q.vv 1 : les autres entendent sa vraie voix pour corriger, pas dans la pièce */
+const gardeMots = k => !!P.livrets?.[k] && !P.livrets[k].voix && !OUVERTS[k], gardeVoix = k => !!P.livrets?.[k] && !OUVERTS[k], voixDansLaPiece = k => !P.livrets?.[k] && P.qui[k]?.vv !== 1;
 const fr = l => (l.l || 'fr') === 'fr';
 function tx(l) {
   const j = R.vue === 'piece' && l.t && l.t.o;

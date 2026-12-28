@@ -76,7 +76,7 @@ async function portraitDeVoix(k, retour) {
   const q = P.qui[k]; taire(); if (q.tim === undefined) { if (REC.la && !await Voute.pret()) return; mot('J’écoute sa voix…', 60000); await Timbres.mesurer(k); $('#mot').hidden = true; sauver(); }
   if (!q.tim) return mot(P.livrets?.[k] ? `${q.n} garde sa voix pour soi.` : 'Je ne l’entends pas assez longtemps toute seule pour dessiner sa voix.', 6000);
   const t = q.tim, m = demiTon(t.hz), note = el('p', { class: 'dit', role: 'status' }, 'Touche une note pour l’entendre avec ses harmoniques.'), dire = (n, p) => note.textContent = `${enNote(n)}, ${Math.round(enHz(n))} hertz, ${p >= .01 ? Math.round(p * 100) + ' % du temps' : 'presque jamais'}`;
-  volet('La voix de ' + q.n, [
+  volet('La voix ' + deNom(q.n), [
     el('div', { class: 'sa-note', c: q.c }, medaillon(q, 64), el('div', {}, el('b', {}, enNote(m)), el('span', {}, `voix ${registre(t.hz)}, ${Math.round(t.hz)} hertz`))),
     el('p', { class: 'etq' }, 'Ses notes'), el('div', { c: q.c }, clavier(q, dire)), el('div', { class: 'puces egales' }, principales(q).map(([n, p]) => el('button', { class: 'puce', onclick: () => { dire(n, p); chanter(n, t.harmoniques); } }, enNote(n)))), note,
     el('p', { class: 'etq' }, 'Ses harmoniques'), el('div', { c: q.c }, harmoniques(q)),

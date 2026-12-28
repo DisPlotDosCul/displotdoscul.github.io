@@ -53,7 +53,7 @@ const illisible = x => /NotReadable|NotFound|Security|NotAllowed/.test(x?.name) 
 const raisonImport = (x, f) => x?.name === 'QuotaExceededError' ? 'Il n’y a pas assez de place sur cet appareil.' : illisible(x) || (!f.size ? 'Ce fichier est vide. S’il est dans un nuage (Drive, OneDrive), télécharge-le d’abord.' : f.size > 3e8 ? 'Ce fichier est trop long pour cet appareil. Coupe-le en deux, ou ouvre-le sur un ordinateur.' : 'Je ne sais pas lire ce format de son.');
 const titreDe = f => f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim().slice(0, 80) || 'Enregistrement';
 async function importer(liste) {
-  const F2 = [...liste]; if (!F2.length) return; const proteges = F2.filter(f => /\.souffleur$/i.test(f.name)); if (proteges.length) return Paquet.ouvrir(proteges[0]);
+  const F2 = [...liste]; if (!F2.length) return; const proteges = F2.filter(f => /\.souffleur$/i.test(f.name)); if (proteges.length) return Paquet.ouvrir(proteges[0]); const carte = F2.find(f => /\.voix$/i.test(f.name)); if (carte) return Carnet.recevoir(carte);
   const textes = F2.filter(f => /\.(html?|vtt|srt|txt|json)$/i.test(f.name)), sons = F2.filter(f => !textes.includes(f)); Fond.demarrer(true); if (!await coffreOuvert()) return; let ici = F2[0];
   try {
     const A = []; for (const s of sons) { ici = s; if (!s.size) throw Error('fichier vide'); mot('Je recopie le fichier…', 600000); A.push(await Arrivages.copier(s, titreDe(s))); } $('#mot').hidden = true;

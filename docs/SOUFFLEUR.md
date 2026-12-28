@@ -130,6 +130,18 @@ Ce que ça ne fait pas : pendant l'écriture, le son est lisible par l'appli ; e
 
 **Réanalyser.** Pour toutes les pièces, soirées comprises. Les répliques rendues à la main servent de modèles, et il faut une bonne raison pour changer ce que la pièce disait déjà.
 
+## Ce que la version 8 ajoute (27 décembre 2026)
+
+**Chacun décide pour sa vraie voix (`app/soiree.js`, `app/piece.js`).** À l'inscription, en impro comme en soirée : « Moi seul·e » (la vraie voix est dans un livret chiffré avec la question secrète, les mots restent dans la pièce : `P.livrets[k].voix`), « Les autres, pour corriger » (`P.qui[k].vv` : audible dans le panneau d'une phrase, jamais dans un partage ni dans « Vraies voix »), ou « Les autres, et dans la pièce ». « Cacher aussi mes mots » garde l'ancien comportement. Avec sa réponse, chacun rouvre sa voix, corrige ses répliques, ou l'efface.
+
+**La carte de voix (`app/carnet.js`).** Sans compte ni serveur : jusqu'à 72 empreintes de 512 nombres, aucun son. Elle s'enrichit à chaque pièce (`nourrir`) avec les façons de parler encore inconnues, à condition qu'elles ressemblent déjà assez à la personne : une erreur d'attribution ne la salit donc pas. Elle sert à s'inscrire sans refaire les phrases, et voyage dans un fichier `.voix` (« SOUFFLEURV », AES-GCM, clé tirée d'une phrase de huit lettres au moins).
+
+**Mieux connaître chacun.** Inscription : quatre phrases, puis petite voix, grosse voix, chuchotement et petit air, tous facultatifs. Après l'écriture, `Tri.redire` choisit les phrases où l'appli a hésité, les fait réécouter puis redire de la même façon, et propose de réanalyser. Voir `docs/souffleur/VOIX.md`.
+
+**Qui d'autre est là ?** `f.autres === 0` (« personne d'autre ») : toute voix est à quelqu'un d'inscrit. Sinon, une voix inconnue est demandée ou écartée. Deux inscrits qui se ressemblent sont repérés (`semblables`) et leurs répliques trop serrées sont marquées à vérifier.
+
+**Les façons de dire (`app/facons.js`).** Environ 390 mots en 12 thèmes, pour l'indication de jeu.
+
 Listes de mots : tirées de wordfreq (données sous licence CC BY-SA 4.0), sans accents, du plus courant au plus rare.
 
 ## Changer un modèle
