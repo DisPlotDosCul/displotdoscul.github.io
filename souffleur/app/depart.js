@@ -1,8 +1,10 @@
 /* ── c'est parti ────────────────────────────────────────── */
+/* tout bouton répond au doigt, tout de suite, même si ce qu'il lance prend du temps */
+addEventListener('pointerdown', e => { const b = e.target.closest?.('button,summary,label.accord'); if (!b || b.disabled) return; const t = Date.now(); b.classList.add('touche'); const fin = () => { removeEventListener('pointerup', fin, true); removeEventListener('pointercancel', fin, true); setTimeout(() => b.classList.remove('touche'), Math.max(0, 170 - (Date.now() - t))); }; addEventListener('pointerup', fin, true); addEventListener('pointercancel', fin, true); }, { capture: true, passive: true });
 livre.addEventListener('click', e => {
   if (livre.dataset.glisse) return; const c = s => e.target.closest(s); let b;
   if (b = c('[data-lire]')) { const i = b.dataset.lire; return lect.on && R.lu === i ? lireOuPause() : lire(i); }
-  if (b = c('[data-essai]')) return essai(b.dataset.essai);
+  if (b = c('[data-essai]')) return Ecoute.lancer(b, () => essai(b.dataset.essai));
   if (b = c('button[data-qui]')) return gardeMots(b.dataset.qui) ? questionDe(b.dataset.qui) : ouvrirPerso(b.dataset.qui);
   if (b = c('.secret')) return questionDe(ligne(b.dataset.i).p);
   if (!R.edition) return;
@@ -33,7 +35,7 @@ let reT; const reObs = new ResizeObserver(() => { clearTimeout(reT); reT = setTi
 $('#b-reglages').append(ic('reglages', 26)); for (const b of ['#b-quitter-table', '#b-quitter-micro', '#b-quitter-ecriture']) { $(b).append(ic('prec', 26)); $(b).onclick = () => allerVue('accueil'); } $('.serrure').append(ic('cadenas', 30));
 $('#b-reglages').onclick = ouvrirReglages; $('#sous-cle').onclick = coffreOuvert; $('#b-retour').onclick = () => allerVue('accueil'); $('#temoin').onclick = () => allerVue('micro');
 $('#b-importer').onclick = choisirFichiers; $('#b-impro').onclick = () => Soiree.nouvelle('impro'); $('#b-soiree').onclick = () => Soiree.nouvelle('soiree');
-$('#table .arriver').onclick = () => Soiree.arriver(); $('#b-rideau').onclick = () => Soiree.commencer(); $('#b-sans').onclick = () => Soiree.sansInscription(); $('#b-suspendre').onclick = () => Plumes.suspendre(); $('#b-fond').onclick = () => { allerVue('accueil'); mot('J’écris en coulisses. Tu peux changer d’appli ou éteindre l’écran.', 6000); }; $('#nuit').onclick = () => Micro.reveiller();
+$('#table .arriver').onclick = () => Soiree.arriver(); $('#b-rideau').onclick = () => Soiree.commencer(); $('#b-sans').onclick = () => Soiree.sansInscription(); $('#b-suspendre').onclick = () => Plumes.suspendre(); $('#suivre').onclick = () => allerVue('ecriture'); $('#b-fond').onclick = () => { if (Plumes.f?.refaire) return P.id === Plumes.f.id && P.l.length ? allerVue('livre') : ouvrirPiece(Plumes.f.id); allerVue('accueil'); mot('J’écris en coulisses. Tu peux changer d’appli ou éteindre l’écran.', 6000); }; $('#nuit').onclick = () => Micro.reveiller();
 addEventListener('beforeunload', e => { if (Micro.actif) e.preventDefault(); });
 Object.assign(R, { t: reglages.lire().t || 0, langue: reglages.lire().langue || 'vo' });
 $('#b-voute').append(ic('cadenas', 24), document.createTextNode('')); $('#b-voute').onclick = () => Voute.toucher(); $('#b-installer').append(ic('installer', 24), 'Installer l’appli'); $('#b-installer').onclick = installer; $('#ailleurs').append(ic('ouvrir', 26), el('span', {}, el('b', {}, 'Ouvre-moi dans ' + (Maison.ios ? 'Safari' : 'Chrome')), 'Cette fenêtre appartient à une autre appli : elle bloque les fichiers et le micro.')); $('#ailleurs').onclick = () => Maison.expliquer('Ouvrir dans ' + (Maison.ios ? 'Safari' : 'Chrome')); montrerInstaller(); Maison.chercher();

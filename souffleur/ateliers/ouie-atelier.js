@@ -16,7 +16,7 @@ const FAIRE = {
   marquer: ({ a, b }) => O.marquer(a, b),
   versions: ({ x, peu }) => O.versions(x, peu),
   /** l'oreille fine, sur quelques moments choisis */
-  async fines({ L }) { const F = await (pret.fine ||= oreilleFine(ort)), R = []; for (const [a, b] of L) R.push(await F.marquer(await O.source.extrait(a, b))); await F.s.release?.(); delete pret.fine; return R; },
+  async fines({ L, fin }) { const F = await (pret.fine ||= oreilleFine(ort)), R = []; for (const [a, b] of L) R.push(await F.marquer(await O.source.extrait(a, b))); if (fin) { await F.s.release?.(); delete pret.fine; } return R; },
   async empreinte({ x, vite }) { await reveil(vite); return empreinte(ort, await marque(), x); },
   async inscrire({ x, peu, vite }) { await reveil(vite); return versionsDe(ort, await marque(), x, peu); },
 };

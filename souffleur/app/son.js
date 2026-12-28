@@ -57,7 +57,7 @@ function ecouterReel(a, b, { vit = 1, ecl = false, boucle = false, sur, bob } = 
   return new Promise(async r => {
     let mort = false, h = 0, p; taire = () => { if (mort) return; mort = true; lecteur.pause(); cancelAnimationFrame(h); clearTimeout(p); sur?.(null); r(); }; if (!bob && !await Voute.pret()) return taire(); if (mort) return;
     const w = Signal.wav([Signal.enEntiers(bob ? await bob.lire(Math.round(a * SR), Math.round(b * SR)) : await extrait(a, b, ecl))]); if (mort) return; if (urlLue) URL.revokeObjectURL(urlLue); lecteur.src = urlLue = URL.createObjectURL(w); lecteur.playbackRate = vit; lecteur.preservesPitch = true;
-    try { await lecteur.play(); } catch { return taire(); } if (mort) return lecteur.pause(); lecteur.playbackRate = vit;
+    try { await lecteur.play(); } catch { return taire(); } if (mort) return lecteur.pause(); Ecoute.part(); lecteur.playbackRate = vit;
     const voir = () => { if (mort) return; sur?.(a + lecteur.currentTime); if (lecteur.ended) { if (!boucle) return taire(); p = setTimeout(() => { if (mort) return; lecteur.currentTime = 0; lecteur.play().catch(() => {}); h = requestAnimationFrame(voir); }, 420); return; } h = requestAnimationFrame(voir); }; h = requestAnimationFrame(voir);
   });
 }

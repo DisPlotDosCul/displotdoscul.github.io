@@ -28,7 +28,7 @@ function fondre(O, N, vers = []) {
 }
 /** met une pièce dans la file, sans rien demander : on sait déjà tout d'elle */
 async function reecrire(f, grande) {
-  if (P.id === f.id) await ecrireMaintenant(); const p = await coffre.sortir('p/' + f.id), s = await coffre.lire('n/' + f.id).catch(() => null); if (!s) return mot('L’enregistrement de cette pièce n’est plus sur ce téléphone.'); if (!await Voute.preter(f.id)) return; f.langues ||= p?.langues || ['fr', 'es']; if (grande === undefined) grande = grandOrdi() && (await Oreille.presents().catch(() => ({}))).grande; if (grande) f.grande = 1; else delete f.grande; f.refaire = 1; f.etat = 'attente'; f.rang = Date.now(); delete f.part; await coffre.oter('e/' + f.id); await Bibli.garder(); fermer(); mot('Je réécoute tout l’enregistrement. La pièce actuelle reste lisible pendant ce temps.', 7000); Plumes.tourner(); Bibli.montrer();
+  if (P.id === f.id) await ecrireMaintenant(); const p = await coffre.sortir('p/' + f.id), s = await coffre.lire('n/' + f.id).catch(() => null); if (!s) return mot('L’enregistrement de cette pièce n’est plus sur ce téléphone.'); if (!await Voute.preter(f.id)) return; f.langues ||= p?.langues || ['fr', 'es']; if (grande === undefined) grande = grandOrdi() && (await Oreille.presents().catch(() => ({}))).grande; if (grande) f.grande = 1; else delete f.grande; f.refaire = 1; for (const k of ['part', 'sobre']) delete f[k]; await coffre.oter('e/' + f.id); fermer(); await Plumes.confier(f);
 }
 /** la nouvelle écoute est finie : on la fond avec la pièce d'aujourd'hui */
 async function finirReecriture(f, N) {

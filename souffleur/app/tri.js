@@ -8,7 +8,7 @@ function nombres(n, sur, sansSavoir) {
 }
 /** des morceaux du vrai enregistrement à la suite ; un second appui arrête */
 function boutonVoix(bouts, c, nom, bob) {
-  let on = false; const b = el('button', { class: 'ecouter-voix', c, 'aria-label': 'Entendre ' + nom, onclick: async () => { if (on) return taire(); on = true; dessin(); for (const [a, z] of bouts) { if (!on || !b.isConnected) break; let coupe = false; await new Promise(r => { ecouterReel(a, z, { bob, ecl: !bob, sur: t => { if (t == null && lecteur.ended === false) coupe = true; } }).then(r); }); if (coupe) break; } on = false; dessin(); } }), dessin = () => { b.replaceChildren(ic(on ? 'pause' : 'lire', 26)); }; dessin(); return b;
+  const b = el('button', { class: 'ecouter-voix', c, 'aria-label': 'Entendre ' + nom, onclick: () => Ecoute.lancer(b, async () => { for (const [a, z] of bouts) { if (Ecoute.b !== b || !b.isConnected) break; await ecouterReel(a, z, { bob, ecl: !bob }); } }) }, ic('lire', 26), ic('pause', 26)); return b;
 }
 const enSecondes = t => t < 60 ? Math.max(1, Math.round(t)) + ' s' : mmss(t);
 const Tri = {

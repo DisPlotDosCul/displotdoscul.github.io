@@ -130,6 +130,12 @@ Ce que ça ne fait pas : pendant l'écriture, le son est lisible par l'appli ; e
 
 **Réanalyser.** Pour toutes les pièces, soirées comprises. Les répliques rendues à la main servent de modèles, et il faut une bonne raison pour changer ce que la pièce disait déjà.
 
+## Ce que la version 10 ajoute (28 décembre 2026)
+
+**Une réanalyse qui se voit et qui tient.** Elle passe par le même chemin qu'une première écriture (`Plumes.confier`) : avant, elle oubliait de lancer la boucle inaudible (`Fond`), et le téléphone l'endormait dès qu'on quittait l'appli. Une pastille (`#suivre`) montre où elle en est depuis la pièce. « Je vérifie qui parle » avance aussi (les 7 derniers pour cent, `ECRIT`). Si l'appareil ferme l'appli deux fois de suite à cette étape, elle reprend avec une vérification plus légère (`f.sobre`) au lieu de tourner en rond. Sur un téléphone, les comédiens rendent leur mémoire pendant l'écriture (`NAT.reposer`). Si une autre appli a pris le son, elle le dit au retour (`Fond.revenir`).
+
+**Des boutons qui répondent (`Ecoute`, `app/voix.js`).** Tout ce qui fait entendre quelque chose a trois états : au repos, « elle arrive », en train de parler. Un second appui arrête. À l'ouverture d'une fiche, la voix et celles des autres comédiens se préparent d'avance (`preparerEssais`), sur une phrase courte. La taille du texte se voit avant que le livre ne se remette en page.
+
 ## Ce que la version 8 ajoute (27 décembre 2026)
 
 **Chacun décide pour sa vraie voix (`app/soiree.js`, `app/piece.js`).** À l'inscription, en impro comme en soirée : « Moi seul·e » (la vraie voix est dans un livret chiffré avec la question secrète, les mots restent dans la pièce : `P.livrets[k].voix`), « Les autres, pour corriger » (`P.qui[k].vv` : audible dans le panneau d'une phrase, jamais dans un partage ni dans « Vraies voix »), ou « Les autres, et dans la pièce ». « Cacher aussi mes mots » garde l'ancien comportement. Avec sa réponse, chacun rouvre sa voix, corrige ses répliques, ou l'efface.

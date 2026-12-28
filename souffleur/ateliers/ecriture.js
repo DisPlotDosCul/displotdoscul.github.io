@@ -43,17 +43,18 @@ export class Ecriture {
   /** les voix d'une pièce déjà corrigée : pour chaque personne, les moments où l'on sait que c'est elle. Rien si l'une d'elles n'a pas deux secondes à elle. */
   async modeles({ L: ancres, E }) { const O = []; for (const [k, L] of ancres.entries()) { const M = []; let n = 0; for (const [a, b] of L) { if (n > 10 * 16000) break; const x = await this.source.extrait(a, b); M.push(x); n += x.length; } if (n < 32000) { if (!E?.[k]?.length) return null; O.push(E[k]); continue; } const x = new Float32Array(n); let i = 0; for (const m of M) { x.set(m, i); i += m.length; } O.push([...await this.ouie.versions(x), ...(E?.[k] || [])]); } return O; }
   /** Pour chaque voix trouvée, ses meilleurs moments (où elle parle seule, dix secondes au plus), entendus de plusieurs façons : c'est ce qui dit si deux voix sont la même personne. */
-  async portraits(peu) {
-    const R = this.R, O = {}; for (const v of new Set(this.prises.map(p => p.v))) {
+  async portraits(peu, sur) {
+    const R = this.R, O = {}, W = [...new Set(this.prises.map(p => p.v))]; for (const [k, v] of W.entries()) { sur?.(k / W.length);
       const M = []; for (const p of this.prises) { if (p.v !== v || p.m) continue; let d = -1; const fin = Math.min(this.T, Math.floor(p.b * 100)); for (let i = Math.floor(p.a * 100); i <= fin; i++) { let ok = i < fin && R[i * V + v] >= 140; if (ok) for (let q = 0; q < V; q++) if (q !== v && R[i * V + q] >= 90) ok = false; if (ok) { if (d < 0) d = i; } else if (d >= 0) { if (i - d >= 60) M.push([d, Math.min(i, d + 400)]); d = -1; } } }
       M.sort((a, b) => b[1] - b[0] - a[1] + a[0]); const L = []; let n = 0; for (const [a, b] of M) { if (n > 1000) break; L.push(await this.source.extrait(a * .01, b * .01)); n += b - a; } if (n < 80) continue; const x = new Float32Array(L.reduce((s, m) => s + m.length, 0)); let i = 0; for (const m of L) { x.set(m, i); i += m.length; } O[v] = await this.ouie.versions(x, peu);
     } return O;
   }
   /** Qui est qui ? Les portraits d'abord ; puis l'oreille fine écoute les trois meilleurs moments de chaque voix, pour réunir celles d'une même personne. seuls : tout le monde s'est inscrit, on comparera aux inscriptions. */
-  async demeler({ temoins, combien, seuls }) {
-    const peu = combien && !seuls ? 6 : 0, portraits = await this.portraits(peu).catch(x => (console.warn(x), null)); if (peu) temoins = temoins.map(t => SIX.map(i => t[i])); const premier = verifier(this.prises, { portraits, temoins, combien }); if (seuls || new Set(premier.source.filter(v => v >= 0)).size < 2) return premier;
+  async demeler({ temoins, combien, seuls, sobre, sur = () => 0 }) {
+    if (sobre) return verifier(this.prises, { combien }); /* l'appareil a calé ici la dernière fois : on s'en tient aux empreintes déjà faites */
+    const peu = combien && !seuls ? 6 : 0, portraits = await this.portraits(peu, p => sur(p * (seuls ? 1 : .6))).catch(x => (console.warn(x), null)); if (peu) temoins = temoins.map(t => SIX.map(i => t[i])); const premier = verifier(this.prises, { portraits, temoins, combien }); if (seuls || new Set(premier.source.filter(v => v >= 0)).size < 2) return premier;
     const n = {}, I = this.prises.map((_, i) => i).filter(i => { const p = this.prises[i]; return p.e && p.d >= .6 && !p.m && premier.source[i] >= 0; }).sort((a, b) => this.prises[b].d - this.prises[a].d).filter(i => (n[premier.source[i]] = (n[premier.source[i]] || 0) + 1) <= 3);
-    try { const F = await this.ouie.fines(I.map(i => [this.prises[i].a, Math.min(this.prises[i].b, this.prises[i].a + 6)])); I.forEach((i, k) => { if (F[k]) this.prises[i].f = F[k]; }); return verifier(this.prises, { portraits, temoins, combien }); } catch (x) { console.warn(x); return premier; /* sans réseau la première fois : l'oreille ordinaire suffit */ } finally { for (const i of I) delete this.prises[i].f; }
+    try { const F = []; for (let k = 0; k < I.length; k += 2) { sur(.6 + .4 * k / I.length); F.push(...await this.ouie.fines(I.slice(k, k + 2).map(i => [this.prises[i].a, Math.min(this.prises[i].b, this.prises[i].a + 6)]), k + 2 >= I.length)); } I.forEach((i, k) => { if (F[k]) this.prises[i].f = F[k]; }); return verifier(this.prises, { portraits, temoins, combien }); } catch (x) { console.warn(x); return premier; /* sans réseau la première fois : l'oreille ordinaire suffit */ } finally { for (const i of I) delete this.prises[i].f; }
   }
   /** tout est écrit : on met au propre, avec l'enregistrement entier sous les yeux */
   propre(S, verdict) { return propre(S, verdict, (v, a, b) => this.proba(v, a, b), this.prises); }

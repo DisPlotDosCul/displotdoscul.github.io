@@ -1,10 +1,17 @@
 /* ── les voix ───────────────────────────────────────────── */
+/** Un bouton qui fait entendre quelque chose : il réagit dès qu'on le touche (« attend »), s'anime quand le son part (« joue »), et un second appui arrête. */
+const Ecoute = {
+  b: null,
+  async lancer(b, faire, encore) { if (this.b === b && !encore) { this.finir(); return arreter(); } this.finir(); if (!b) return faire(); this.b = b; b.dataset.ecoute = 'attend'; b.setAttribute('aria-busy', 'true'); await image(); if (this.b !== b) return; try { await faire(); } catch (x) { console.warn(x); } finally { if (this.b === b) this.finir(); } },
+  part() { const b = this.b; if (!b) return; b.dataset.ecoute = 'joue'; b.removeAttribute('aria-busy'); },
+  finir() { const b = this.b; this.b = null; if (b) { delete b.dataset.ecoute; b.removeAttribute('aria-busy'); } },
+};
 const son = { ctx: null, bande: null };
 function ctx() { son.ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (son.ctx.state === 'suspended') son.ctx.resume(); return son.ctx; }
 const bande = () => son.bande ||= fetch('demo/voix.mp3').then(r => r.arrayBuffer()).then(b => ctx().decodeAudioData(b));
 /** t : de -1 (douce, feutrée) à 1 (vive, qui porte) */
 function jouer(buf, de = 0, duree = buf.duration, vitesse = 1, t = 0) {
-  return new Promise(r => { const s = ctx().createBufferSource(); s.buffer = buf; s.playbackRate.value = vitesse; let sortie = s; if (t) { const f = ctx().createBiquadFilter(), g = ctx().createGain(); f.type = 'highshelf'; f.frequency.value = 2400; f.gain.value = 8 * t; g.gain.value = 10 ** ((t > 0 ? -1.5 : 2.2) * t / 20); s.connect(f).connect(g); sortie = g; } sortie.connect(ctx().destination); s.onended = () => r(); taire = () => { s.onended = null; try { s.stop(); } catch { /* déjà fini */ } r(); }; s.start(0, de, duree); });
+  return new Promise(r => { const s = ctx().createBufferSource(); s.buffer = buf; s.playbackRate.value = vitesse; let sortie = s; if (t) { const f = ctx().createBiquadFilter(), g = ctx().createGain(); f.type = 'highshelf'; f.frequency.value = 2400; f.gain.value = 8 * t; g.gain.value = 10 ** ((t > 0 ? -1.5 : 2.2) * t / 20); s.connect(f).connect(g); sortie = g; } sortie.connect(ctx().destination); s.onended = () => r(); taire = () => { s.onended = null; try { s.stop(); } catch { /* déjà fini */ } r(); }; s.start(0, de, duree); Ecoute.part(); });
 }
 /* voix installées sur l'appareil. Celles qui passent par internet sont écartées : elles enverraient le texte ailleurs. */
 let VS = [];
@@ -32,7 +39,7 @@ function parler(txt, lang, k, f) {
   return new Promise(r => {
     const u = new SpeechSynthesisUtterance(txt); u.voice = s.v; u.lang = s.v.lang; u.pitch = s.h; u.rate = clamp(s.d * ALLURE.v, .5, 2.5); u.volume = s.f; let fini = false;
     const fin = () => { if (!fini) { fini = true; clearTimeout(g); r(); } }, g = setTimeout(fin, 5000 + txt.length * 140);
-    u.onend = u.onerror = fin; taire = () => { speechSynthesis.cancel(); fin(); }; speechSynthesis.cancel(); speechSynthesis.speak(u);
+    u.onstart = () => Ecoute.part(); u.onend = u.onerror = fin; taire = () => { speechSynthesis.cancel(); fin(); }; speechSynthesis.cancel(); speechSynthesis.speak(u);
   });
 }
 
@@ -53,6 +60,8 @@ const NAT = {
     if (e) { M.delete(cle); M.set(cle, e); if (vite && !e.fait) e.vite = ++this.n; } else { e = { cle, vite: vite ? ++this.n : 0, txt, lang, q, l, vrai }; e.p = new Promise(ok => e.ok = ok); M.set(cle, e); this.file.push(e); for (const [c, x] of M) { if (M.size <= 90) break; if (x.fait) M.delete(c); } }
     if (vite && !e.fait && this.occupe && this.occupe !== e && !this.occupe.vite) this.w.postMessage({ laisse: this.occupe.n }); this.suivant(); return e.p;
   },
+  /** pendant une écriture, sur un téléphone, les comédiens rendent leur mémoire */
+  reposer() { if (!this.w || lect.on) return; this.w.terminate(); for (const [, f] of this.attente) f(null); this.attente.clear(); this.vider(); Object.assign(this, { w: null, ok: false, pret: null, occupe: null }); },
   /** on ne prépare plus ce que personne n'attend */
   vider() { for (const e of this.file.splice(0)) { this.memoire.delete(e.cle); e.ok(null); } if (this.occupe) this.occupe.vite = 0; },
   async suivant() {
@@ -94,7 +103,7 @@ async function dire(l, jeton) {
   return parler(txt, lang, l.p, t.f);
 }
 /** les voix de comédiens sont-elles là ? On les réveille s'il le faut. */
-async function comediens(discret) { if (NAT.ok) return true; if (!NAT.la) return false; if (!NAT.pret && !discret) mot('Les comédiens s’échauffent…', 60000); const o = await NAT.demarrer().catch(() => false); if (/échauffent/.test($('#mot').textContent)) $('#mot').hidden = true; return o; }
+async function comediens(discret) { if (NAT.ok) return true; if (!NAT.la) return false; if (Plumes.f && !grandOrdi() && (navigator.deviceMemory ?? 4) < 8) { if (!discret) mot('Pendant l’analyse, la voix du téléphone remplace les comédiens.', 5000); return false; } if (!NAT.pret && !discret) mot('Les comédiens s’échauffent…', 60000); const o = await NAT.demarrer().catch(() => false); if (/échauffent/.test($('#mot').textContent)) $('#mot').hidden = true; return o; }
 /** à l'ouverture d'une pièce, sans rien demander : la première réplique partira aussitôt */
 function echauffer() { if (P.demo || Plumes.f || R.ecoute === 'reel') return; setTimeout(async () => { if (vueActuelle !== 'livre' || !await NAT.presente().catch(() => false)) return; if (await comediens(true)) preparerPage(0); }, 700); }
 /** les premières phrases de la page ouverte, prêtes avant qu'on les demande */
@@ -121,10 +130,16 @@ function lireOuPause() {
   const vues = [...livre.querySelectorAll('.page>.corps>.phr')].map(x => x.dataset.i).filter(i => parlees().some(l => l.i === i));
   lire(R.lu && (vues.includes(R.lu) || !vues.length) ? R.lu : vues[0]);
 }
+/** une phrase à elle, plutôt courte : la voix se fabrique d'autant plus vite */
+function phraseEssai(k) { const L = parlees().filter(x => x.p === k), n = l => aLire(tx(l).o).length, l = L.find(x => n(x) > 18 && n(x) < 62 && !x.q?.length) || L.find(x => n(x) > 8 && n(x) < 90) || L[0]; return { l, txt: l ? aLire(tx(l).o) : 'Bonjour, c’est ma voix.', lang: l ? tx(l).l : 'fr' }; }
 async function essai(k) {
-  arreter(); ctx(); const l = parlees().find(x => x.p === k), q = P.qui[k], txt = l ? aLire(tx(l).o) : 'Bonjour, c’est ma voix.', lang = l ? tx(l).l : 'fr';
+  arreter(); ctx(); const { l, txt, lang } = phraseEssai(k), q = P.qui[k];
   const c = l && clip(l, tx(l), false); if (c && !q.t && q.v === DEMO?.qui[k]?.v && q.h === DEMO.qui[k].h && q.d === DEMO.qui[k].d) return jouer(await bande(), c[0], c[1] + .06);
   const jeton = lect.jeton; if (await comediens()) { const b = await NAT.son(txt, lang, q, l, false, true); if (jeton !== lect.jeton) return; if (b) return jouer(b, 0, b.duration, 1, q.t); }
-  parler(txt, lang, k, l && tx(l).f);
+  return parler(txt, lang, k, l && tx(l).f);
 }
-
+/** la fiche d'un personnage s'ouvre : sa voix se prépare, et celles qu'on pourrait lui donner aussi. Le bouton répondra aussitôt. */
+async function preparerEssais(k, encore) {
+  if (Plumes.f || !await NAT.presente().catch(() => false) || !await comediens(true) || !encore()) return; const { l, txt, lang } = phraseEssai(k), q = P.qui[k]; if (await NAT.son(txt, lang, q, l) === null || !encore()) return;
+  for (const v of Object.keys(NATURELLES)) if (v[0] === (q.v?.[0] || 'F') && v !== q.v) NAT.son(txt, lang, { ...q, v, w: undefined }, l);
+}
