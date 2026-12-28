@@ -3,7 +3,7 @@ import './verrou.js';
 import '../app/mots.js';
 import { Plume } from './ecoute.js';
 import { Ecriture } from './ecriture.js';
-import { marge, reconnaitre, suivre, verifier } from './attribution.js';
+import { marge, reconnaitre, suivre } from './attribution.js';
 import { douter } from './relecture.js';
 import { temoins } from './versions.js';
 import { Source, eclaircir } from './signal.js';
@@ -50,11 +50,11 @@ const FAIRE = {
   /** quelles personnes inscrites ont presque la même voix ? */
   async semblables({ inscrits: E }) { const T = await temoins(), O = []; for (let a = 0; a < E.length; a++) for (let b = a + 1; b < E.length; b++) { const m = (x, y) => marge([{ e: x[0], d: 6 }], y, T).d; if ((m(E[a], E[b]) + m(E[b], E[a])) / 2 > .05) O.push([a, b]); } return O; },
   /** écrit toute la soirée ; rend les phrases et l'empreinte de chaque prise de parole */
-  async ecrire({ duree, bruits, langues, reprise, phrases, lexique, grande: grandeOreille, musique, combien, ancres }) {
+  async ecrire({ duree, bruits, langues, reprise, phrases, lexique, grande: grandeOreille, musique, combien, ancres, seuls }) {
     postMessage({ evt: 'reveil' }); /* le plus lourd d'abord, seul : la mémoire monte moins haut */ await regler(); const lui = plume(); await Promise.race([encLa, lui]); const deux = ouir('commencer', { duree, bruits, mem: reprise?.mem, vite: accord.vite }); deux.catch(() => 0); const P = await lui; await deux; await (accord.gpu ? reserve.oter('plume-e8.bin') : reserve.jeter('encoder_model_q4.onnx_data'));
-    const ouie = { bloc: (a, clair) => ouir('bloc', { a, clair }), marquer: (a, b) => ouir('marquer', { a, b }), versions: x => ouir('versions', { x }, [x.buffer]) }, E = new Ecriture({ ouie, plume: P, source: new Source(son, bruits, duree), duree, langues, lexique, musique }, reprise), S = [...(phrases || [])]; postMessage({ evt: 'pret', part: E.part });
-    for (;;) { if (grandeOreille && E.plume === P && (E.phase === 2 || E.a >= E.T)) { postMessage({ evt: 'reveil' }); E.plume = await grande(); postMessage({ evt: 'pret', part: E.part }); } const L = await E.avancer(o => postMessage({ evt: 'avance', phase: E.phase, ...o })); if (!L) break; S.push(...L); postMessage({ evt: 'etape', part: E.part, l: L, etat: E.etat() }); } await E.rassembler();
-    const murmures = E.murmures(S), modeles = ancres && await E.modeles(ancres).catch(x => (console.warn(x), null)), verdict = modeles?.length ? suivre(E.prises, modeles, ancres.avant) : verifier(E.prises, { portraits: await E.portraits().catch(x => (console.warn(x), null)), temoins: await temoins(), combien }), { qui, proches, voix: V, liens, source } = verdict; const lignes = E.propre(S, verdict); for (const l of lignes) if (l.x) l.dt = douter(l, await rangsDe(l.l || 'fr')); return { lignes, prises: E.prises, murmures, qui, voix: V, proches, liens, source, bruits: E.didascalies(), ...(modeles?.length ? { modeles: modeles.map(m => m.slice(0, 51)) } : {}) };
+    const ouie = { bloc: (a, clair) => ouir('bloc', { a, clair }), marquer: (a, b) => ouir('marquer', { a, b }), versions: (x, peu) => ouir('versions', { x, peu }, [x.buffer]), fines: L => ouir('fines', { L }) }, E = new Ecriture({ ouie, plume: P, source: new Source(son, bruits, duree), duree, langues, lexique, musique }, reprise), S = [...(phrases || [])]; postMessage({ evt: 'pret', part: E.part });
+    for (;;) { if (grandeOreille && E.plume === P && (E.phase === 2 || E.a >= E.T)) { postMessage({ evt: 'reveil' }); E.plume = await grande(); postMessage({ evt: 'pret', part: E.part }); } const L = await E.avancer(o => postMessage({ evt: 'avance', phase: E.phase, ...o })); if (!L) break; S.push(...L); postMessage({ evt: 'etape', part: E.part, l: L, etat: E.etat() }); } await E.rassembler(); postMessage({ evt: 'demeler' });
+    const murmures = E.murmures(S), modeles = ancres && await E.modeles(ancres).catch(x => (console.warn(x), null)), verdict = modeles?.length ? suivre(E.prises, modeles, ancres.avant) : await E.demeler({ temoins: await temoins(), combien, seuls }), { qui, proches, voix: V, liens, source } = verdict; const lignes = E.propre(S, verdict); for (const l of lignes) if (l.x) l.dt = douter(l, await rangsDe(l.l || 'fr')); return { lignes, prises: E.prises, murmures, qui, voix: V, proches, liens, source, bruits: E.didascalies(), ...(modeles?.length ? { modeles: modeles.map(m => m.slice(0, 51)) } : {}) };
   },
   reconnaitre: async ({ prises, inscrits }) => reconnaitre(prises, inscrits, await temoins()),
   /** relire un court extrait, dans une langue imposée ou non : sert quand on corrige à l'oreille */

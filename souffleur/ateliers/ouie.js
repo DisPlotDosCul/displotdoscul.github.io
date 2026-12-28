@@ -16,7 +16,7 @@ export class Ouie {
     });
   }
   /** la même voix, entendue de plusieurs façons */
-  versions(x) { return this.tour(() => versionsDe(this.ort, this.marque, x)); }
+  versions(x, peu) { return this.tour(() => versionsDe(this.ort, this.marque, x, peu)); }
   /** l'empreinte de la voix entendue de a à b, en secondes */
   marquer(a, b) { return this.tour(async () => empreinte(this.ort, this.marque, await this.source.extrait(a, b))); }
 }
