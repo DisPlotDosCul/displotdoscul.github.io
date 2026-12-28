@@ -2,6 +2,16 @@
 
 Liste tenue à jour pour reprendre le travail sans rien oublier, même dans un autre fil. Du plus important au moins important. Cocher en faisant.
 
+## Demandes du 28 décembre 2026
+- [x] Un seul geste pour enregistrer ; « Ça enregistre » ou « Pas encore lancé » écrit en grand ; rappel si rien ne tourne ; rien n'est gardé d'une soirée vide ; « Protéger avec ton empreinte » au lieu de « fermer les vraies voix ».
+- [ ] La musique d'une autre appli ne doit plus arrêter l'écriture.
+- [ ] Aller plus vite sur un long enregistrement, sans perdre en qualité.
+- [ ] Deux personnes qui parlent en même temps : séparer leurs mots.
+- [ ] Une correction doit servir à toute la pièce, et cela doit se voir ; poser d'abord les questions les plus utiles.
+- [ ] Phrases d'inscription choisies critère par critère.
+- [ ] Voix des comédiens plus vraies (avec l'accord de la personne).
+- [ ] Autres faiblesses, autres noms.
+
 ## À faire
 - [x] **Chacun décide pour sa vraie voix**, à l'inscription, après sa question secrète : personne d'autre ne l'entend (par défaut) ; ou les autres l'entendent pour corriger ; ou aussi pour écouter la pièce. Chacun peut toujours rouvrir la sienne avec sa réponse et corriger ses propres répliques. Le partage d'une pièce respecte ces choix.
 - [x] **« Il y a d'autres gens autour ? »** avant d'enregistrer : non → toutes les voix sont aux inscrits ; oui → une voix douteuse est demandée, et les autres sont écartées, proches ou lointaines.

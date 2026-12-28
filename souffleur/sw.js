@@ -1,7 +1,7 @@
 // Le Souffleur, appli installable : la page reste disponible sans réseau.
 // Toujours la version en ligne d'abord ; la copie gardée sert seulement hors connexion.
 // Rien de ce qui est enregistré par les gens ne passe ici : ce fichier ne garde que le code de l'appli.
-const CACHE = 'souffleur-v10', APPLI = ['./', 'recevoir.html', 'app/recevoir.js', 'style.css', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png',
+const CACHE = 'souffleur-v11', APPLI = ['./', 'recevoir.html', 'app/recevoir.js', 'style.css', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png',
   ...['mots', 'outils', 'coffre', 'piece', 'son', 'voute', 'decoupe', 'oreille', 'visages', 'livre', 'voix', 'timbres', 'textes', 'carnet', 'partout', 'volets', 'tri', 'partage', 'formats', 'etanche', 'maison', 'accueil', 'arrivages', 'reecrire', 'ecrire', 'veilleur', 'micro', 'facons', 'soiree', 'depart'].map(f => `app/${f}.js`),
   ...['allure', 'attribution', 'bruits', 'catalogue', 'ecoute-atelier', 'ecoute', 'ecriture', 'entiers', 'fine', 'installateur', 'micro-worklet', 'moteur', 'ouie', 'ouie-atelier', 'relecture', 'conversations', 'reserve', 'signal', 'timbre', 'ton', 'ton-atelier', 'traduction', 'verrou', 'versions', 'visage-atelier', 'visage', 'voix-atelier'].map(f => `ateliers/${f}.js`),
   'moteur/ort.wasm.min.mjs', 'moteur/ort-wasm-simd-threaded.mjs', 'moteur/ort-wasm-simd-threaded.wasm', 'moteur/ort-wasm-relaxedsimd-threaded.mjs', 'moteur/ort-wasm-relaxedsimd-threaded.wasm', 'moteur/ort.jspi.min.mjs', 'moteur/ort-wasm-simd-threaded.jspi.mjs', 'moteur/ort-wasm-simd-threaded.jspi.wasm', ...['plume-d8', 'plume-e8', 'voix8', 'tts-son8', 'tts-voix8'].flatMap(m => [`oreille/${m}.json`, `oreille/${m}.onnx`]),

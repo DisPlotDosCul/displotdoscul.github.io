@@ -72,9 +72,9 @@
 </footer>
 </section>
 
-<section id="micro" class="vue" aria-label="Enregistrer" data-etat="essai">
+<section id="micro" class="vue" aria-label="Enregistrer" data-etat="enregistre">
   <header class="barre"><button class="rond" id="b-quitter-micro" aria-label="Retour à mes pièces"></button><h2></h2></header>
-  <div class="centre"><div class="convives-micro"></div><div class="lampe"><span class="onde1"></span><span class="onde2"></span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3ZM5.5 11a6.5 6.5 0 0 0 13 0M12 17.500V21"/></svg></div><p class="temps" role="timer"></p><p class="avis" role="status"></p>
+  <div class="centre"><div class="convives-micro"></div><div class="lampe"><span class="onde1"></span><span class="onde2"></span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3ZM5.5 11a6.5 6.5 0 0 0 13 0M12 17.500V21"/></svg></div><p class="marche" role="status"><i></i><b></b><small></small></p><p class="temps" role="timer"></p><p class="avis" role="status"></p>
   <ul class="conseils"><li>Au milieu de la table, sur une serviette</li><li>Loin de la musique et des verres</li><li>Branché, en mode avion</li><li>Tout le monde est d’accord</li></ul></div>
   <div class="actions"></div>
 </section>
@@ -89,8 +89,8 @@
 <section id="table" class="vue" aria-label="La table">
   <header class="barre"><button class="rond" id="b-quitter-table" aria-label="Retour"></button><h2></h2></header>
   <div class="tour"><div class="nappe"><button class="arriver"></button></div><div class="convives"></div></div>
-  <p class="combien" role="status"></p><button id="b-sans" class="discret" hidden>Jouer sans s’inscrire</button>
-  <footer class="scene"><span></span><button id="b-rideau" class="dome" aria-label="Commencer"><svg viewBox="0 0 124 76" aria-hidden="true">
+  <p class="pas-lance"><i></i>Pas encore lancé</p><p class="combien" role="status"></p><button id="b-sans" class="discret" hidden>Jouer sans s’inscrire</button>
+  <footer class="scene"><span></span><button id="b-rideau" class="dome" data-t="Enregistrer" aria-label="Enregistrer"><svg viewBox="0 0 124 76" aria-hidden="true">
       <defs><radialGradient id="lu3" cx=".5" cy=".95" r="1"><stop offset="0" stop-color="#fff6dc"/><stop offset=".55" stop-color="#ffd98c"/><stop offset="1" stop-color="#d98a35"/></radialGradient>
       <radialGradient id="ha3" cx=".5" cy="1" r=".62"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></radialGradient></defs>
       <path class="halo" d="M-70 76V-30H194V76Z" fill="url(#ha3)"/>
@@ -98,7 +98,7 @@
       <path d="M62 4v20M40 9l8 19M84 9l-8 19M21 25l15 14M103 25L88 39M8 48l19 7M116 48l-19 7" class="nervures" stroke-width="2.6" stroke-linecap="round"/>
       <path d="M2 76C2 32 26 4 62 4s60 28 60 72" fill="none" class="bord" stroke-width="2.6"/>
       <path class="lueur" d="M24 76c0-28 15-46 38-46s38 18 38 46Z" fill="url(#lu3)"/>
-      <path d="M62 39v22M52.5 48.5l9.5-9.5 9.5 9.5" fill="none" stroke="#2a0d08" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span></span></footer>
+      <circle cx="62" cy="53" r="13" fill="#c4261a" stroke="#2a0d08" stroke-width="3"/></svg></button><span></span></footer>
 </section>
 
 <button id="temoin" hidden><i></i><span></span><time></time></button>
