@@ -21,13 +21,15 @@ const Timbres = {
     for (const k in this.marques) { const m = this.marques[k], S = {}; let s = 0, t = 0, n = 0; for (const v in this.banque) { const e = this.banque[v][2]; if (!e) continue; let d = 0, a = 0, b = 0; for (let j = 0; j < e.length; j++) { d += m[j] * e[j]; a += m[j] ** 2; b += e[j] ** 2; } S[v] = d / Math.sqrt(a * b + 1e-9); s += S[v]; t += S[v] ** 2; n++; } const moy = s / n, ec = Math.sqrt(Math.max(1e-6, t / n - moy * moy)); for (const v in S) S[v] = (S[v] - moy) / ec; this.marques[k] = S; } /* ressemblance, comparée à celle des autres comédiens */
   },
   /** à quel point ce comédien est loin de cette voix */
-  loin(k, v) { const t = P.qui[k].tim, [hz, e] = this.banque?.[v] || ACTEURS[v]; if (!t) return (v.length > 2 ? .4 : 0) - clamp(this.marques[k]?.[v] || 0, -2, 2.5) * .6; return Math.abs(Math.log2(t.hz / hz)) * 4 + (t.hz < 145 && v[0] === 'F' || t.hz > 185 && v[0] === 'M' ? 2 : 0) + Math.abs(this.eclat(k) - (e + 20)) * .05 - clamp(this.marques[k]?.[v] || 0, -2, 2.5) * .28; },
+  loin(k, v) { const t = P.qui[k].tim, [hz, e] = this.banque?.[v] || ACTEURS[v]; if (!t) return (v.length > 2 ? .4 : 0) - clamp(this.marques[k]?.[v] || 0, -2, 2.5) * .6; return Math.abs(Math.log2(t.hz / hz)) * 4 + (t.hz < 145 && v[0] === 'F' || t.hz > 185 && v[0] === 'M' ? 2 : 0) + Math.abs(this.eclat(k) - (e + 20)) * .05 - clamp(this.marques[k]?.[v] || 0, -2, 2.5) * .5; },
   nomme(q) { return q.v + (q.w ? '+' + q.w : ''); },
   donner(q, v) { const [a, b] = v.split('+'); q.v = a; if (b) q.w = b; else delete q.w; },
   /** règle le comédien sur la vraie voix : hauteur, rythme, douceur */
-  regler(k) { const q = P.qui[k], t = q.tim; if (!t) return; const [hz, e] = this.banque?.[this.nomme(q)] || ACTEURS[q.v]; q.h = +clamp(t.hz / hz, .8, 1.25).toFixed(2); q.d = 1; q.rv = 2; /* le rythme vient de chaque vraie phrase, plus d'une moyenne */ q.t = +clamp((this.eclat(k) - (e + 20)) / 9, -.9, .9).toFixed(2); },
+  regler(k) { const q = P.qui[k], t = q.tim; if (!t) return; const [hz, e] = this.banque?.[this.nomme(q)] || ACTEURS[q.v]; q.h = q.d = 1; q.rv = 3; /* changer sa hauteur l'éloigne de la vraie voix au lieu de l'en rapprocher : c'est le choix du comédien qui compte */ q.t = +clamp((this.eclat(k) - (e + 20)) / 9, -.9, .9).toFixed(2); },
   /** les pièces d'avant : la vitesse moyenne y était réglée d'office ; elle vient maintenant de chaque phrase */
   rajeunir() { for (const [, q] of Object.entries(P.qui)) if (!q.rv) { if (q.tim?.debit && Math.abs(q.d - clamp((q.tim.debit / DEBIT) ** .7, .75, 1.35)) < .02) q.d = 1; q.rv = 2; } },
+  /** les pièces d'avant : la hauteur était forcée d'office, et la voix sonnait faux. Ce qui a été réglé à la main ne bouge pas. */
+  adoucir() { let n = 0; for (const [, q] of Object.entries(P.qui)) if (q.rv !== 3 && q.tim && q.v in ACTEURS) { const [hz] = this.banque?.[this.nomme(q)] || ACTEURS[q.v]; if (q.h !== 1 && Math.abs(q.h - clamp(q.tim.hz / hz, .8, 1.25)) < .021) { q.h = 1; n++; } q.rv = 3; } return n; },
   /** le comédien le plus proche, parmi les femmes ou les hommes si on le demande, de préférence libre */
 choisir(k, g) { const q = P.qui[k], pris = gens().filter(([x]) => x !== k).map(([, z]) => this.nomme(z)), L = Object.keys(this.banque || ACTEURS).filter(v => !g || v[0] === g), note = v => this.loin(k, v) + memeTroupe(v, pris); this.donner(q, L.sort((a, b) => note(a) - note(b))[0]); if (q.tim) this.regler(k); else q.h = q.d = 1; },
 };
@@ -37,10 +39,11 @@ const memeTroupe = (v, pris) => { const [a, b] = v.split('+'), w = b?.slice(0, 2
 async function distribuer() {
   if (!REC.la) return; const p = P; await Promise.all([Timbres.preparer(), Timbres.tous()]); if (P !== p) return; const dit = {}; for (const l of P.l) if (l.k === 'r' && l.b) dit[l.p] = (dit[l.p] || 0) + l.b - l.a;
   const K = gens().sort((a, b) => (dit[b[0]] || 0) - (dit[a[0]] || 0)), pris = K.filter(([, q]) => q.sien || q.main).map(([, q]) => Timbres.nomme(q)); /* celles qu'on a choisies à la main ne bougent pas */
-  for (const [k, q] of K) { if (q.sien || q.main) continue; const sexe = q.sexe, L = Object.keys(Timbres.banque).filter(v => !sexe || v[0] === sexe), note = v => Timbres.loin(k, v) + memeTroupe(v, pris); Timbres.donner(q, L.sort((a, b) => note(a) - note(b))[0]); pris.push(Timbres.nomme(q)); if (q.tim) Timbres.regler(k); else q.h = q.d = 1; q.rv = 2; } P.rv = 2;
+  for (const [k, q] of K) { if (q.sien || q.main) continue; const sexe = q.sexe, L = Object.keys(Timbres.banque).filter(v => !sexe || v[0] === sexe), note = v => Timbres.loin(k, v) + memeTroupe(v, pris); Timbres.donner(q, L.sort((a, b) => note(a) - note(b))[0]); pris.push(Timbres.nomme(q)); if (q.tim) Timbres.regler(k); else q.h = q.d = 1; q.rv = 3; } P.rv = 2;
 }
 /** les pièces d'avant reçoivent, elles aussi, des voix qui ressemblent aux vraies ; ce qui a été réglé à la main reste */
 async function rapprocher() {
+  if (!P.demo && gens().length && gens().some(([, q]) => q.tim && q.rv !== 3)) { const p = P; await Timbres.preparer().catch(() => 0); if (P === p && Timbres.adoucir()) { NAT.vider(); sauver(); } }
   if (P.rv || P.demo || P.neuve || !REC.la || P.livrets || !gens().length) return; const p = P; await dodo(1500); if (P !== p || lect.on || !await Voute.libre(P.id)) return; const loin = q => { if (!q.tim) return false; const [hz, e] = ACTEURS[q.v]; return Math.abs(q.h - clamp(q.tim.hz / hz, .8, 1.25)) > .021; };
   Timbres.rajeunir(); for (const [, q] of gens()) { if (loin(q)) q.main = 1; else if (q.tim) q.sexe = q.v[0]; } avant(); await distribuer(); if (P !== p) return; for (const [, q] of gens()) delete q.sexe; misenpage(); sauver(); if (NAT.la && $('#mot').hidden) mot('Chaque voix d’écoute a été rapprochée de la vraie. Pour en changer, touche une tête.', 6000);
 }

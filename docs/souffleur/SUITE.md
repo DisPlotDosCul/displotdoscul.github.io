@@ -9,8 +9,10 @@ Liste tenue à jour pour reprendre le travail sans rien oublier, même dans un a
 - [x] Deux personnes qui parlent en même temps : séparer leurs mots.
 - [x] Une correction doit servir à toute la pièce, et cela doit se voir ; poser d'abord les questions les plus utiles.
 - [x] Phrases d'inscription choisies critère par critère.
-- [ ] Voix des comédiens plus vraies (avec l'accord de la personne).
-- [ ] Autres faiblesses, autres noms.
+- [x] Voix des comédiens plus vraies : plus aucune déformation du son (mesures dans `VOIX.md`).
+- [ ] Imiter vraiment une voix, avec l'accord explicite de la personne : à décider.
+- [ ] Un « bilan » sans aucun son ni texte (niveaux, bruit, part de doutes, corrections) que chacun pourrait envoyer s'il le veut, pour régler l'appli sur de vraies soirées.
+- [x] Autres faiblesses, autres noms : proposés, à choisir.
 - [ ] Essayer la petite fenêtre et l'avance pendant l'enregistrement sur un vrai téléphone.
 - [ ] Mêler le vrai bruit de la soirée aux voix inscrites, pour réduire l'écart entre l'inscription et la table.
 

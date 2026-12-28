@@ -23,6 +23,25 @@
 
 Mesuré ici, à durée égale, sur 31 voix publiques inscrites en clair puis reconnues dans une version très abîmée (une seule empreinte, donc un cas exprès très dur) : trois secondes riches en « m » et « n » en reconnaissent 25 %, contre 19 % pour trois secondes prises au hasard ; cinq secondes, 28 % contre 24 %. Les sons « s », « f », « ch » n'apportent rien (21 %).
 
+## Des comédiens plus vrais
+
+Jusqu'à la version 12, la voix du comédien était déformée pour suivre la vraie phrase : hauteur du corps entier, mélodie et rythme centième par centième. Mesuré sur 21 personnes et 42 phrases publiques, avec une oreille automatique qui note le naturel de 1 à 5 (UTMOS) et une empreinte de voix :
+
+| Réglage | Naturel | Ressemblance |
+|---|---|---|
+| Avant : tout suit la vraie phrase | 1,7 | 0,17 |
+| Sans suivre la mélodie ni le rythme | 2,2 | 0,18 |
+| Voix du comédien telle quelle, 5 pas de calcul | 3,0 | 0,30 |
+| Voix telle quelle, 8 pas | 3,4 | 0,29 |
+| Voix telle quelle, 10 pas | 3,4 | 0,29 |
+| Voix telle quelle, hauteur changée d'un seul demi-ton | 3,3 | 0,21 |
+
+La déformation rendait donc la voix robotique **et** moins ressemblante. Depuis la version 13, le comédien est choisi au plus près de la vraie voix, puis parle avec son propre son. La vraie phrase lui donne sa vitesse (demandée au modèle, pas étirée après coup), ses silences et sa force, d'après l'heure de chaque mot : l'enregistrement n'a plus besoin d'être ouvert. Dans l'appli, sur 42 phrases : naturel 3,6, durée à 4 % de la vraie. L'ancienne façon reste au choix, voix par voix (« Calquée sur la vraie »).
+
+UTMOS a appris sur de l'anglais et du chinois : ses notes servent à comparer deux réglages, pas à dire si une voix française est parfaite. La ressemblance reste loin d'une imitation : avec dix comédiens et leurs mélanges, le mieux possible serait de 0,23 (autre oreille, ReDimNet2+), et l'appli atteint 0,18.
+
+**Imiter vraiment quelqu'un** demanderait un modèle de clonage. Rien n'est fait dans ce sens : il faut d'abord l'accord explicite de chaque personne imitée, et un modèle dont les conditions le permettent (voir VEILLE.md).
+
 ## Quelles voix prend-on ?
 
 - **Ce qu'une oreille reconnaît.** Méta-analyse de Laukka et Elfenbein (2021, 37 études) : beaucoup d'émotions, agréables ou non, se reconnaissent à la voix même entre cultures, et mieux au sein d'une même culture. Cowen et ses collègues (2019) en distinguent au moins 12 dans la façon de parler, et 24 dans les cris, rires et soupirs.
