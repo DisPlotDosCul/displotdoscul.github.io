@@ -59,3 +59,23 @@ Part des paroles données à la mauvaise personne, et nombre de personnes. Même
 Les réglages ont été choisis sur ces mêmes enregistrements : à confirmer sur d'autres. Quand le nombre est inconnu, 8 personnes manquent au lieu de 6 dans les 54 extraits.
 
 Refaire la mesure : `node docs/souffleur/mesures/qui.mjs <dossier> <modèles> [connu]`.
+
+## Musique forte et voix mêlées (29 décembre 2026)
+
+70 phrases publiques, 11 chansons passées dans une petite enceinte et une pièce simulées (`fabm.py`, essai local). Part des mots faux.
+
+| Une seule personne, musique à | 6 dB sous la voix | aussi forte | 5 dB au-dessus |
+|---|---|---|---|
+| Son tel quel | 41,9 % | 52,5 % | 76,8 % |
+| Voix isolée, repère net | 44,9 % | 66,6 % | 75,7 % |
+| Voix isolée, repère pris sous la musique | 45,8 % | 72,5 % | 88,9 % |
+
+| Deux personnes à la fois, musique à | 8 dB sous la voix | 3 dB sous la voix |
+|---|---|---|
+| Son tel quel | 63,5 % | 77,9 % |
+| Voix isolée, repère net | 57,7 % | 77,4 % |
+| Voix isolée, repère pris sous la musique | 61,4 % | 80,8 % |
+
+Conclusions : isoler la voix ne sert à rien contre la musique seule, on ne le fait donc pas. Pour deux voix à la fois sous une musique moyenne, un repère net aide : en soirée, l'appli prend désormais la voix donnée à l'inscription (`Ecriture.nette`), si l'empreinte la reconnaît clairement. Contre une musique aussi forte que les voix, rien de ce qui a été essayé n'aide.
+
+Répétition complète dans Chrome avec deux comédiens de synthèse : la scène calme obtient 94 % des mots et 100 % à la bonne personne. Ces voix sont plus nettes que de vraies personnes : ce n'est pas une mesure de précision.
