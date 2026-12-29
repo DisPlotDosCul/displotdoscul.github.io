@@ -1,7 +1,7 @@
 'use strict';
 /* ── des pièces à jouer ─────────────────────────────────────
    De fausses soirées, toujours avec le même texte. L'appli sait donc exactement ce qu'elle aurait dû entendre : elle se donne une note, et on voit ce qui la trompe.
-   Un rôle va de 1 à 4 ; à deux, chacun en joue deux. La première réplique est l'accord, dit à voix haute. */
+   Un rôle va de 1 à 4 ; à deux ou trois, les répliques sont redistribuées pour que personne ne se réponde à lui-même. La première réplique est l'accord, dit à voix haute. */
 const Jeux = {
   /* rôle, texte, façon. ensemble : on commence avec la réplique d'avant ; coupe : on lui coupe la parole */
   TEXTE: [
@@ -14,7 +14,7 @@ const Jeux = {
     [1, 'Tu crois qu’on devrait appeler la police des desserts ?'], [2, 'Mmh, pas un dimanche. Ils sont tous à la piscine.'], [3, 'Moi, je propose qu’on mange le fromage en attendant.'], [4, 'Quelqu’un veut encore un verre de jus de pomme ?', 'ensemble'], [1, 'Oui. Non. Enfin si, un petit.'],
     [2, 'Et toi, pourquoi tu ris depuis tout à l’heure ?'], [3, 'Pour rien.'], [2, 'Si, si, tu ris. Regardez, il y a de la prune sur ton nez !'], [3, 'C’est du maquillage de théâtre.'], [4, 'Quel mensonge !'],
     [1, 'Que la personne qui a volé cette tarte avance d’un pas, ou qu’elle se taise à jamais !', 'grosse voix de théâtre'], [4, 'Personne n’a rien volé. Elle est juste là.', 'toute petite voix'], [2, 'Où ça, là ?'], [4, 'Sous le téléphone. Il est posé dessus depuis le début.'],
-    [1, 'Depuis le début ?'], [2, 'Sous le téléphone ?', 'ensemble'], [3, 'Mais on est en train d’enregistrer !', 'ensemble'], [4, 'Alors bon appétit, et merci à tous d’être venus ce soir.'],
+    [1, 'Depuis le début ?'], [2, 'Toute écrasée, la pauvre.', 'ensemble'], [3, 'Mais on est en train d’enregistrer !', 'ensemble'], [4, 'Alors bon appétit, et merci à tous d’être venus ce soir.'],
   ],
   ACCORD: ['Je suis d’accord pour qu’on m’enregistre, et pour que cette scène serve à améliorer Le Souffleur.', 'Moi aussi, je suis d’accord.', 'Pareil pour moi, je suis d’accord.', 'Et moi aussi, d’accord.'],
   /* tel : le téléphone ; vous : les gens ; son : la source ; fort : à quel volume, sans appareil de mesure. m, tv, a : ce que l'appli doit savoir (musique, télé, gens autour) */
@@ -34,7 +34,8 @@ const Jeux = {
   ],
   SILENCE: 10, defile: 0, k: 0, allure: 2.3,
   /** le texte pour n personnes : [qui, texte, façon] */
-  pour(n) { return [...this.ACCORD.slice(0, n).map((t, i) => [i, t]), ...this.TEXTE.map(([r, t, f]) => [(r - 1) % n, t, f])]; },
+  TROIS: 'ABCABCBCABCBACBABCBABCACBCABACBCABCACABCA',
+  pour(n) { const qui = (r, i) => n === 2 ? i % 2 : n === 3 ? 'ABC'.indexOf(this.TROIS[i]) : r - 1, L = this.TEXTE.map(([r, t, f], i) => [qui(r, i), t, f]); return [...this.ACCORD.slice(0, n).map((t, i) => [i, t]), ...L.map(([q, t, f], i) => f === 'ensemble' && (L[i - 1][0] === q || L[i - 1][2] === 'ensemble' && L[i - 2][0] === q) ? [q, t] : [q, t, f])]; },
   /* ── choisir ── */
   async ouvrir() {
     if (!await coffreOuvert()) return; const S = await coffre.sortir('jeux').catch(() => null) || {}, n = Object.keys(S).length;
