@@ -237,6 +237,7 @@ Pièce importée : le texte part sans case, le son demande l'accord des gens. Pi
 - Chaque réplique part à une heure fixée sur l'horloge du son : la fin de la précédente, plus le vrai silence de l'enregistrement (`apresElle`). Au-delà de 1,2 s, le blanc est raccourci. Si quelqu'un coupait la parole, il la coupe encore, de 0,35 s au plus.
 - Les premières répliques se préparent dès la couverture. Avant le premier mot, l'appli attend d'avoir quelques secondes d'avance (`NAT.reserve`), davantage sur un appareil lent.
 - Le comédien prend de 4 à 8 pas de calcul selon l'avance (`NAT.pas`). Naturel mesuré par UTMOS sur 24 phrases : 3 pas, 1,97 sur 5 ; 4 pas, 2,82 ; 5 pas, 3,21 ; 8 pas, 3,52.
+- Si rien ne s'entend 0,2 s après l'appui, l'attente se voit (`Attente`, `app/voix.js`) : le tour de la lampe se remplit, une barre dit où on en est. Le réveil des comédiens est estimé d'après le dernier, mesuré sur cet appareil. Si une réplique tarde au milieu de la pièce, l'attente revient après 0,35 s.
 - Le son monte en 1,4 s au départ. Les éclats de voix sont retenus des deux tiers, et le niveau général a baissé de 3 décibels.
 - Mesuré dans Chrome sur 2 cœurs, 14 répliques : premier mot 0,3 s après l'appui si les comédiens sont réveillés, 7 à 9 s s'ils ne le sont pas ; écart avec le silence voulu : 0,00 s. À confirmer sur un téléphone.
 

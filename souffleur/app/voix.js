@@ -3,8 +3,20 @@
 const Ecoute = {
   b: null,
   async lancer(b, faire, encore) { if (this.b === b && !encore) { this.finir(); return arreter(); } this.finir(); if (!b) return faire(); this.b = b; b.dataset.ecoute = 'attend'; b.setAttribute('aria-busy', 'true'); await image(); if (this.b !== b) return; try { await faire(); } catch (x) { console.warn(x); } finally { if (this.b === b) this.finir(); } },
-  part() { const b = this.b; if (!b) return; b.dataset.ecoute = 'joue'; b.removeAttribute('aria-busy'); },
+  part() { Attente.cacher(); const b = this.b; if (!b) return; b.dataset.ecoute = 'joue'; b.removeAttribute('aria-busy'); },
   finir() { const b = this.b; this.b = null; if (b) { delete b.dataset.ecoute; b.removeAttribute('aria-busy'); } },
+};
+/** On a touché « lire » et rien ne s'entend encore : la lampe tourne, et une barre dit où on en est. Elle disparaît au premier son. */
+const Attente = {
+  t: 0, h: 0, la: false, texte: '', part: null, base: 0,
+  debut(texte, ms = 180) { this.texte = texte; this.part = null; this.base = 0; if (this.la) return this.peindre(); clearTimeout(this.t); this.t = setTimeout(() => { if (!lect.on) return; this.la = true; document.body.classList.add('prepare'); $('#attente').hidden = false; this.peindre(); this.h = setInterval(() => this.peindre(), 120); }, ms); },
+  /** part : de 0 à 1, ou rien quand on ne sait pas */
+  dire(texte, part) { this.texte = texte; this.part = part ?? null; if (this.la) this.peindre(); },
+  peindre() {
+    if (NAT.eveil && !NAT.ok) { this.base = .7; this.texte = 'Les voix se réveillent'; this.part = .7 * Math.min(.96, (performance.now() - NAT.eveil) / (reglages.lire().reveil || 8000)); } const p = this.part, z = $('#attente'), t = $('#b-lire .tour');
+    z.firstChild.textContent = this.texte; z.classList.toggle('sans', p == null); z.querySelector('b').style.width = p == null ? '' : Math.round(p * 100) + '%'; document.body.classList.toggle('compte', p != null); t.style.strokeDasharray = p == null ? '' : `${Math.max(1, p * 100)} 200`;
+  },
+  cacher() { clearTimeout(this.t); clearInterval(this.h); if (!this.la) return; this.la = false; document.body.classList.remove('prepare', 'compte'); $('#attente').hidden = true; },
 };
 const son = { ctx: null, bande: null };
 function ctx() { son.ctx ||= new (window.AudioContext || window.webkitAudioContext)(); if (son.ctx.state === 'suspended') son.ctx.resume(); return son.ctx; }
@@ -47,6 +59,7 @@ function parler(txt, lang, k, f) {
   return new Promise(r => {
     const u = new SpeechSynthesisUtterance(txt); u.voice = s.v; u.lang = s.v.lang; u.pitch = s.h; u.rate = clamp(s.d * ALLURE.v, .5, 2.5); u.volume = s.f; let fini = false;
     const fin = () => { if (!fini) { fini = true; clearTimeout(g); r(); } }, g = setTimeout(fin, 5000 + txt.length * 140);
+    setTimeout(() => { if (!fini && speechSynthesis.speaking) Ecoute.part(); }, 1200); /* certaines voix ne préviennent pas qu'elles commencent */
     u.onstart = () => Ecoute.part(); u.onend = u.onerror = fin; taire = () => { speechSynthesis.cancel(); fin(); }; speechSynthesis.cancel(); speechSynthesis.speak(u);
   });
 }
@@ -55,14 +68,14 @@ function parler(txt, lang, k, f) {
 const FIXE = 2.5, PASMIN = 4;
 /* voix naturelles : modèle libre, téléchargé une fois, puis tout se passe sur l'appareil. Aucun son fabriqué n'est gardé. */
 const NAT = {
-  mesures: 0, ok: false, w: null, attente: new Map(), memoire: new Map(), n: 0, pret: null, la: false, file: [], occupe: null,
+  mesures: 0, eveil: 0, ok: false, w: null, attente: new Map(), memoire: new Map(), n: 0, pret: null, la: false, file: [], occupe: null,
   async presente() { return this.la ||= (await Oreille.presents()).troupe; },
   demarrer() {
     return this.pret ||= (async () => {
       if (!await this.presente()) { this.pret = null; return false; } this.w = await ouvrirAtelier('ateliers/voix-atelier.js');
-      const p = new Promise((r, j) => { this.w.onmessage = e => { const m = e.data; if (m.allege != null) return mot(`Les comédiens s’échauffent, une seule fois : ${Math.round(m.allege * 100)} %`, 60000); if (m.pret) r(true); else if (m.err && !m.n) j(Error(m.err)); else { const a = this.attente.get(m.n); this.attente.delete(m.n); a?.(m.err ? null : m); } }; this.w.onerror = j; });
-      this.w.postMessage({ preparer: 1 }); await p; return this.ok = true;
-    })().catch(x => { this.pret = null; throw x; });
+      const p = new Promise((r, j) => { this.w.onmessage = e => { const m = e.data; if (m.allege != null) { this.eveil = 0; if (Attente.la) return Attente.dire('Première fois : je range les voix', m.allege); return mot(`Les comédiens s’échauffent, une seule fois : ${Math.round(m.allege * 100)} %`, 60000); } if (m.pret) r(true); else if (m.err && !m.n) j(Error(m.err)); else { const a = this.attente.get(m.n); this.attente.delete(m.n); a?.(m.err ? null : m); } }; this.w.onerror = j; });
+      const t0 = this.eveil = performance.now(); this.w.postMessage({ preparer: 1 }); await p; if (this.eveil) reglages.garder({ reveil: Math.round(performance.now() - t0) }); this.eveil = 0; return this.ok = true;
+    })().catch(x => { this.pret = null; this.eveil = 0; throw x; });
   },
   cle: (txt, lang, q, l, vf) => [q.v, q.w || '', q.h, q.d, q.suit || 0, ALLURE.v, lang, l && !vf ? l.i + l.a + l.b : '', txt].join('|'),
   /** combien de secondes de son sont prêtes d'avance, à partir de la réplique qu'on entend */
@@ -73,7 +86,7 @@ const NAT = {
   /** avant le premier mot : la première réplique, et assez d'avance pour ne plus s'arrêter ensuite. Un appareil lent en demande plus. */
   async reserve(L, bon) {
     const lent = this.cout * (FIXE + PASMIN), but = lent < .45 ? 2 : lent < .85 ? 5 : 12; preparerVoix(L.slice(0, 1), true); preparerVoix(L.slice(1, 16)); const t0 = performance.now(); let t1 = 0;
-    while (bon() && this.ok) { const a = this.avance(true), reste = this.file.length || this.occupe; if (a >= but || !reste) break; if (a && !t1) t1 = performance.now(); if (t1 && performance.now() - t1 > 8000 || performance.now() - t0 > 30000) break; await dodo(40); }
+    while (bon() && this.ok) { const a = this.avance(true), reste = this.file.length || this.occupe, z = Attente.base; Attente.dire('Les voix se préparent', z + (1 - z) * Math.min(1, a / but)); if (a >= but || !reste) break; if (a && !t1) t1 = performance.now(); if (t1 && performance.now() - t1 > 8000 || performance.now() - t0 > 30000) break; await dodo(40); }
   },
   /** Rend un son prêt à jouer ; déjà fabriqué, il est relu. La phrase qu'on attend passe devant celles qu'on prépare. */
   son(txt, lang, q, l, vf, vite) {
@@ -122,15 +135,15 @@ const veutVF = t => R.langue === 'vf' && t.l !== 'fr' && t.f;
 function clip(l, t, vf) { if (!clipOK()) return null; const d = DEMO?.l.find(x => x.i === l.i); if (!d || (vf ? d.f !== t.f : d.o !== t.o)) return null; return BANDE[l.i + (vf ? 'f' : 'o')]; }
 async function dire(l, jeton, o) {
   const t = tx(l), vf = veutVF(t), lang = vf ? 'fr' : t.l, txt = aLire(vf ? t.f : t.o), q = P.qui[l.p];
-  if (!/[\p{L}\p{N}]/u.test(txt)) return dodo(600);
-  if (q.m) return dodo(clamp(txt.length * 64, 800, 9000));          // ce rôle est joué par la personne qui répète
-  if (!vf && (R.ecoute === 'reel' ? voixDansLaPiece(l.p) || R.edition && !gardeVoix(l.p) || OUVERTS[l.p] : R.edition && !gardeVoix(l.p)) && REC.la && l.b && !l.muet) return ecouterReel(l.a - .05, l.b + .08, { vit: ALLURE.v });
+  if (!/[\p{L}\p{N}]/u.test(txt)) { Attente.cacher(); return dodo(600); }
+  if (q.m) { Attente.cacher(); return dodo(clamp(txt.length * 64, 800, 9000)); }          // ce rôle est joué par la personne qui répète
+  if (!vf && (R.ecoute === 'reel' ? voixDansLaPiece(l.p) || R.edition && !gardeVoix(l.p) || OUVERTS[l.p] : R.edition && !gardeVoix(l.p)) && REC.la && l.b && !l.muet) { Attente.debut('J’ouvre l’enregistrement', 350); return ecouterReel(l.a - .05, l.b + .08, { vit: ALLURE.v }); }
   const c = clip(l, t, vf); if (c) { const b = await bande(), e = etirer(b, c[0], c[1] + .06, ALLURE.v); return jeton === lect.jeton ? e ? jouer(e, 0, e.duration, 1, 0, o) : jouer(b, c[0], c[1] + .06, 1, 0, o) : null; }
-  if (await comediens()) { attend(l.i); const b = await NAT.son(txt, lang, q, l, vf, true); if (jeton !== lect.jeton) return; attend(); if (b) return jouer(b, 0, b.duration, 1, q.t, o); }
+  if (await comediens()) { attend(l.i); if (!Attente.la) Attente.debut('La suite arrive', 350); const b = await NAT.son(txt, lang, q, l, vf, true); if (jeton !== lect.jeton) return; attend(); Attente.cacher(); if (b) return jouer(b, 0, b.duration, 1, q.t, o); }
   return parler(txt, lang, l.p, t.f);
 }
 /** les voix de comédiens sont-elles là ? On les réveille s'il le faut. */
-async function comediens(discret) { if (NAT.ok) return true; if (!NAT.la && !await NAT.presente().catch(() => false)) return false; if (Plumes.f && !grandOrdi() && (navigator.deviceMemory ?? 4) < 8) { if (!discret) mot('Pendant l’écriture, la voix du téléphone remplace les comédiens.', 5000); return false; } if (!NAT.pret && !discret) mot('Les comédiens s’échauffent…', 60000); const o = await NAT.demarrer().catch(() => false); if (/échauffent/.test($('#mot').textContent)) $('#mot').hidden = true; return o; }
+async function comediens(discret) { if (NAT.ok) return true; if (!NAT.la && !await NAT.presente().catch(() => false)) return false; if (Plumes.f && !grandOrdi() && (navigator.deviceMemory ?? 4) < 8) { if (!discret) mot('Pendant l’écriture, la voix du téléphone remplace les comédiens.', 5000); return false; } if (!NAT.pret && !discret && !lect.on) mot('Les comédiens s’échauffent…', 60000); const o = await NAT.demarrer().catch(() => false); if (/échauffent/.test($('#mot').textContent)) $('#mot').hidden = true; return o; }
 /** à l'ouverture d'une pièce, sans rien demander : la première réplique partira aussitôt */
 function echauffer() { if (P.demo || Plumes.f || R.ecoute === 'reel') return; setTimeout(async () => { if (vueActuelle !== 'livre' || !await NAT.presente().catch(() => false)) return; if (await comediens(true)) preparerPage(0); }, 700); }
 /** dès l'accueil, si l'appareil a la place : les réveiller prend quelques secondes, autant que ce soit avant d'ouvrir une pièce */
@@ -149,9 +162,9 @@ function apresElle(l, n) {
   return (entre ? Math.max(.5, d) : d) / ALLURE.v;
 }
 async function lire(depuis) {
-  arreter(); const mien = lect.jeton; if (depuis) { marquer(depuis); attend(depuis); await image(); if (mien !== lect.jeton) return; } ctx(); const jeton = lect.jeton, eveil = garderEveille(); lect.eveil = eveil; let L = parlees(); if (!L.length) return mot('Il n’y a encore rien à lire.');
+  arreter(); Attente.debut(NAT.la && !NAT.ok ? 'Les voix se réveillent' : 'Les voix se préparent'); const mien = lect.jeton; if (depuis) { marquer(depuis); attend(depuis); await image(); if (mien !== lect.jeton) return; } ctx(); const jeton = lect.jeton, eveil = garderEveille(); lect.eveil = eveil; let L = parlees(); if (!L.length) { Attente.cacher(); return mot('Il n’y a encore rien à lire.'); }
   let k = Math.max(0, L.findIndex(x => x.i === depuis)), page = null, quand = 0; lect.on = true; lect.fin = 0; etatLecture(); R.lu = L[k].i;
-  if (R.ecoute !== 'reel' && !P.qui[L[k].p].m && !clip(L[k], tx(L[k]), veutVF(tx(L[k])))) { document.body.classList.add('prepare'); if (await comediens()) await NAT.reserve(L.slice(k), () => jeton === lect.jeton); if (jeton !== lect.jeton) return; document.body.classList.remove('prepare'); } enDouceur();
+  if (R.ecoute !== 'reel' && !P.qui[L[k].p].m && !clip(L[k], tx(L[k]), veutVF(tx(L[k])))) { if (await comediens()) await NAT.reserve(L.slice(k), () => jeton === lect.jeton); if (jeton !== lect.jeton) return; } enDouceur();
   while (k < L.length) {
     const l = L[k]; R.lu = l.i; await page; page = montrer(l.i).then(() => { if (jeton === lect.jeton) marquer(l.i); }); await Promise.race([page, dodo(140)]); if (jeton !== lect.jeton) return; // la voix n'attend pas que la page ait fini de tourner
     marquer(l.i); const s = apresElle(l, L[k + 1]); lect.fin = null; const dit = dire(l, jeton, { quand, avant: Math.max(0, TOURNE - s) }); preparerVoix(L.slice(k + 1, k + 16)); await dit; if (jeton !== lect.jeton) return;
@@ -160,7 +173,7 @@ async function lire(depuis) {
   }
   R.lu = null; arreter();
 }
-function arreter() { lect.jeton++; lect.on = false; document.body.classList.remove('prepare'); lect.eveil?.(); lect.eveil = null; taire(); taire = () => {}; NAT.vider(); marquer(); attend(); etatLecture(); sauver(); }
+function arreter() { lect.jeton++; lect.on = false; Attente.cacher(); lect.eveil?.(); lect.eveil = null; taire(); taire = () => {}; NAT.vider(); marquer(); attend(); etatLecture(); sauver(); }
 function etatLecture() { document.body.classList.toggle('lecture', lect.on); $('#b-lire').setAttribute('aria-label', lect.on ? 'Mettre en pause' : 'Écouter'); }
 function lireOuPause() {
   if (lect.on) { const i = R.lu; arreter(); R.lu = i; return; }
