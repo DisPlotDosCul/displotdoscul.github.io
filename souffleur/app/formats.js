@@ -63,7 +63,7 @@ function enWord(seul) {
 /* ── ce qu'on peut envoyer, et à qui ça va ── */
 /** ext : la fin du nom ; voix : peut emporter les voix enregistrées */
 const FORMATS = {
-  appli: { t: 'Le Souffleur', d: 'Pour quelqu’un qui a l’appli : la pièce entière rejoint son étagère. Il ouvre le fichier et touche « Ouvrir dans Le Souffleur », ou le partage vers l’appli.', voix: true, faire: (s, v, sur) => pageDe(s, v, sur, 'appli') },
+  appli: { t: 'Le Souffleur', d: 'Pour quelqu’un qui a l’appli : la pièce rejoint son étagère.', voix: true, faire: (s, v, sur) => pageDe(s, v, sur, 'appli') },
   page: { t: 'Page web', d: 'S’ouvre partout, sans appli ni internet, avec les têtes et les couleurs.', voix: true, faire: (s, v, sur) => pageDe(s, v, sur) },
   pdf: { t: 'PDF', d: 'Un livre à lire ou à imprimer.', faire: async s => new File([await enPdf(s)], nomDeFichier(s, 'pdf'), { type: 'application/pdf' }) },
   word: { t: 'Word', d: 'Un document à modifier dans Word, Pages ou Google Docs.', faire: async s => new File([enWord(s)], nomDeFichier(s, 'docx'), { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }) },

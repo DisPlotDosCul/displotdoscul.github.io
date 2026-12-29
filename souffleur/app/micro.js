@@ -51,12 +51,12 @@ const Micro = {
   },
   async terminer() {
     if (!this.rang) return; const f = this.fiche, g = this.rang; this.etat = 'ferme'; this.rang = null; this.fermer(); const avance = Devance.arreter().catch(() => 0); mot('Je range l’enregistrement…', 60000);
-    try { const { duree } = await g.finir(); await avance; await Bibli.maj(f, { duree, etat: 'son' }); $('#mot').hidden = true; } catch (x) { console.error(x); mot('Plus de place : la fin manque, le début est gardé.', 8000); } this.id = null; this.fiche = null; if (f.duree < 2) { if (inscrits(f) && Soiree.f?.id === f.id && Soiree.gens.length) { await Bibli.maj(f, { etat: 'table', duree: 0 }); return Soiree.table(); } await Bibli.retirer(f); allerVue('accueil'); return mot('C’était trop court : je n’ai rien gardé.'); } allerVue('accueil'); preparer(f);
+    try { const { duree } = await g.finir(); await avance; await Bibli.maj(f, { duree, etat: 'son' }); $('#mot').hidden = true; } catch (x) { console.error(x); mot('Plus de place : la fin manque, le début est gardé.', 8000); } this.id = null; this.fiche = null; if (f.duree < 2) { if (inscrits(f) && Soiree.f?.id === f.id && Soiree.gens.length) { await Bibli.maj(f, { etat: 'table', duree: 0 }); return Soiree.table(); } await Bibli.retirer(f); allerVue('accueil'); return mot('C’était trop court : je n’ai rien gardé.'); } allerVue('accueil'); if (f.jeu) return Jeux.fini(f); preparer(f);
   },
   quitter() { if (this.actif) return; this.etat = 'ferme'; this.fermer(); },
   /** partout dans l'appli, on voit que ça enregistre, et on y revient d'un doigt */
   temoin() { const t = $('#temoin'); t.hidden = !this.actif || vueActuelle === 'micro'; if (!t.hidden) { t.dataset.etat = this.etat; t.querySelector('span').textContent = this.etat === 'pause' ? 'En pause' : 'J’enregistre'; t.querySelector('time').textContent = mmss((this.rang?.n || 0) / SR); } },
   /* l'écran devient noir : on oublie le téléphone, et la batterie tient la soirée */
-  bientotNuit() { clearTimeout(this.nuitT); this.nuitT = setTimeout(() => { if (this.actif && vueActuelle === 'micro' && $('#volet').hidden) document.body.classList.add('nuit'); else if (this.actif) this.bientotNuit(); }, 20000); },
+  bientotNuit() { clearTimeout(this.nuitT); if (this.fiche?.jeu) return; /* on y lit le texte */ this.nuitT = setTimeout(() => { if (this.actif && vueActuelle === 'micro' && $('#volet').hidden) document.body.classList.add('nuit'); else if (this.actif) this.bientotNuit(); }, 20000); },
   reveiller() { document.body.classList.remove('nuit'); if (this.actif) this.bientotNuit(); },
 };

@@ -30,6 +30,8 @@ async function ecrireMaintenant() { clearTimeout(sauvT); const p = aSauver; aSau
 
 /* ce que chacun a choisi pour lui (P.livrets) : garder sa vraie voix (voix: 1), ou sa voix et ses mots. q.vv 1 : les autres entendent sa vraie voix pour corriger, pas dans la pièce */
 const gardeMots = k => !!P.livrets?.[k] && !P.livrets[k].voix && !OUVERTS[k], gardeVoix = k => !!P.livrets?.[k] && !OUVERTS[k], voixDansLaPiece = k => !P.livrets?.[k] && P.qui[k]?.vv !== 1;
+/* ce que chacun laisse sortir de l'appli, dit de sa propre voix à l'inscription. q.va : « voix » (sa voix et ses mots), « mots » (ses mots seulement), « rien ». Absent : la pièce date d'avant, ou personne ne s'est inscrit. */
+const SORTIES = ['rien', 'mots', 'voix'], motsDehors = k => P.qui[k]?.va !== 'rien', voixDehors = k => voixDansLaPiece(k) && (P.qui[k]?.va ?? 'voix') === 'voix', leMoins = (a, b) => a == null ? b : b == null ? a : SORTIES[Math.min(SORTIES.indexOf(a), SORTIES.indexOf(b))];
 const fr = l => (l.l || 'fr') === 'fr';
 function tx(l) {
   const j = R.vue === 'piece' && l.t && l.t.o;
@@ -42,6 +44,7 @@ function visibles() {
   let L = P.l.some(dehors) ? P.l.filter(l => !dehors(l)) : P.l;
   if (R.vue === 'fidele') L = L.map((x, n) => [x, n]).filter(([x]) => x.k === 'r' && (x.o || cache(x))).sort((a, b) => (a[0].a ?? 1e9) - (b[0].a ?? 1e9) || a[1] - b[1]).map(x => x[0]);
   else if (!R.edition) L = L.filter(x => !x.z);
+  if (R.dehors) L = L.filter(x => x.k !== 'r' || motsDehors(x.p));
   return R.edition ? L : L.filter(x => x.k !== 'r' || x.sec || (tx(x).o && !cache(x)));
 }
 const parlees = () => visibles().filter(x => x.k === 'r' && !cache(x) && !x.z && tx(x).o);

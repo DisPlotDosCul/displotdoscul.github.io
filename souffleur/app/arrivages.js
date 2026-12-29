@@ -16,7 +16,7 @@ const Arrivages = {
   attente() { return Bibli.L.filter(f => f.etat === 'arrive').reverse(); },
   /** recopie le fichier dans le coffre. C'est le seul moment où l'appli a besoin du fichier du téléphone. */
   async copier(file, titre) {
-    const f = await Bibli.creer({ titre, etat: 'copie', date: file.lastModified || Date.now(), src: { nom: file.name, type: file.type, taille: file.size } });
+    const f = await Bibli.creer({ titre, etat: 'copie', importe: 1, date: file.lastModified || Date.now(), src: { nom: file.name, type: file.type, taille: file.size } });
     try { for (let k = 0; k * BLOC_FICHIER < file.size; k++) { await coffre.garder(`d/${f.id}/${k}`, new Uint8Array(await file.slice(k * BLOC_FICHIER, (k + 1) * BLOC_FICHIER).arrayBuffer())); if (file.size > 4 * BLOC_FICHIER) mot(`Je recopie le fichier : ${Math.round(Math.min(1, (k + 1) * BLOC_FICHIER / file.size) * 100)} %`, 600000); } } catch (x) { await this.oublier(f); throw x; }
     f.etat = 'arrive'; await Bibli.garder(); return f;
   },
@@ -49,8 +49,8 @@ const Arrivages = {
 /* ── ouvrir un fichier ──────────────────────────────────── */
 /** un import raté ne se tait jamais : il dit pourquoi, et reste à l'écran */
 function echecImport(texte, x, f) { $('#mot').hidden = true; if (x) console.warn('import :', x); volet('L’import n’a pas marché', [el('p', { class: 'dit' }, texte), x || f ? el('p', { class: 'dit' }, el('small', {}, [f && `${f.name}, ${f.type || 'type inconnu'}, ${(f.size / 1e6).toFixed(1)} Mo`, x && `${x.name} : ${x.message}`].filter(Boolean).join('. '))) : null, el('div', { class: 'pied' }, el('button', { class: 'principal', onclick: () => { fermer(); choisirFichiers(); } }, 'Choisir un autre fichier'))]); }
-const illisible = x => /NotReadable|NotFound|Security|NotAllowed/.test(x?.name) ? 'Le téléphone ne laisse pas l’appli lire ce fichier. Copie-le dans « Téléchargements » avec l’appli Fichiers, puis choisis-le là.' : null;
-const raisonImport = (x, f) => x?.name === 'QuotaExceededError' ? 'Il n’y a pas assez de place sur cet appareil.' : illisible(x) || (!f.size ? 'Ce fichier est vide. S’il est dans un nuage (Drive, OneDrive), télécharge-le d’abord.' : f.size > 3e8 ? 'Ce fichier est trop long pour cet appareil. Coupe-le en deux, ou ouvre-le sur un ordinateur.' : 'Je ne sais pas lire ce format de son.');
+const illisible = x => /NotReadable|NotFound|Security|NotAllowed/.test(x?.name) ? 'Le téléphone bloque ce fichier. Copie-le dans « Téléchargements », puis choisis-le là.' : null;
+const raisonImport = (x, f) => x?.name === 'QuotaExceededError' ? 'Il n’y a pas assez de place sur cet appareil.' : illisible(x) || (!f.size ? 'Ce fichier est vide. S’il est en ligne (Drive), télécharge-le d’abord.' : f.size > 3e8 ? 'Trop long pour cet appareil. Coupe-le en deux, ou prends un ordinateur.' : 'Je ne sais pas lire ce format de son.');
 const titreDe = f => f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim().slice(0, 80) || 'Enregistrement';
 async function importer(liste) {
   const F2 = [...liste]; if (!F2.length) return; const proteges = F2.filter(f => /\.souffleur$/i.test(f.name)); if (proteges.length) return Paquet.ouvrir(proteges[0]); const carte = F2.find(f => /\.voix$/i.test(f.name)); if (carte) return Carnet.recevoir(carte);

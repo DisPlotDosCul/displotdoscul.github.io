@@ -11,6 +11,8 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 - **Lire** : livre de théâtre dont les pages tournent, une couleur, une tête et une voix par personnage, traduction en italique, lecture à voix haute depuis n'importe quelle phrase, à la vitesse voulue. Chaque comédien (femme ou homme) est choisi et réglé d'après la vraie voix : hauteur, douceur, rythme.
 - **La voix de chacun** : ses notes, ses harmoniques, et des conseils de jeu.
 - **Retravailler** : corriger à l'oreille (lent, éclairci, en boucle), réécrire pour la scène sans toucher à la transcription, couper, déplacer, ajouter des didascalies. Des mots choisis dans une phrase passent à quelqu'un d'autre d'un geste. Chaque correction s'apprend.
+- **Exporter l'enregistrement** : rangé sur le téléphone ou envoyé, sans les voix qui ont refusé (voir plus bas).
+- **Des pièces à jouer** : la même scène inventée, dans douze décors sonores. L'appli connaît le texte, donc elle se donne une note.
 - **Partager** : pour Le Souffleur, en page `.html` lisible partout, en PDF, en Word, en texte ou en son. Une pièce reçue rejoint l'étagère de l'autre.
 
 ## Règles à garder
@@ -42,6 +44,8 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 | `app/voix.js` | Lecture à voix haute, vitesse et silences |
 | `app/timbres.js`, `ateliers/timbre.js` | Portrait des voix : notes, harmoniques, choix du comédien |
 | `app/carnet.js` | Ce qu'on apprend des corrections, voix connues |
+| `app/morceaux.js` | Réglages, « Place et options » : l'essentiel (`oreille`), puis ce qui est au choix, avec le vrai poids |
+| `app/jeux.js` | Les pièces à jouer : décors, texte qui défile, note |
 | `app/etanche.js`, `ateliers/verrou.js` | L'essai « Rien ne sort d'ici », le verrou des ateliers |
 | `app/volets.js` | Menus, « Qui est qui », corrections, traduction |
 | `app/visages.js` | Portraits : dessin, hasard, caméra |
@@ -213,3 +217,33 @@ Après une modification, augmenter le numéro de `CACHE` dans `souffleur/sw.js`.
 - « Installer l'appli » disparaît une fois l'appli installée (`start_url` finit par `?appli`). Sans invitation du navigateur, un mode d'emploi s'affiche.
 - Installée sur Android, l'appli apparaît dans le menu « Partager » (`share_target` du manifeste, reçu par `sw.js`).
 - Le bouton « Importer » propose tous les fichiers : une liste de formats grise les enregistrements sur certains téléphones. Un import raté affiche toujours sa raison.
+
+## Ce que chacun laisse sortir (29 décembre 2026)
+
+`q.va`, choisi à l'inscription avec deux cases vides au départ, puis dit à voix haute dans la première phrase (`PRESENTATION[langue].a`) :
+
+| `va` | Texte partagé | Son exporté |
+| --- | --- | --- |
+| `voix` | oui | oui |
+| `mots` | oui | non |
+| `rien` | non | non |
+
+`motsDehors` et `voixDehors` (`app/piece.js`) servent partout où quelque chose part : page, PDF, Word, texte, son, impression, copie `.souffleur`. `bandeLibre` (`app/partage.js`) ne garde du son que les moments où parlent les personnes d'accord ; un moment partagé avec quelqu'un qui refuse, ou que personne n'a reconnu, est coupé. Quand on réunit deux voix, le choix le plus prudent l'emporte. On peut restreindre son choix à tout moment ; pour l'élargir, il faut le redire de sa voix.
+
+Pièce importée : le texte part sans case, le son demande l'accord des gens. Pièce enregistrée ici sans inscription : une case, pour les deux.
+
+## Lire sans trou ni sursaut (29 décembre 2026)
+
+- Chaque réplique part à une heure fixée sur l'horloge du son : la fin de la précédente, plus le vrai silence de l'enregistrement (`apresElle`). Au-delà de 1,2 s, le blanc est raccourci. Si quelqu'un coupait la parole, il la coupe encore, de 0,35 s au plus.
+- Les premières répliques se préparent dès la couverture. Avant le premier mot, l'appli attend d'avoir quelques secondes d'avance (`NAT.reserve`), davantage sur un appareil lent.
+- Le comédien prend de 4 à 8 pas de calcul selon l'avance (`NAT.pas`). Naturel mesuré par UTMOS sur 24 phrases : 3 pas, 1,97 sur 5 ; 4 pas, 2,82 ; 5 pas, 3,21 ; 8 pas, 3,52.
+- Le son monte en 1,4 s au départ. Les éclats de voix sont retenus des deux tiers, et le niveau général a baissé de 3 décibels.
+- Mesuré dans Chrome sur 2 cœurs, 14 répliques : premier mot 0,3 s après l'appui si les comédiens sont réveillés, 7 à 9 s s'ils ne le sont pas ; écart avec le silence voulu : 0,00 s. À confirmer sur un téléphone.
+
+## L'écoute rapide (29 décembre 2026)
+
+« Rapide » saute la dernière vérification des voix et la séparation des voix mêlées. Les mots s'écrivent de la même façon. Sur 90 secondes d'un dialogue public, dans Chrome sur 2 cœurs : 61 s au lieu de 92, hors démarrage, et la bonne personne dans les deux cas. Un seul essai. La pièce peut être réanalysée ensuite en écoute normale.
+
+## Les portraits (29 décembre 2026)
+
+L'expression est mesurée sur les 478 points du visage (`expression`, `ateliers/visage.js`) et comparée à vingt portraits neutres : bouche qui monte ou qui tombe, ouverte, dents serrées, de travers ; sourcils ; yeux grands ouverts, plissés ou fermés. Les cheveux prennent la couleur de leurs parties éclairées, loin des bords, et le front passe dessous. Essayé sur 48 photos publiques, jamais mises en ligne ici. Pas de langue tirée.

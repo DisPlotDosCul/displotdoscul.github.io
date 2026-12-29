@@ -140,17 +140,22 @@ export class Ecriture {
     M.sort((a, b) => b[1] - b[0] - a[1] + a[0]); const X = []; let n = 0; for (const [a, b] of M) { if (n >= 48000) break; const x = await this.source.extrait(a * .01 + .05, b * .01 - .05); X.push(x); n += x.length; } if (n < 40000) return L[v] = null;
     const x = new Float32Array(n); let i = 0; for (const y of X) { x.set(y, i); i += y.length; } return L[v] = x;
   }
+  /** Sous la musique, trois secondes prises dans la soirée sont couvertes, elles aussi. La voix donnée à l'inscription, elle, est nette : on la reconnaît par son empreinte, sans jamais la forcer. */
+  nette(v) {
+    const L = this.prises.filter(p => p.v === v && p.e && p.b - p.a >= 1), dot = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += a[i] * b[i]; return s; }; if (!this.nets?.length || !L.length) return null;
+    const S = this.nets.map(n => { const t = L.map(p => Math.max(...n.E.map(e => dot(e, p.e)))).sort((a, b) => a - b); return t[t.length >> 1]; }), k = S.indexOf(Math.max(...S)), second = Math.max(-1, ...S.filter((_, i) => i !== k)); return S[k] > .35 && S[k] - second > .08 ? { x: this.nets[k].x, cle: 100 + k } : null;
+  }
   /** de a à b, avec la voix v seulement : là où quelqu'un d'autre parle, elle est séparée ; ailleurs, le son reste tel quel */
-  async seulement(v, a, b) {
-    const x = await this.montrer(v); if (!x) return null; const y = await this.source.extrait(a, b), n = y.length, B = [], m = REG.bord; let d = -1; const i0 = Math.floor(a * 100), i1 = Math.min(this.a, Math.ceil(b * 100));
+  async seulement(v, a, b, z) {
+    const net = z || this.musique === 1 ? this.nette(v) : null, x = net?.x || await this.montrer(v), cle = net?.cle ?? v; if (!x) return null; const y = await this.source.extrait(a, b), n = y.length, B = [], m = REG.bord; let d = -1; const i0 = Math.floor(a * 100), i1 = Math.min(this.a, Math.ceil(b * 100));
     for (let i = i0; i <= i1; i++) { let autre = false; if (i < i1) for (let q = 0; q < V; q++) if (q !== v && this.R[i * V + q] >= 100) { autre = true; break; } if (autre) { if (d < 0) d = i; } else if (d >= 0) { const p = Math.max(a, d * .01 - m), z = Math.min(b, i * .01 + m); if (B.length && p < B.at(-1)[1] + .3) B.at(-1)[1] = z; else B.push([p, z]); d = -1; } }
-    for (const [p, z] of B) { const w = await this.ouie.isoler(v, x, p, z); if (!w) return null; const o = Math.round((p - a) * 16000), f = 480; for (let i = 0; i < w.length && o + i < n; i++) { const g = Math.min(1, p > a ? i / f : 1, z < b ? (w.length - i) / f : 1); y[o + i] = y[o + i] * (1 - g) + w[i] * g; } } return B.length ? y : null;
+    for (const [p, z] of B) { const w = await this.ouie.isoler(cle, x, p, z); if (!w) return null; const o = Math.round((p - a) * 16000), f = 480; for (let i = 0; i < w.length && o + i < n; i++) { const g = Math.min(1, p > a ? i / f : 1, z < b ? (w.length - i) / f : 1); y[o + i] = y[o + i] * (1 - g) + w[i] * g; } } return B.length ? y : null;
   }
   async ecouter(t, z) {
     const a = Math.max(0, t.a - .12), b = Math.min(this.S, t.b + .2), dans = m => (m.a + m.b) / 2 > t.a - .15 && (m.a + m.b) / 2 < t.b + .15, M = this.mots.filter(m => m.v === t.v && dans(m)), C = []; for (const m of this.mots) if (dans(m)) m.pris = 1;
     const X = M.map(m => m.x).join(' '); let brouillon = M.flatMap(m => m.j || []); if (M.length) C.push({ x: X, p: -.1, M, c: M.every(m => m.p != null) ? M.map(m => m.p) : null });
     /* deux voix à la fois : on n'écoute que celle de cette personne */
-    if (this.ouie.isoler && z !== 2 && t.b - t.a > .5 && this.melange(t) > REG.melange) { const y = await this.seulement(t.v, a, b), E = y && await this.plume.entendre(y); if (E) { const r = await this.lireUne(E, t.v, brouillon), u = boucle(r.x); if (net(u.x).length) C.push({ x: u.x, p: r.p - (u.b ? .5 : 0), E, I: 1, l: r.l, c: u.b ? null : r.c }); else E.fin(); } }
+    if (this.ouie.isoler && z !== 2 && t.b - t.a > .5 && this.melange(t) > REG.melange) { const y = await this.seulement(t.v, a, b, z), E = y && await this.plume.entendre(y); if (E) { const r = await this.lireUne(E, t.v, brouillon), u = boucle(r.x); if (net(u.x).length) C.push({ x: u.x, p: r.p - (u.b ? .5 : 0), E, I: 1, l: r.l, c: u.b ? null : r.c }); else E.fin(); } }
     for (const clair of [false, true]) { if (clair && (z === 2 && C.length || C.some(c => c.I))) break; if (clair && C.some(c => c.E && c.p > -.15 && M.length && ressemble(c.x, X) > .9)) break; const E = await this.plume.entendre(await this.source.extrait(a, b, clair)); if (!E) continue; const r = await this.lireUne(E, t.v, brouillon), y = boucle(r.x); brouillon = r.ids; if (net(y.x).length) C.push({ x: y.x, p: r.p - (y.b ? .5 : 0), E, l: r.l, c: y.b ? null : r.c }); else E.fin(); }
     // la grande oreille, quand elle est là, réécoute ce qui n'est pas limpide : son avis pèse plus lourd, et son désaccord est un signe d'erreur
     if (this.grande && z !== 2 && !limpide(C)) { const E = await this.grande.entendre(await this.source.extrait(a, b, false)); if (E) { const petite = this.plume; this.plume = this.grande; let r; try { r = await this.lireUne(E, t.v, brouillon); } finally { this.plume = petite; } const y = boucle(r.x); if (net(y.x).length) C.push({ x: y.x, p: r.p - (y.b ? .5 : 0), E, G: 1, l: r.l, c: y.b ? null : r.c }); else E.fin(); } }
