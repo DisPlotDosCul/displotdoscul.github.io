@@ -101,7 +101,7 @@ Mesures dans Chrome, deux cœurs, sans carte graphique : dix minutes d'entretien
 
 **Les lieux (`oreille/lieux.txt`).** Un nom de lieu écrit comme on l'entend (« porte choisie ») est comparé à la liste par le son, puis vérifié sur l'enregistrement. Phrases de synthèse bruitées : 14 lieux justes sur 60 sans la liste, 37 avec ; aucun changement sur les seize dialogues ordinaires.
 
-**Dire comme la vraie phrase (`ateliers/allure.js`).** La phrase du comédien est alignée sur la vraie (timbre, force), puis elle en prend le rythme, les silences, la mélodie et la force (PSOLA), entre 8,5 et 17,5 lettres par seconde. Sur 24 phrases : la mélodie suit la vraie (corrélation 0,02 → 0,59), et la phrase reste aussi compréhensible (6,0 % et 6,6 % d'écart à la relecture). Une phrase sans silence à la fin a été coupée : elle est refaite, plus longue.
+**Dire comme la vraie phrase (`ateliers/allure.js`).** Au choix depuis la version 13 (« Calquée sur la vraie »). La phrase du comédien est alignée sur la vraie (timbre, force), puis elle en prend le rythme, les silences, la mélodie et la force (PSOLA), entre 8,5 et 17,5 lettres par seconde. Sur 24 phrases : la mélodie suit la vraie (corrélation 0,02 → 0,59), et la phrase reste aussi compréhensible (6,0 % et 6,6 % d'écart à la relecture). Une phrase sans silence à la fin a été coupée : elle est refaite, plus longue.
 
 **La troupe (`oreille/troupe.json`).** Dix comédiens et leurs mélanges, avec hauteur, éclat et empreinte. Chaque personne reçoit d'office la voix la plus proche ; ce qui est réglé à la main (`main`) ne bouge plus.
 
@@ -139,6 +139,22 @@ Ce que ça ne fait pas : pendant l'écriture, le son est lisible par l'appli ; e
 **La musique (`Ecriture.rendre`).** Une chanson en fond faisait partir de vraies paroles dans « La musique ». Une voix qui parle surtout sans musique est celle d'un acteur : ses mots lui reviennent, marqués « à vérifier ».
 
 **Des boutons qui répondent (`Ecoute`, `app/voix.js`).** Tout ce qui fait entendre quelque chose a trois états : au repos, « elle arrive », en train de parler. Un second appui arrête. À l'ouverture d'une fiche, la voix et celles des autres comédiens se préparent d'avance (`preparerEssais`), sur une phrase courte. La taille du texte se voit avant que le livre ne se remette en page.
+
+## Ce que les versions 11 à 13 ajoutent (28 décembre 2026)
+
+**Un seul geste pour enregistrer (`app/micro.js`).** `preparer` ouvre le micro et enregistre aussitôt. `garder` vérifie toutes les deux secondes que du son arrive vraiment, et rappelle une pause oubliée. Une soirée ouverte sans rien y ajouter est effacée en sortant (`Soiree.quitter`, `Bibli.retirer`).
+
+**Deux voix à la fois (`ateliers/isoler.js`, `Ecriture.seulement`).** Quand quelqu'un d'autre parle pendant plus de 15 % d'une prise, VoxLock garde la voix qu'on lui montre (trois secondes où elle est seule, trouvées dans l'enregistrement) et enlève l'autre, seulement sur les instants mêlés. Cette écoute remplace la version éclaircie : le nombre d'écoutes ne change pas. Poids en 8 bits (28 Mo, `docs/souffleur/isoler.py`), téléchargés la première fois que deux voix se mêlent. Mesures dans `souffleur/VEILLE.md`.
+
+**La petite fenêtre (`app/fenetre.js`).** Un téléphone ne laisse qu'une appli jouer du son : la musique d'une autre appli coupe la boucle inaudible, et l'écriture risque de s'endormir. Deux parades : la même boucle passe par un chemin qui ne réclame pas le son (`Fond.discret`), et une vidéo muette flottante, dessinée par l'appli, montre l'avancée. Vérifié dans Chrome sur ordinateur ; pas encore sur un vrai téléphone.
+
+**Prendre de l'avance (`app/devance.js`).** Pendant l'enregistrement, si l'appareil est branché, a au moins 8 Go de mémoire (4 sur ordinateur) et a déjà écrit une pièce, le premier passage se fait au fur et à mesure. Le texte final est le même, réplique pour réplique (50 sur 50 à l'essai) ; aucun son ne manque à l'enregistrement. L'appli s'arrête d'elle-même si le micro prend du retard, et ne recommence jamais sur un appareil où elle est tombée.
+
+**Les questions les plus utiles d'abord (`app/utiles.js`).** Une réplique vaut les erreurs qu'on y attend (`l.dt`) et celles que sa réponse règle ailleurs. Cinq réponses corrigent 15 % des erreurs au lieu de 9 % dans l'ordre de la pièce, dix réponses 24 % au lieu de 17 %. Un mot vérifié à un endroit est juste ailleurs 84 fois sur 100, contre 38 pour un mot vu une seule fois : les autres passages ne sont plus montrés. `recouper` fait la même chose tout seul avec les mots qui reviennent : 20 % de mots soulignés en moins, et 52 % d'entre eux vraiment faux au lieu de 45 %.
+
+**Des comédiens qui parlent avec leur vraie voix (`naturelle` dans `ateliers/voix-atelier.js`, `rythme` dans `app/voix.js`).** Plus aucune déformation du son : vitesse, silences et force seulement. Note de naturel de 1,7 à 3,4 sur 5, et une voix plus ressemblante. Mesures dans `souffleur/VOIX.md`. `Timbres.adoucir` remet à plat la hauteur forcée des anciennes pièces.
+
+**Où passe le temps.** Mesuré dans Chrome sur deux cœurs, pour 231 secondes d'enregistrement : lire les sons 66 s, écrire les mots 60 s, savoir qui parle 71 s (en même temps), vérifier qui est qui à la fin 87 s, à peu près constant même pour un long enregistrement. Essayé sans gain net : ne pas réécouter une prise quand la première lecture est sûre (12 % d'écoutes en moins, mais 18,66 % d'erreurs au lieu de 18,47), se passer plus souvent de la version éclaircie (6 % d'écoutes en moins, 18,76 %). Le code lui-même ne contient aucune fonction inutilisée et ne pèse rien à côté des modèles.
 
 ## Ce que la version 8 ajoute (27 décembre 2026)
 

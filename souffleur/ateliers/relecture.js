@@ -43,6 +43,8 @@ export function flouter(l) {
 
 /* ── de quoi douter ? ───────────────────────────────────────
    Pour chaque mot, la probabilité (en %) qu'il soit faux. Réglée sur seize dialogues dont on connaît le texte exact : le modèle hésite, une autre écoute dit autre chose, ses voisins sont fragiles, le mot n'existe pas. */
+/** Un mot qui revient dans la pièce est bien plus souvent juste : quand l'appli hésitait, 82 fois sur 100 au lieu de 38 s'il n'apparaît qu'une fois (mêmes seize dialogues). */
+export function recouper(L) { const ou = new Map(), M = L.map((l, i) => { const m = l.x && l.dt ? nus(l.x) : []; for (const w of m) if (w.length > 3) (ou.get(w) || ou.set(w, new Set()).get(w)).add(i); return m; }); L.forEach((l, i) => { if (l.dt?.length === M[i].length) l.dt = l.dt.map((d, k) => M[i][k].length < 4 ? d : Math.min(97, Math.round(d * (ou.get(M[i][k]).size > 1 ? .45 : 1.3)))); }); return L; }
 const POIDS = [-4.42, -1.44, 3.35, 0, 2, .54, 1.24, .68, 2.49, .48, .35, .54, -.39, -.36, .04, .34, -.19, .2, 1.13, .59, .59, 1.34, .16, .12];
 export function douter(l, rang) {
   const M = nus(l.x || ''), w = l.w?.length === M.length ? l.w : null; if (!M.length) return null; const { net, connait } = self.Mots, moy = w ? w.reduce((s, q) => s + Math.max(-3, q[2] ?? -1), 0) / w.length : -1, vit = Math.min(6, M.length / Math.max(.3, l.b - l.a)) / 6, a = q => l.q?.includes(q) ? 1 : 0;

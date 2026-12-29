@@ -1,7 +1,7 @@
 // L'atelier de l'ouïe : il tourne à côté de celui qui écrit, pour que les deux avancent en même temps.
 import './verrou.js';
 import { Ouie } from './ouie.js';
-import { empreinte } from './ecoute.js'; import { oreilleFine } from './fine.js';
+import { empreinte } from './ecoute.js'; import { oreilleFine } from './fine.js'; import { isoleur } from './isoler.js';
 import { Source } from './signal.js';
 import { versionsDe } from './versions.js';
 import { FILS, leger, moteur, session } from './moteur.js';
@@ -12,9 +12,12 @@ const FAIRE = {
     await reveil(vite); const sur = p => postMessage({ evt: 'allege', p }), voix = await (pret.voix ||= leger(ort, 'voix8', sur)), m = await marque(), sons = await (pret.sons ||= session(ort, 'bruits.onnx'));
     O = new Ouie({ ort, voix, marque: m, sons, source: new Source(son, bruits, duree), T: Math.floor(duree / 160), mem });
   },
+  allonger({ duree }) { O.T = Math.floor(duree / 160); O.source.n = duree; },
   bloc: ({ a, clair }) => O.bloc(a, clair),
   marquer: ({ a, b }) => O.marquer(a, b),
   versions: ({ x, peu }) => O.versions(x, peu),
+  /** deux personnes parlent à la fois : la voix v seule, de a à b (en secondes). x : trois secondes où elle est seule, la première fois. Rien si le modèle n'est pas là. */
+  async isoler({ v, x, a, b }) { try { const I = await (pret.duo ||= isoleur(ort)), L = O.connues ||= {}; if (x) L[v] = I.apprendre(x); return L[v] ? await I.garder(await O.source.extrait(a, b), await L[v]) : null; } catch (e) { console.warn('isoler', e.message); return null; } },
   /** l'oreille fine, sur quelques moments choisis */
   async fines({ L, fin }) { const F = await (pret.fine ||= oreilleFine(ort)), R = []; for (const [a, b] of L) R.push(await F.marquer(await O.source.extrait(a, b))); if (fin) { await F.s.release?.(); delete pret.fine; } return R; },
   async empreinte({ x, vite }) { await reveil(vite); return empreinte(ort, await marque(), x); },

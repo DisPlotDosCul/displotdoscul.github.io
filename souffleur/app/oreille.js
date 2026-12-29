@@ -40,7 +40,7 @@ const Copiste = {
   /** sur({ part, phase, t, l, echo, allege, accord, reveil }) : chaque petit pas */
   async ecrire(f, langues, sur) {
     const id = f.id, son = await coffre.sortir('n/' + id), cle = this.cle = coffre.cle; if (!son) throw Error('son'); await signalPret;
-    const av = await coffre.sortir('e/' + id).catch(() => null), reprise = av && av.v === 2 && av.langues.join() === langues.join() && !!av.grande === !!f.grande ? av : null; this.id = id; this.lignes = reprise?.lignes || []; this.temps = []; 
+    const av = await coffre.sortir('e/' + id).catch(() => null), reprise = av && av.v === 2 && (av.devance ? av.langues.length > 1 && langues.length > 1 || av.langues.join() === langues.join() : av.langues.join() === langues.join() && !!av.grande === !!f.grande) ? av : null; /* le premier passage ne dépend pas des langues choisies, seulement de savoir s'il y en a une ou plusieurs */ this.id = id; this.lignes = reprise?.lignes || []; this.temps = []; 
     const pas = p => { const t = performance.now(), T = this.temps; T.push([t, p]); while (T.length > 2 && t - T[0][0] > 420000) T.shift(); };
     Object.assign(Oreille.sur, { demeler: m => sur({ demeler: 1, part: m.part }), reveil: () => sur({ reveil: 1 }), allege: m => sur({ allege: m.p }), pret: m => { pas(m.part); sur({ part: m.part, pret: 1 }); }, avance: m => { pas(m.part); sur(m); },
       etape: async m => { this.lignes.push(...m.l); sur({ part: m.part, range: 1 }); await coffre.garder('e/' + id, { v: 2, langues, ...(f.grande ? { grande: 1 } : {}), lignes: this.lignes, part: m.part, etat: m.etat }, cle).catch(console.error); } });

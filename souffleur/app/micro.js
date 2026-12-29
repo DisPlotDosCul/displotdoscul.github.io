@@ -46,12 +46,12 @@ const Micro = {
     this.garde = setInterval(() => {
       if (!this.actif) return clearInterval(this.garde);
       if (this.etat === 'pause') { if (Date.now() - depuis > 120000 * (rappels + 1)) { rappels++; this.reveiller(); navigator.vibrate?.([200, 100, 200]); mot('Toujours en pause : rien n’est gardé.', 15000, ['Reprendre', () => this.pause()]); } return; }
-      if (this.preneur || this.rang.n > n) { n = this.rang.n; muet = 0; if (n > 40 * SR) $('#micro .conseils').hidden = true; return; } this.ctx?.resume().catch(() => 0); if (++muet === 2) { this.reveiller(); navigator.vibrate?.([300, 100, 300]); mot('Plus rien n’arrive du micro ! Ce qui précède est gardé.', 20000, ['Relancer le micro', () => this.changer()]); }
+      if (this.preneur || this.rang.n > n) { n = this.rang.n; muet = 0; if (!this.preneur) Devance.veiller(this.fiche, this.rang); if (n > 40 * SR) $('#micro .conseils').hidden = true; return; } this.ctx?.resume().catch(() => 0); if (++muet === 2) { this.reveiller(); navigator.vibrate?.([300, 100, 300]); mot('Plus rien n’arrive du micro ! Ce qui précède est gardé.', 20000, ['Relancer le micro', () => this.changer()]); }
     }, 2000);
   },
   async terminer() {
-    if (!this.rang) return; const f = this.fiche, g = this.rang; this.etat = 'ferme'; this.rang = null; this.fermer(); mot('Je range l’enregistrement…', 60000);
-    try { const { duree } = await g.finir(); await Bibli.maj(f, { duree, etat: 'son' }); $('#mot').hidden = true; } catch (x) { console.error(x); mot('Plus de place : la fin manque, le début est gardé.', 8000); } this.id = null; this.fiche = null; if (f.duree < 2) { if (inscrits(f) && Soiree.f?.id === f.id && Soiree.gens.length) { await Bibli.maj(f, { etat: 'table', duree: 0 }); return Soiree.table(); } await Bibli.retirer(f); allerVue('accueil'); return mot('C’était trop court : je n’ai rien gardé.'); } allerVue('accueil'); preparer(f);
+    if (!this.rang) return; const f = this.fiche, g = this.rang; this.etat = 'ferme'; this.rang = null; this.fermer(); const avance = Devance.arreter().catch(() => 0); mot('Je range l’enregistrement…', 60000);
+    try { const { duree } = await g.finir(); await avance; await Bibli.maj(f, { duree, etat: 'son' }); $('#mot').hidden = true; } catch (x) { console.error(x); mot('Plus de place : la fin manque, le début est gardé.', 8000); } this.id = null; this.fiche = null; if (f.duree < 2) { if (inscrits(f) && Soiree.f?.id === f.id && Soiree.gens.length) { await Bibli.maj(f, { etat: 'table', duree: 0 }); return Soiree.table(); } await Bibli.retirer(f); allerVue('accueil'); return mot('C’était trop court : je n’ai rien gardé.'); } allerVue('accueil'); preparer(f);
   },
   quitter() { if (this.actif) return; this.etat = 'ferme'; this.fermer(); },
   /** partout dans l'appli, on voit que ça enregistre, et on y revient d'un doigt */

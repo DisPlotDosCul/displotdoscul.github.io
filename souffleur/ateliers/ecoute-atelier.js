@@ -4,7 +4,7 @@ import '../app/mots.js';
 import { Plume } from './ecoute.js';
 import { Ecriture } from './ecriture.js';
 import { marge, reconnaitre } from './attribution.js';
-import { douter } from './relecture.js';
+import { douter, recouper } from './relecture.js';
 import { temoins } from './versions.js';
 import { Source, eclaircir } from './signal.js';
 import { FILS, leger, moitie, moteur, ouvrirAtelier, saitVite, session } from './moteur.js';
@@ -18,7 +18,7 @@ function ouir(quoi, o = {}, dons = []) {
   return new Promise((r, j) => { const n = ++nOuie; attOuie.set(n, [r, j]); ouieW.then(w => w.postMessage({ n, quoi, ...o }, dons), j); });
 }
 /** ce que cet appareil fait le mieux, mesuré une fois par la page (voir Copiste.accorder) */
-async function regler() { if (ort) return; const a = await reserve.json('accord.json').catch(() => null); if (a?.v === 3) accord = a; ort = await moteur(FILS.plume, accord); }
+async function regler(fils = FILS.plume) { if (ort) return; const a = await reserve.json('accord.json').catch(() => null); if (a?.v === 3) accord = a; ort = await moteur(fils, accord); }
 let encPret; const encLa = new Promise(r => encPret = r);
 /* le processeur calcule sur des poids en 8 bits, relus une fois puis gardés ; la carte graphique, sur les originaux */
 const plume = (gpu = accord.gpu, garder = false) => pret.plume ||= (async () => {
@@ -52,9 +52,14 @@ const FAIRE = {
   /** écrit toute la soirée ; rend les phrases et l'empreinte de chaque prise de parole */
   async ecrire({ duree, bruits, langues, reprise, phrases, lexique, grande: grandeOreille, musique, combien, ancres, seuls, sobre, autour }) {
     postMessage({ evt: 'reveil' }); /* le plus lourd d'abord, seul : la mémoire monte moins haut */ await regler(); const lui = plume(); await Promise.race([encLa, lui]); const deux = ouir('commencer', { duree, bruits, mem: reprise?.mem, vite: accord.vite }); deux.catch(() => 0); const P = await lui; await deux; await (accord.gpu ? reserve.oter('plume-e8.bin') : reserve.jeter('encoder_model_q4.onnx_data'));
-    const ouie = { bloc: (a, clair) => ouir('bloc', { a, clair }), marquer: (a, b) => ouir('marquer', { a, b }), versions: (x, peu) => ouir('versions', { x, peu }, [x.buffer]), fines: (L, fin) => ouir('fines', { L, fin }) }, E = new Ecriture({ ouie, plume: P, source: new Source(son, bruits, duree), duree, langues, lexique, musique }, reprise), S = [...(phrases || [])]; postMessage({ evt: 'pret', part: E.part });
+    const vues = new Set(), ouie = { bloc: (a, clair) => ouir('bloc', { a, clair }), marquer: (a, b) => ouir('marquer', { a, b }), versions: (x, peu) => ouir('versions', { x, peu }, [x.buffer]), isoler: sobre ? null : (v, x, a, b) => ouir('isoler', { v, a, b, ...(vues.has(v) ? {} : (vues.add(v), { x })) }), fines: (L, fin) => ouir('fines', { L, fin }) }, E = new Ecriture({ ouie, plume: P, source: new Source(son, bruits, duree), duree, langues, lexique, musique }, reprise), S = [...(phrases || [])]; postMessage({ evt: 'pret', part: E.part });
     for (;;) { if (grandeOreille && E.plume === P && (E.phase === 2 || E.a >= E.T)) { postMessage({ evt: 'reveil' }); E.plume = await grande(); postMessage({ evt: 'pret', part: E.part }); } const L = await E.avancer(o => postMessage({ evt: 'avance', phase: E.phase, ...o })); if (!L) break; S.push(...L); postMessage({ evt: 'etape', part: E.part, l: L, etat: E.etat() }); } await E.rassembler(); postMessage({ evt: 'demeler' }); E.rendre(S);
-    const murmures = E.murmures(S), modeles = ancres && await E.modeles(ancres).catch(x => (console.warn(x), null)), verdict = modeles?.length ? await E.retrouver(modeles, ancres.avant, autour) : await E.demeler({ temoins: await temoins(), combien, seuls, sobre, autour, sur: part => postMessage({ evt: 'demeler', part }) }), { qui, proches, voix: V, liens, source, groupes, apart } = verdict; const lignes = E.propre(S, verdict); for (const l of lignes) if (l.x) l.dt = douter(l, await rangsDe(l.l || 'fr')); return { lignes, prises: E.prises, murmures, qui, voix: V, proches, liens, source, groupes, apart, bruits: E.didascalies(), ...(modeles?.length ? { modeles: modeles.map(m => m.slice(0, 51)) } : {}) };
+    const murmures = E.murmures(S), modeles = ancres && await E.modeles(ancres).catch(x => (console.warn(x), null)), verdict = modeles?.length ? await E.retrouver(modeles, ancres.avant, autour) : await E.demeler({ temoins: await temoins(), combien, seuls, sobre, autour, sur: part => postMessage({ evt: 'demeler', part }) }), { qui, proches, voix: V, liens, source, groupes, apart } = verdict; const lignes = E.propre(S, verdict); for (const l of lignes) if (l.x) l.dt = douter(l, await rangsDe(l.l || 'fr')); recouper(lignes); return { lignes, prises: E.prises, murmures, qui, voix: V, proches, liens, source, groupes, apart, bruits: E.didascalies(), ...(modeles?.length ? { modeles: modeles.map(m => m.slice(0, 51)) } : {}) };
+  },
+  /** pendant l'enregistrement : le premier passage, sur ce qui est déjà là. Rend l'état, ou rien s'il n'y a pas encore un morceau entier de plus */
+  async devancer({ duree, langues, neuf }) {
+    if (neuf || !pret.avance) { await regler(2); const P = await plume(); await ouir('commencer', { duree, bruits: [-60], vite: accord.vite }); pret.avance = new Ecriture({ ouie: { bloc: a => ouir('bloc', { a, clair: false }) }, plume: P, source: new Source(son, [-60], duree), duree, langues }); } else await ouir('allonger', { duree });
+    const E = pret.avance; E.allonger(duree); let n = 0; while (await E.avancer()) n++; return n ? E.etat() : null;
   },
   reconnaitre: async ({ prises, inscrits }) => reconnaitre(prises, inscrits, await temoins()),
   /** relire un court extrait, dans une langue imposée ou non : sert quand on corrige à l'oreille */

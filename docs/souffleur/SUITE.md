@@ -4,13 +4,17 @@ Liste tenue à jour pour reprendre le travail sans rien oublier, même dans un a
 
 ## Demandes du 28 décembre 2026
 - [x] Un seul geste pour enregistrer ; « Ça enregistre » ou « Pas encore lancé » écrit en grand ; rappel si rien ne tourne ; rien n'est gardé d'une soirée vide ; « Protéger avec ton empreinte » au lieu de « fermer les vraies voix ».
-- [ ] La musique d'une autre appli ne doit plus arrêter l'écriture.
-- [ ] Aller plus vite sur un long enregistrement, sans perdre en qualité.
-- [ ] Deux personnes qui parlent en même temps : séparer leurs mots.
-- [ ] Une correction doit servir à toute la pièce, et cela doit se voir ; poser d'abord les questions les plus utiles.
-- [ ] Phrases d'inscription choisies critère par critère.
-- [ ] Voix des comédiens plus vraies (avec l'accord de la personne).
-- [ ] Autres faiblesses, autres noms.
+- [x] La musique d'une autre appli ne doit plus arrêter l'écriture.
+- [x] Aller plus vite sur un long enregistrement, sans perdre en qualité.
+- [x] Deux personnes qui parlent en même temps : séparer leurs mots.
+- [x] Une correction doit servir à toute la pièce, et cela doit se voir ; poser d'abord les questions les plus utiles.
+- [x] Phrases d'inscription choisies critère par critère.
+- [x] Voix des comédiens plus vraies : plus aucune déformation du son (mesures dans `VOIX.md`).
+- [ ] Imiter vraiment une voix, avec l'accord explicite de la personne : à décider.
+- [ ] Un « bilan » sans aucun son ni texte (niveaux, bruit, part de doutes, corrections) que chacun pourrait envoyer s'il le veut, pour régler l'appli sur de vraies soirées.
+- [x] Autres faiblesses, autres noms : proposés, à choisir.
+- [ ] Essayer la petite fenêtre et l'avance pendant l'enregistrement sur un vrai téléphone.
+- [ ] Mêler le vrai bruit de la soirée aux voix inscrites, pour réduire l'écart entre l'inscription et la table.
 
 ## À faire
 - [x] **Chacun décide pour sa vraie voix**, à l'inscription, après sa question secrète : personne d'autre ne l'entend (par défaut) ; ou les autres l'entendent pour corriger ; ou aussi pour écouter la pièce. Chacun peut toujours rouvrir la sienne avec sa réponse et corriger ses propres répliques. Le partage d'une pièce respecte ces choix.
@@ -21,7 +25,7 @@ Liste tenue à jour pour reprendre le travail sans rien oublier, même dans un a
 - [x] **Les voix qui se ressemblent** (famille, amis) : le signaler à l'inscription, demander deux phrases de plus, et marquer « à vérifier » les répliques où l'écart est trop faible.
 - [x] **La carte de voix**, sans compte ni serveur : dans le téléphone, fermée par son verrou, elle s'améliore à chaque pièce ; elle s'emporte dans un fichier verrouillé et s'utilise pour s'inscrire sans refaire les phrases. Aussi pour les proches, avec leur accord.
 - [x] **Les façons de parler** : liste d'adjectifs pour qualifier une voix, tirée d'études fiables ; servir d'indications de jeu et de consignes d'inscription.
-- [x] **Bruits de fond** : la télé et les autres tables se reconnaissent à leurs tours de parole, les chansons ne prennent plus les mots des acteurs (mesures dans `VEILLE.md`). Reste : séparer deux voix qui parlent en même temps, avec un seul micro.
+- [x] **Bruits de fond** : la télé et les autres tables se reconnaissent à leurs tours de parole, les chansons ne prennent plus les mots des acteurs (mesures dans `VEILLE.md`). 
 - [ ] **Une adresse à part** (organisation « souffleur-appli »), sans automatisme et avec la branche principale protégée.
 - [x] **Veille mensuelle** des avancées : tâche programmée le 3 de chaque mois, notes dans `VEILLE.md`.
 

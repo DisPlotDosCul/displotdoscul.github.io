@@ -56,7 +56,7 @@ const NAT = {
   },
   /** Rend un son prêt à jouer ; déjà fabriqué, il est relu. La phrase qu'on attend passe devant celles qu'on prépare. */
   son(txt, lang, q, l, vf, vite) {
-    const vrai = l && !vf && !l.muet && !l.sec && !P.livrets?.[l.p] && (REC.la || P.muet) && l.b - l.a > .25 && q.suit !== 0, cle = [q.v, q.w || '', q.h, q.d, q.suit ?? 1, ALLURE.v, lang, vrai ? l.i + l.a + l.b : '', txt].join('|'), M = this.memoire; let e = M.get(cle);
+    const vrai = l && !vf && !l.muet && !l.sec && !P.livrets?.[l.p] && (REC.la || P.muet) && l.b - l.a > .25 && q.suit === 1, cle = [q.v, q.w || '', q.h, q.d, q.suit || 0, ALLURE.v, lang, l && !vf ? l.i + l.a + l.b : '', txt].join('|'), M = this.memoire; let e = M.get(cle);
     if (e) { M.delete(cle); M.set(cle, e); if (vite && !e.fait) e.vite = ++this.n; } else { e = { cle, vite: vite ? ++this.n : 0, txt, lang, q, l, vrai }; e.p = new Promise(ok => e.ok = ok); M.set(cle, e); this.file.push(e); for (const [c, x] of M) { if (M.size <= 90) break; if (x.fait) M.delete(c); } }
     if (vite && !e.fait && this.occupe && this.occupe !== e && !this.occupe.vite) this.w.postMessage({ laisse: this.occupe.n }); this.suivant(); return e.p;
   },
@@ -67,12 +67,18 @@ const NAT = {
   async suivant() {
     if (this.occupe || !this.file.length || !this.w) return; this.file.sort((a, b) => b.vite - a.vite); const e = this.occupe = this.file.shift(), { q, l } = e, n = e.n = ++this.n; let r = null;
     try {
-      const ton = e.vrai ? await Ton.de(l).catch(() => null) : null, x = e.vrai && !ton ? await extrait(Math.max(0, l.a - .04), Math.min(l.a + 28, l.b + .1), false, true).catch(() => null) : null, son = x && Float32Array.from(x), d = clamp(q.d ?? 1, .5, 2) * ALLURE.v * (e.vrai ? 1 : clamp(((q.tim?.debit || 13.5) / 13.5) ** .7, .8, 1.25));
-      r = await new Promise(ok => { this.attente.set(n, ok); this.w.postMessage({ n, txt: e.txt, lang: e.lang, voix: q.v + (q.w ? '+' + q.w : ''), h: q.h, vite: d, vrai: son, ton, note: q.tim?.hz, debit: q.tim?.debit, fort: e.vrai ? force(l) : 0 }, son ? [son.buffer] : []); });
+      const ton = e.vrai ? await Ton.de(l).catch(() => null) : null, x = e.vrai && !ton ? await extrait(Math.max(0, l.a - .04), Math.min(l.a + 28, l.b + .1), false, true).catch(() => null) : null, son = x && Float32Array.from(x), ry = e.vrai || !l ? {} : rythme(l, e.txt), d = clamp(q.d ?? 1, .5, 2) * ALLURE.v * (e.vrai || ry.allant ? 1 : clamp(((q.tim?.debit || 13.5) / 13.5) ** .7, .8, 1.25));
+      r = await new Promise(ok => { this.attente.set(n, ok); this.w.postMessage({ n, txt: e.txt, lang: e.lang, voix: q.v + (q.w ? '+' + q.w : ''), h: q.h, vite: d, ...ry, calque: e.vrai ? 1 : 0, presse: e.vite ? 1 : 0, vrai: son, ton, note: q.tim?.hz, debit: q.tim?.debit, fort: l && l.b != null && !l.muet ? force(l) : 0 }, son ? [son.buffer] : []); });
     } catch (x) { console.warn(x); }
     this.occupe = null; if (r?.laisse) this.file.push(e); else if (!r?.p) { this.memoire.delete(e.cle); e.ok(null); } else { const b = ctx().createBuffer(1, r.p.length, r.sr), c = b.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = r.p[i] / 32768; e.fait = 1; e.q = e.l = null; e.ok(b); } this.suivant();
   },
 };
+/** La vraie phrase donne son allure : combien de lettres par seconde, et où elle s'arrête. Rien qu'avec l'heure de chaque mot : l'enregistrement reste fermé. */
+function rythme(l, txt) {
+  if (l.b == null || l.muet || l.sec || l.b - l.a < .3) return {}; const lettres = s => (s.match(/[\p{L}\p{N}]/gu) || []).length, dit = aLire(l.o || ''), T = dit.match(/\S*[\p{L}\p{N}]\S*(?:\s+[^\p{L}\p{N}\s]+(?=\s|$))*/gu) || [], O = []; let vide = 0;
+  if (dit === txt && l.w?.length === T.length) { let m = []; T.forEach((x, i) => { m.push(x); if (i === T.length - 1) return O.push({ t: m.join(' '), p: 0 }); const trou = l.w[i + 1] - l.w[i] - 1.3 * (lettres(x) / 13.5 + .08); if (trou < .35) return; vide += trou; if (lettres(m.join('')) > 2 && lettres(T.slice(i + 1).join('')) > 2) { O.push({ t: m.join(' '), p: +Math.min(1.3, trou).toFixed(2) }); m = []; } }); }
+  const n = lettres(txt); return { ...(O.length > 1 ? { morceaux: O } : {}), ...(n > 5 ? { allant: +clamp(n / Math.max(.25, l.b - l.a - vide), 9.5, 18).toFixed(1) } : {}) };
+}
 /** de combien cette phrase a été dite plus fort, ou plus bas, que d'habitude par la même personne (décibels) */
 const forces = new Map();
 function force(l) {
