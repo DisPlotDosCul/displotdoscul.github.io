@@ -9,6 +9,8 @@ const taille = async (d, f) => { try { return (await (await d.getFileHandle(f.n)
 const dejaLa = async (d, f) => { const t = await taille(d, f), c = CONVERTIS[f.n]; return t !== f.t && c && await taille(d, { n: c[0] + '.bin' }) === c[1] ? f.t : t; };
 export const poids = g => CATALOGUE[g].reduce((s, f) => s + f.t, 0);
 export async function presents() { const d = await dossier(), o = {}; for (const g in CATALOGUE) { o[g] = true; for (const f of CATALOGUE[g]) if (await dejaLa(d, f) !== f.t) { o[g] = false; break; } } return o; }
+/** la vraie place prise, groupe par groupe : les originaux, ou leur version relue en 8 bits */
+export async function occupe() { const d = await dossier(), o = {}; for (const g in CATALOGUE) { o[g] = 0; for (const f of CATALOGUE[g]) o[g] += await taille(d, f) + (CONVERTIS[f.n] ? await taille(d, { n: CONVERTIS[f.n][0] + '.bin' }) : 0); } return o; }
 export async function ouvrir(n) { return (await (await dossier()).getFileHandle(n)).getFile(); }
 export async function octets(n) { return new Uint8Array(await (await ouvrir(n)).arrayBuffer()); }
 export async function json(n) { return JSON.parse(await (await ouvrir(n)).text()); }

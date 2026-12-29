@@ -2,6 +2,16 @@
 
 Liste tenue à jour pour reprendre le travail sans rien oublier, même dans un autre fil. Du plus important au moins important. Cocher en faisant.
 
+## Demandes du 29 décembre 2026
+- [x] Lecture : départ rapide, vrais silences, plus de trou, volume doux.
+- [x] Petite fenêtre bloquée sur « Fini » ; place écrite en Mo et en Go ; réanalyse proposée seulement si elle sert.
+- [x] Exporter l'enregistrement, avec l'accord de chaque voix dit à voix haute.
+- [x] L'essentiel d'abord, le reste au choix ; écoute rapide.
+- [x] Des pièces à jouer, dans douze décors.
+- [x] Portraits : cheveux, expressions.
+- [x] Explications raccourcies.
+- [ ] Musique forte : attendre les scènes jouées, puis régler dessus.
+
 ## Demandes du 28 décembre 2026
 - [x] Un seul geste pour enregistrer ; « Ça enregistre » ou « Pas encore lancé » écrit en grand ; rappel si rien ne tourne ; rien n'est gardé d'une soirée vide ; « Protéger avec ton empreinte » au lieu de « fermer les vraies voix ».
 - [x] La musique d'une autre appli ne doit plus arrêter l'écriture.
@@ -10,7 +20,7 @@ Liste tenue à jour pour reprendre le travail sans rien oublier, même dans un a
 - [x] Une correction doit servir à toute la pièce, et cela doit se voir ; poser d'abord les questions les plus utiles.
 - [x] Phrases d'inscription choisies critère par critère.
 - [x] Voix des comédiens plus vraies : plus aucune déformation du son (mesures dans `VOIX.md`).
-- [ ] Imiter vraiment une voix, avec l'accord explicite de la personne : à décider.
+- [x] Imiter une voix : non. Les comédiens rappellent la vraie voix (hauteur, timbre, débit, douceur) sans être fabriqués à partir d'elle. Décidé le 29 décembre 2026.
 - [ ] Un « bilan » sans aucun son ni texte (niveaux, bruit, part de doutes, corrections) que chacun pourrait envoyer s'il le veut, pour régler l'appli sur de vraies soirées.
 - [x] Autres faiblesses, autres noms : proposés, à choisir.
 - [ ] Essayer la petite fenêtre et l'avance pendant l'enregistrement sur un vrai téléphone.

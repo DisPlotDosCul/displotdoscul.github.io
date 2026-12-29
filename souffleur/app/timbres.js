@@ -45,7 +45,7 @@ async function distribuer() {
 async function rapprocher() {
   if (!P.demo && gens().length && gens().some(([, q]) => q.tim && q.rv !== 3)) { const p = P; await Timbres.preparer().catch(() => 0); if (P === p && Timbres.adoucir()) { NAT.vider(); sauver(); } }
   if (P.rv || P.demo || P.neuve || !REC.la || P.livrets || !gens().length) return; const p = P; await dodo(1500); if (P !== p || lect.on || !await Voute.libre(P.id)) return; const loin = q => { if (!q.tim) return false; const [hz, e] = ACTEURS[q.v]; return Math.abs(q.h - clamp(q.tim.hz / hz, .8, 1.25)) > .021; };
-  Timbres.rajeunir(); for (const [, q] of gens()) { if (loin(q)) q.main = 1; else if (q.tim) q.sexe = q.v[0]; } avant(); await distribuer(); if (P !== p) return; for (const [, q] of gens()) delete q.sexe; misenpage(); sauver(); if (NAT.la && $('#mot').hidden) mot('Chaque voix d’écoute a été rapprochée de la vraie. Pour en changer, touche une tête.', 6000);
+  Timbres.rajeunir(); for (const [, q] of gens()) { if (loin(q)) q.main = 1; else if (q.tim) q.sexe = q.v[0]; } avant(); await distribuer(); if (P !== p) return; for (const [, q] of gens()) delete q.sexe; misenpage(); sauver(); if (NAT.la && $('#mot').hidden) mot('Les voix ont été rapprochées des vraies. Touche une tête pour en changer.', 6000);
 }
 
 /* ── ce qu'on voit : ses notes, ses harmoniques, comment s'en servir pour jouer ── */
@@ -84,7 +84,7 @@ async function portraitDeVoix(k, retour) {
     el('p', { class: 'etq' }, 'Ses notes'), el('div', { c: q.c }, clavier(q, dire)), el('div', { class: 'puces egales' }, principales(q).map(([n, p]) => el('button', { class: 'puce', onclick: () => { dire(n, p); chanter(n, t.harmoniques); } }, enNote(n)))), note,
     el('p', { class: 'etq' }, 'Ses harmoniques'), el('div', { c: q.c }, harmoniques(q)),
     el('p', { class: 'etq' }, 'Pour jouer'), el('dl', { class: 'conseils-voix' }, conseils(k).map(([a, b]) => [el('dt', {}, a), el('dd', {}, b)])),
-    gens().length > 1 ? lien('table', 'Toute la troupe', 'Qui parle plus haut, plus bas', () => troupeDesVoix(() => portraitDeVoix(k, retour))) : null, el('p', { class: 'dit' }, el('small', {}, `Mesuré sur ${t.secondes} secondes. Le téléphone et la distance colorent un peu le son.`)),
+    gens().length > 1 ? lien('table', 'Toute la troupe', 'Qui parle plus haut, plus bas', () => troupeDesVoix(() => portraitDeVoix(k, retour))) : null, el('p', { class: 'dit' }, el('small', {}, `Mesuré sur ${t.secondes} secondes.`)),
   ], { retour, sur: () => taire() });
 }
 /** chacun sur la même échelle : de sa note basse à sa note haute, un point sur sa note habituelle */

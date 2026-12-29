@@ -4,7 +4,7 @@ import * as reserve from './reserve.js';
 import { leger, moteur } from './moteur.js';
 import { dansSonAllure, relever } from './allure.js';
 import { desserrer } from './ton.js';
-const S = {}, styles = {}, NATUREL = .78, PAS = { presse: 5, pose: 8 }; /* plus de pas, plus de naturel : 3,0 puis 3,4 sur 5 à l'écoute automatique (UTMOS) ; on va au plus court quand quelqu'un attend */
+const S = {}, styles = {}, NATUREL = .78; /* m.pas, de 4 à 8 : plus il y en a, plus la voix est naturelle ; la page choisit d'après l'avance qu'elle a (NAT.pas) */
 /* à la vitesse d'origine, elles parlent deux fois trop vite et laissent une demi-seconde de vide de chaque côté */
 let ort, cfg, ix, file = Promise.resolve(); const T = (a, d) => new ort.Tensor('float32', a, d);
 async function preparer() {
@@ -33,24 +33,30 @@ async function fabriquer(s, lang, voix, v, n0, PAS) {
     const w = (await S.voix.run({ latent: T(x, [1, D, N]) })).wav_tts.data, { r, fin } = rogner(w.slice(0, Math.min(w.length, Math.floor(d * sr))), sr); if (!mieux || fin > mieux.fin) mieux = { r, fin }; if (fin > .12) break;
   } return mieux.r;
 }
+/** toutes les voix au même niveau, et rien qui fasse sursauter : ce qui dépasse la voix posée est retenu, des deux tiers */
+function egal(r, sr) {
+  const m = Math.round(sr * .01), n = Math.ceil(r.length / m), e = new Float32Array(n); for (let i = 0; i < n; i++) { let s = 0, k = 0; for (let j = i * m; j < Math.min(r.length, i * m + m); j++, k++) s += r[j] * r[j]; e[i] = Math.sqrt(s / Math.max(1, k)); } const T = Array.from(e).sort((a, b) => a - b), mx = T.at(-1) || 0, V = T.filter(v => v > mx * .1), pose = V.length ? V[V.length >> 1] : .05; if (!(pose > 1e-4)) return r;
+  const G = new Float32Array(n + 1); let g = 1; for (let i = 0; i < n; i++) { const h = Math.max(e[i], e[i + 1] || 0) / pose / 1.15, c = h > 1 ? h ** -.66 : 1; g = c < g ? c : g + (c - g) * .12; G[i] = g; } G[n] = g; const f = .075 / pose; let av = G[0]; for (let i = 0; i < n; i++) for (let j = 0; j < m && i * m + j < r.length; j++) { const k = i * m + j, v = r[k] * f * (av + (G[i] - av) * j / m); r[k] = Math.abs(v) < .4 ? v : Math.sign(v) * (.4 + .2 * Math.tanh((Math.abs(v) - .4) / .2)); if (j === m - 1) av = G[i]; } return r;
+}
 /* la voix telle que le comédien la dit, avant l'allure : gardée un moment, pour changer de vitesse sans tout refaire */
 const brutes = new Map();
 async function brute(m, v) {
-  const L = m.morceaux || [{ t: m.txt, p: 0 }], pas = m.presse ? PAS.presse : PAS.pose, cle = [m.voix, m.lang, v, ...L.map(x => x.t + '~' + x.p)].join('|'); if (brutes.has(cle)) return brutes.get(cle); const sr = cfg.ae.sample_rate, M = [];
+  const L = m.morceaux || [{ t: m.txt, p: 0 }], pas = m.pas || 8, cle = [m.voix, m.lang, v, pas, ...L.map(x => x.t + '~' + x.p)].join('|'); if (brutes.has(cle)) return brutes.get(cle); const sr = cfg.ae.sample_rate, M = [];
   for (const [i, x] of L.entries()) { for (const [j, s] of souffles(ecrit(x.t, m.lang, i < L.length - 1)).entries()) { if (j) M.push(new Float32Array(sr * .14 | 0)); M.push(await fabriquer(s, m.lang, m.voix, v, m.n, pas)); } if (x.p && i < L.length - 1) M.push(new Float32Array(sr * x.p | 0)); }
-  const r = new Float32Array(M.reduce((s, x) => s + x.length, 0)); let o = 0; for (const x of M) { r.set(x, o); o += x.length; } let e = 0, mx = .05; for (const q of r) { e += q * q; mx = Math.max(mx, Math.abs(q)); } const g = Math.min(.9 / mx, .11 / Math.max(.004, Math.sqrt(e / Math.max(1, r.length)))); for (let i = 0; i < r.length; i++) r[i] *= g; // toutes les voix au même niveau
+  const r = new Float32Array(M.reduce((s, x) => s + x.length, 0)); let o = 0; for (const x of M) { r.set(x, o); o += x.length; } egal(r, sr);
   brutes.set(cle, r); if (brutes.size > 40) brutes.delete(brutes.keys().next().value); return r;
 }
 /** La voix du comédien telle quelle, au rythme de la vraie phrase : sa vitesse et ses silences, rien d'autre. Déformer le son pour suivre la mélodie le rendait robotique, et moins ressemblant :
     note de naturel 1,7 sur 5 au lieu de 3,4, ressemblance 0,17 au lieu de 0,29 (21 personnes, 42 phrases publiques ; docs/souffleur/VOIX.md). */
 async function naturelle(m, h) { const v = Math.min(1.45, Math.max(.8, (m.allant || m.debit || 13.5) / 11.8)) * (m.vite || 1) / h; return brute({ ...m, morceaux: m.morceaux?.map(x => ({ t: x.t, p: +(x.p / (m.vite || 1)).toFixed(2) })) }, Math.round(Math.min(2, Math.max(.55, v)) * 20) / 20); }
-/** m : { morceaux : [{ t : texte, p : silence après }], allant : lettres par seconde de la vraie phrase, calque : suivre aussi sa mélodie, presse : quelqu'un attend,
+/** m : { morceaux : [{ t : texte, p : silence après }], allant : lettres par seconde de la vraie phrase, calque : suivre aussi sa mélodie, pas : le soin qu'on y met,
           txt, lang, voix, h : hauteur, vite, vrai : la vraie phrase à 16 kHz, ou ton : ce qu'on en a retenu (ou rien), note, fort, debit } */
 async function dire(m) {
+  const t0 = performance.now();
   const sr = cfg.ae.sample_rate, h = m.h || 1; let y; if (!m.calque) y = await naturelle(m, h); else { const lettres = (m.txt.match(/[\p{L}\p{N}]/gu) || []).length, R = m.ton ? desserrer(m.ton, m.ton.de, m.ton.a) : m.vrai?.length > 3200 ? relever(m.vrai) : null, dit = R ? R.dit.reduce((s, v) => s + v, 0) / 100 : 0, allant = R && lettres > 5 ? lettres / Math.max(.2, dit) : m.debit || 13.5;
   const x = await brute({ ...m, morceaux: null }, Math.round(Math.min(1.15, Math.max(.85, allant / 13.5)) * 10) / 10); y = dansSonAllure(x, sr, R, { note: m.note, lettres, vite: (m.vite || 1) / h, suivre: 1, niveau: null }).y; }
   if (Math.abs(h - 1) > .01) { const n = Math.floor(y.length / h), z = new Float32Array(n); for (let i = 0; i < n; i++) { const p = i * h, k = Math.floor(p), f = p - k; z[i] = y[k] + ((y[k + 1] || 0) - y[k]) * f; } y = z; } // plus grave ou plus aigu : le corps entier change de taille
-  const f = 10 ** (Math.max(-7, Math.min(5, m.fort || 0)) / 20); let mx = .01; for (const v of y) mx = Math.max(mx, Math.abs(v)); const g = Math.min(f, .97 / mx), p = Int16Array.from(y, v => v * g * 32767); postMessage({ n: m.n, p, sr }, [p.buffer]);
+  const f = 10 ** (Math.max(-6, Math.min(2.5, (m.fort || 0) * .7)) / 20); let mx = .01; for (const v of y) mx = Math.max(mx, Math.abs(v)); const g = Math.min(f, .97 / mx), p = Int16Array.from(y, v => v * g * 32767); postMessage({ n: m.n, p, sr, ms: performance.now() - t0, pas: m.pas || 8 }, [p.buffer]);
 }
 /* une phrase plus pressée arrive : celle qu'on préparait est laissée entre deux pas, et reprise plus tard */
 let laissee = 0; const pause = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); r(); }; c.port2.postMessage(0); });
