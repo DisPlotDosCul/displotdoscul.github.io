@@ -336,8 +336,13 @@ button{transition:scale .12s,filter .12s}button.touche{scale:.94;filter:brightne
 .utile{margin:0 0 10px;font-size:16px}.utile b{display:block}.lien.ordre{margin-top:6px;font-weight:500;color:var(--gris)}
 /* place et options */
 .morceau{flex-wrap:nowrap;align-items:center;padding:9px 0}.morceau>span{flex:1;min-width:0}.morceau small{display:block;font-size:14px;line-height:1.3}.morceau .poids{color:var(--encre);opacity:.75}.morceau .pose{width:104px;flex:none;text-align:right}
-/* les voix se préparent : la lampe s'allume doucement, puis la pièce commence */
-.prepare #b-lire .lueur{animation:rallumer 1.3s ease-in-out infinite alternate}@keyframes rallumer{from{opacity:.25}to{opacity:.95}}
+/* les voix se préparent : le tour de la lampe se remplit, et une petite barre dit pourquoi on attend */
+#b-lire .tour{stroke:#ffd98c;opacity:0;stroke-dasharray:26 200;transition:stroke-dasharray .25s linear}.prepare #b-lire .tour{opacity:1}.prepare:not(.compte) #b-lire .tour{animation:tour 1.3s linear infinite}@keyframes tour{from{stroke-dashoffset:26}to{stroke-dashoffset:-100}}
+#b-lire .i-attend{display:none}.prepare #b-lire .i-attend{display:inline}.prepare #b-lire .i-lire,.prepare #b-lire .i-pause{display:none!important}
+.i-attend circle{animation:sauter .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}.i-attend circle:nth-child(2){animation-delay:.15s}.i-attend circle:nth-child(3){animation-delay:.3s}@keyframes sauter{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-7px);opacity:1}}
+#attente{position:fixed;z-index:9;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));translate:-50% 0;width:min(78vw,270px);padding:10px 16px 13px;background:#10262d;color:#fff;border-radius:12px;text-align:center;font-weight:700;box-shadow:0 6px 24px rgb(0 0 0/.5)}#attente[hidden]{display:none}
+#attente i{display:block;height:6px;margin-top:8px;border-radius:9px;background:rgb(255 255 255/.22);overflow:hidden}#attente b{display:block;height:100%;width:34%;border-radius:9px;background:#ffd98c;transition:width .25s linear}#attente.sans b{animation:glisser 1.2s ease-in-out infinite alternate}@keyframes glisser{from{margin-left:0}to{margin-left:66%}}
+.prepare #mot{bottom:calc(164px + env(safe-area-inset-bottom,0px))}
 .envoi .part{position:relative;line-height:0}.envoi .coupe>svg:first-child{opacity:.4;filter:grayscale(1)}.envoi .coupe>svg:last-child{position:absolute;right:-3px;bottom:-3px;background:var(--papier);border-radius:50%;padding:2px;box-sizing:content-box}
 .accord input:disabled+span{opacity:.5}.carte[aria-pressed=true]{border-color:var(--accent)}
 /* des pièces à jouer */
