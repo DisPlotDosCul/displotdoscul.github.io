@@ -47,8 +47,7 @@ def open_page(browser, admin):
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     page.goto("https://cineclub.test/carnet-de-films/", wait_until="networkidle")
     page.wait_for_function("window.CC && CC.me && CC.filmInfo && CC.filmInfo('matrix-1999')")
-    if page.locator("#introX").is_visible():
-        page.locator("#introX").click()
+    cf.passer_rideau(page)
     return context, page, errors, unexpected
 
 

@@ -1,20 +1,51 @@
 """Programmation personnelle, sans affichage de score ni dépendance aux avis d'autrui."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from cineclub_fixture import ROOT, catalogue_fixture, install_routes
+from cineclub_fixture import ROOT, catalogue_fixture, install_routes, passer_rideau
 
 
 def ready(page):
     page.goto("https://cineclub.test/carnet-de-films/#s00-pour-toi", wait_until="networkidle")
     page.wait_for_function("window.CC && CC.me && CC.filmInfo && CC.filmInfo('matrix-1999')")
-    if page.locator("#introX").is_visible():
-        page.locator("#introX").click()
+    passer_rideau(page)
     page.locator("#intro").wait_for(state="hidden")
     page.locator('#sec-s00-pour-toi[data-auto="rimes"]').wait_for()
 
 
 def ids(page):
     return page.locator(".rime-card").evaluate_all("cards=>cards.map(c=>c.dataset.rimeCandidate)")
+
+
+def podium(browser):
+    """31 décembre : quelqu'un qui note haut a des dizaines de films à la même estimation. L'ordre alphabétique ne doit plus décider,
+    et un film marqué « Pas vu » garde sa place sur le podium."""
+    fixture = catalogue_fixture()
+    rep = fixture["profils"]["test-membre"]["rep"]
+    for id in rep:
+        rep[id] = {"etat": "vu", "note10": 9.5, "t": "2026-12-01T10:00:00.000Z"}
+    context = browser.new_context(service_workers="block", viewport={"width": 390, "height": 844})
+    install_routes(context, fixture=fixture)
+    page = context.new_page()
+    ready(page)
+
+    def marches():
+        page.locator("#podB").dispatch_event("click")
+        page.locator("#podSheet .pod-m").first.wait_for()
+        films = page.locator("#podSheet .pod-m").evaluate_all(
+            "L=>L.sort((a,b)=>a.className.localeCompare(b.className)).map(b=>[b.dataset.podf,b.querySelector('b').textContent])")
+        page.locator("#podX").click()
+        return films
+
+    avant = marches()
+    assert len(avant) == 3 and not all(t[:1].isdigit() for _, t in avant), avant
+    page.locator("#podB").dispatch_event("click")
+    page.locator(f'#podSheet [data-podf="{avant[0][0]}"]').click()
+    page.locator('#rsSeg [data-ra="pas_vu"]').click()
+    page.locator("#rsClose").click()
+    apres = marches()
+    assert avant[0] in apres, (avant, apres)
+    print("Podium : égalités départagées, films « Pas vu » compris : OK", flush=True)
+    context.close()
 
 
 def run():
@@ -98,6 +129,7 @@ def run():
         assert not errors and not unexpected, (errors, unexpected)
         print("Sans notes ni avis d'autres membres : choix manuel, trois rimes et accès à la fiche : OK", flush=True)
         context.close()
+        podium(browser)
         browser.close()
 
 

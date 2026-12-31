@@ -16,5 +16,11 @@
     { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
     { "src": "icones/icone-masquable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Noter en express", "short_name": "Express", "description": "Vu ou pas vu, un film après l'autre", "url": "./#express", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Un film au hasard", "short_name": "Au hasard", "description": "Un film pas encore vu, tiré au sort", "url": "./#hasard", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Voir un film", "short_name": "Films", "description": "Les catégories, le ciel et la boussole", "url": "./#films", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Voir la communauté", "short_name": "Communauté", "description": "Les membres, leurs conseils et le chat", "url": "./#communaute", "icons": [{ "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }

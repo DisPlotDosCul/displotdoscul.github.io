@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from cineclub_fixture import ROOT, catalogue_fixture, install_routes, open_more, slug
+from cineclub_fixture import ROOT, catalogue_fixture, install_routes, open_more, slug, passer_rideau
 
 CAPTURES = ROOT / "docs/captures/fiches"
 
@@ -63,8 +63,7 @@ def validate_data():
 def ready(page):
     page.goto("https://cineclub.test/carnet-de-films/", wait_until="networkidle")
     page.wait_for_function("window.CC && CC.me && CC.filmInfo && CC.filmInfo('a-history-of-violence-2005')")
-    if page.locator("#introX").is_visible():
-        page.locator("#introX").click()
+    passer_rideau(page)
     page.locator("#intro").wait_for(state="hidden")
 
 

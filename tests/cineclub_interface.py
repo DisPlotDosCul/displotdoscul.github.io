@@ -2,7 +2,7 @@
 import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from cineclub_fixture import ROOT, catalogue_fixture, install_routes, open_more
+from cineclub_fixture import ROOT, catalogue_fixture, install_routes, open_more, passer_rideau
 
 
 def ready(page):
@@ -10,8 +10,8 @@ def ready(page):
     page.wait_for_function("window.CC && CC.me && CC.filmInfo && CC.filmInfo('matrix-1999')")
     if page.locator("#introX").is_visible():
         box = page.locator("#introX").bounding_box()
-        assert box["y"] + box["height"] <= page.viewport_size["height"] - 43
-        page.locator("#introX").click()
+        assert not box or box["y"] + box["height"] <= page.viewport_size["height"] - 43
+        passer_rideau(page)
     page.locator("#intro").wait_for(state="hidden")
 
 

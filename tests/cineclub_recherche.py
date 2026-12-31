@@ -110,7 +110,9 @@ def run():
             box = affiche.bounding_box()
             assert 20 <= box["width"] <= 34 and 30 <= box["height"] <= 50, box
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-            assert all(b["height"] >= 40 for b in [suggestions(page).nth(i).bounding_box() for i in range(suggestions(page).count())])
+            # Mesurées d'un seul coup : la liste peut se redessiner entre deux mesures.
+            hauteurs = suggestions(page).evaluate_all("L => L.map(b => b.getBoundingClientRect().height)")
+            assert hauteurs and all(h >= 40 for h in hauteurs), hauteurs
             if device == "telephone":
                 page.screenshot(path=SHOTS / "recherche-titre-original.png", animations="disabled")
             ligne.click()

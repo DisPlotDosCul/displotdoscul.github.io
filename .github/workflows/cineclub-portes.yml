@@ -4,6 +4,7 @@ on:
     paths:
       - carnet-de-films/**
       - tests/cineclub_portes.py
+      - tests/cineclub_visiteur.py
       - tests/cineclub_fixture.py
       - tests/cineclub_interface.py
       - .github/workflows/cineclub-portes.yml
@@ -22,3 +23,4 @@ jobs:
           python -m pip install playwright==1.55.0
           python -m playwright install --with-deps chromium
       - run: python tests/cineclub_portes.py
+      - run: python tests/cineclub_visiteur.py

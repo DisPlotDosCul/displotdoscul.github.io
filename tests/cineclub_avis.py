@@ -20,8 +20,7 @@ def run():
             page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
             page.goto("https://cineclub.test/carnet-de-films/", wait_until="networkidle")
             page.wait_for_function("window.CC && CC.me && CC.filmInfo && CC.filmInfo('matrix-1999')")
-            if page.locator("#introX").is_visible():
-                page.locator("#introX").click()
+            cf.passer_rideau(page)
 
             # En-tête : « Réglages » à droite, plus de bouton soleil, « ← Retour » seulement après un changement d'affichage.
             aab, head = page.locator("#aab").bounding_box(), page.locator("header.top").bounding_box()
@@ -91,7 +90,7 @@ def run():
             page.locator("[data-avk='une série']").click()
             page.locator("[data-avsend]").click()
             page.wait_for_function("Object.values(__fixture.messages || {}).some(m => m.type === 'avis' && m.to === '*' && m.genre === 'une série')")
-            assert "Votre avis de recherche" in page.locator("#msheetBody").inner_text()
+            assert "Ton avis de recherche" in page.locator("#msheetBody").inner_text()
             # 17 décembre (idée 107) : « Trouvé » range l'avis dans « Films retrouvés » ; la poubelle demande confirmation.
             assert page.locator("[data-avok]").count() == 1 and page.locator("[data-avdelask]").count() == 1
             page.locator("[data-avok]").click()

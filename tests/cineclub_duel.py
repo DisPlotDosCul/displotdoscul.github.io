@@ -114,8 +114,7 @@ def run():
         context.add_init_script("window.__fixture = " + json.dumps(saved) + ";")
         page.reload(wait_until="networkidle")
         page.wait_for_function("window.CC && CC.me && CC.filmInfo && CC.filmInfo('matrix-1999')")
-        if page.locator("#introX").is_visible():
-            page.locator("#introX").click()
+        cf.passer_rideau(page)
         page.locator("#intro").wait_for(state="hidden")
         page.evaluate("CC.openDuel()")
         page.locator("#duelPanel").wait_for(state="visible")

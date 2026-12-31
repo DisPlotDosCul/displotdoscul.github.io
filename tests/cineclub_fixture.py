@@ -167,13 +167,19 @@ FIREBASE_JS = r"""
   window.__fixturePut = function(name, id, v){ data[name] = data[name] || {}; if (v === null) delete data[name][id]; else data[name][id] = copy(v); emit(name); };
   var fs = { collection:collection, batch:batch, enablePersistence:function(){ return Promise.resolve(); } };
   var who = window.__fixtureUid || 'test-membre';
-  var auth = { isSignInWithEmailLink:function(){ return false; }, onAuthStateChanged:function(cb){ queueMicrotask(function(){ cb({uid:who,email:'test@example.invalid',emailVerified:false}); }); return function(){}; } };
+  var auth = { isSignInWithEmailLink:function(){ return false; }, onAuthStateChanged:function(cb){ queueMicrotask(function(){ cb(window.__fixtureVisiteur?null:{uid:who,email:'test@example.invalid',emailVerified:false}); }); return function(){}; } };
   function firestore(){ return fs; }
   firestore.FieldPath = function(){ this.parts=Array.prototype.slice.call(arguments); };
   firestore.FieldValue = {delete:function(){ return {deleted:true}; }, arrayUnion:function(){ return {__union:Array.prototype.slice.call(arguments)}; }, arrayRemove:function(){ return {__remove:Array.prototype.slice.call(arguments)}; }};
   window.firebase = {initializeApp:function(){},auth:function(){return auth;},firestore:firestore};
 })();
 """
+
+
+def passer_rideau(page):
+    """Touche « Passer » si le rideau est encore là. En une seule fois dans la page : sur une machine chargée, le rideau pouvait
+    finir de s'ouvrir entre la vérification et le toucher, et le test attendait trente secondes un bouton déjà parti."""
+    page.evaluate("(() => { const i = document.getElementById('intro'), x = document.getElementById('introX'); if (i && !i.hidden && x && !x.hidden) x.click(); })()")
 
 
 def open_more(page):

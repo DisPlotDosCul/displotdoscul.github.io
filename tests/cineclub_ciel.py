@@ -3,7 +3,7 @@ import copy
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from cineclub_fixture import ROOT, catalogue_fixture, install_routes, open_more
+from cineclub_fixture import ROOT, catalogue_fixture, install_routes, open_more, passer_rideau
 
 
 def public_count():
@@ -22,8 +22,7 @@ def ready(page, count=None):
     count = public_count() if count is None else count
     page.goto("https://cineclub.test/carnet-de-films/", wait_until="networkidle")
     page.wait_for_function("window.CC && CC.me && CC.filmInfo && CC.filmInfo('matrix-1999')")
-    if page.locator("#introX").is_visible():
-        page.locator("#introX").click()
+    passer_rideau(page)
     page.locator("#intro").wait_for(state="hidden")
     open_more(page)
     page.locator("#skyToggle").click()

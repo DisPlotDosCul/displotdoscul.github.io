@@ -21,8 +21,7 @@ def run():
             page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
             page.goto("https://cineclub.test/carnet-de-films/", wait_until="networkidle")
             page.wait_for_function("window.CC && CC.me && CC.filmInfo && CC.filmInfo('matrix-1999') && CC.searchFilms")
-            if page.locator("#introX").is_visible():
-                page.locator("#introX").click()
+            cf.passer_rideau(page)
 
             # Le bouton est sous l'invitation à se comparer.
             page.evaluate("CC.openCom('membres')")

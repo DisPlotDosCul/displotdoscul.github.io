@@ -29,26 +29,30 @@ au premier passage, le site reste en français. Changer de langue recharge la pa
 2. Ajouter `<code>:1` à `PRETES` dans le script de langue de `index.html`.
 3. Vérifier sur téléphone et ordinateur, et pour l'arabe la mise en page de droite à gauche.
 
-## Où on en est (10 novembre 2026)
+## Où on en est (31 décembre 2026)
 
 | Langue | Code | Interface | Titres de listes et thèmes | Résumés des fiches |
 |---|---|---|---|---|
 | Français | fr | langue d'origine | langue d'origine | langue d'origine |
-| English | en | 990 textes et 30 modèles | à faire | à faire |
-| Español | es | 993 textes et 30 modèles (10 novembre 2026) | à faire | à faire |
-| Deutsch | de | 993 textes et 30 modèles (10 novembre 2026) | à faire | à faire |
-| Português | pt | 993 textes et 30 modèles (10 novembre 2026) | à faire | à faire |
-| Русский | ru | 993 textes et 30 modèles (10 novembre 2026) | à faire | à faire |
-| 中文 | zh | 993 textes et 30 modèles (10 novembre 2026) | à faire | à faire |
-| 日本語 | ja | 993 textes et 30 modèles (10 novembre 2026) | à faire | à faire |
-| 한국어 | ko | 993 textes et 30 modèles (10 novembre 2026) | à faire | à faire |
-| العربية | ar | 993 textes et 30 modèles (10 novembre 2026) | à faire | à faire |
-| हिन्दी | hi | 993 textes et 30 modèles (10 novembre 2026) | à faire | à faire |
-| বাংলা | bn | 993 textes et 30 modèles (10 novembre 2026) | à faire | à faire |
-| Монгол | mn | 993 textes et 30 modèles (10 novembre 2026) | à faire | à faire |
+| English | en | 1215 textes et 44 modèles | à faire | à faire |
+| Español | es | 1215 textes et 44 modèles | à faire | à faire |
+| Deutsch | de | 1215 textes et 44 modèles | à faire | à faire |
+| Português | pt | 1215 textes et 44 modèles | à faire | à faire |
+| Русский | ru | 1215 textes et 44 modèles | à faire | à faire |
+| 中文 | zh | 1215 textes et 44 modèles | à faire | à faire |
+| 日本語 | ja | 1215 textes et 44 modèles | à faire | à faire |
+| 한국어 | ko | 1215 textes et 44 modèles | à faire | à faire |
+| العربية | ar | 1215 textes et 44 modèles | à faire | à faire |
+| हिन्दी | hi | 1215 textes et 44 modèles | à faire | à faire |
+| বাংলা | bn | 1215 textes et 44 modèles | à faire | à faire |
+| Монгол | mn | 1215 textes et 44 modèles | à faire | à faire |
 
 Les textes de l'interface ont été relevés dans le HTML, dans les chaînes du JavaScript et en parcourant
 les écrans principaux avec Playwright (onglets, panneau « Aa », recherche, fiche d'un film, boîte à idées).
+
+Le 31 décembre, les textes arrivés depuis novembre ont été ajoutés dans les douze langues : les deux portes, la visite guidée, Sésame,
+la connexion, les Réglages, la Communauté, l'avis de recherche, le podium. **Quand on change une phrase française du site, il faut renommer
+la même clé dans les douze fichiers**, sinon elle repasse en français.
 
 ## Ce qui reste
 
