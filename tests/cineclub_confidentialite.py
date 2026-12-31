@@ -4,7 +4,7 @@ chacun sa playlist, fusion des anciennes playlists. Le faux Firestore suit les f
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from cineclub_fixture import catalogue_fixture, install_routes, open_more
+from cineclub_fixture import catalogue_fixture, install_routes, open_more, passer_rideau
 
 
 def fixture():
@@ -40,8 +40,7 @@ def open_page(browser, deny, change=None):
     page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     page.goto("https://cineclub.test/carnet-de-films/", wait_until="networkidle")
     page.wait_for_function("window.CC && CC.me && CC.filmInfo && CC.filmInfo('matrix-1999')")
-    if page.locator("#introX").is_visible():
-        page.locator("#introX").click()
+    passer_rideau(page)
     return context, page, errors, unexpected
 
 

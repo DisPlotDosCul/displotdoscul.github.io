@@ -32,8 +32,7 @@ def run():
             page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
             page.goto("https://cineclub.test/carnet-de-films/", wait_until="networkidle")
             page.wait_for_function("window.CC && CC.me && CC.filmInfo && CC.filmInfo('matrix-1999')")
-            if page.locator("#introX").is_visible():
-                page.locator("#introX").click()
+            cf.passer_rideau(page)
             page.locator('[data-tile="themes"]').click()
             page.locator('#toc [data-s="s01-test"]').click()
             row = page.locator('.film[data-id="matrix-1999"]')

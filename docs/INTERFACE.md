@@ -327,3 +327,32 @@ touche Entrée, Échap et Retour) et par `tests/regles_firestore.mjs` (89 cas da
 - Plateformes : Viki, GagaOOLala, iQIYI et Stremio.
 - Un merci 🙏 s'affiche après chaque film ajouté par un membre.
 - Visibilité : « Public » devient « Tous les membres » (rien n'est visible sans compte).
+
+## Révision du 31 décembre 2026
+
+Passage en revue de tous les écrans (téléphone de 320 à 390 points, ordinateur, trois ambiances, clics au hasard).
+
+**Arriver sans compte**
+- Les deux portes sont toujours là. « Voir la communauté » (et « ← Communauté » côté films) ouvre la connexion, qui dit d'abord à quoi
+  sert un compte à cet endroit (`LOGIN_TXT`, `CC.entrer("com" | "carnet" | "podium")`). « 📒 Carnet » et « ⭐ Podium » font pareil ;
+  le carnet et les playlists de l'administratrice restent ouverts à tous par la catégorie « Carnet ».
+- À la place de la jauge, une phrase rappelle qu'Express marche sans compte, puis combien de réponses attendent sur l'appareil.
+- La visite guidée se referme dès qu'on touche un bouton de la page (sa bulle restait par-dessus la connexion).
+
+**Partager, ouvrir**
+- Un lien du site envoyé par message affiche une image (`icones/partage.jpg`, 1200 × 630, 68 Ko) et une phrase (balises `og:`).
+- Appui long sur l'icône de l'appli installée (Android) : Express, Au hasard, Films, Communauté (`shortcuts` du manifeste ; adresses
+  `#express`, `#hasard`, `#films`, `#communaute`, lues par `raccourci()`).
+
+**Lire et toucher**
+- Contraste d'au moins 4,5 pour 1 partout : boutons principaux et petits textes en Jour et au Crépuscule, badges pas encore gagnés.
+- Sésame, s'il n'a pas été déplacé, se range dans la barre du bas entre 🏠 et « ✕ Fermer » (`snkNiche`) au lieu de couvrir le texte.
+- Les cinq petits carrés tiennent sur une ligne dès 320 points et restent carrés ; « Réalisateurs » et « Époques » ne sont plus coupés.
+- Mon compte : de l'espace entre les champs. Messages privés : le nom et « 1 nouveau » sur une ligne, le message dessous.
+  Réglages sur ordinateur : menu plus large. « Taille » (deux fois le même titre) devient « Affichage ».
+- Sur ordinateur, la page ne descend plus toute seule à l'arrivée (le curseur était posé deux fois dans la recherche).
+- Tout le site tutoie, sauf les moments de théâtre (lever de rideau, Choixpeau, « Un serpent susurre à votre oreille »).
+- Express au clavier : la touche 4 donne la note du bouton « Bof » (5/10 ; elle donnait 4/10).
+
+Vérifié par `tests/cineclub_visiteur.py` (et la suite complète). Dans les tests, `passer_rideau()` remplace le toucher sur « Passer »,
+qui échouait parfois quand la machine était chargée.

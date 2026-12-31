@@ -86,3 +86,10 @@ et Boussole : on va vers les catégories aimées, on quitte celles qui ne plaise
 catégorie jamais essayée est tentée de temps en temps). Au début, on cherche surtout des films vus ; le goût pèse de plus
 en plus avec les notes. Simulation : une personne qui ne connaît que Hollywood et n'aime que les comédies passe de 4 films
 vus sur 10 au départ à 6 et 7 sur 10 ensuite, avec surtout des comédies.
+
+## Suggestions à égalité (31 décembre 2026)
+
+L'estimation affichée est arrondie au dixième et plafonnée à 9,9 : chez quelqu'un qui note haut, des dizaines de films arrivaient à
+égalité, et l'ordre alphabétique décidait (le podium montrait « 2 ou 3 choses… », « 2001 », « 37°2 »). `RECO.S` garde la valeur
+précise, et `estCmp` départage avec elle, au podium comme dans les listes « susceptibles de te plaire ». Le podium compte aussi les films
+marqués « Pas vu » ou « Oublié », qui en étaient exclus.

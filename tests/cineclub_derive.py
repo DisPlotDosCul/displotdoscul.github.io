@@ -3,14 +3,13 @@ import base64
 import json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from cineclub_fixture import ROOT, install_routes, open_more
+from cineclub_fixture import ROOT, install_routes, open_more, passer_rideau
 
 
 def ready(page, url="https://cineclub.test/carnet-de-films/"):
     page.goto(url, wait_until="networkidle")
     page.wait_for_function("window.CC && CC.me && CC.filmInfo && CC.filmInfo('matrix-1999')")
-    if page.locator("#introX").is_visible():
-        page.locator("#introX").click()
+    passer_rideau(page)
     page.locator("#intro").wait_for(state="hidden")
 
 
@@ -68,8 +67,7 @@ def run():
             assert "test-membre" not in url and "note10" not in json.dumps(payload)
 
             page.reload(wait_until="networkidle")
-            if page.locator("#introX").is_visible():
-                page.locator("#introX").click()
+            passer_rideau(page)
             page.locator("#intro").wait_for(state="hidden")
             open_more(page)
             page.locator("#drToggle").click()

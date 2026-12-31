@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from cineclub_fixture import ROOT, install_routes
+from cineclub_fixture import ROOT, install_routes, passer_rideau
 
 sys.path.insert(0, str(ROOT / "outils-ddtd"))
 import recuperer  # noqa: E402
@@ -85,8 +85,7 @@ def browser_checks():
         page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
         page.goto("https://cineclub.test/carnet-de-films/", wait_until="networkidle")
         page.wait_for_function("window.CC && CC.me && CC.filmInfo && CC.filmInfo('les-trois-brigands-2007')")
-        if page.locator("#introX").is_visible():
-            page.locator("#introX").click()
+        passer_rideau(page)
         page.locator("#intro").wait_for(state="hidden")
 
         def brigands():
