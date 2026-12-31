@@ -2,6 +2,8 @@
  "langue": "ru",
  "nom": "Русский",
  "ui": {
+  "t'a écrit": "пишет тебе",
+  "t'a conseillé un film": "советует тебе фильм",
   "📖 Ouvrir le carnet": "📖 Открыть дневник",
   "% bien notés ·": "% высоко оценены ·",
   "% bien notés,": "% высоко оценены,",

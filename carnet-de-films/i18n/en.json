@@ -2,6 +2,8 @@
  "langue": "en",
  "nom": "English",
  "ui": {
+  "t'a écrit": "wrote to you",
+  "t'a conseillé un film": "recommended a film to you",
   "📖 Ouvrir le carnet": "📖 Open the notebook",
   "% bien notés ·": "% rated highly ·",
   "% bien notés,": "% rated highly,",

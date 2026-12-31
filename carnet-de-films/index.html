@@ -2046,6 +2046,18 @@ header.top #ccMe.acctb.ico::before{content:"👤";font-size:19px;line-height:1;}
   border:1.5px solid var(--k-b-C8963A);background:var(--k-s-F9E3A8);color:var(--k-s-4A3300);font:500 15px/1.35 var(--font);}
 .ccnotif[hidden]{display:none;}
 .ccnotif .ccn-go{margin-left:auto;font-weight:700;}
+/* 31 décembre (Licia) : le bandeau d'un message reçu pendant qu'on est sur le site. */
+.cc-alerte{position:fixed;z-index:62;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 20px));box-sizing:border-box;display:flex;align-items:stretch;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);animation:ccAlerte .3s ease-out;}
+.cc-alerte[hidden]{display:none;}
+.cc-alerte button{border:0;background:none;color:inherit;font:15px/1.3 var(--font);cursor:pointer;min-height:48px;}
+.ala-b{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:10px 4px 10px 14px;text-align:left;}
+.ala-t{min-width:0;display:grid;gap:2px;}
+.ala-t small{font-size:13.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ala-x{flex:none;width:44px;}
+@keyframes ccAlerte{from{opacity:0;transform:translate(-50%,-14px);}}
+html.th-neon:not(.aff-calme) .cc-alerte{border-color:#FF6ACB;box-shadow:0 0 18px -6px #FF6ACB,0 10px 30px -8px #000;}
+html.aff-calme .cc-alerte,html.aff-grand .cc-alerte,html.aff-plane .cc-alerte{animation:none;}
+@media (prefers-reduced-motion:reduce){.cc-alerte{animation:none;}}
 html.th-neon:not(.aff-calme) .ccnotif{background:rgba(255,106,203,.1);border-color:#FF6ACB;color:#FFE9F7;box-shadow:0 0 16px -6px #FF6ACB;}
 .cl-h{margin:14px 0 6px;font:700 15px/1.3 var(--font);}
 .cl-l{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:4px;}
@@ -2170,7 +2182,7 @@ div.fitem{cursor:default;}
 .soir-all{justify-self:center;background:none;border:0;color:var(--muted);font:600 14px/1.2 var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px;}
 html.th-neon:not(.aff-calme) .soir-q{color:#FFD0EC;text-shadow:0 0 14px rgba(255,106,203,.45);}
 html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
-/* Premiers pas et reprise (17 décembre) */
+/* Premiers pas (17 décembre) */
 .debut{display:grid;gap:6px;margin:6px 0 12px;padding:12px;border-radius:18px;border:1.5px solid var(--k-b-C8963A);background:var(--paper);}
 .debut-h{display:flex;align-items:center;justify-content:space-between;gap:8px;}
 .debut-h b{font:700 16px/1.2 var(--font);}
@@ -2187,8 +2199,6 @@ html.th-crep:not(.aff-calme) .soir-q{color:#FFE1B4;}
 .debut-p{color:var(--muted);font-size:12.5px;line-height:1.3;}
 #snkB{position:relative;}
 #snkB.snk-dot::after{content:"";position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#E8543A;box-shadow:0 0 0 2px var(--bg);}
-.reprise{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:500 15px/1.2 var(--font);cursor:pointer;text-align:left;}
-.reprise b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 /* Duel « Devine le film » à deux (17 décembre) */
 .duel-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;}
 .duel-clock{font:700 20px/1 var(--font);font-variant-numeric:tabular-nums;}
@@ -3659,13 +3669,13 @@ body:has(#navb:not([hidden])) .snk.niche{left:var(--nx,10px);bottom:calc(8px + e
       [["to", 0], ["from", 1]].forEach(function(q){
         fs.collection("messages").where(q[0], "==", CC.uid).onSnapshot(function(s){
           var m = {}; s.docs.forEach(function(d){ var x = d.data() || {}; if (x[q[0]] === CC.uid) m[d.id] = Object.assign({ id:d.id }, x); });
-          MSGQ[q[1]] = m; MSG = Object.assign({}, MSGQ[0], MSGQ[1]); MSGERR = null; paintBar(); comRefresh(); amiSync();
+          MSGQ[q[1]] = m; MSG = Object.assign({}, MSGQ[0], MSGQ[1]); MSGERR = null; paintBar(); comRefresh(); amiSync(); if (!q[1]) alerteNeuf("msg", mesConseils());
         }, function(e){ MSGERR = e; paintBar(); comRefresh(); });
       });
     };
     fs.collection("messages").onSnapshot(function(s){
       var m = {}; s.docs.forEach(function(d){ m[d.id] = Object.assign({ id:d.id }, d.data() || {}); });
-      MSGALL = true; MSG = m; MSGERR = null; paintBar(); comRefresh(); amiSync(); CC.hooks.forEach(function(f){ try { f(); } catch (e) {} });
+      MSGALL = true; MSG = m; MSGERR = null; paintBar(); comRefresh(); amiSync(); alerteNeuf("msg", mesConseils()); CC.hooks.forEach(function(f){ try { f(); } catch (e) {} });
     }, function(){ MSGALL = false; mine(); });
     fs.collection("masques").onSnapshot(function(s){
       var m = {}; s.docs.forEach(function(d){ m[d.id] = 1; }); MASQ = m;
@@ -4250,10 +4260,48 @@ body:has(#navb:not([hidden])) .snk.niche{left:var(--nx,10px);bottom:calc(8px + e
         var m = {}; s.docs.forEach(function(d){ var x = d.data() || {}; if (x[q[0]] === CC.uid) m[d.id] = Object.assign({ id:d.id }, x); });
         DMQ[q[1]] = m; DM = Object.assign({}, DMQ[0], DMQ[1]); DMERR = null;
         if (CHAT_DM && chatIsOpen()) dmMarkRead(CHAT_DM);
+        if (!q[1]) alerteNeuf("dm", Object.keys(m).map(function(k){ return m[k]; }).filter(function(x){ return !CC.hidden("prive", x.id, x.from); }));
         paintBar(); chatRefresh(); comRefresh();
       }, function(e){ DMERR = e || {}; comRefresh(); });
     });
   }
+  // 31 décembre (Licia) : un message reçu pendant qu'on est sur le site s'affiche tout de suite, sans rafraîchir : un bandeau en haut
+  // de l'écran, où qu'on soit, avec le début du message ; le toucher ouvre la conversation (ou le conseil reçu).
+  // Rien pour les messages déjà là à l'ouverture (la pastille ✉️ les compte), ni pour la conversation qu'on est en train de lire.
+  var AL_VU = { dm:null, msg:null }, AL_T0 = Date.now() - 120000, AL_T = null, AL_OPEN = null;
+  function alerteNeuf(k, L){
+    var vu = AL_VU[k], neuf = [];
+    if (!vu) { vu = AL_VU[k] = {}; L.forEach(function(x){ vu[x.id] = 1; }); return; }
+    L.forEach(function(x){ if (vu[x.id]) return; vu[x.id] = 1; if (!x.lu && Date.parse(x.ajout) > AL_T0) neuf.push(x); });
+    if (!neuf.length || me().bulle) return;
+    neuf.sort(function(a, b){ return String(b.ajout).localeCompare(String(a.ajout)); });
+    alerteMontre(k, neuf[0]);
+  }
+  function alerteFin(){ var a = $("ccAlerte"); clearTimeout(AL_T); AL_OPEN = null; if (a) a.hidden = true; }
+  function alerteMontre(k, x){
+    var a = $("ccAlerte");
+    if (!a) {
+      a = document.createElement("div"); a.id = "ccAlerte"; a.className = "cc-alerte"; a.setAttribute("role", "status"); document.body.appendChild(a);
+      a.addEventListener("click", function(ev){
+        var go = AL_OPEN; if (!ev.target.closest("button")) return; alerteFin();
+        if (go && !ev.target.closest("[data-alx]")) go();
+      });
+    }
+    AL_OPEN = k === "dm" ? function(){ if (dmCan(x.from)) CC.openDM(x.from); else { chatHide(); CC.openCom("prives"); } } : function(){ chatHide(); CC.openCom("pourmoi"); };
+    a.innerHTML = '<button type="button" class="ala-b"><span aria-hidden="true">' + (k === "dm" ? "✉️" : "🎁") + '</span><span class="ala-t"><span><b data-noi18n>' + esc(pseudoOf(x.from)) + '</b> <span>' + (k === "dm" ? "t'a écrit" : "t'a conseillé un film") + '</span></span>' +
+      '<small data-noi18n>' + esc(String((k === "dm" ? x.texte : x.titre) || "").replace(/\s+/g, " ").slice(0, 90)) + '</small></span></button><button type="button" class="ala-x" data-alx="1" aria-label="Fermer">✕</button>';
+    a.hidden = false; clearTimeout(AL_T); AL_T = setTimeout(alerteFin, 12000);
+  }
+  // Un téléphone qui a mis le site en pause peut garder une connexion morte : au retour (après une minute ou plus), on la relance,
+  // et les messages arrivés entre-temps s'affichent. Rien n'est relu en entier : la base n'envoie que les nouveautés.
+  var CACHE_T = 0;
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) { CACHE_T = Date.now(); return; }
+    var pause = CACHE_T && Date.now() - CACHE_T >= 60000; CACHE_T = 0;
+    if (!pause || !CC.uid || !fs.disableNetwork || !fs.enableNetwork) return;
+    var remet = function(){ return fs.enableNetwork(); };
+    fs.disableNetwork().then(remet, remet).catch(function(){});
+  });
   function dmList(u){
     return Object.keys(DM).map(function(k){ return DM[k]; }).filter(function(x){ return (x.from === u && x.to === CC.uid) || (x.to === u && x.from === CC.uid); })
       .filter(function(x){ return !CC.hidden("prive", x.id, x.from === CC.uid ? "" : x.from); })
@@ -6114,12 +6162,19 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   // Choisir des films à conseiller : le titre (sans accents ni article) ou le cinéaste, les plus proches d'abord.
   if (window.CC) CC.searchFilms = function(q, n){
     var k = tkey(q), raw = norm(q).replace(/\s+/g, " ").trim(); if (raw.length < 2) return [];
-    var out = [];
+    // 31 décembre (Licia) : le titre d'origine et les titres traduits comptent aussi (« Catch Me If You Can » trouve « Arrête-moi si tu
+    // peux »), juste après le titre du site ; un titre écrit en coréen, en japonais, en russe… se compare tel quel.
+    var out = [], kv = k ? "" : voKey(q);
+    var cote = function(t){
+      var a = k ? tkey(t) : voKey(t), b = k || kv; if (!a || !b) return 0;
+      return a === b ? 100 : a.indexOf(b) === 0 ? 80 : a.indexOf(b) >= 0 ? 60 : 0;
+    };
     Object.keys(films).forEach(function(id){
       var f = films[id]; if (!f || !f.t) return;
-      var tk = tkey(f.t), dn = norm(f.d || "");
-      var sc = tk === k ? 100 : tk.indexOf(k) === 0 ? 80 : k && tk.indexOf(k) >= 0 ? 60 : raw.length >= 3 && (" " + dn).indexOf(" " + raw) >= 0 ? 30 : /^[0-9]{4}$/.test(raw) && +f.y === +raw ? 20 : 0;
-      if (sc) out.push({ id:id, t:f.t, y:f.y, d:f.d || "", sc:sc + (f.e || 0) / 100 });
+      var dn = norm(f.d || ""), sc = cote(f.t), via = "";
+      if (sc < 100) (ALT_T[id] || []).concat(ALTX[id] || []).forEach(function(x){ var n = cote(x) - 5; if (n > sc) { sc = n; via = x; } });
+      if (!sc) sc = raw.length >= 3 && (" " + dn).indexOf(" " + raw) >= 0 ? 30 : /^[0-9]{4}$/.test(raw) && +f.y === +raw ? 20 : 0;
+      if (sc) out.push({ id:id, t:f.t, y:f.y, d:f.d || "", via:via, sc:sc + (f.e || 0) / 100 });
     });
     return out.sort(function(a, b){ return b.sc - a.sc; }).slice(0, n || 8);
   };
@@ -6983,7 +7038,6 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     // 17 décembre (Licia) : « Pour bien commencer » prenait trop de place ; il passe dans les suggestions de Sésame.
     var dbx = $("debutBox"); if (dbx) dbx.innerHTML = "";
     if (typeof snkDot === "function") snkDot();
-    if (!f && !SHOW && !query) top = repriseHtml() + top;
     if (!f) { el.innerHTML = top + minis; ideeOut(true); return; }
     ideeOut(false);
     var canRang = ROLE === "proprio" && !GUEST && !f.idees && CCA();
@@ -10683,13 +10737,8 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     SHOW = { k:"sec", id:c.dataset.s }; showFilms();
   });
   // Afficher les films choisis, puis y descendre.
-  // 17 décembre : la dernière liste ouverte, pour la reprendre d'un toucher depuis l'accueil.
-  var REPRISE_K = "ccRepriseV1";
-  function repriseHtml(){
-    var r = null; try { r = JSON.parse(localStorage.getItem(REPRISE_K) || "null"); } catch (e) {}
-    if (!r || !r.id || !sections.some(function(s){ return s.id === r.id; })) return "";
-    return '<button type="button" class="reprise" data-reprise="' + esc(r.id) + '"><span aria-hidden="true">↩</span> Reprendre : <b>' + esc(r.t) + '</b></button>';
-  }
+  // 31 décembre (Licia) : le bouton « Reprendre » (dernière liste ouverte) est retiré du côté des films.
+  try { localStorage.removeItem("ccRepriseV1"); } catch (e) {}
   // 17 décembre : trois premiers pas pour un nouveau membre, cochés au fur et à mesure ; la carte disparaît une fois tout fait.
   var DEBUT_K = "ccDebutV1";
   function debutHtml(){
@@ -10710,7 +10759,6 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
   document.addEventListener("click", function(ev){
     var t = ev.target.closest ? ev.target : null; if (!t) return;
     if (t.closest("#ccMbr, #porteCom, #pontCom")) { debutMark("co"); setTimeout(renderToc, 0); }
-    var rp = t.closest("[data-reprise]"); if (rp) { SHOW = { k:"sec", id:rp.dataset.reprise }; showFilms(); return; }
     if (t.closest("[data-debutx]")) { debutMark("x"); renderToc(); if (!$("snkP").hidden) snkPanel(); return; }
     var db = t.closest("[data-debut]"); if (!db || db.getAttribute("aria-disabled") === "true") return;
     var w = db.dataset.debut;
@@ -10721,7 +10769,6 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     else if (w === "bq") { var q = $("ccQuiz"); if (q) q.click(); }
   });
   function showFilms(){
-    if (SHOW && SHOW.k === "sec") { var rs = sections.filter(function(s){ return s.id === SHOW.id; })[0]; if (rs && rs.titre) try { localStorage.setItem(REPRISE_K, JSON.stringify({ id:rs.id, t:String(rs.titre).slice(0, 60) })); } catch (e) {} }
     if (query) { clearTimeout(qTimer); query = ""; $("q").value = ""; $("qx").hidden = true; }
     renderAll();
     var mn = $("main"); if (mn.firstElementChild) jumpTo(mn, 8);
@@ -11339,10 +11386,26 @@ est + (ro ? '<span class="ro">' + ro + '</span>' : "") +
     dvdClock(); dvdSug();
     var q = $("duelQ"); if (q) q.focus({ preventScroll:true });
   }
+  // 31 décembre (Licia) : le titre se tape dans la langue d'origine ou dans celle de l'appli. Le carnet connaît les titres français,
+  // d'origine et anglais ; pour les autres langues, si rien ne correspond, on demande à TMDB, qui connaît tous les titres traduits.
+  var DVD_Q = 0;
+  function dvdSugPaint(r){
+    var box = $("duelSug"); if (!box) return;
+    box.innerHTML = r.map(function(f){ return '<button type="button" class="duel-s" data-duelp="' + esc(f.id) + '"><b>' + esc(f.t) + '</b>' + (f.y ? ' <small>' + esc(f.y) + '</small>' : "") + (f.via ? ' <small><i data-noi18n>' + esc(f.via) + '</i></small>' : "") + '</button>'; }).join("");
+  }
   function dvdSug(){
-    var box = $("duelSug"); if (!box || !DVD) return;
-    var q = String(DVD.q || "").trim(), r = q.length >= 2 && window.CC && CC.searchFilms ? CC.searchFilms(q, 5) : [];
-    box.innerHTML = r.map(function(f){ return '<button type="button" class="duel-s" data-duelp="' + esc(f.id) + '"><b>' + esc(f.t) + '</b>' + (f.y ? ' <small>' + esc(f.y) + '</small>' : "") + '</button>'; }).join("");
+    if (!$("duelSug") || !DVD) return;
+    clearTimeout(DVD_Q);
+    var D = DVD, i = D.i, q = String(D.q || "").trim(), r = q.length >= 2 && window.CC && CC.searchFilms ? CC.searchFilms(q, 5) : [];
+    dvdSugPaint(r);
+    if (r.length || q.length < 2) return;
+    DVD_Q = setTimeout(function(){
+      tmSearch(q).then(function(list){
+        if (!list || DVD !== D || D.fin || D.i !== i || String(D.q || "").trim() !== q) return;
+        var vus = {};
+        dvdSugPaint(list.map(tmMap).filter(function(id){ if (!id || vus[id]) return false; vus[id] = 1; return true; }).slice(0, 5).map(function(id){ return { id:id, t:films[id].t, y:films[id].y, via:q }; }));
+      });
+    }, 300);
   }
   function dvdNext(msg){ DVD.i++; DVD.q = ""; DVD.msg = msg || ""; if (DVD.i >= DVD.L.length) { dvdEnd(); return; } dvdPaint(); }
   function dvdEnd(){

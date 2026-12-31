@@ -2,6 +2,8 @@
  "langue": "ar",
  "nom": "العربية",
  "ui": {
+  "t'a écrit": "أرسل إليك رسالة",
+  "t'a conseillé un film": "اقترح عليك فيلمًا",
   "📖 Ouvrir le carnet": "📖 افتح الدفتر",
   "% bien notés ·": "% تقييم عالٍ ·",
   "% bien notés,": "% تقييم عالٍ،",

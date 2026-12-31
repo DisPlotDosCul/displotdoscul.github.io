@@ -2,6 +2,8 @@
  "langue": "bn",
  "nom": "বাংলা",
  "ui": {
+  "t'a écrit": "তোমাকে লিখেছে",
+  "t'a conseillé un film": "তোমাকে একটি সিনেমা সুপারিশ করেছে",
   "📖 Ouvrir le carnet": "📖 খাতা খোলো",
   "% bien notés ·": "% ভালো রেটিং ·",
   "% bien notés,": "% ভালো রেটিং,",

@@ -2,6 +2,8 @@
  "langue": "ja",
  "nom": "日本語",
  "ui": {
+  "t'a écrit": "さんからメッセージが届いたよ",
+  "t'a conseillé un film": "さんが映画をおすすめしてくれたよ",
   "📖 Ouvrir le carnet": "📖 ノートを開く",
   "% bien notés ·": "% 高評価 ·",
   "% bien notés,": "% 高評価、",

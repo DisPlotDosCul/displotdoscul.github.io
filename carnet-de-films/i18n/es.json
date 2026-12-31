@@ -2,6 +2,8 @@
  "langue": "es",
  "nom": "Español",
  "ui": {
+  "t'a écrit": "te ha escrito",
+  "t'a conseillé un film": "te ha recomendado una película",
   "📖 Ouvrir le carnet": "📖 Abrir el cuaderno",
   "% bien notés ·": "% bien valoradas ·",
   "% bien notés,": "% bien valoradas,",

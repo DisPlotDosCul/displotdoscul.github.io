@@ -2,6 +2,8 @@
  "langue": "zh",
  "nom": "中文",
  "ui": {
+  "t'a écrit": "给你发了消息",
+  "t'a conseillé un film": "给你推荐了一部电影",
   "📖 Ouvrir le carnet": "📖 打开片单本",
   "% bien notés ·": "% 评分高 ·",
   "% bien notés,": "% 评分高，",

@@ -2,6 +2,8 @@
  "langue": "ko",
  "nom": "한국어",
  "ui": {
+  "t'a écrit": "님이 메시지를 보냈어요",
+  "t'a conseillé un film": "님이 영화를 추천했어요",
   "📖 Ouvrir le carnet": "📖 노트 열기",
   "% bien notés ·": "% 높게 평가 ·",
   "% bien notés,": "% 높게 평가,",

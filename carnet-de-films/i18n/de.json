@@ -2,6 +2,8 @@
  "langue": "de",
  "nom": "Deutsch",
  "ui": {
+  "t'a écrit": "hat dir geschrieben",
+  "t'a conseillé un film": "hat dir einen Film empfohlen",
   "📖 Ouvrir le carnet": "📖 Notizbuch öffnen",
   "% bien notés ·": "% gut bewertet ·",
   "% bien notés,": "% gut bewertet,",
