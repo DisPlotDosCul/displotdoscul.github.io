@@ -310,7 +310,7 @@ u.dt{text-decoration:underline wavy 1.5px color-mix(in oklab,var(--accent) 80%,t
 .a-qui{display:flex;flex-wrap:wrap;gap:6px 10px;padding:10px 0 0}.a-qui button{display:grid;justify-items:center;align-content:start;gap:3px;min-width:48px;font-size:14px;font-weight:700;line-height:1.1;color:var(--encre);opacity:.55}.a-qui button>span{max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .a-qui [aria-checked=true]{opacity:1}.a-qui [aria-checked=true] .tete,.a-qui [aria-checked=true] i{box-shadow:0 0 0 3px var(--papier),0 0 0 6px var(--c,var(--accent))}.a-qui .avis{opacity:1}.a-qui .avis .tete{box-shadow:0 0 0 3px var(--papier),0 0 0 5px var(--doute)}.a-qui .tete{border-radius:50%}
 .a-qui .autre-voix{opacity:.8;color:var(--gris)}.a-qui .autre-voix i{display:grid;place-items:center;width:44px;height:44px;border:2px dashed var(--gris);border-radius:50%;font:700 22px/1 Stardos,Georgia,serif}.a-qui .autre-voix[aria-checked=true]{color:var(--encre);opacity:1}
-#b-voute{display:flex;align-items:center;gap:8px;min-height:48px;margin:4px 0 16px;padding:0 20px 0 14px;border-radius:24px;background:#fff;color:#1d2b30;font-weight:700;text-align:left}#b-voute[hidden]{display:none}
+#b-demenager,#b-voute{display:flex;align-items:center;gap:8px;min-height:48px;margin:4px 0 16px;padding:0 20px 0 14px;border-radius:24px;background:#fff;color:#1d2b30;font-weight:700;text-align:left}#b-voute[hidden]{display:none}
 .consigne{font:700 20px/1.25 Stardos,Georgia,serif;color:var(--accent)}.milieu{display:grid;justify-items:center}
 .facons{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 0 12px}.facons .puce{height:50px;font-size:17px}@media (min-width:640px){.facons{grid-template-columns:repeat(3,1fr)}}
 .mots-facons{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 12px}.mots-facons .puce{height:auto;min-height:38px;padding:4px 10px;font-weight:600}
@@ -356,3 +356,6 @@ button{transition:scale .12s,filter .12s}button.touche{scale:.94;filter:brightne
 .jeux .note-jeu,.jeux .utile{flex:none}#prompteur .texte-jeu{min-height:0}.vitesse-jeu{flex:none}.entree-jeux{grid-column:1/-1}.entree-jeux svg{flex:none;width:28px;height:28px}
 /* qui joue quoi, d'une pièce à l'autre */
 .personne{width:100%;text-align:left}.personne small{display:block}.autre-voix{display:flex;align-items:center;gap:8px}.autre-voix span{flex:1;text-align:center;font-weight:700}.duo-voix{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center}.duo-voix>div{display:grid;justify-items:center;align-content:start;gap:4px}.convive small{display:block;font-weight:400}
+/* déménager : les deux pages qui se parlent */
+.recevoir img{border-radius:22px}.recevoir .avance{width:240px;margin:0}.recevoir .principal{background:#fff;color:#1d4b5a;flex:none;min-height:52px;padding:0 24px;font-size:18px}.recevoir a.principal{display:grid;place-items:center;text-decoration:none}.recevoir .puce{background:none;color:#fff;border-color:#ffffff9c;min-height:48px;padding:0 18px}.recevoir .adresse{background:none;color:#fff;padding:0;font-size:16px;opacity:.85}
+#b-demenager{background:var(--lampe);padding:0 20px;text-decoration:none;justify-content:center}
