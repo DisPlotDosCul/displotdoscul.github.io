@@ -39,7 +39,7 @@ function tx(l) {
 }
 const cache = l => l.q && l.q.some(q => q === 'trou' || q === 'inv');
 /* « hors » : une voix qui n'est pas quelqu'un de la soirée (télé, musique, voisin) ; elle ne figure plus dans la pièce */
-const dehors = l => l.k === 'r' && P.qui[l.p]?.hors, rang = k => { const i = LETTRES.indexOf(k); return i < 0 || k.length > 1 ? 99 : i; }, gens = () => Object.entries(P.qui).filter(([, q]) => !q.hors).sort((a, b) => rang(a[0]) - rang(b[0]));
+const dehors = l => l.k === 'r' && P.qui[l.p]?.hors, rang = k => { const i = LETTRES.indexOf(k); return i < 0 || k.length > 1 ? 99 : i; }, gens = (p = P) => Object.entries(p.qui).filter(([, q]) => !q.hors).sort((a, b) => rang(a[0]) - rang(b[0]));
 function visibles() {
   let L = P.l.some(dehors) ? P.l.filter(l => !dehors(l)) : P.l;
   if (R.vue === 'fidele') L = L.map((x, n) => [x, n]).filter(([x]) => x.k === 'r' && (x.o || cache(x))).sort((a, b) => (a[0].a ?? 1e9) - (b[0].a ?? 1e9) || a[1] - b[1]).map(x => x[0]);

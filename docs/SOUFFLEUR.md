@@ -44,6 +44,8 @@ Une conversation devient une pièce de théâtre. Appli installable, dans `souff
 | `app/voix.js` | Lecture à voix haute, vitesse et silences |
 | `app/timbres.js`, `ateliers/timbre.js` | Portrait des voix : notes, harmoniques, choix du comédien |
 | `app/carnet.js` | Ce qu'on apprend des corrections, voix connues |
+| `app/troupe.js` | La même personne d'une pièce à l'autre, même sous un autre nom : qui joue quel rôle |
+| `ateliers/diction.js` | Les mots que les comédiens lisent de travers, récrits pour eux |
 | `app/morceaux.js` | Réglages, « Place et options » : l'essentiel (`oreille`), puis ce qui est au choix, avec le vrai poids |
 | `app/jeux.js` | Les pièces à jouer : décors, texte qui défile, note |
 | `app/etanche.js`, `ateliers/verrou.js` | L'essai « Rien ne sort d'ici », le verrou des ateliers |
@@ -248,3 +250,16 @@ Pièce importée : le texte part sans case, le son demande l'accord des gens. Pi
 ## Les portraits (29 décembre 2026)
 
 L'expression est mesurée sur les 478 points du visage (`expression`, `ateliers/visage.js`) et comparée à vingt portraits neutres : bouche qui monte ou qui tombe, ouverte, dents serrées, de travers ; sourcils ; yeux grands ouverts, plissés ou fermés. Les cheveux prennent la couleur de leurs parties éclairées, loin des bords, et le front passe dessous. Essayé sur 48 photos publiques, jamais mises en ligne ici. Pas de langue tirée.
+
+## Le comédien tout seul, et la même personne partout (29 décembre 2026)
+
+**Le comédien le plus proche vient tout seul.** `Timbres.avance` mesure chaque voix à la fin de l'écriture, tant que le son est ouvert, et `attribuer` donne les comédiens : même une pièce dont l'enregistrement se verrouille ensuite les a déjà. `Timbres.accorder` repasse quand la pièce s'ouvre, quand la voûte s'ouvre, et quand des répliques changent de personne (plus de 30 %, et plus de deux) ; il ne remplace une voix déjà adoptée que si l'autre est nettement plus proche. Ce qui est choisi à la main (`q.main`) ne bouge jamais. Avant, une pièce écrite en soirée ou en impro ne passait jamais par là, et il fallait toucher « Comme sa vraie voix ».
+
+**Toute la troupe se feuillette**, de la voix la plus proche à la plus lointaine (« Voix suivante » dans la fiche d'un personnage).
+
+**Une personne, plusieurs rôles (`app/troupe.js`).** Un personnage garde son nom et sa tête ; `q.carte` dit quelle personne du carnet le joue.
+- Dans la fiche : « Qui joue ce rôle ? ». Les personnes connues sont rangées par ressemblance ; une nouvelle demande son accord (case à cocher).
+- Dans « Qui est qui » : « Quelqu'un d'une autre pièce ? » compare les voix avec le carnet et avec les autres pièces. Rien n'est cherché sans ce geste, chaque lien est confirmé, et une pièce verrouillée n'est pas ouverte.
+- Deux voix qui se ressemblent dans une même pièce : « Non », « Oui, réunir » ou « Oui, deux rôles ».
+- La page d'une personne montre tous ses rôles. Se tromper se défait : la carte oublie ce que ce rôle lui avait appris (`Troupe.delier`).
+- Rien de tout cela ne part avec une pièce partagée : ni la carte, ni le vrai prénom.

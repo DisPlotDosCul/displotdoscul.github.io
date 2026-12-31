@@ -82,6 +82,8 @@ const NAT = {
   avance(avec) { if (!lect.on) return 1e3; const L = parlees(); let k = L.findIndex(x => x.i === R.lu), s = Math.max(0, (lect.fin || 0) - ctx().currentTime); if (k < 0) return s; for (const l of L.slice(avec ? k : k + 1, k + 16)) { const t = tx(l), vf = veutVF(t), e = this.memoire.get(this.cle(aLire(vf ? t.f : t.o), vf ? 'fr' : t.l, P.qui[l.p], l, vf)); if (!e?.fait) break; s += e.fait; } return s; },
   /** Le comédien est plus naturel quand il prend son temps (8 pas), mais il doit être prêt à l'heure : on choisit d'après la vitesse de cet appareil et l'avance qu'on a. */
   pas(e) { if (!lect.on && !e.vite) return 8; const d = Math.max(.8, e.txt.length / 14) / ALLURE.v, t = e.vite ? .5 : this.avance() * .7; return Math.floor(clamp(t / (d * this.cout) - FIXE, PASMIN, 8)); },
+  /** pour suivre une mélodie : plusieurs prises, s'il y a le temps */
+  prises(e) { if (!e.vrai || e.vite) return 1; if (!lect.on) return 3; return clamp(Math.floor(this.avance() * .7 / (Math.max(.8, e.txt.length / 14) / ALLURE.v * this.cout * (FIXE + 8))), 1, 3); },
   cout: reglages.lire().cout || .12,
   /** avant le premier mot : la première réplique, et assez d'avance pour ne plus s'arrêter ensuite. Un appareil lent en demande plus. */
   async reserve(L, bon) {
@@ -101,10 +103,10 @@ const NAT = {
   async suivant() {
     if (this.occupe || !this.file.length || !this.w) return; this.file.sort((a, b) => b.vite - a.vite); const e = this.occupe = this.file.shift(), { q, l } = e, n = e.n = ++this.n, pas = this.pas(e); let r = null;
     try {
-      const ton = e.vrai ? await Ton.de(l).catch(() => null) : null, x = e.vrai && !ton ? await extrait(Math.max(0, l.a - .04), Math.min(l.a + 28, l.b + .1), false, true).catch(() => null) : null, son = x && Float32Array.from(x), ry = e.vrai || !l ? {} : rythme(l, e.txt), d = clamp(q.d ?? 1, .5, 2) * ALLURE.v * (e.vrai || ry.allant ? 1 : clamp(((q.tim?.debit || 13.5) / 13.5) ** .7, .8, 1.25));
-      r = await new Promise(ok => { this.attente.set(n, ok); this.w.postMessage({ n, txt: e.txt, lang: e.lang, voix: q.v + (q.w ? '+' + q.w : ''), h: q.h, vite: d, ...ry, calque: e.vrai ? 1 : 0, pas, vrai: son, ton, note: q.tim?.hz, debit: q.tim?.debit, fort: l && l.b != null && !l.muet ? force(l) : 0 }, son ? [son.buffer] : []); });
+      const ton = e.vrai ? await Ton.de(l).catch(() => null) : null, x = e.vrai && !ton ? await extrait(Math.max(0, l.a - .04), Math.min(l.a + 28, l.b + .1), false, true).catch(() => null) : null, son = x && Float32Array.from(x), ry = l ? rythme(l, e.txt) : {}, d = clamp(q.d ?? 1, .5, 2) * ALLURE.v * (ry.allant ? 1 : clamp(((q.tim?.debit || 13.5) / 13.5) ** .7, .8, 1.25));
+      r = await new Promise(ok => { this.attente.set(n, ok); this.w.postMessage({ n, txt: e.txt, lang: e.lang, voix: q.v + (q.w ? '+' + q.w : ''), h: q.h, vite: d, ...ry, calque: e.vrai ? 1 : 0, prises: this.prises(e), pas, vrai: son, ton, note: q.tim?.hz, debit: q.tim?.debit, fort: l && l.b != null && !l.muet ? force(l) : 0 }, son ? [son.buffer] : []); });
     } catch (x) { console.warn(x); }
-    this.occupe = null; if (r?.laisse) this.file.push(e); else if (!r?.p) { this.memoire.delete(e.cle); e.ok(null); } else { const b = ctx().createBuffer(1, r.p.length, r.sr), c = b.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = r.p[i] / 32768; if (r.ms && b.duration > .8) { this.cout = clamp(.7 * this.cout + .3 * r.ms / 1000 / (b.duration * (FIXE + r.pas)), .004, 1.5); if (++this.mesures % 12 === 0) reglages.garder({ cout: +this.cout.toFixed(4) }); } e.fait = b.duration; e.q = e.l = null; e.ok(b); } this.suivant();
+    this.occupe = null; if (r?.laisse) this.file.push(e); else if (!r?.p) { this.memoire.delete(e.cle); e.ok(null); } else { const b = ctx().createBuffer(1, r.p.length, r.sr), c = b.getChannelData(0); for (let i = 0; i < c.length; i++) c[i] = r.p[i] / 32768; if (r.ms && b.duration > .8) { this.cout = clamp(.7 * this.cout + .3 * r.ms / 1000 / (b.duration * (FIXE + r.pas) * (r.prises || 1)), .004, 1.5); if (++this.mesures % 12 === 0) reglages.garder({ cout: +this.cout.toFixed(4) }); } e.fait = b.duration; e.q = e.l = null; e.ok(b); } this.suivant();
   },
 };
 /** La vraie phrase donne son allure : combien de lettres par seconde, et où elle s'arrête. Rien qu'avec l'heure de chaque mot : l'enregistrement reste fermé. */
