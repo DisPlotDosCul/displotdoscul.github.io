@@ -106,6 +106,16 @@ def run():
                     assert len(L) == 5 and len({round(x[0]) for x in L}) == 1 and all(abs(x[1] - x[2]) < 1.5 for x in L), (width, L)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
             context.close()
+        # Arrivée par le QR code des flyers : le panneau « Installer l'appli » d'abord, la visite guidée une fois qu'il est refermé.
+        context, page, errors = visiteur(browser, visite=True)
+        arrive(page, "#installer")
+        page.locator("#appPanel").wait_for()
+        page.wait_for_timeout(1500)
+        assert page.locator("#ccGuide").count() == 0 or page.locator("#ccGuide").is_hidden()
+        page.locator("#appPanel [data-appx]").click()
+        page.locator("#ccGuide [data-gnext]").wait_for()
+        assert not errors, errors
+        context.close()
         browser.close()
 
     # L'aperçu du lien partagé : une image du site, aux bonnes dimensions, assez légère pour WhatsApp (moins de 300 Ko).

@@ -338,6 +338,7 @@ Passage en revue de tous les écrans (téléphone de 320 à 390 points, ordinate
   le carnet et les playlists de l'administratrice restent ouverts à tous par la catégorie « Carnet ».
 - À la place de la jauge, une phrase rappelle qu'Express marche sans compte, puis combien de réponses attendent sur l'appareil.
 - La visite guidée se referme dès qu'on touche un bouton de la page (sa bulle restait par-dessus la connexion).
+- Par le QR code (`#installer`), le panneau « Installer l'appli » vient d'abord ; la visite guidée attend qu'il soit refermé.
 
 **Partager, ouvrir**
 - Un lien du site envoyé par message affiche une image (`icones/partage.jpg`, 1200 × 630, 68 Ko) et une phrase (balises `og:`).

@@ -4579,6 +4579,8 @@ body:has(#navb:not([hidden])) .snk.niche{left:var(--nx,10px);bottom:calc(8px + e
       if (++n > 240) { clearInterval(iv); return; }
       if (it && !it.hidden) return;
       if (!toc || !toc.children.length) return;
+      // 31 décembre : arrivée par le QR code, le panneau « Installer l'appli » d'abord ; la visite attend qu'il soit refermé (ils se couvraient).
+      var ap = $("appPanel"); if (ap && !ap.hidden) return;
       clearInterval(iv);
       if (!ls(GKEY)) setTimeout(CC.startGuide, 400);
     }, 500);
