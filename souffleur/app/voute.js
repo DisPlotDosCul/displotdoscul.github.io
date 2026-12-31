@@ -47,7 +47,7 @@ const Voute = {
   },
   async ouvrir(i) {
     const b = await coffre.lire('k/' + i); await this.lire(); const neuf = this.S.libres.length < 3 ? hasard(32) : null, [x, y] = await this.doigt(b.s.sel, neuf), priv = await crypto.subtle.importKey('pkcs8', await desceller(await this.cleDe(x), b.s, 'serrure'), EC, false, ['deriveKey']), o = await secret.ouvrir(priv, b.b), c = await crypto.subtle.importKey('raw', deB64(o.k), 'AES-GCM', false, ['encrypt', 'decrypt']);
-    x.fill(0); this.ouvertes.set(i, c); if (y && neuf) { this.S.libres.push(await this.forger(neuf, y)); await this.garder(); } return c;
+    x.fill(0); this.ouvertes.set(i, c); if (i === P.id) Timbres.bientot(3000); if (y && neuf) { this.S.libres.push(await this.forger(neuf, y)); await this.garder(); } return c;
   },
   /** vrai si les voix sont ouvertes, quitte à demander le geste */
   async pret(i = P.id) { return P.demo || await this.libre(i) || !!await this.cle(i); },

@@ -2,6 +2,13 @@
 
 Liste tenue à jour pour reprendre le travail sans rien oublier, même dans un autre fil. Du plus important au moins important. Cocher en faisant.
 
+## Demandes du 29 décembre 2026, soir
+- [x] « Suit sa mélodie » : moins robotique (voir VOIX.md).
+- [x] Mots mal prononcés : dictionnaire mesuré, nombres en lettres.
+- [x] Le comédien le plus proche choisi sans rien toucher.
+- [x] La même personne reconnue d'une pièce à l'autre, même avec un autre nom et une autre tête.
+- [ ] Déménager vers `le-souffleur.github.io` : attend l'accès à ce dépôt.
+
 ## Demandes du 29 décembre 2026
 - [x] Lecture : départ rapide, vrais silences, plus de trou, volume doux.
 - [x] Petite fenêtre bloquée sur « Fini » ; place écrite en Mo et en Go ; réanalyse proposée seulement si elle sert.

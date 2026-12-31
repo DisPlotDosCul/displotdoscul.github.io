@@ -36,11 +36,51 @@ Jusqu'à la version 12, la voix du comédien était déformée pour suivre la vr
 | Voix telle quelle, 10 pas | 3,4 | 0,29 |
 | Voix telle quelle, hauteur changée d'un seul demi-ton | 3,3 | 0,21 |
 
-La déformation rendait donc la voix robotique **et** moins ressemblante. Depuis la version 13, le comédien est choisi au plus près de la vraie voix, puis parle avec son propre son. La vraie phrase lui donne sa vitesse (demandée au modèle, pas étirée après coup), ses silences et sa force, d'après l'heure de chaque mot : l'enregistrement n'a plus besoin d'être ouvert. Dans l'appli, sur 42 phrases : naturel 3,6, durée à 4 % de la vraie. L'ancienne façon reste au choix, voix par voix (« Calquée sur la vraie »).
+La déformation rendait donc la voix robotique **et** moins ressemblante. Depuis la version 13, le comédien est choisi au plus près de la vraie voix, puis parle avec son propre son. La vraie phrase lui donne sa vitesse (demandée au modèle, pas étirée après coup), ses silences et sa force, d'après l'heure de chaque mot : l'enregistrement n'a plus besoin d'être ouvert. Dans l'appli, sur 42 phrases : naturel 3,6, durée à 4 % de la vraie. L'ancienne façon est restée au choix jusqu'au 29 décembre 2026 (« Suit sa mélodie »), puis a été remplacée : voir plus bas.
 
 UTMOS a appris sur de l'anglais et du chinois : ses notes servent à comparer deux réglages, pas à dire si une voix française est parfaite. La ressemblance reste loin d'une imitation : avec dix comédiens et leurs mélanges, le mieux possible serait de 0,23 (autre oreille, ReDimNet2+), et l'appli atteint 0,18.
 
 **Imiter vraiment quelqu'un** demanderait un modèle de clonage. Rien n'est fait dans ce sens : il faut d'abord l'accord explicite de chaque personne imitée, et un modèle dont les conditions le permettent (voir VEILLE.md).
+
+## Suivre la mélodie sans devenir un robot (29 décembre 2026)
+
+Mesuré sur 20 phrases publiques. Naturel : UTMOS, de 1 à 5. Mélodie : à quel point la voix monte et descend comme la vraie phrase, de -1 à 1. Compris : ce que le modèle d'écoute relit.
+
+| Réglage | Naturel | Mélodie | Compris |
+|---|---|---|---|
+| Une prise, telle quelle | 3,29 | 0,14 | 0,88 |
+| La meilleure de 3 prises | 3,19 | 0,35 | 0,87 |
+| Avant : tout refait, période par période | **2,01** | 0,69 | 0,89 |
+| La note pliée, moitié du chemin, 3 demi-tons au plus | 2,92 | 0,40 | |
+| La même, sur la meilleure de 3 prises | 2,83 | 0,54 | |
+| La note pliée jusqu'au bout, 6 demi-tons | 2,70 | 0,56 | |
+
+L'ancienne méthode abîmait la voix même sans rien changer (3,43 → 2,43) : elle reconstruisait aussi les souffles et les consonnes, et étirait le temps. La nouvelle (`plier`, `ateliers/allure.js`) recopie tel quel tout ce qui n'est pas chanté, ne touche pas au temps, et cherche chaque période là où deux voisines se ressemblent le plus : sans écart, le son ressort identique. Le rythme, lui, vient du modèle, comme pour la façon naturelle. S'il y a de l'avance, le comédien dit la phrase trois fois et garde la prise la plus proche (`NAT.prises`).
+
+Dans l'appli, sur 14 répliques de la pièce d'exemple : 3,52 pour la façon naturelle, 3,22 en suivant la mélodie.
+
+## Une troupe plus grande (29 décembre 2026)
+
+277 voix essayées : les dix de départ, leurs mélanges à deux ou trois, d'autres doses, et des voix qui s'éloignent d'une autre (« F1+M4:-0.2 »). Chacune a dit trois phrases ; on garde celles qui sont assez naturelles (2,85 ou plus) et bien comprises (0,90 ou plus). Il en reste 212, dont les 71 d'avant, gardées pour les pièces qui s'en servent déjà. Toutes viennent des comédiens de Supertonic : aucune n'est faite à partir de la voix de quelqu'un.
+
+| 31 vraies personnes | 71 voix | 212 voix |
+|---|---|---|
+| Ressemblance (ReDimNet2+, une oreille qui n'a pas servi à choisir) | 0,179 | 0,195 |
+| Écart de hauteur, en demi-tons | 2,5 | 2,2 |
+| Naturel de la voix choisie | 2,97 | 3,06 |
+
+Le gain est réel mais petit : c'est une voix plus proche, pas une imitation. `oreille/troupe.json` : `[hauteur, éclat, empreinte, naturel]` ; une voix sous 2,85 n'est plus choisie toute seule.
+
+## Bien prononcer (29 décembre 2026)
+
+Supertonic lit les lettres sans dictionnaire. En français, il se trompe toujours sur les mêmes mots. Vérifié avec un reconnaisseur de sons du français (Cnam-LMSSC, wav2vec2-french-phonemizer) comparé à la prononciation attendue (espeak-ng), sur environ 3 700 mots courants et 430 phrases de tous les jours :
+
+- « -ille » dit « -il » (fille, vanille) ; « ch » dit [ch] au lieu de [k] (écho, orchestre, chorale) ; dernière consonne prononcée (tabac, gentil, outil, banc) ;
+- « ils parlent » dit « ils parlan » ; « six heures » dit « siks heures », « sept » avec son p, « soixante » dit « soiksante » ;
+- « con ou quoi » dit « connou quoi » : une liaison de trop, devant une voyelle ;
+- 1998, 92, 80 euros, « 1er » : bredouillés.
+
+`ateliers/diction.js` récrit ces mots-là pour le comédien seulement (« fille » devient « fiye ») ; l'écran ne change pas. Pour chaque mot, jusqu'à neuf écritures ont été dites par deux à cinq voix, et la mieux entendue gardée. Vérification sur 159 phrases changées, avec trois voix qui n'avaient pas servi à choisir : 738 sons faux avant, 272 après, dont une bonne part vient du reconnaisseur lui-même. Pour ajouter un mot : le mesurer d'abord avec `docs/souffleur/diction.py`.
 
 ## Quelles voix prend-on ?
 

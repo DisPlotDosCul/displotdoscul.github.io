@@ -1,6 +1,6 @@
-// Dire une phrase comme elle a été dite. Le comédien donne sa voix ; la vraie phrase donne le rythme, les silences, la mélodie et la force.
-// 1. on aligne les deux sons, instant par instant ; 2. on relève la hauteur et la force de la vraie phrase ; 3. on les pose sur la voix du comédien,
-// période par période (méthode PSOLA), dans des limites où elle reste naturelle. Rien de la vraie voix ne s'entend : seulement sa façon de dire.
+// Dire une phrase un peu comme elle a été dite. Le comédien donne sa voix et ses silences sont ceux de la vraie phrase ; ici, sa mélodie s’en approche.
+// 1. on aligne les deux sons, instant par instant ; 2. on relève la hauteur de la vraie phrase ; 3. on plie celle du comédien vers elle, de 3 demi-tons au plus :
+// au-delà, la voix devient robotique (mesures : docs/souffleur/VOIX.md). Rien de la vraie voix ne s’entend : seulement sa façon de monter et de descendre.
 import { mel, SR } from './ecoute.js';
 import { hauteurs } from './timbre.js';
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), MEL = 128, NC = 13, NB = 32;
@@ -24,33 +24,30 @@ function aligner(A, B) {
 }
 /** la mélodie, en demi-tons autour de la note habituelle, sans trou */
 function melodie(F, ref) { const n = F.length, y = new Float32Array(n).fill(NaN); let vu = 0; for (let t = 0; t < n; t++) if (F[t]) { y[t] = clamp(12 * Math.log2(F[t] / ref), -14, 14); vu++; } if (vu < 6) return null; let p = -1; for (let t = 0; t < n; t++) if (!Number.isNaN(y[t])) { for (let k = p + 1; k < t; k++) y[k] = p < 0 ? y[t] : y[p] + (y[t] - y[p]) * (k - p) / (t - p); p = t; } for (let k = p + 1; k < n; k++) y[k] = y[p]; const z = Float32Array.from(y); for (let t = 2; t < n - 2; t++) z[t] = [y[t - 2], y[t - 1], y[t], y[t + 1], y[t + 2]].sort((a, b) => a - b)[2]; return lisser(z, 3); }
-/** pose rythme, hauteur et force sur x : temps(s de sortie) → s d'entrée ; ecart(i) demi-tons et force(i) en décibels, par centième de l'entrée */
-function poser(x, sr, F, carte, ecart, gain, duree) {
-  const n = x.length, N = Math.round(duree * sr), y = new Float32Array(N + sr * .06 | 0), p = new Float32Array(y.length), marques = [], voise = []; let i = 0; const f0 = s => F[clamp(Math.round(s / sr * 100), 0, F.length - 1)];
-  while (i < n) { const f = f0(i); if (f) { const T = sr / f, a = Math.max(0, Math.round(i - T * .3)), b = Math.min(n - 1, Math.round(i + T * .3)); let m = -1e9, k = i; for (let j = a; j <= b; j++) { const v = Math.abs(x[j]) + (marques.length && voise.at(-1) ? -.3 * Math.abs(x[j]) * Math.abs(j - i) / T : 0); if (v > m) { m = v; k = j; } } marques.push(k); voise.push(T); i = Math.max(k, marques.at(-2) ?? 0) + T; } else { marques.push(Math.round(i)); voise.push(0); i += sr * .006; } }
-  let o = 0, g = 0, avant = -1; while (o < N) {
-    const c = carte(o / sr); if (c < 0) { o += sr * .004; continue; } /* un silence ajouté */ const s = c * sr; while (g + 1 < marques.length && Math.abs(marques[g + 1] - s) <= Math.abs(marques[g] - s)) g++; while (g > 0 && Math.abs(marques[g - 1] - s) < Math.abs(marques[g] - s)) g--;
-    const T = voise[g], e = clamp(Math.round(c * 100), 0, ecart.length - 1), w = Math.round(T || sr * .006), pas = T ? T / 2 ** (ecart[e] / 12) : w, a = 10 ** (gain[e] / 20), retour = !T && g === avant; // un souffle répété est retourné, sinon il bourdonne
-    for (let j = -w; j <= w; j++) { const k = marques[g] + (retour ? -j : j), q = Math.round(o) + j; if (k < 0 || k >= n || q < 0 || q >= y.length) continue; const h = .5 + .5 * Math.cos(Math.PI * j / w); y[q] += x[k] * h * a; p[q] += h; } avant = g; o += pas;
-  }
-  for (let j = 0; j < y.length; j++) if (p[j] > .6) y[j] /= p[j]; else if (p[j] > .05) y[j] /= .6; return y.subarray(0, Math.min(y.length, N + sr * .02 | 0));
+/** Plier la mélodie sans abîmer la voix : le temps ne bouge pas, les souffles et les consonnes sont recopiés tels quels, et chaque période chantée est prise d'un sommet à l'autre, là où deux périodes se ressemblent le plus.
+    ecart : demi-tons, centième par centième. Sans écart, le son ressort identique. */
+export function plier(x, sr, F, ecart) {
+  const n = x.length, y = Float32Array.from(x), pas = sr / 100, f = i => F[clamp(Math.round(i / pas), 0, F.length - 1)], e = i => ecart[clamp(Math.round(i / pas), 0, ecart.length - 1)], dem = Math.max(1, Math.round(sr / 16000));
+  for (let t = 0; t < F.length;) {
+    if (!F[t]) { t++; continue; } const d = t; while (t < F.length && (F[t] || F[t + 1] || F[t + 2])) t++; if (t - d < 5) continue; let mx = 0; for (let k = d; k < t; k++) mx = Math.max(mx, Math.abs(ecart[k] || 0)); if (mx < .2) continue;
+    const a = Math.round(d * pas), z = Math.min(n - 1, Math.round(t * pas)), T0 = sr / (f(a) || F[d]); let m = a, v = 0; for (let i = a; i < Math.min(z, a + T0 * 1.2); i++) if (Math.abs(x[i]) > v) { v = Math.abs(x[i]); m = i; } const M = [m];
+    for (;;) { const T = sr / (f(m) || f(m + T0) || sr / T0), w = Math.round(T * .6), de = Math.round(T * .78), jusque = Math.round(T * 1.28); if (m + jusque + w >= z) break; let mieux = -9, L = Math.round(T); const voir = (l, s) => { let ab = 0, aa = 1e-9, bb = 1e-9; for (let i = -w; i <= w; i += s) { const u = x[m + i] || 0, q = x[m + l + i] || 0; ab += u * q; aa += u * u; bb += q * q; } return ab / Math.sqrt(aa * bb) - .12 * Math.abs(l - T) / T; }; for (let l = de; l <= jusque; l += dem) { const c = voir(l, dem * 2); if (c > mieux) { mieux = c; L = l; } } if (dem > 1) { const c0 = L; mieux = -9; for (let l = c0 - dem; l <= c0 + dem; l++) { const c = voir(l, dem); if (c > mieux) { mieux = c; L = l; } } } m += L; M.push(m); }
+    if (M.length < 4) continue; const K = M.length - 1, fin = M[K], S = new Float32Array(fin - M[0] + 2), W = new Float32Array(S.length), o0 = M[0]; let o = M[0], g = 0;
+    while (o <= fin + 1) { while (g < K && Math.abs(M[g + 1] - o) < Math.abs(M[g] - o)) g++; const G = g ? M[g] - M[g - 1] : M[1] - M[0], D = g < K ? M[g + 1] - M[g] : G, c = Math.round(o); for (let i = -G; i <= D; i++) { const q = c + i - o0, h = .5 + .5 * Math.cos(Math.PI * i / (i < 0 ? G : D)); if (q < 0 || q >= S.length) continue; S[q] += (x[M[g] + i] || 0) * h; W[q] += h; } o += (g < K ? D : G) / 2 ** (e(o) / 12); }
+    const bord = Math.min(Math.round(T0), S.length >> 2); for (let q = 0; q < S.length; q++) { const s = S[q] / Math.max(.55, W[q]), k = Math.min(1, q / bord, (S.length - 1 - q) / bord); y[o0 + q] = s * k + x[o0 + q] * (1 - k); }
+  } return y;
 }
-/** x : la voix du comédien (sr) ; R : relever(la vraie phrase) ou null.
-    o : { note : hauteur habituelle de la vraie voix en hertz ; niveau : sa force habituelle en décibels ; vite : vitesse voulue ; lettres ; suivre : 0 à 1 } */
+/** à quel point une prise du comédien monte et descend comme la vraie phrase : de -1 à 1. Sert à garder la meilleure de plusieurs prises, sans toucher au son. */
+export function accord(x16, R, note) {
+  const A = relever(x16); if (!A || !R || R.n < 12 || R.n > 3000) return null; const V0 = A.F.filter(Boolean); if (V0.length < 8) return null; const a = melodie(A.F, centile(V0, .5)), b = melodie(R.F, note || centile(R.F.filter(Boolean), .5)); if (!a || !b) return null; const V = aligner(A, R); let n = 0, sa = 0, sb = 0, aa = 0, bb = 0, ab = 0;
+  for (let t = 0; t < A.n; t++) { const j = clamp(Math.round(V.B[t]), 0, R.n - 1); if (!A.F[t] || !A.dit[t]) continue; const u = a[t], v = b[j]; n++; sa += u; sb += v; aa += u * u; bb += v * v; ab += u * v; } if (n < 8) return null; const c = (ab - sa * sb / n) / Math.sqrt(Math.max(1e-6, (aa - sa * sa / n) * (bb - sb * sb / n))); /* la forme d'abord, l'ampleur ensuite */ const ea = Math.sqrt(Math.max(.01, aa / n - (sa / n) ** 2)), eb = Math.sqrt(Math.max(.01, bb / n - (sb / n) ** 2)); return { c, note: c - .15 * Math.abs(Math.log2(ea / eb)), cout: V.cout };
+}
+/** La voix du comédien prend un peu de la mélodie de la vraie phrase. x : sa voix (sr) ; R : relever(la vraie phrase) ou null.
+    o : { note : hauteur habituelle de la vraie voix en hertz ; suivre : 0 à 1 ; max : l'écart permis, en demi-tons } */
 export function dansSonAllure(x, sr, R, o = {}) {
-  const x16 = vers16(x, sr), A = relever(x16), vite = o.vite || 1; if (!A) return { y: x, suivi: 0 }; const n = A.n; let suivi = o.suivre ?? 1, V = null; if (R && R.n >= 12 && R.n < 3000) { V = aligner(A, R); if (V.cout > 1.6) suivi *= clamp((1.9 - V.cout) / .3, 0, 1); } else suivi = 0;
-  // le rythme : la vraie phrase accélère, traîne, s'arrête ; on la suit, sans jamais avaler un mot
-  const vitesse = new Float32Array(n).fill(1), pause = new Float32Array(n), dure = A.dit.reduce((s, v) => s + v, 0) / 100, lettres = o.lettres || dure * 13.5;
-  if (suivi > .05) {
-    const J = lisser(V.B, 4), pas = 9; for (let t = 0; t < n; t++) { const a = Math.max(0, t - pas), b = Math.min(n - 1, t + pas); vitesse[t] = clamp((J[b] - J[a]) / (b - a), .45, 2.2); }
-    const tot = J[n - 1] - J[0] + 1, vrai = R.dit.reduce((s, v) => s + v, 0) / 100, juste = clamp(vrai, lettres / 17.5, lettres / 8.5) / Math.max(.1, dure); /* de 8,5 à 17,5 lettres par seconde : au-delà, on ne comprend plus */ let m = 0, p = 0; for (let t = 0; t < n; t++) if (A.dit[t]) { m += vitesse[t]; p++; } m = m / Math.max(1, p) || 1; void tot;
-    for (let t = 0; t < n; t++) vitesse[t] = clamp(1 + (juste * clamp(vitesse[t] / m, .6, 1.6) - 1) * suivi, .62, 1.75);
-    for (let j = 0; j < R.n;) { if (R.dit[j]) { j++; continue; } const d = j; while (j < R.n && !R.dit[j]) j++; const l = (j - d) / 100; if (d < 5 || j > R.n - 5 || l < .18) continue; let t = 0; while (t < n - 1 && V.B[t] < (d + j) / 2) t++; for (let k = Math.max(0, t - 12), e = 1e9, q = t; k <= Math.min(n - 1, t + 12); k++) { if (A.E[k] < e) { e = A.E[k]; q = k; } if (k === Math.min(n - 1, t + 12)) t = q; } let vide = 0; for (let k = Math.max(0, t - 15); k < Math.min(n, t + 15); k++) if (!A.dit[k]) vide += .01; const manque = Math.min(.75, l) - vide; if (manque > .06 && A.E[t] < A.haut - 9) pause[t] = Math.max(pause[t], manque * suivi); }
-  }
-  const lente = lisser(vitesse, 5), T = [0]; for (let t = 0; t < n; t++) T.push(T[t] + (.01 * lente[t] + pause[t]) / vite); const duree = T[n]; let k = 0; const carte = s => { while (k + 1 < n && T[k + 1] <= s) k++; while (k > 0 && T[k] > s) k--; const u = s - T[k], d = .01 * lente[k] / vite; return u > d ? -1 : (k + u / d) * .01; };
-  // la mélodie et la force
-  const V0 = A.F.filter(Boolean), mA = V0.length ? centile(V0, .5) : 0, ecart = new Float32Array(n), gain = new Float32Array(n), a = mA && melodie(A.F, mA), b = suivi > .05 && o.note ? melodie(R.F, o.note) : null, mel2 = a && b;
-  if (mel2) for (let t = 0; t < n; t++) { const j = clamp(Math.round(V.B[t]), 0, R.n - 1); ecart[t] = clamp((clamp(b[j], -8, 10) * .92 - a[t]) * suivi, -7, 7); }
-  if (suivi > .05) { const eb = lisser(R.E.map(e => clamp(e - R.haut, -24, 3)), 4), ea = lisser(A.E.map(e => clamp(e - A.haut, -24, 3)), 4), total = o.niveau != null ? clamp((R.haut - o.niveau) * .7, -6, 6) : 0; for (let t = 0; t < n; t++) gain[t] = total + (A.dit[t] ? clamp((eb[clamp(Math.round(V.B[t]), 0, R.n - 1)] - ea[t]) * .5 * suivi, -7, 6) : 0); }
-  const y = poser(x, sr, A.F, carte, lisser(ecart, 3), lisser(gain, 4), duree); let mx = .01; for (const v of y) mx = Math.max(mx, Math.abs(v)); if (mx > .97) for (let i = 0; i < y.length; i++) y[i] *= .97 / mx; return { y, suivi, cout: V?.cout, duree };
+  const A = relever(vers16(x, sr)); if (!A || !R || R.n < 12 || R.n >= 3000) return { y: x, suivi: 0 }; const n = A.n, V = aligner(A, R); let suivi = o.suivre ?? .6; if (V.cout > 1.6) suivi *= clamp((1.9 - V.cout) / .3, 0, 1); if (suivi < .05) return { y: x, suivi: 0, cout: V.cout };
+  const max = o.max || 3, voisees = A.F.filter(Boolean), a = voisees.length ? melodie(A.F, centile(voisees, .5)) : null, b = o.note ? melodie(R.F, o.note) : null, vers = t => clamp(Math.round(V.B[t]), 0, R.n - 1), ecart = new Float32Array(n), gain = new Float32Array(n);
+  if (a && b) for (let t = 0; t < n; t++) ecart[t] = clamp((clamp(b[vers(t)], -8, 10) * .92 - a[t]) * suivi, -max, max);
+  const eb = lisser(R.E.map(e => clamp(e - R.haut, -24, 3)), 4), ea = lisser(A.E.map(e => clamp(e - A.haut, -24, 3)), 4); for (let t = 0; t < n; t++) gain[t] = A.dit[t] ? clamp((eb[vers(t)] - ea[t]) * .5 * suivi, -3, 2) : 0;
+  const y = plier(x, sr, A.F, lisser(ecart, 8)), pas = sr / 100, g = lisser(gain, 9); for (let i = 0; i < y.length; i++) { const p = i / pas, k = Math.min(n - 1, Math.floor(p)), q = Math.min(n - 1, k + 1); y[i] *= 10 ** ((g[k] + (g[q] - g[k]) * (p - k)) / 20); } return { y, suivi, cout: V.cout };
 }

@@ -5,27 +5,44 @@
 const ACTEURS = { F1: [195, -21.7], F2: [199, -15.7], F3: [176, -25.4], F4: [201, -14.6], F5: [163, -25.9], M1: [132, -14.5], M2: [92, -17.9], M3: [105, -16.2], M4: [120, -23.5], M5: [84, -23] }, DEBIT = 13.5;
 const Timbres = {
   /** les phrases où la personne parle seule, les plus longues d'abord */
-  phrases(k, max = 40) { let s = 0; return P.l.filter(l => l.k === 'r' && l.p === k && l.b && l.o && !cache(l) && !l.muet && l.b - l.a > .7).sort((a, b) => (!!a.e - !!b.e) || (b.b - b.a) - (a.b - a.a)).filter(l => (s += Math.min(6, l.b - l.a)) < max); },
+  phrases(k, max = 40, p = P) { let s = 0; return p.l.filter(l => l.k === 'r' && l.p === k && l.b && l.o && !cache(l) && !l.muet && l.b - l.a > .7).sort((a, b) => (!!a.e - !!b.e) || (b.b - b.a) - (a.b - a.a)).filter(l => (s += Math.min(6, l.b - l.a)) < max); },
   async mesurer(k) {
     const q = P.qui[k]; if (q.tim !== undefined || !REC.la || P.livrets?.[k] || !await Voute.libre(P.id)) return q.tim || null; const { Portrait } = await import('../ateliers/timbre.js'), T = new Portrait(), p = P;
     for (const l of this.phrases(k)) { const b = Math.min(l.b, l.a + 6), x = await extrait(l.a, b, false); if (P !== p) return null; T.ajouter(x, Math.round((aLire(l.o).match(/\p{L}/gu) || []).length * (b - l.a) / (l.b - l.a))); await dodo(0); } q.tim = T.fini(); return q.tim;
   },
   async tous(sur) { const K = gens().map(x => x[0]); for (const [i, k] of K.entries()) { sur?.(i / K.length); await this.mesurer(k); } sauver(); },
+  /** À la fin de l'écriture, tant que le son est encore ouvert : chaque voix est mesurée et reçoit son comédien. Rien à demander plus tard, même si l'enregistrement se verrouille. */
+  async avance(p, prises) {
+    const n = (await coffre.sortir('n/' + p.id).catch(() => null))?.n; if (!n || !Object.values(p.qui).some(q => !q.hors)) return; const bob = new Bobine(p.id, n), { Portrait } = await import('../ateliers/timbre.js');
+    for (const [k, q] of gens(p)) { if (q.tim || p.livrets?.[k]) continue; const T = new Portrait(); for (const l of this.phrases(k, 40, p)) { const b = Math.min(l.b, l.a + 6); T.ajouter(await bob.lire(Math.round(l.a * SR), Math.round(b * SR)), Math.round((aLire(l.o).match(/\p{L}/gu) || []).length * (b - l.a) / (l.b - l.a))); await dodo(0); } q.tim = T.fini(); q.tn = p.l.filter(l => l.k === 'r' && l.p === k && l.b).length; }
+    await this.preparer(p, prises); attribuer(p); this.de = null;
+  },
   /** l'éclat dépend du téléphone et de la distance : on le compare aux autres voix de la même pièce */
-  eclat(k) { const L = gens().map(([, q]) => q.tim?.eclat).filter(x => x != null).sort((a, b) => a - b); return L.length ? P.qui[k].tim.eclat - L[L.length >> 1] : 0; },
-  /** la troupe élargie : dix comédiens et leurs mélanges, chacun avec sa hauteur, son éclat et son empreinte */
+  eclat(k, p = P) { const L = gens(p).map(([, q]) => q.tim?.eclat).filter(x => x != null).sort((a, b) => a - b); return L.length ? p.qui[k].tim.eclat - L[L.length >> 1] : 0; },
+  /** la troupe élargie : dix comédiens et leurs mélanges, chacun avec sa hauteur, son éclat, son empreinte et son naturel (de 1 à 5) */
   banque: null, marques: {}, de: null,
-  async preparer() {
-    if (!this.banque) { this.banque = {}; try { const B = await (await fetch('oreille/troupe.json')).json(); for (const v in B) this.banque[v] = [B[v][0], B[v][1], Int8Array.from(atob(B[v][2]), c => c.charCodeAt(0))]; } catch { for (const v in ACTEURS) this.banque[v] = ACTEURS[v]; } }
-    if (this.de === P.id) return; const p = P; this.marques = {}; const E = P.voix ? await Voute.sortir('v/' + P.id, P.id, true).catch(() => null) : null; if (!E || P !== p) return; this.de = P.id; E.forEach((p, i) => { const k = P.voix[i]; if (!k || !p.e || p.d < .7) return; const m = this.marques[k] ||= new Float32Array(p.e.length); for (let j = 0; j < m.length; j++) m[j] += p.e[j] * Math.min(5, p.d); });
+  async preparer(p = P, prises) {
+    if (!this.banque) { this.banque = {}; try { const B = await (await fetch('oreille/troupe.json')).json(); for (const v in B) this.banque[v] = [B[v][0], B[v][1], Int8Array.from(atob(B[v][2]), c => c.charCodeAt(0)), B[v][3]]; } catch { for (const v in ACTEURS) this.banque[v] = ACTEURS[v]; } }
+    if (!prises && this.de === p.id) return; this.marques = {}; const E = prises || (p.voix ? await Voute.sortir('v/' + p.id, p.id, true).catch(() => null) : null); if (!E || !p.voix || !prises && P !== p) return; this.de = p.id; E.forEach((x, i) => { const k = p.voix[i]; if (!k || !x.e || x.d < .7) return; const m = this.marques[k] ||= new Float32Array(x.e.length); for (let j = 0; j < m.length; j++) m[j] += x.e[j] * Math.min(5, x.d); });
     for (const k in this.marques) { const m = this.marques[k], S = {}; let s = 0, t = 0, n = 0; for (const v in this.banque) { const e = this.banque[v][2]; if (!e) continue; let d = 0, a = 0, b = 0; for (let j = 0; j < e.length; j++) { d += m[j] * e[j]; a += m[j] ** 2; b += e[j] ** 2; } S[v] = d / Math.sqrt(a * b + 1e-9); s += S[v]; t += S[v] ** 2; n++; } const moy = s / n, ec = Math.sqrt(Math.max(1e-6, t / n - moy * moy)); for (const v in S) S[v] = (S[v] - moy) / ec; this.marques[k] = S; } /* ressemblance, comparée à celle des autres comédiens */
   },
   /** à quel point ce comédien est loin de cette voix */
-  loin(k, v) { const t = P.qui[k].tim, [hz, e] = this.banque?.[v] || ACTEURS[v]; if (!t) return (v.length > 2 ? .4 : 0) - clamp(this.marques[k]?.[v] || 0, -2, 2.5) * .6; return Math.abs(Math.log2(t.hz / hz)) * 4 + (t.hz < 145 && v[0] === 'F' || t.hz > 185 && v[0] === 'M' ? 2 : 0) + Math.abs(this.eclat(k) - (e + 20)) * .05 - clamp(this.marques[k]?.[v] || 0, -2, 2.5) * .5; },
+  loin(k, v, p = P) { const t = p.qui[k].tim, [hz, e, , nat = 3] = this.banque?.[v] || ACTEURS[v], faux = nat < 2.85 ? 1.5 : (3 - nat) * .3; if (!t) return (v.length > 2 ? .4 : 0) + faux - clamp(this.marques[k]?.[v] || 0, -2, 2.5) * .6; return faux + Math.abs(Math.log2(t.hz / hz)) * 4 + (t.hz < 145 && v[0] === 'F' || t.hz > 185 && v[0] === 'M' ? 2 : 0) + Math.abs(this.eclat(k, p) - (e + 20)) * .05 - clamp(this.marques[k]?.[v] || 0, -2, 3) * .8; },
+  /** toutes les voix de ce côté de la troupe, de la plus proche à la plus lointaine */
+  rangees(k) { const g = P.qui[k].v?.[0] || 'F'; return Object.keys(this.banque || ACTEURS).filter(v => v[0] === g).map(v => [this.loin(k, v), v]).sort((a, b) => a[0] - b[0]).map(x => x[1]); },
   nomme(q) { return q.v + (q.w ? '+' + q.w : ''); },
-  donner(q, v) { const [a, b] = v.split('+'); q.v = a; if (b) q.w = b; else delete q.w; },
+  donner(q, v) { const i = v.indexOf('+'); q.v = i < 0 ? v : v.slice(0, i); if (i > 0) q.w = v.slice(i + 1); else delete q.w; },
   /** règle le comédien sur la vraie voix : hauteur, rythme, douceur */
-  regler(k) { const q = P.qui[k], t = q.tim; if (!t) return; const [hz, e] = this.banque?.[this.nomme(q)] || ACTEURS[q.v]; q.h = q.d = 1; q.rv = 3; /* changer sa hauteur l'éloigne de la vraie voix au lieu de l'en rapprocher : c'est le choix du comédien qui compte */ q.t = +clamp((this.eclat(k) - (e + 20)) / 9, -.9, .9).toFixed(2); },
+  regler(k, p = P) { const q = p.qui[k], t = q.tim; if (!t) return; const [hz, e] = this.banque?.[this.nomme(q)] || ACTEURS[q.v]; q.h = q.d = 1; q.rv = 3; /* changer sa hauteur l'éloigne de la vraie voix au lieu de l'en rapprocher : c'est le choix du comédien qui compte */ q.t = +clamp((this.eclat(k, p) - (e + 20)) / 9, -.9, .9).toFixed(2); },
+  /** Chacun reçoit le comédien le plus proche sans qu'on demande rien : quand la pièce s'ouvre, et quand des répliques ont changé de personne. Ce qu'on a choisi à la main ne bouge pas. */
+  attente: 0, bientot(ms = 1200) { clearTimeout(this.attente); this.attente = setTimeout(() => this.accorder().catch(console.warn), ms); },
+  async accorder() {
+    const p = P; if (P.demo || P.neuve || !REC.la || vueActuelle !== 'livre' || !gens().length || !await Voute.libre(P.id) || P !== p) return; if (lect.on || Plumes.f) return this.bientot(6000);
+    const N = {}; for (const l of P.l) if (l.k === 'r' && l.b) N[l.p] = (N[l.p] || 0) + 1; const K = gens().filter(([k, q]) => { if (P.livrets?.[k]) return false; if (q.tim && q.tn == null) { q.tn = N[k] || 0; return false; } return q.tn == null || Math.abs((N[k] || 0) - q.tn) > Math.max(2, .3 * q.tn); }); if (!K.length) return;
+    this.de = null; const neufs = new Set(); let change = false; for (const [k, q] of K) { const avant = q.tim; if (!avant) neufs.add(k); delete q.tim; const t = await this.mesurer(k); if (P !== p) return; if (!t && avant) q.tim = avant; q.tn = N[k] || 0; } await this.preparer(); if (P !== p) return;
+    for (const [k, q] of K) { if (q.main || q.sien || !q.tim) continue; const nom = this.nomme(q), d = this.loin(k, nom), neuf = neufs.has(k); this.choisir(k, q.sexe); if (this.nomme(q) === nom) continue; if (!neuf && this.loin(k, this.nomme(q)) > d - .5) { this.donner(q, nom); this.regler(k); continue; } change = true; } /* une voix déjà adoptée ne change que si l'autre est nettement plus proche */
+    if (change) { NAT.vider(); misenpage(R0()); preparerPage(); } sauver();
+  },
   /** les pièces d'avant : la vitesse moyenne y était réglée d'office ; elle vient maintenant de chaque phrase */
   rajeunir() { for (const [, q] of Object.entries(P.qui)) if (!q.rv) { if (q.tim?.debit && Math.abs(q.d - clamp((q.tim.debit / DEBIT) ** .7, .75, 1.35)) < .02) q.d = 1; q.rv = 2; } },
   /** les pièces d'avant : la hauteur était forcée d'office, et la voix sonnait faux. Ce qui a été réglé à la main ne bouge pas. */
@@ -35,11 +52,15 @@ choisir(k, g) { const q = P.qui[k], pris = gens().filter(([x]) => x !== k).map((
 };
 /** chacun reçoit le comédien qui lui ressemble le plus, jamais deux fois le même tant qu'il en reste */
 /** deux personnes ne doivent pas avoir la même voix, ni presque la même */
-const memeTroupe = (v, pris) => { const [a, b] = v.split('+'), w = b?.slice(0, 2); let m = 0; for (const x of pris) { const [c, d] = x.split('+'), e = d?.slice(0, 2); m = Math.max(m, x === v ? 3 : a === c ? 1.1 : a === e || w === c ? .5 : w && w === e ? .25 : 0); } return m; };
+const doses = v => { const [a, ...L] = v.split('+'), O = { [a]: 1 }; for (const x of L) { const [u, k] = x.split(':'); O[u] = +k; O[a] -= +k; } return O; }; /* « F1+F3:0.4 » : six dixièmes de F1, quatre de F3 */
+const memeTroupe = (v, pris) => { const A = doses(v); let m = 0; for (const x of pris) { const B = doses(x); let o = 0; for (const u in A) if (u in B) o += Math.max(0, Math.min(A[u], B[u])); m = Math.max(m, x === v || o > .95 ? 3 : o * 1.7); } return m; };
 async function distribuer() {
-  if (!REC.la) return; const p = P; await Promise.all([Timbres.preparer(), Timbres.tous()]); if (P !== p) return; const dit = {}; for (const l of P.l) if (l.k === 'r' && l.b) dit[l.p] = (dit[l.p] || 0) + l.b - l.a;
-  const K = gens().sort((a, b) => (dit[b[0]] || 0) - (dit[a[0]] || 0)), pris = K.filter(([, q]) => q.sien || q.main).map(([, q]) => Timbres.nomme(q)); /* celles qu'on a choisies à la main ne bougent pas */
-  for (const [k, q] of K) { if (q.sien || q.main) continue; const sexe = q.sexe, L = Object.keys(Timbres.banque).filter(v => !sexe || v[0] === sexe), note = v => Timbres.loin(k, v) + memeTroupe(v, pris); Timbres.donner(q, L.sort((a, b) => note(a) - note(b))[0]); pris.push(Timbres.nomme(q)); if (q.tim) Timbres.regler(k); else q.h = q.d = 1; q.rv = 3; } P.rv = 2;
+  if (!REC.la) return; const p = P; await Promise.all([Timbres.preparer(), Timbres.tous()]); if (P !== p) return; if (gens().some(([k, q]) => !Timbres.marques[k] && !q.sien && !q.main) && gens().every(([, q]) => q.rv === 3)) return; /* déjà donnés à la fin de l'écriture, quand les voix étaient ouvertes */ attribuer(p);
+}
+function attribuer(p) {
+  const dit = {}; for (const l of p.l) if (l.k === 'r' && l.b) dit[l.p] = (dit[l.p] || 0) + l.b - l.a;
+  const K = gens(p).sort((a, b) => (dit[b[0]] || 0) - (dit[a[0]] || 0)), pris = K.filter(([, q]) => q.sien || q.main).map(([, q]) => Timbres.nomme(q)); /* celles qu'on a choisies à la main ne bougent pas */
+  for (const [k, q] of K) { if (q.sien || q.main) continue; const sexe = q.sexe, L = Object.keys(Timbres.banque).filter(v => !sexe || v[0] === sexe), note = v => Timbres.loin(k, v, p) + memeTroupe(v, pris); Timbres.donner(q, L.sort((a, b) => note(a) - note(b))[0]); pris.push(Timbres.nomme(q)); if (q.tim) Timbres.regler(k, p); else q.h = q.d = 1; q.rv = 3; } p.rv = 2;
 }
 /** les pièces d'avant reçoivent, elles aussi, des voix qui ressemblent aux vraies ; ce qui a été réglé à la main reste */
 async function rapprocher() {
