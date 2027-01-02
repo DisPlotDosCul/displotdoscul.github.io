@@ -7,6 +7,7 @@ import * as chercher from "./vues/chercher.js";
 import * as outils from "./vues/outils.js";
 import * as aPropos from "./vues/a-propos.js";
 import * as profil from "./vues/profil.js";
+import * as exclusions from "./vues/exclusions.js";
 import { choixTheme, enregistrerTheme, CHOIX_THEME } from "../storage/preferences.js";
 import { activerHorsLigne } from "../platform/web.js";
 import { brancherInstallation } from "./installer.js";
@@ -14,7 +15,7 @@ import { brancherCrayon } from "./crayon.js";
 import { sauverPosition } from "./html.js";
 
 /** @type {Record<string, { titre: string, afficher: (el: HTMLElement) => void }>} */
-const VUES = { cuisiner, comprendre, chercher, outils, "a-propos": aPropos, profil };
+const VUES = { cuisiner, comprendre, chercher, outils, "a-propos": aPropos, profil, exclusions };
 const PAR_DEFAUT = "cuisiner";
 
 const racine = /** @type {HTMLElement} */ (document.getElementById("vue"));
@@ -35,7 +36,7 @@ function afficherRoute() {
     else a.removeAttribute("aria-current");
   });
   const boutonProfil = document.getElementById("bouton-profil");
-  if (nom === "profil") boutonProfil?.setAttribute("aria-current", "page");
+  if (nom === "profil" || nom === "exclusions") boutonProfil?.setAttribute("aria-current", "page");
   else boutonProfil?.removeAttribute("aria-current");
   // Au changement d'onglet, le lecteur d'écran repart du titre de la page.
   if (!premiere) /** @type {HTMLElement | null} */ (racine.querySelector("h1"))?.focus();

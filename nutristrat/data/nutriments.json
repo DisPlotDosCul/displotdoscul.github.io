@@ -189,7 +189,7 @@
       "repere": {
         "valeur": 750,
         "type": "RNP",
-        "detail": "homme 750, femme 650 µg ER",
+        "detail": "homme 750, femme 650 µg ER (équivalents rétinol)",
         "source": "anses-2021-vm"
       },
       "note": "En équivalents rétinol : rétinol + bêta-carotène ÷ 12, comme l'ANSES (documentation Ciqual 2025, § 3.3.7). Ciqual ne donne cette valeur que si le rétinol et le bêta-carotène sont tous deux connus.",
@@ -204,7 +204,7 @@
       "nom": "Bêta-carotène",
       "unite": "µg",
       "col": "beta_carotene",
-      "note": "Précurseur de la vitamine A (12 µg = 1 µg ER). Pas de repère officiel propre, et pas de limite de sécurité pour l'alimentation (EFSA 2024)."
+      "note": "Précurseur de la vitamine A (12 µg = 1 µg d'équivalent rétinol). Pas de repère officiel propre, et pas de limite de sécurité pour l'alimentation (EFSA, Autorité européenne de sécurité des aliments, 2024)."
     },
     "vit_d": {
       "nom": "Vitamine D",
@@ -407,7 +407,7 @@
       "limite": {
         "valeur": 40,
         "source": "efsa-ul-2024",
-        "detail": "niveau sûr de l'EFSA"
+        "detail": "niveau sûr de l'EFSA (Autorité européenne de sécurité des aliments)"
       }
     },
     "zinc": {
@@ -476,7 +476,7 @@
       "limite": {
         "valeur": 8,
         "source": "efsa-ul-2024",
-        "detail": "niveau sûr de l'EFSA"
+        "detail": "niveau sûr de l'EFSA (Autorité européenne de sécurité des aliments)"
       }
     },
     "sodium": {
@@ -498,7 +498,7 @@
       "limite": {
         "valeur": 5,
         "source": "spf-reperes",
-        "detail": "repère PNNS : moins de 5 g par jour"
+        "detail": "repère du PNNS (Programme national nutrition santé) : moins de 5 g par jour"
       }
     },
     "chlorure": {
@@ -587,7 +587,7 @@
       "col": "galactose"
     },
     "ag_ala": {
-      "nom": "Oméga-3 végétal (ALA)",
+      "nom": "Oméga-3 végétal (ALA, acide alpha-linolénique)",
       "unite": "g",
       "col": "ag_ala",
       "repere": {
@@ -598,7 +598,7 @@
       }
     },
     "epa_dha": {
-      "nom": "Oméga-3 marins (EPA + DHA)",
+      "nom": "Oméga-3 marins (EPA et DHA, acides eicosapentaénoïque et docosahexaénoïque)",
       "unite": "mg",
       "somme": [
         "ag_epa",
@@ -613,7 +613,7 @@
       "note": "Ne jamais additionner l'ALA végétal à l'EPA et au DHA : le corps le transforme très peu."
     },
     "ag_epa": {
-      "nom": "EPA",
+      "nom": "EPA (acide eicosapentaénoïque)",
       "unite": "mg",
       "col": "ag_epa",
       "facteur": 1000,
@@ -624,7 +624,7 @@
       }
     },
     "ag_dha": {
-      "nom": "DHA",
+      "nom": "DHA (acide docosahexaénoïque)",
       "unite": "mg",
       "col": "ag_dha",
       "facteur": 1000,

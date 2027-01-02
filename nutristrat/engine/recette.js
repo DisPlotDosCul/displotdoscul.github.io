@@ -23,6 +23,8 @@ export const ACIDE_ML_POUR_100G = 1;
 export const HUILE_G_PAR_CAC = 4.5;
 /** Matière grasse minimale avec des légumes orange, rouges ou vert foncé (Goltz 2012). */
 export const GRAS_MIN_CAROTENOIDES_G = 3;
+/** Nombre de personnes proposé au plus. */
+export const PERSONNES_MAX = 8;
 /** Moutarde en poudre sur un chou cuit : 1 g pour 200 g (Okunade 2018). */
 export const MOUTARDE_G_POUR_200G = 1;
 /** Repos de l'ail écrasé avant la chaleur, en minutes (Linus Pauling Institute). */
@@ -295,7 +297,8 @@ export function facteur(retention, ligne, id, def) {
  * @property {Explication[]} securite
  * @property {string[]} avertissements
  * @property {string[]} aCote à boire ou à manger à côté (boissons, dessert)
- * @property {{ ajoute: number, ingredients: number, inconnu: boolean }} sel grammes
+ * @property {{ ajoute: number, ingredients: number, inconnu: boolean }} sel grammes, pour tout le plat
+ * @property {number} personnes nombre de personnes : les quantités sont pour tout le plat, les apports pour une part
  * @property {number} [score] intérêt du format pour ce plat (pour classer les recettes)
  */
 
@@ -310,6 +313,7 @@ export function facteur(retention, ligne, id, def) {
  * @property {number | null} minutes temps limite (null : pas de limite)
  * @property {Set<string>} placard identifiants cochés dans le placard
  * @property {boolean} four la personne a un four
+ * @property {number} [personnes] nombre de personnes (1 par défaut) : le plat de l'explorateur est la part d'une personne
  */
 
 const FORMATS = /** @type {const} */ ({
@@ -468,18 +472,44 @@ function cuilleresAcide(masse) {
 }
 
 /**
- * Le sel en cuillères, pour l'afficher (« environ 1/8 de cuillère à café »).
+ * Cuillères en texte : « 2 cuillères à café », « 1 cuillère à soupe et 1 cuillère à café » (1 cuillère à soupe
+ * = 3 cuillères à café).
+ * @param {number} cac nombre de cuillères à café (arrondi à l'unité, 1 au moins)
+ */
+export function texteCuilleres(cac) {
+  const n = Math.max(1, Math.round(cac));
+  const cas = Math.floor(n / 3), reste = n % 3;
+  const s = (/** @type {number} */ k, /** @type {string} */ u) => `${k} cuillère${k > 1 ? "s" : ""} à ${u}`;
+  if (!cas) return s(reste, "café");
+  return reste ? `${s(cas, "soupe")} et ${s(reste, "café")}` : s(cas, "soupe");
+}
+
+/** « un demi-oignon », « 1 oignon », « 1 oignon et demi » : un demi-oignon par personne. @param {number} personnes */
+export function texteOignons(personnes) {
+  if (personnes === 1) return "un demi-oignon";
+  const entiers = Math.floor(personnes / 2);
+  return `${entiers} oignon${entiers > 1 ? "s" : ""}${personnes % 2 ? " et demi" : ""}`;
+}
+
+/** « 1 gousse », « 3 gousses ». @param {number} n @param {string} mot @param {string} [pluriel] */
+function compte(n, mot, pluriel = mot + "s") {
+  return `${n} ${n > 1 ? pluriel : mot}`;
+}
+
+/**
+ * Le sel en grammes, avec les cuillères en toutes lettres (jamais de fraction écrite en chiffres).
  * @param {number} g
  */
 export function texteSel(g) {
   if (g <= 0) return "pas de sel à ajouter";
   const cac = g / SEL_G_PAR_CAC;
-  const fractions = [[1 / 8, "1/8"], [1 / 4, "1/4"], [1 / 3, "1/3"], [1 / 2, "1/2"], [3 / 4, "3/4"], [1, "1"]];
-  let proche = fractions[0];
-  for (const f of fractions) if (Math.abs(/** @type {number} */ (f[0]) - cac) < Math.abs(/** @type {number} */ (proche[0]) - cac)) proche = f;
   const gTexte = String(Math.round(g * 10) / 10).replace(".", ",");
   if (cac < 0.09) return `${gTexte} g de sel, soit une pincée`;
-  return `${gTexte} g de sel, soit environ ${proche[1]} de cuillère à café`.replace("environ 1 de cuillère", "environ 1 cuillère");
+  if (cac < 0.2) return `${gTexte} g de sel, soit moins d'un quart de cuillère à café`;
+  const mots = /** @type {[number, string][]} */ ([[0.25, "un quart de cuillère à café"], [0.5, "une demi-cuillère à café"], [0.75, "trois quarts de cuillère à café"], [1, "1 cuillère à café"], [1.5, "1 cuillère à café et demie"], [2, "2 cuillères à café"]]);
+  let proche = mots[0];
+  for (const m of mots) if (Math.abs(m[0] - cac) < Math.abs(proche[0] - cac)) proche = m;
+  return `${gTexte} g de sel, soit environ ${proche[1]}`;
 }
 
 /** Joint une liste en français : « a, b et c ». @param {string[]} l */
@@ -753,9 +783,11 @@ export function ordonner(taches, texteFin) {
  * @param {{ al: Aliment, g: number, t: Traits }[]} items
  * @param {keyof typeof FORMATS} format
  * @param {any} modele
+ * @param {number} [personnes] les masses des items sont déjà multipliées ; les quantités du placard le sont ici
  * @returns {Recette}
  */
-function construire(e, items, format, modele) {
+function construire(e, items, format, modele, personnes = 1) {
+  const P = personnes;
   const ingredients = items.map((x) => techniqueDe(x, format, e));
   /** @type {Tache[]} */
   const taches = [];
@@ -797,7 +829,7 @@ function construire(e, items, format, modele) {
   const cacProteine = format !== "sucre" && ingredients.some((i) => i.origine === "plat" && ["poele", "brouille"].includes(i.technique) && estProteine(i)) ? 1 : 0;
   const cacPoele = format === "poelee" ? (cacProteine ? 1 : 2)
     : format !== "sucre" && format !== "veloute" && ingredients.some((i) => i.origine === "plat" && ["poele", "tomber"].includes(i.technique) && !estProteine(i)) ? 1 : 0;
-  const cacFour = format === "plaque" ? Math.min(3, Math.max(1, Math.round(ingredients.filter((i) => i.technique === "four").reduce((s, i) => s + i.g, 0) / 200)))
+  const cacFour = format === "plaque" ? Math.min(3, Math.max(1, Math.round(ingredients.filter((i) => i.technique === "four").reduce((s, i) => s + i.g, 0) / P / 200)))
     : format !== "sucre" && ingredients.some((i) => i.technique === "four") ? 1 : 0;
   const cacBase = format === "veloute" ? 1 : 0;
   const cacCuisson = cacProteine + cacPoele + cacFour + cacBase;
@@ -807,18 +839,18 @@ function construire(e, items, format, modele) {
     const p = disponible(modele, "graisse", e);
     if (p) {
       const n = cacSauce + cacCuisson;
-      gras = ajouter(duPlacard(e, p, n * HUILE_G_PAR_CAC, "gras", `${n} cuillère${n > 1 ? "s" : ""} à café`, "pret"));
+      gras = ajouter(duPlacard(e, p, n * P * HUILE_G_PAR_CAC, "gras", texteCuilleres(n * P), "pret"));
     }
   }
   if (gras) gras.ligne = "1";
   const nomGras = gras ? gras.nom : "huile";
   const deGras = de(nomGras);
   /** La matière grasse pour un usage : en cuillères si elle vient du placard, « un peu » si c'est celle du plat. @param {number} n */
-  const grasPour = (n) => (gras && gras.origine === "placard" && n > 0 ? `${n} cuillère${n > 1 ? "s" : ""} à café ${deGras}` : `un peu ${deGras}`);
+  const grasPour = (n) => (gras && gras.origine === "placard" && n > 0 ? `${texteCuilleres(n * P)} ${deGras}` : `un peu ${deGras}`);
 
   // Ail : écrasé au départ, chauffé 3 min au plus, une partie crue à la fin (règle 12).
   const ail = ingredients.find((i) => i.usage === "ail")
-    ?? (modele.base.includes("ail") && e.placard.has("ail") && format !== "sucre" ? duPlacardId("ail", 5, "ail", "1 gousse", "pret") : null);
+    ?? (modele.base.includes("ail") && e.placard.has("ail") && format !== "sucre" ? duPlacardId("ail", 5 * P, "ail", compte(P, "gousse"), "pret") : null);
   // Base aromatique (oignon, échalote, gingembre) pour les plats chauds sauf le bol ; un peu d'oignon cru dans une salade.
   const basesPlat = ingredients.filter((i) => i.usage === "base");
   /** @type {Ingredient[]} */
@@ -827,8 +859,8 @@ function construire(e, items, format, modele) {
     for (const id of [...modele.base, ...REPLIS.base]) {
       if (id === "ail" || !e.placard.has(id) || basesPlacard.some((b) => b.placard === id)) continue;
       if (format === "salade" && id === "gingembre") continue;
-      const texte = id === "gingembre" ? "5 g, râpé" : format === "salade" ? "1 cuillère à soupe, ciselé" : id === "echalote" ? "1 échalote" : "½ oignon";
-      const b = duPlacardId(id, id === "gingembre" ? 5 : format === "salade" ? 10 : 40, "base", texte, format === "salade" ? "cru" : format === "plaque" ? "four" : "poele");
+      const texte = id === "gingembre" ? `${5 * P} g, râpé` : format === "salade" ? `${texteCuilleres(3 * P)}, ciselé` : id === "echalote" ? compte(P, "échalote") : texteOignons(P);
+      const b = duPlacardId(id, (id === "gingembre" ? 5 : format === "salade" ? 10 : 40) * P, "base", texte, format === "salade" ? "cru" : format === "plaque" ? "four" : "poele");
       if (b) basesPlacard.push(b);
       if (format === "salade" || id !== "gingembre" || basesPlacard.length >= 2) break;
     }
@@ -839,11 +871,11 @@ function construire(e, items, format, modele) {
   if (chaud && !epices.length) {
     for (const id of modele.cuisson) {
       if (epices.length >= 2 || !e.placard.has(id)) continue;
-      const i = duPlacardId(id, 1, "cuisson", "1 pincée", "pret");
+      const i = duPlacardId(id, P, "cuisson", compte(P, "pincée"), "pret");
       if (i) epices.push(i);
     }
   }
-  const texteEpices = epices.length ? `une pincée ${liste(epices.map((x) => de(x.nom)))}` : "";
+  const texteEpices = epices.length ? `${P === 1 ? "une pincée" : `${P} pincées`} ${liste(epices.map((x) => de(x.nom)))}` : "";
   // Umami : sans tomate, fromage affiné, algue ni sauce soja, une petite touche du modèle (règle 16).
   const umamiPlat = ingredients.filter((i) => i.t.umami === "glutamate" || i.t.umami === "les_deux");
   /** @type {Ingredient | null} */
@@ -851,8 +883,8 @@ function construire(e, items, format, modele) {
   if (!umamiPlat.length && format !== "sucre") {
     const p = disponible(modele, "umami", e);
     if (p) {
-      const g = /** @type {Record<string, number>} */ ({ parmesan: 10, feta: 20, concentre_tomate: 15, sauce_soja: 5, miso: 10, olives: 15, nuoc_mam: 5 })[p.id] ?? 10;
-      const texte = /** @type {Record<string, string>} */ ({ parmesan: "10 g, râpé", feta: "20 g, émiettée", concentre_tomate: "1 cuillère à soupe", sauce_soja: "1 cuillère à café", miso: "2 cuillères à café", olives: "4 ou 5", nuoc_mam: "1 cuillère à café" })[p.id] ?? `${g} g`;
+      const g = (/** @type {Record<string, number>} */ ({ parmesan: 10, feta: 20, concentre_tomate: 15, sauce_soja: 5, miso: 10, olives: 15, nuoc_mam: 5 })[p.id] ?? 10) * P;
+      const texte = /** @type {Record<string, string>} */ ({ parmesan: `${g} g, râpé`, feta: `${g} g, émiettée`, concentre_tomate: texteCuilleres(3 * P), sauce_soja: texteCuilleres(P), miso: texteCuilleres(2 * P), olives: `${4 * P} ou ${5 * P}`, nuoc_mam: texteCuilleres(P) })[p.id] ?? `${g} g`;
       umamiAjoute = ajouter(duPlacard(e, p, g, "umami", texte, "pret"));
       if (umamiAjoute) umamiAjoute.ligne = "1";
     }
@@ -862,15 +894,15 @@ function construire(e, items, format, modele) {
   let acide = ingredients.find((i) => i.t.acide) ?? null;
   if (!acide && format !== "sucre") {
     const p = disponible({ acide: modele.acide.filter((/** @type {string} */ id) => id !== "moutarde" && id !== "yaourt") }, "acide", e);
-    if (p) { const c = cuilleresAcide(masse); acide = ajouter(duPlacard(e, p, c.ml, "acide", c.texte, "pret")); }
+    if (p) { const c = cuilleresAcide(masse / P); acide = ajouter(duPlacard(e, p, c.ml * P, "acide", texteCuilleres((c.ml * P) / 5), "pret")); }
   }
   // Moutarde dans la sauce d'une salade ou d'un bol : elle lie l'huile et l'acide.
-  const moutarde = avecSauce && e.placard.has("moutarde") ? duPlacardId("moutarde", 5, "moutarde", "1 cuillère à café", "pret") : null;
+  const moutarde = avecSauce && e.placard.has("moutarde") ? duPlacardId("moutarde", 5 * P, "moutarde", texteCuilleres(P), "pret") : null;
   // Herbe fraîche en finition.
   let herbe = ingredients.find((i) => i.usage === "finition") ?? null;
   if (!herbe && format !== "sucre") {
     const p = disponible({ finition: modele.finition.filter((/** @type {string} */ id) => id !== "sesame") }, "finition", e);
-    if (p) herbe = ajouter(duPlacard(e, p, 5, "finition", "1 petite poignée, ciselée", "pret"));
+    if (p) herbe = ajouter(duPlacard(e, p, 5 * P, "finition", P === 1 ? "1 petite poignée, ciselée" : `${P} petites poignées, ciselées`, "pret"));
   }
   // Croquant : un velouté, ou un plat sans rien de croquant, en reçoit un (règle 19).
   let croquant = ingredients.find((i) => i.usage === "croquant") ?? null;
@@ -879,11 +911,11 @@ function construire(e, items, format, modele) {
     const p = disponible(format === "sucre" ? { croquant: ["amandes", "noix", "noisettes", "graines_courge"] } : modele, "croquant", e);
     if (p) {
       const al = e.parCode.get(p.code);
-      croquant = ajouter(duPlacard(e, p, 10, "croquant", "1 cuillère à soupe", al && decrire(al, e.cuisine).grille ? "pret" : "griller"));
+      croquant = ajouter(duPlacard(e, p, 10 * P, "croquant", texteCuilleres(3 * P), al && decrire(al, e.cuisine).grille ? "pret" : "griller"));
     }
   }
   // Poivre moulu au dernier moment : moulu à l'avance, il perd ses arômes.
-  const poivre = e.placard.has("poivre") && format !== "sucre" ? duPlacardId("poivre", 0.5, "poivre", "quelques tours de moulin", "pret") : null;
+  const poivre = e.placard.has("poivre") && format !== "sucre" ? duPlacardId("poivre", 0.5 * P, "poivre", "quelques tours de moulin", "pret") : null;
   const cuisines = ingredients.filter((i) => i.technique !== "long");
 
   // Choux cuits longtemps, à l'eau, ou surgelés : moutarde en poudre hors du feu (règle 13).
@@ -1042,7 +1074,7 @@ function construire(e, items, format, modele) {
     /** Début de phrase : « Ajoutez… » si la poêle est déjà sur le feu, sinon la phrase qui la lance. @param {string} suite @param {string} seul */
     const debutPhrase = (suite, seul) => { const v = enCours ? `Ajoutez${suite}` : seul; enCours = true; return v; };
     if (basesPoele.length) {
-      const quoi = liste(basesPoele.map((b) => b.origine === "placard" ? (b.placard === "gingembre" ? "le gingembre râpé (5 g)" : b.placard === "echalote" ? "1 échalote émincée" : "½ oignon émincé") : `${qte(b)}, émincé`));
+      const quoi = liste(basesPoele.map((b) => b.origine === "placard" ? (b.placard === "gingembre" ? `le gingembre râpé (${5 * P} g)` : b.placard === "echalote" ? `${compte(P, "échalote")} émincée${P > 1 ? "s" : ""}` : `${texteOignons(P)} émincé`) : `${qte(b)}, émincé`));
       phrases.push(`Dans une grande poêle, faites revenir ${quoi} avec ${huile}, 5 à 8 min à feu moyen, jusqu'à ce que ce soit tendre (temps indicatif)`);
       enCours = true;
     }
@@ -1082,7 +1114,7 @@ function construire(e, items, format, modele) {
     const dureeMin = Math.max(5, ...avecTemps.map(({ r }) => r.minutes[0]));
     const indicatif = avecTemps.some(({ r }) => !r.source);
     const lait = cuisines.find((i) => i.usage === "liquide");
-    const quoiBase = bases.length ? liste(bases.map((b) => b.origine === "placard" ? (b.placard === "gingembre" ? "le gingembre râpé (5 g)" : b.placard === "echalote" ? "1 échalote émincée" : "½ oignon émincé") : `${qte(b)}, émincé`)) : "";
+    const quoiBase = bases.length ? liste(bases.map((b) => b.origine === "placard" ? (b.placard === "gingembre" ? `le gingembre râpé (${5 * P} g)` : b.placard === "echalote" ? `${compte(P, "échalote")} émincée${P > 1 ? "s" : ""}` : `${texteOignons(P)} émincé`) : `${qte(b)}, émincé`)) : "";
     if (quoiBase) {
       taches.push({ id: "base", groupe: "longue", prep: DECOUPE_MIN, cuisson: [5, 8], active: false,
         texte: `Dans une casserole, faites revenir ${quoiBase} avec ${grasPour(cacBase)}, 5 à 8 min à feu moyen (temps indicatif)${texteEpices ? `, avec ${texteEpices} pour la dernière minute` : ""}.` });
@@ -1118,7 +1150,7 @@ function construire(e, items, format, modele) {
     const elements = [
       moutarde ? qte(moutarde) : null,
       acide ? qte(acide) : null,
-      gras && cacSauce ? `${nomGras} (${cacSauce} cuillère à café)` : null,
+      gras && cacSauce ? `${nomGras} (${texteCuilleres(cacSauce * P)})` : null,
       ail && !ailCuit ? "l'ail écrasé" : null,
       ...basesPlacard.filter((b) => b.technique === "cru").map((b) => `${b.nom} ciselé (${b.quantite?.replace(/, ciselé$/, "")})`),
       umamiLiquide && umamiAjoute ? qte(umamiAjoute) : null,
@@ -1144,8 +1176,8 @@ function construire(e, items, format, modele) {
   const selPlat = cuisines.find((i) => i.usage === "sel");
   let selAjoute = 0;
   if (format !== "sucre") {
-    const reste = Math.max(0, BUDGET_SEL_G - selIngredients - (selPlat?.g ?? 0));
-    selAjoute = reste < 0.2 ? 0 : Math.floor(reste * 10) / 10;
+    const reste = Math.max(0, BUDGET_SEL_G * P - selIngredients - (selPlat?.g ?? 0));
+    selAjoute = reste < 0.2 * P ? 0 : Math.floor(reste * 10) / 10;
     if (selAjoute > 0 && !selPlat && e.placard.has("sel")) {
       const p = e.cuisine.placard.find((/** @type {any} */ x) => x.id === "sel");
       const s = duPlacard(e, p, selAjoute, "sel", `${String(selAjoute).replace(".", ",")} g au plus`, "pret");
@@ -1153,8 +1185,9 @@ function construire(e, items, format, modele) {
     }
     const total = Math.round((selIngredients + (selPlat?.g ?? 0) + selAjoute) * 10) / 10;
     const v = (/** @type {number} */ x) => String(Math.round(x * 10) / 10).replace(".", ",");
-    if (selAjoute > 0) expl(gout, `Sel : ${texteSel(selAjoute)} au plus, à ajouter après avoir goûté. Avec celui des ingrédients, le plat reste à ${v(total)} g, dans le repère de 1,5 g par plat (l'OMS conseille moins de 5 g par jour).`, "oms-sel");
-    else expl(gout, `Pas de sel à ajouter : les ingrédients en apportent déjà ${v(selIngredients)} g${selInconnu ? " au moins" : ""} (repère : 1,5 g par plat ; l'OMS conseille moins de 5 g par jour).`, "oms-sel");
+    const parPart = P > 1 ? `, soit ${v(total / P)} g par personne` : "";
+    if (selAjoute > 0) expl(gout, `Sel : ${texteSel(selAjoute)} au plus, à ajouter après avoir goûté. Avec celui des ingrédients, le plat reste à ${v(total)} g${parPart}, dans le repère de 1,5 g par assiette (l'OMS (Organisation mondiale de la santé) conseille moins de 5 g par jour).`, "oms-sel");
+    else expl(gout, `Pas de sel à ajouter : les ingrédients en apportent déjà ${v(selIngredients)} g${selInconnu ? " au moins" : ""}${P > 1 ? ` pour ${P} personnes` : ""}. Repère : 1,5 g par assiette ; l'OMS (Organisation mondiale de la santé) conseille moins de 5 g par jour.`, "oms-sel");
   }
 
   // --- Explications : goût -----------------------------------------------------------------------------------
@@ -1190,7 +1223,7 @@ function construire(e, items, format, modele) {
   const carotenoides = plat.filter((i) => i.t.carotenoide && i.t.role === "legume" || (i.t.carotenoide && i.t.role === "feculent"));
   const grasTotal = cuisines.filter((i) => i.t.role === "graisse").reduce((s, i) => s + i.g, 0)
     + cuisines.filter((i) => i.t.role !== "graisse").reduce((s, i) => s + (mesure(e.cat, alDe(i), "lipides") * i.g) / 100, 0);
-  if (carotenoides.length && grasTotal >= GRAS_MIN_CAROTENOIDES_G)
+  if (carotenoides.length && grasTotal >= GRAS_MIN_CAROTENOIDES_G * P)
     expl(nutriments, `Un peu de matière grasse avec les légumes orange, rouges ou vert foncé (${liste(carotenoides.map((i) => i.nom).slice(0, 3))}) : 3 g d'huile suffisent pour mieux absorber leurs caroténoïdes (provitamine A).`, "goltz-2012");
   if (cuisines.some((i) => /^tomate/.test(i.nom) && ["four", "poele", "mijoter"].includes(i.technique)))
     expl(nutriments, "Tomate cuite avec un peu d'huile : la chaleur rend son lycopène plus disponible, même si elle perd un peu de vitamine C.", "dewanto-2002");
@@ -1206,7 +1239,7 @@ function construire(e, items, format, modele) {
     expl(nutriments, `Choux coupés tôt et cuits peu de temps (${liste(chouxCoupes.map((i) => i.nom))}) : l'enzyme qui forme le sulforaphane n'est pas détruite.`, "okunade-2018");
 
   if (tacheAil && !ailCuit) {
-    tacheAil.texte = `Écrasez l'ail (${ail?.quantite ?? "1 gousse"}) : il sera mangé cru.`;
+    tacheAil.texte = `Écrasez l'ail (${ail?.quantite ?? compte(P, "gousse")}) : il sera mangé cru.`;
     tacheAil.repos = 0;
   }
   if (ail) expl(nutriments, ailCuit
@@ -1223,7 +1256,7 @@ function construire(e, items, format, modele) {
   const garnitures = cuisines.filter((i) => i.origine === "plat" && i.technique !== "griller" &&
     (i.usage === "garniture" || i.usage === "condiment" || (i.technique === "pret" && ["laitier", "proteine", "oleagineux"].includes(i.t.role)) || (i.t.role === "fruit" && (i.t.type === "sec" || format === "sucre")) || i.t.type === "avocat" || i.t.type === "seche"));
   // Dans un velouté, une vraie portion de crudités se sert à côté plutôt que sur la soupe.
-  const aCoteFin = format === "veloute" ? garnitures.filter((i) => i.t.role === "legume" && i.technique === "cru" && i.g > 30) : [];
+  const aCoteFin = format === "veloute" ? garnitures.filter((i) => i.t.role === "legume" && i.technique === "cru" && i.g / P > 30) : [];
   for (const i of garnitures) if (!aCoteFin.includes(i)) dessus.push(qte(i));
   // Filet de sécurité : un aliment du plat qu'aucune étape ne nomme est ajouté à la fin.
   const dejaNommes = [...taches.map((t) => t.texte), debut, ...dessus].join(" ").toLowerCase();
@@ -1242,6 +1275,12 @@ function construire(e, items, format, modele) {
   if (dessus.length) texteFin += ` Ajoutez : ${liste(dessus)}.`;
   if (aCoteFin.length) texteFin += ` À côté : ${liste(aCoteFin.map(qte))}.`;
   if (selAjoute > 0) texteFin += ` Goûtez, puis salez si besoin : ${texteSel(selAjoute)} au plus.`;
+
+  // À plusieurs, la poêle ou la plaque se remplit : serrés, les aliments rendent leur eau au lieu de dorer.
+  if (P >= 3 && cuisines.some((i) => i.technique === "poele" || i.technique === "tomber"))
+    avertissements.push(`Pour ${P} personnes, prenez une grande poêle ou faites cuire en deux fois : trop serrés, les aliments rendent leur eau et dorent mal.`);
+  if (P >= 3 && cuisines.some((i) => i.technique === "four"))
+    avertissements.push(`Pour ${P} personnes, prenez deux plaques si les morceaux ne tiennent pas en une seule couche : serrés, ils cuisent à la vapeur au lieu de dorer.`);
 
   const { etapes, total, actif } = ordonner(taches, texteFin);
   const depasse = e.minutes ? Math.max(0, total - e.minutes) : 0;
@@ -1263,6 +1302,7 @@ function construire(e, items, format, modele) {
     avertissements: [...new Set(avertissements)],
     aCote: [],
     sel: { ajoute: selAjoute, ingredients: Math.round(selIngredients * 100) / 100, inconnu: selInconnu },
+    personnes: P,
   };
 }
 
@@ -1281,12 +1321,15 @@ export function genererRecettes(e) {
   const { items, aCote, ignores } = preparerPlat(e);
   if (!items.length) return { recettes: [], autres: [], aCote, ignores };
   const formats = formatsPossibles(items, e);
+  // Le format se choisit sur la part d'une personne ; la recette multiplie ensuite les quantités.
+  const personnes = Math.min(PERSONNES_MAX, Math.max(1, Math.round(e.personnes ?? 1)));
+  const itemsPlat = personnes === 1 ? items : items.map((x) => ({ ...x, g: x.g * personnes }));
   /** @type {Recette[]} */
   const toutes = [];
   const modelesPris = new Set();
   for (const { format, score } of formats) {
     const modele = format === "sucre" ? { id: "sucre", nom: "", attire: "", graisse: [], base: [], cuisson: [], umami: [], acide: [], finition: [], croquant: ["amandes", "noix", "noisettes", "graines_courge"] } : choisirModele(items, e, modelesPris);
-    const r = construire(e, items, format, modele);
+    const r = construire(e, itemsPlat, format, modele, personnes);
     // Une plaque sans aliment du plat au four (seulement l'oignon) n'a pas de sens.
     if (format === "plaque" && !r.ingredients.some((i) => i.origine === "plat" && i.technique === "four")) continue;
     modelesPris.add(modele.id);
@@ -1322,6 +1365,7 @@ export const PART_NEGLIGEABLE = 0.05;
  * @property {boolean} chiffre le chiffre après cuisson est fiable (pertes connues pour au moins 95 % du total)
  * @property {"table" | "stable" | "aucune"} methode table de rétention, nutriment stable à la cuisson, ou cuisson sans effet (rien n'est chauffé)
  * @property {boolean} estimationBasse un aliment mijote dans l'eau qu'on mange (velouté) : il est compté comme bouilli et égoutté
+ * @property {{ nom: string, q: number }[]} parIngredient ce qu'apporte chaque ingrédient après cuisson, du plus au moins
  */
 
 /**
@@ -1340,6 +1384,9 @@ export function apport(recette, cat, parCode, retention, id) {
   let avant = 0, apres = 0, inconnus = 0, horsFacteur = 0, chauffe = false, estimationBasse = false;
   /** @type {Map<string, number>} */
   const sansFacteur = new Map();
+  /** @type {Map<string, number>} */
+  const parIngredient = new Map();
+  const compter = (/** @type {string} */ nom, /** @type {number} */ q) => parIngredient.set(nom, (parIngredient.get(nom) ?? 0) + q);
   for (const i of recette.ingredients) {
     const al = parCode.get(i.code);
     if (!al) continue;
@@ -1350,25 +1397,52 @@ export function apport(recette, cat, parCode, retention, id) {
     const q = (t.n * i.g) / 100;
     avant += q;
     if (i.ligne !== "1") chauffe = true;
-    if (stable) { apres += q; continue; }
+    if (stable) { apres += q; compter(i.nom, q); continue; }
     // Griller à sec (graines, noix) : sans eau ni jus, les minéraux restent ; aucune table ne chiffre les vitamines.
     const f = i.technique === "griller" && MINERAUX.has(id) ? 1 : facteur(retention, i.ligne, id, def);
     if (f === null) {
       apres += q;
       horsFacteur += q;
       sansFacteur.set(i.nom, (sansFacteur.get(i.nom) ?? 0) + q);
+      compter(i.nom, q);
     } else {
       apres += q * f;
+      compter(i.nom, q * f);
       if (f < 1 && i.technique === "mijoter") estimationBasse = true;
     }
   }
   const partSansFacteur = avant > 0 ? horsFacteur / avant : 0;
+  // Les quantités sont pour tout le plat ; l'apport est celui d'une part.
+  const P = recette.personnes ?? 1;
   return {
-    avant, apres,
+    avant: avant / P, apres: apres / P,
     sansFacteur: [...sansFacteur].filter(([, q]) => avant > 0 && q / avant >= PART_NEGLIGEABLE).map(([nom]) => nom),
     partSansFacteur, inconnus,
     chiffre: partSansFacteur < PART_NEGLIGEABLE,
     methode: stable ? "stable" : chauffe ? "table" : "aucune",
     estimationBasse,
+    parIngredient: [...parIngredient].map(([nom, q]) => ({ nom, q: q / P })).filter((x) => x.q > 0).sort((a, b) => b.q - a.q),
   };
+}
+
+/**
+ * Les ingrédients qui apportent l'essentiel d'un nutriment : du plus au moins, jusqu'à 80 % du total,
+ * trois au plus, et chacun au moins 10 % du total.
+ * @param {Apport} a
+ * @returns {{ nom: string, part: number }[]} part de 0 à 1
+ */
+export function principalesSources(a) {
+  const total = a.parIngredient.reduce((s, x) => s + x.q, 0);
+  if (total <= 0) return [];
+  /** @type {{ nom: string, part: number }[]} */
+  const l = [];
+  let cumul = 0;
+  for (const x of a.parIngredient) {
+    const part = x.q / total;
+    if (part < 0.1 || l.length === 3) break;
+    l.push({ nom: x.nom, part });
+    cumul += part;
+    if (cumul >= 0.8) break;
+  }
+  return l;
 }

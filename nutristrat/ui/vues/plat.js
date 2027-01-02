@@ -5,6 +5,7 @@ import { reference } from "../../engine/classement.js";
 import { nombre, pourcent, valeurCiqual } from "../../engine/affichage.js";
 import { echapper, etapes, annoncer, rafraichirEtapes } from "../html.js";
 import { platActuel, modifierElement, retirerDuPlat, viderLePlat } from "../plat-etat.js";
+import { avertissementExclus } from "./exclusions.js";
 
 /** @typedef {import("../donnees.js").Donnees} Donnees */
 /** @typedef {import("../../engine/plat.js").Total} Total */
@@ -57,6 +58,7 @@ export function afficher(el, d) {
     <h1 tabindex="-1">Mon plat</h1>
     ${etapes(2)}
     <p class="chapeau">Ajustez les quantités et indiquez ce que vous avez déjà : l'appli additionne ce que le plat apporte.</p>
+    ${avertissementExclus(d, plat)}
     <ul class="plat" id="plat">${plat.map((e) => ligneElement(d, e)).join("")}</ul>
     <section id="apports" aria-labelledby="titre-apports"></section>
     <a class="bouton-principal" href="#/cuisiner/recette">Étape 3 : la recette</a>

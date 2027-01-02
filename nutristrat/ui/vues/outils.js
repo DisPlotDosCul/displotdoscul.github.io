@@ -18,7 +18,7 @@ export function afficher(el) {
     <h1 tabindex="-1">Outils</h1>
     <section class="carte" aria-labelledby="outil-cg">
       <h2 id="outil-cg">Charge glycémique d'une portion</h2>
-      <p class="note">CG = IG × glucides disponibles de la portion ÷ 100. Bientôt, il suffira de choisir l'aliment et son poids.</p>
+      <p class="note">Charge glycémique (CG) = indice glycémique (IG) × glucides disponibles de la portion ÷ 100. Bientôt, il suffira de choisir l'aliment et son poids.</p>
       <form id="form-cg" novalidate>
         <div class="champ">
           <label for="cg-ig">Indice glycémique (IG)</label>

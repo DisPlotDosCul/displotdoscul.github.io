@@ -47,7 +47,7 @@
       "g": 100,
       "statut": "estimé",
       "source": "menuch",
-      "detail": "menuCH 61 à 80 g (petits effectifs), FDA 90 g ; 100 g par prudence"
+      "detail": "menuCH (enquête nationale suisse) 61 à 80 g (petits effectifs), FDA (agence américaine des aliments) 90 g ; 100 g par prudence"
     },
     "legumineuses-seches": {
       "nom": "Légumineuses sèches (avant cuisson)",
@@ -80,7 +80,7 @@
       "g": 30,
       "statut": "estimé",
       "source": "fda-racc",
-      "detail": "FDA 40 g"
+      "detail": "FDA (agence américaine des aliments) 40 g"
     },
     "oleagineux": {
       "nom": "Fruits à coque et graines",
@@ -89,7 +89,7 @@
       "g": 25,
       "statut": "estimé",
       "source": "spf-reperes",
-      "detail": "« une petite poignée » ; menuCH 18 g, FDA 30 g"
+      "detail": "« une petite poignée » ; menuCH (enquête nationale suisse) 18 g, FDA (agence américaine des aliments) 30 g"
     },
     "cereales": {
       "nom": "Céréales, pâtes et riz cuits",
@@ -98,7 +98,7 @@
       "g": 150,
       "statut": "estimé",
       "source": "menuch",
-      "detail": "pâtes cuites : menuCH 170 g, FDA 140 g"
+      "detail": "pâtes cuites : menuCH (enquête nationale suisse) 170 g, FDA (agence américaine des aliments) 140 g"
     },
     "cereales-crues": {
       "nom": "Céréales, pâtes et riz crus",
@@ -115,7 +115,7 @@
       "g": 55,
       "statut": "estimé",
       "source": "menuch",
-      "detail": "menuCH 61 g, FDA 50 g"
+      "detail": "menuCH (enquête nationale suisse) 61 g, FDA (agence américaine des aliments) 50 g"
     },
     "biscottes": {
       "nom": "Biscottes et pains grillés",
@@ -139,7 +139,7 @@
       "g": 110,
       "statut": "estimé",
       "source": "menuch",
-      "detail": "menuCH 120 g (viande rouge), 131 g (poulet)"
+      "detail": "menuCH (enquête nationale suisse) 120 g (viande rouge), 131 g (poulet)"
     },
     "viandes-crues": {
       "nom": "Viandes crues",
@@ -156,7 +156,7 @@
       "g": 100,
       "statut": "estimé",
       "source": "menuch",
-      "detail": "menuCH 100 g ; FDA 85 g"
+      "detail": "menuCH (enquête nationale suisse) 100 g ; FDA (agence américaine des aliments) 85 g"
     },
     "poissons-crus": {
       "nom": "Poissons crus",
@@ -195,7 +195,7 @@
       "g": 50,
       "statut": "estimé",
       "source": "menuch",
-      "detail": "1 œuf ; menuCH 52 g, FDA 50 g",
+      "detail": "1 œuf ; menuCH (enquête nationale suisse) 52 g, FDA (agence américaine des aliments) 50 g",
       "mesure": "1 œuf"
     },
     "vegetarien": {
@@ -311,7 +311,7 @@
       "g": 10,
       "statut": "estimé",
       "source": "menuch",
-      "detail": "menuCH 12,6 g",
+      "detail": "menuCH (enquête nationale suisse) 12,6 g",
       "petite_quantite": true,
       "mesure": "≈ 1 cuillère à soupe"
     },
@@ -355,7 +355,7 @@
       "g": 1,
       "statut": "provisoire",
       "source": "fda-racc",
-      "detail": "FDA 0,5 g",
+      "detail": "FDA (agence américaine des aliments) 0,5 g",
       "petite_quantite": true
     },
     "herbes-fraiches": {
@@ -508,7 +508,7 @@
       "g": 130,
       "statut": "estimé",
       "source": "menuch",
-      "detail": "menuCH 112 g, FDA 140 g"
+      "detail": "menuCH (enquête nationale suisse) 112 g, FDA (agence américaine des aliments) 140 g"
     },
     {
       "motif": "jaune \\(jaune d'oeuf\\), (cru|cuit)",

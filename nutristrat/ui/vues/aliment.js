@@ -1,6 +1,8 @@
 // @ts-check
 // Fiche d'un aliment : tous ses nutriments pour la quantité choisie, avec le repère, la fiabilité,
 // les messages de biodisponibilité et les consignes de préparation.
+import { allergenesDe, motifExclusion, ALLERGENES } from "../../engine/exclusions.js";
+import { chargerExclusions, retirerAliment } from "../../storage/exclusions.js";
 import { teneur } from "../../engine/aliments.js";
 import { reference, niveau, depasseLimite } from "../../engine/classement.js";
 import { nombre, pourcent, masse, valeurCiqual } from "../../engine/affichage.js";
@@ -84,10 +86,21 @@ export function afficher(el, d, code, idNutriment) {
       </div>
       <div class="actions-plat" id="actions-plat"></div>
     </section>
+    <div id="exclusion-aliment">${blocExclusion(al)}</div>
     <div id="focus-nutriment"></div>
     <div id="tableau"></div>
-    <p class="note">Teneurs : ${lienSource(d, "ciqual-2025", "table Ciqual 2025 de l'ANSES")}, aliment n° ${al.code}, pour 100 g de partie comestible, ramenées à la quantité choisie. Aliments cuits sans sel ni matière grasse ajoutés.</p>`;
+    <p class="note">Teneurs : ${lienSource(d, "ciqual-2025", "table Ciqual 2025")} de l'ANSES (Agence nationale de sécurité sanitaire de l'alimentation, de l'environnement et du travail), aliment n° ${al.code}, pour 100 g de partie comestible, ramenées à la quantité choisie. Aliments cuits sans sel ni matière grasse ajoutés.</p>`;
   document.title = al.nom + " · NutriStrat";
+
+  const zoneExclusion = /** @type {HTMLElement} */ (el.querySelector("#exclusion-aliment"));
+  const brancherExclusion = () => zoneExclusion.querySelector("#retirer-aliment")?.addEventListener("click", () => {
+    const retire = !chargerExclusions().aliments.has(al.code);
+    retirerAliment(al.code, retire);
+    zoneExclusion.innerHTML = blocExclusion(al);
+    brancherExclusion();
+    annoncer(retire ? "Aliment retiré : il ne sera plus proposé." : "Aliment remis.");
+  });
+  brancherExclusion();
 
   const champ = /** @type {HTMLInputElement} */ (el.querySelector("#qte"));
   const erreur = /** @type {HTMLElement} */ (el.querySelector("#qte-erreur"));
@@ -210,4 +223,20 @@ function ligneTableau(d, al, id, g, choisi) {
     <td>${texteQuantite(t, g, def.unite)}${alerte}</td>
     <td class="pc">${pc}${fiab}</td>
   </tr>`;
+}
+
+/**
+ * Allergènes repérés, motif d'exclusion et bouton « Ne plus me proposer cet aliment ».
+ * @param {import("../../engine/aliments.js").Aliment} al
+ * @returns {string} HTML
+ */
+function blocExclusion(al) {
+  const ex = chargerExclusions();
+  const motif = motifExclusion(al, ex);
+  const noms = allergenesDe(al).map((id) => (ALLERGENES.find((a) => a.id === id)?.nom ?? id).toLowerCase());
+  return `<section class="carte">
+    ${motif ? `<p class="avertissement">Exclu : ${echapper(motif)}. Il n'apparaît plus dans l'explorateur ni dans les recettes (<a href="#/exclusions">modifier</a>).</p>` : ""}
+    <p class="note">${noms.length ? `Allergènes repérés d'après le nom : ${echapper(noms.join(", "))}.` : "Aucun des 14 allergènes à déclarer n'est repéré dans le nom."} L'étiquette fait foi.</p>
+    <button type="button" class="bouton-discret" id="retirer-aliment">${ex.aliments.has(al.code) ? "Remettre cet aliment" : "Ne plus me proposer cet aliment"}</button>
+  </section>`;
 }

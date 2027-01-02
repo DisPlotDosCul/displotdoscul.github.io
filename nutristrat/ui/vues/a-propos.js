@@ -21,8 +21,8 @@ export function afficher(el) {
     <section class="carte">
       <h2>Sources</h2>
       <ul class="a-venir">
-        <li>Composition des aliments : <a href="https://ciqual.anses.fr/" rel="noopener">table Ciqual de l'ANSES</a>.</li>
-        <li>Index glycémiques : tables internationales de l'IG et de la CG, Atkinson et coll., <i>American Journal of Clinical Nutrition</i>, 2021.</li>
+        <li>Composition des aliments : <a href="https://ciqual.anses.fr/" rel="noopener">table Ciqual</a> de l'ANSES (Agence nationale de sécurité sanitaire de l'alimentation, de l'environnement et du travail).</li>
+        <li>Index glycémiques : tables internationales de l'indice glycémique (IG) et de la charge glycémique (CG), Atkinson et coll., <i>American Journal of Clinical Nutrition</i>, 2021.</li>
       </ul>
     </section>
     <section class="carte" data-installation hidden>

@@ -5,6 +5,7 @@ import { construireCatalogue } from "../engine/aliments.js";
 import {
   nomCourt, decrire, regleTemps, facteur, ligneLegumineuse, texteSel, texteMinutes, liste, ordonner,
   genererRecettes, apport, BUDGET_SEL_G, SEL_G_PAR_CAC, TEMPS_PROPOSES,
+  principalesSources, texteCuilleres, texteOignons, PERSONNES_MAX,
 } from "../engine/recette.js";
 
 const lireJson = (f) => JSON.parse(readFileSync(new URL("../data/" + f, import.meta.url), "utf8"));
@@ -237,4 +238,66 @@ test("apport : griller à sec garde les minéraux ; un velouté est compté comm
   const veloute = [...res.recettes, ...res.autres].find((r) => r.format === "veloute");
   assert.ok(veloute);
   assert.equal(apport(veloute, cat, parCode, retention, "vit_c").estimationBasse, true);
+});
+
+test("cuillères, oignons et sel en toutes lettres, sans fraction écrite en chiffres", () => {
+  assert.equal(texteCuilleres(1), "1 cuillère à café");
+  assert.equal(texteCuilleres(2), "2 cuillères à café");
+  assert.equal(texteCuilleres(3), "1 cuillère à soupe");
+  assert.equal(texteCuilleres(4), "1 cuillère à soupe et 1 cuillère à café");
+  assert.equal(texteCuilleres(6), "2 cuillères à soupe");
+  assert.equal(texteOignons(1), "un demi-oignon");
+  assert.equal(texteOignons(2), "1 oignon");
+  assert.equal(texteOignons(3), "1 oignon et demi");
+  assert.equal(texteOignons(4), "2 oignons");
+  for (let g = 0.1; g <= 8; g += 0.1) assert.doesNotMatch(texteSel(g), /\d\/\d|½|¼|¾/, `sel ${g} g : ${texteSel(g)}`);
+  for (const { r } of toutesLesRecettes) for (const i of r.ingredients) assert.doesNotMatch(i.quantite ?? "", /\d\/\d|½|¼|¾/, `${r.titre} : ${i.nom} ${i.quantite}`);
+});
+
+test("nombre de personnes : les quantités sont multipliées, l'apport par part ne change pas", () => {
+  for (const nom of ["courge", "lentilles", "poulet", "sucre"]) {
+    const un = genererRecettes(entree(nom, null));
+    const trois = genererRecettes(entree(nom, null, { personnes: 3 }));
+    for (const r1 of [...un.recettes, ...un.autres]) {
+      const r3 = [...trois.recettes, ...trois.autres].find((x) => x.id === r1.id);
+      assert.ok(r3, `${nom} : ${r1.id} existe aussi pour 3 personnes`);
+      assert.equal(r1.personnes, 1);
+      assert.equal(r3.personnes, 3);
+      // Le plat de l'explorateur est multiplié par 3.
+      for (const i of r1.ingredients.filter((x) => x.origine === "plat")) {
+        const j = r3.ingredients.find((x) => x.code === i.code && x.origine === "plat");
+        assert.ok(j && Math.abs(j.g - 3 * i.g) < 1e-9, `${r1.id} : ${i.nom} ×3`);
+      }
+      // Les ingrédients du placard aussi (sauf le sel, ajusté au budget).
+      for (const i of r1.ingredients.filter((x) => x.origine === "placard" && x.usage !== "sel")) {
+        const j = r3.ingredients.find((x) => x.placard === i.placard);
+        assert.ok(j && Math.abs(j.g - 3 * i.g) < 1e-9, `${r1.id} : ${i.nom} ${i.g} g → ${j?.g} g`);
+      }
+      // Sel : le budget de 1,5 g par assiette vaut pour chaque part.
+      const sel3 = r3.sel.ajoute + r3.sel.ingredients;
+      assert.ok(sel3 <= BUDGET_SEL_G * 3 + 1e-9 || r3.sel.ajoute === 0, `${r3.id} : ${sel3} g de sel pour 3`);
+      // Apports par part : les mêmes, à l'arrondi près.
+      for (const id of ["fer", "vit_c", "proteines"]) {
+        const a1 = apport(r1, cat, parCode, retention, id), a3 = apport(r3, cat, parCode, retention, id);
+        assert.ok(Math.abs(a1.apres - a3.apres) <= 1e-6 * Math.max(1, a1.apres), `${r1.id} ${id} : ${a1.apres} contre ${a3.apres}`);
+      }
+    }
+  }
+  const huit = genererRecettes(entree("courge", null, { personnes: 50 }));
+  assert.equal(huit.recettes[0].personnes, PERSONNES_MAX, "le nombre de personnes est plafonné");
+});
+
+test("sources principales d'un nutriment : parts cohérentes, trois au plus, chacune 10 % ou plus", () => {
+  for (const { r } of toutesLesRecettes.slice(0, 40)) {
+    for (const id of ["fer", "vit_a", "vit_c", "calcium"]) {
+      const a = apport(r, cat, parCode, retention, id);
+      const somme = a.parIngredient.reduce((s, x) => s + x.q, 0);
+      assert.ok(Math.abs(somme - a.apres) <= 1e-6 * Math.max(1, a.apres), `${r.id} ${id} : somme ${somme} ≠ ${a.apres}`);
+      const l = principalesSources(a);
+      assert.ok(l.length <= 3);
+      assert.ok(l.every((x) => x.part >= 0.1 && x.part <= 1));
+      assert.ok(l.reduce((s, x) => s + x.part, 0) <= 1 + 1e-9);
+      for (let k = 1; k < l.length; k++) assert.ok(l[k - 1].part >= l[k].part, "du plus au moins");
+    }
+  }
 });
