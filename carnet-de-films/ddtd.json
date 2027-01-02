@@ -1,6 +1,6 @@
 {
  "note": "Sujets sensibles venus de Does the Dog Die (Powered by DoesTheDogDie.com), traduits dans la grille du Ciné-club : 1 évoqué, 2 montré, 3 intense. Fichier rempli chaque mois par .github/workflows/cineclub-ddtd.yml ; ne pas modifier à la main.",
- "maj": "2026-12-17",
+ "maj": "2027-01-02",
  "films": {
   "120-battements-par-minute-2017": {
    "i": 23084,
@@ -273,6 +273,10 @@
   },
   "alexandre-nevski-1938": {
    "i": 854946,
+   "pa": {}
+  },
+  "alice-1988": {
+   "i": 758148,
    "pa": {}
   },
   "alien-le-huitieme-passager-1979": {
@@ -706,6 +710,13 @@
    "i": 133705,
    "pa": {}
   },
+  "baise-moi-2000": {
+   "i": 55796,
+   "pa": {
+    "sexuel": 1,
+    "violence": 1
+   }
+  },
   "bait-2019": {
    "i": 30275,
    "pa": {
@@ -742,10 +753,6 @@
    "pa": {
     "violence": 1
    }
-  },
-  "barbaque-2021": {
-   "i": 697448,
-   "pa": {}
   },
   "barbara-2017": {
    "i": 101267,
@@ -800,6 +807,22 @@
     "violence": 1
    }
   },
+  "beau-is-afraid-2023": {
+   "i": 727198,
+   "pa": {
+    "automut": 1,
+    "danger": 1,
+    "discri": 1,
+    "drogue": 1,
+    "famille": 1,
+    "mort": 1,
+    "peur": 1,
+    "sensoriel": 1,
+    "sexuel": 1,
+    "suicide": 1,
+    "violence": 1
+   }
+  },
   "beau-travail-1999": {
    "i": 52100,
    "pa": {
@@ -843,6 +866,12 @@
     "sexuel": 1,
     "tca": 1,
     "violence": 1
+   }
+  },
+  "belle-de-jour-1967": {
+   "i": 26621,
+   "pa": {
+    "sexuel": 1
    }
   },
   "ben-x-2007": {
@@ -1037,6 +1066,18 @@
     "danger": 1,
     "drogue": 1,
     "famille": 1,
+    "mort": 1,
+    "peur": 1,
+    "sexuel": 1,
+    "violence": 1
+   }
+  },
+  "bone-tomahawk-2015": {
+   "i": 8983,
+   "pa": {
+    "danger": 1,
+    "discri": 1,
+    "drogue": 1,
     "mort": 1,
     "peur": 1,
     "sexuel": 1,
@@ -1273,6 +1314,13 @@
     "violence": 1
    }
   },
+  "celine-et-julie-vont-en-bateau-1974": {
+   "i": 91294,
+   "pa": {
+    "mort": 1,
+    "violence": 1
+   }
+  },
   "chained-for-life-2018": {
    "i": 125431,
    "pa": {}
@@ -1359,7 +1407,6 @@
    "pa": {
     "danger": 1,
     "drogue": 1,
-    "mort": 1,
     "peur": 1,
     "sensoriel": 1,
     "tca": 1,
@@ -1897,6 +1944,17 @@
    "i": 124737,
    "pa": {}
   },
+  "django-1966": {
+   "i": 30824,
+   "pa": {
+    "danger": 1,
+    "drogue": 1,
+    "famille": 1,
+    "mort": 1,
+    "sexuel": 1,
+    "violence": 1
+   }
+  },
   "do-the-right-thing-1989": {
    "i": 14416,
    "pa": {
@@ -2216,6 +2274,10 @@
     "violence": 1
    }
   },
+  "et-dieu-crea-la-femme-1956": {
+   "i": 604569,
+   "pa": {}
+  },
   "et-pour-quelques-dollars-de-plus-1965": {
    "i": 14439,
    "pa": {
@@ -2330,6 +2392,13 @@
   "family-life-1971": {
    "i": 641900,
    "pa": {}
+  },
+  "fando-et-lis-1968": {
+   "i": 32205,
+   "pa": {
+    "famille": 1,
+    "mort": 1
+   }
   },
   "fanny-et-alexandre-1982": {
    "i": 29699,
@@ -3197,6 +3266,18 @@
     "violence": 1
    }
   },
+  "impitoyable-1992": {
+   "i": 236742,
+   "pa": {
+    "danger": 1,
+    "discri": 1,
+    "drogue": 1,
+    "famille": 1,
+    "mort": 1,
+    "sensoriel": 1,
+    "violence": 1
+   }
+  },
   "import-export-2007": {
    "i": 136544,
    "pa": {}
@@ -3245,7 +3326,11 @@
   "incroyable-mais-vrai-2022": {
    "i": 701664,
    "pa": {
-    "mort": 1
+    "automut": 1,
+    "danger": 1,
+    "famille": 1,
+    "mort": 1,
+    "violence": 1
    }
   },
   "inglourious-basterds-2009": {
@@ -3396,6 +3481,10 @@
     "violence": 1
    }
   },
+  "jauja-2014": {
+   "i": 328374,
+   "pa": {}
+  },
   "je-suis-toujours-la-2024": {
    "i": 1227664,
    "pa": {
@@ -3443,6 +3532,22 @@
     "violence": 1
    }
   },
+  "jodorowsky-s-dune-2013": {
+   "i": 35515,
+   "pa": {
+    "drogue": 1
+   }
+  },
+  "john-mccabe-1971": {
+   "i": 170688,
+   "pa": {}
+  },
+  "johnny-guitar-1954": {
+   "i": 79013,
+   "pa": {
+    "violence": 1
+   }
+  },
   "johnny-s-en-va-t-en-guerre-1971": {
    "i": 198385,
    "pa": {
@@ -3468,6 +3573,8 @@
   "joyeux-noel-2005": {
    "i": 17279,
    "pa": {
+    "discri": 1,
+    "mort": 1,
     "violence": 1
    }
   },
@@ -3650,6 +3757,19 @@
    "i": 645908,
    "pa": {}
   },
+  "l-ange-exterminateur-1962": {
+   "i": 54061,
+   "pa": {
+    "automut": 1,
+    "discri": 1,
+    "drogue": 1,
+    "mort": 1,
+    "peur": 1,
+    "sexuel": 1,
+    "suicide": 1,
+    "violence": 1
+   }
+  },
   "l-anglaise-et-le-duc-2001": {
    "i": 600928,
    "pa": {}
@@ -3691,7 +3811,10 @@
   "l-arrivee-d-un-train-en-gare-de-la-ciotat-1896": {
    "i": 40500,
    "pa": {
-    "danger": 1
+    "danger": 1,
+    "peur": 1,
+    "tca": 1,
+    "violence": 1
    }
   },
   "l-assassinat-de-jesse-james-2007": {
@@ -3758,6 +3881,16 @@
     "violence": 1
    }
   },
+  "l-empire-des-sens-1976": {
+   "i": 107825,
+   "pa": {
+    "danger": 1,
+    "drogue": 1,
+    "famille": 1,
+    "sexuel": 1,
+    "violence": 1
+   }
+  },
   "l-emploi-du-temps-2001": {
    "i": 243770,
    "pa": {}
@@ -3782,7 +3915,9 @@
   },
   "l-ete-de-kikujiro-1999": {
    "i": 237403,
-   "pa": {}
+   "pa": {
+    "sexuel": 1
+   }
   },
   "l-etrange-noel-de-monsieur-jack-1993": {
    "i": 16739,
@@ -3949,10 +4084,6 @@
     "violence": 1
    }
   },
-  "l-incroyable-histoire-de-l-ile-de-la-rose-2020": {
-   "i": 557643,
-   "pa": {}
-  },
   "l-innocence-2023": {
    "i": 1070186,
    "pa": {
@@ -3996,10 +4127,6 @@
     "mort": 1,
     "peur": 1
    }
-  },
-  "la-antena-2007": {
-   "i": 33776,
-   "pa": {}
   },
   "la-ballade-de-buster-scruggs-2018": {
    "i": 16761,
@@ -4124,6 +4251,12 @@
    "i": 29351,
    "pa": {}
   },
+  "la-clepsydre-1973": {
+   "i": 20913,
+   "pa": {
+    "mort": 1
+   }
+  },
   "la-commune-paris-1871-2000": {
    "i": 645922,
    "pa": {}
@@ -4149,6 +4282,29 @@
   "la-dame-du-lac-1947": {
    "i": 98373,
    "pa": {}
+  },
+  "la-danza-de-la-realidad-2013": {
+   "i": 122082,
+   "pa": {}
+  },
+  "la-derniere-piste-2010": {
+   "i": 20571,
+   "pa": {
+    "danger": 1,
+    "discri": 1,
+    "violence": 1
+   }
+  },
+  "la-derniere-tentation-du-christ-1988": {
+   "i": 39082,
+   "pa": {
+    "automut": 1,
+    "famille": 1,
+    "mort": 1,
+    "peur": 1,
+    "sensoriel": 1,
+    "violence": 1
+   }
   },
   "la-dialectique-peut-elle-casser-des-briques-1973": {
    "i": 124926,
@@ -4266,6 +4422,16 @@
    "pa": {
     "danger": 1,
     "drogue": 1,
+    "sensoriel": 1,
+    "suicide": 1
+   }
+  },
+  "la-grande-bouffe-1973": {
+   "i": 10294,
+   "pa": {
+    "automut": 1,
+    "mort": 1,
+    "sexuel": 1,
     "suicide": 1
    }
   },
@@ -4304,6 +4470,14 @@
     "danger": 1,
     "mort": 1,
     "peur": 1,
+    "violence": 1
+   }
+  },
+  "la-horde-sauvage-1969": {
+   "i": 41327,
+   "pa": {
+    "drogue": 1,
+    "mort": 1,
     "violence": 1
    }
   },
@@ -4454,6 +4628,22 @@
     "violence": 1
    }
   },
+  "la-passion-du-christ-2004": {
+   "i": 17882,
+   "pa": {
+    "danger": 1,
+    "discri": 1,
+    "drogue": 1,
+    "famille": 1,
+    "mort": 1,
+    "peur": 1,
+    "sensoriel": 1,
+    "sexuel": 1,
+    "suicide": 1,
+    "tca": 1,
+    "violence": 1
+   }
+  },
   "la-petite-sirene-1976": {
    "i": 652614,
    "pa": {}
@@ -4500,6 +4690,17 @@
    "i": 649641,
    "pa": {}
   },
+  "la-prisonniere-du-desert-1956": {
+   "i": 12168,
+   "pa": {
+    "danger": 1,
+    "discri": 1,
+    "famille": 1,
+    "mort": 1,
+    "sexuel": 1,
+    "violence": 1
+   }
+  },
   "la-quatrieme-dimension-serie-1959": {
    "i": 42977,
    "pa": {
@@ -4534,6 +4735,10 @@
     "violence": 1
    }
   },
+  "la-religieuse-1966": {
+   "i": 925109,
+   "pa": {}
+  },
   "la-rose-pourpre-du-caire-1985": {
    "i": 62252,
    "pa": {
@@ -4557,6 +4762,10 @@
     "violence": 1
    }
   },
+  "la-science-des-reves-2006": {
+   "i": 70235,
+   "pa": {}
+  },
   "la-secretaire-2002": {
    "i": 15583,
    "pa": {
@@ -4573,7 +4782,6 @@
   "la-servante-1960": {
    "i": 153035,
    "pa": {
-    "discri": 1,
     "drogue": 1,
     "famille": 1,
     "mort": 1,
@@ -4640,7 +4848,9 @@
     "danger": 1,
     "discri": 1,
     "drogue": 1,
+    "famille": 1,
     "mort": 1,
+    "sensoriel": 1,
     "suicide": 1,
     "violence": 1
    }
@@ -4654,6 +4864,29 @@
     "mort": 1,
     "peur": 1,
     "sensoriel": 1,
+    "violence": 1
+   }
+  },
+  "la-vie-d-adele-2013": {
+   "i": 886549,
+   "pa": {
+    "discri": 1,
+    "drogue": 1,
+    "famille": 1,
+    "sensoriel": 1,
+    "sexuel": 1
+   }
+  },
+  "la-vie-de-brian-1979": {
+   "i": 10369,
+   "pa": {
+    "danger": 1,
+    "discri": 1,
+    "famille": 1,
+    "mort": 1,
+    "sensoriel": 1,
+    "sexuel": 1,
+    "suicide": 1,
     "violence": 1
    }
   },
@@ -4931,6 +5164,15 @@
     "violence": 1
    }
   },
+  "le-dernier-tango-a-paris-1972": {
+   "i": 29641,
+   "pa": {
+    "famille": 1,
+    "sexuel": 1,
+    "suicide": 1,
+    "violence": 1
+   }
+  },
   "le-dernier-voyage-de-tanya-2010": {
    "i": 85790,
    "pa": {}
@@ -4963,6 +5205,10 @@
     "suicide": 1,
     "violence": 1
    }
+  },
+  "le-fantome-de-la-liberte-1974": {
+   "i": 58642,
+   "pa": {}
   },
   "le-faux-coupable-1956": {
    "i": 40096,
@@ -5019,13 +5265,13 @@
     "suicide": 1
    }
   },
-  "le-guepard-1963": {
-   "i": 236821,
-   "pa": {}
-  },
-  "le-huitieme-jour-1996": {
-   "i": 30602,
-   "pa": {}
+  "le-grand-silence-1968": {
+   "i": 71826,
+   "pa": {
+    "mort": 1,
+    "sexuel": 1,
+    "violence": 1
+   }
   },
   "le-labyrinthe-de-pan-2006": {
    "i": 600014,
@@ -5066,6 +5312,10 @@
     "peur": 1,
     "violence": 1
    }
+  },
+  "le-manuscrit-trouve-a-saragosse-1965": {
+   "i": 66441,
+   "pa": {}
   },
   "le-masque-de-la-mort-rouge-1964": {
    "i": 27139,
@@ -5553,8 +5803,11 @@
    "i": 923268,
    "pa": {
     "danger": 1,
+    "drogue": 1,
     "famille": 1,
-    "mort": 1
+    "mort": 1,
+    "sexuel": 1,
+    "violence": 1
    }
   },
   "les-affranchis-1990": {
@@ -5694,6 +5947,21 @@
    "i": 620091,
    "pa": {}
   },
+  "les-diables-1971": {
+   "i": 48874,
+   "pa": {
+    "automut": 1,
+    "danger": 1,
+    "discri": 1,
+    "famille": 1,
+    "mort": 1,
+    "peur": 1,
+    "sensoriel": 1,
+    "sexuel": 1,
+    "suicide": 1,
+    "violence": 1
+   }
+  },
   "les-diaboliques-1955": {
    "i": 39491,
    "pa": {
@@ -5757,6 +6025,16 @@
     "mort": 1,
     "peur": 1,
     "sensoriel": 1,
+    "suicide": 1,
+    "violence": 1
+   }
+  },
+  "les-freres-sisters-2018": {
+   "i": 16410,
+   "pa": {
+    "drogue": 1,
+    "mort": 1,
+    "peur": 1,
     "suicide": 1,
     "violence": 1
    }
@@ -6417,6 +6695,19 @@
     "violence": 1
    }
   },
+  "massacre-a-la-tronconneuse-1974": {
+   "i": 21702,
+   "pa": {
+    "automut": 1,
+    "danger": 1,
+    "discri": 1,
+    "famille": 1,
+    "mort": 1,
+    "peur": 1,
+    "sensoriel": 1,
+    "violence": 1
+   }
+  },
   "matrix-1999": {
    "i": 12006,
    "pa": {
@@ -6501,6 +6792,10 @@
     "sexuel": 1,
     "violence": 1
    }
+  },
+  "meshes-of-the-afternoon-1943": {
+   "i": 81745,
+   "pa": {}
   },
   "metropolis-1927": {
    "i": 18119,
@@ -7370,6 +7665,10 @@
    "i": 1025804,
    "pa": {}
   },
+  "pat-garrett-et-billy-le-kid-1973": {
+   "i": 10833,
+   "pa": {}
+  },
   "pather-panchali-1955": {
    "i": 43560,
    "pa": {
@@ -7590,6 +7889,10 @@
     "violence": 1
    }
   },
+  "poesia-sin-fin-2016": {
+   "i": 28147,
+   "pa": {}
+  },
   "polina-danser-sa-vie-2016": {
    "i": 423074,
    "pa": {}
@@ -7667,10 +7970,6 @@
     "violence": 1
    }
   },
-  "princes-et-princesses-2000": {
-   "i": 255784,
-   "pa": {}
-  },
   "princesse-mononoke-1997": {
    "i": 10948,
    "pa": {
@@ -7723,6 +8022,7 @@
     "famille": 1,
     "mort": 1,
     "peur": 1,
+    "tca": 1,
     "violence": 1
    }
   },
@@ -7806,13 +8106,13 @@
   "raging-bull-1980": {
    "i": 13978,
    "pa": {
+    "automut": 1,
     "danger": 1,
     "discri": 1,
     "drogue": 1,
     "famille": 1,
     "sensoriel": 1,
     "sexuel": 1,
-    "tca": 1,
     "violence": 1
    }
   },
@@ -7990,6 +8290,14 @@
     "violence": 1
    }
   },
+  "reves-1990": {
+   "i": 224776,
+   "pa": {
+    "danger": 1,
+    "peur": 1,
+    "suicide": 1
+   }
+  },
   "reviens-moi-2007": {
    "i": 8765,
    "pa": {
@@ -8154,6 +8462,10 @@
     "suicide": 1,
     "violence": 1
    }
+  },
+  "salo-ou-les-120-journees-de-sodome-1975": {
+   "i": 602453,
+   "pa": {}
   },
   "sang-pour-sang-1984": {
    "i": 8963,
@@ -8755,10 +9067,6 @@
    "i": 34678,
    "pa": {}
   },
-  "superstar-the-karen-carpenter-story-1987": {
-   "i": 107581,
-   "pa": {}
-  },
   "sur-l-adamant-2023": {
    "i": 968669,
    "pa": {}
@@ -9036,7 +9344,11 @@
   },
   "the-call-2020": {
    "i": 1395723,
-   "pa": {}
+   "pa": {
+    "famille": 1,
+    "mort": 1,
+    "violence": 1
+   }
   },
   "the-cell-2000": {
    "i": 21700,
@@ -9356,7 +9668,9 @@
   },
   "the-party-1968": {
    "i": 238272,
-   "pa": {}
+   "pa": {
+    "sexuel": 1
+   }
   },
   "the-plague-dogs-1982": {
    "i": 12099,
@@ -9365,6 +9679,19 @@
     "mort": 1,
     "peur": 1,
     "tca": 1,
+    "violence": 1
+   }
+  },
+  "the-power-of-the-dog-2021": {
+   "i": 536048,
+   "pa": {
+    "discri": 1,
+    "drogue": 1,
+    "famille": 1,
+    "mort": 1,
+    "peur": 1,
+    "sexuel": 1,
+    "suicide": 1,
     "violence": 1
    }
   },
@@ -9419,6 +9746,10 @@
    "pa": {
     "drogue": 1
    }
+  },
+  "the-shooting-1966": {
+   "i": 111451,
+   "pa": {}
   },
   "the-strangers-2016": {
    "i": 12722,
@@ -9922,6 +10253,23 @@
     "violence": 1
    }
   },
+  "tueurs-nes-1994": {
+   "i": 10666,
+   "pa": {
+    "automut": 1,
+    "danger": 1,
+    "discri": 1,
+    "drogue": 1,
+    "famille": 1,
+    "mort": 1,
+    "peur": 1,
+    "sensoriel": 1,
+    "sexuel": 1,
+    "suicide": 1,
+    "tca": 1,
+    "violence": 1
+   }
+  },
   "twin-peaks-fire-walk-with-me-1992": {
    "i": 12452,
    "pa": {
@@ -10297,6 +10645,13 @@
     "violence": 1
    }
   },
+  "viridiana-1961": {
+   "i": 22692,
+   "pa": {
+    "sexuel": 1,
+    "suicide": 1
+   }
+  },
   "vivarium-2019": {
    "i": 52652,
    "pa": {
@@ -10391,6 +10746,7 @@
    "i": 91757,
    "pa": {
     "danger": 1,
+    "discri": 1,
     "sensoriel": 1,
     "suicide": 1,
     "violence": 1
@@ -10649,6 +11005,7 @@
   "game-of-thrones-kayla-2013": "2026-12-16",
   "green-porno-courts-metrages-2008": "2026-12-16",
   "la-caravane-de-l-etrange-saison-2-2005": "2026-12-16",
+  "le-sang-d-un-poete-1930": "2027-01-02",
   "les-experts-manhattan-blood-sweat-tears-2005": "2026-12-16",
   "les-experts-manhattan-sans-visage-2006": "2026-12-16",
   "les-experts-sqweegel-2010": "2026-12-16",
